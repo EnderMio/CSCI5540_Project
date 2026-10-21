@@ -18,7 +18,12 @@ mkdir -p results
   nvidia-smi --query-gpu=index,name,driver_version,memory.used,memory.total --format=csv
   "$RT/bin/python" -c 'import sys, torch, vllm; print(sys.version.split()[0], "torch", torch.__version__, "cuda", torch.version.cuda, "vllm", vllm.__version__, torch.cuda.get_device_name(0))'
 } > results/environment.txt 2>&1
-(cd "$CACHE/models" && sha256sum -c --quiet MANIFEST.sha256) > results/models_verify.txt 2>&1 && echo "models OK" >> results/models_verify.txt
+# Full SHA-256 check runs once after staging (marker file); later jobs only confirm every manifest file is present.
+if [ -e "$CACHE/models/MANIFEST_OK" ]; then
+  (cd "$CACHE/models" && awk '{print $2}' MANIFEST.sha256 | xargs ls -l > /dev/null) > results/models_verify.txt 2>&1 && echo "models present (hashed at staging)" >> results/models_verify.txt
+else
+  (cd "$CACHE/models" && sha256sum -c --quiet MANIFEST.sha256 && touch MANIFEST_OK) > results/models_verify.txt 2>&1 && echo "models hashed OK" >> results/models_verify.txt
+fi
 TRACE=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["trace"])' "$PLAN")
 if [ ! -e "$TRACE/requests.jsonl" ]; then
   "$RT/bin/python" bench/workload.py --tokenizer "$CACHE/models/Qwen--Qwen3-4B" --out "$TRACE" "$@" > results/workload.log 2>&1

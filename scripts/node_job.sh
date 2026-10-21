@@ -2,7 +2,8 @@
 # Runs inside a GPU job on a node without internet access.
 #   $CACHE  node-local cache holding runtime-vllm032-v1/ and models/ (staged once, verified by SHA-256)
 #   $INBOX  per-job directory holding code.tar; results/ in it is returned
-# Usage: node_job.sh PLAN_JSON TRACE_ARGS...   (TRACE_ARGS are passed to bench/workload.py when the trace is absent)
+# Usage: node_job.sh PLAN_JSON[,PLAN_JSON...] TRACE_ARGS...   (one plan per GPU, run in parallel; TRACE_ARGS go to
+#        bench/workload.py when a trace is absent)
 set -euo pipefail
 PLAN=$1; shift
 RT=$CACHE/runtime-vllm032-v1/runtime
@@ -27,11 +28,22 @@ if [ -e "$CACHE/models/MANIFEST_OK" ]; then
 else
   (cd "$CACHE/models" && sha256sum -c --quiet MANIFEST.sha256 && touch MANIFEST_OK) > results/models_verify.txt 2>&1 && echo "models hashed OK" >> results/models_verify.txt
 fi
-TRACE=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["trace"])' "$PLAN")
-if [ ! -e "$TRACE/requests.jsonl" ]; then
-  "$RT/bin/python" bench/workload.py --tokenizer "$CACHE/models/Qwen--Qwen3-4B" --out "$TRACE" "$@" > results/workload.log 2>&1
-fi
-mkdir -p results/traces && cp -r "$TRACE" results/traces/
+IFS=',' read -r -a PLANS <<< "$PLAN"
+for P in "${PLANS[@]}"; do
+  TRACE=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["trace"])' "$P")
+  if [ ! -e "$TRACE/requests.jsonl" ]; then
+    "$RT/bin/python" bench/workload.py --tokenizer "$CACHE/models/Qwen--Qwen3-4B" --out "$TRACE" "$@" > results/workload.log 2>&1
+  fi
+  mkdir -p results/traces && cp -r "$TRACE" results/traces/
+done
 DEADLINE=$(( $(date +%s) + ${RUN_SECONDS:-9000} ))
-"$RT/bin/python" bench/run_cells.py --plan "$PLAN" --models "$CACHE/models" --out results/run --deadline "$DEADLINE"
+# GPUs granted by Slurm (physical ids may not be 0..n-1); plan i runs on the i-th granted GPU
+IFS=',' read -r -a GPUS <<< "${CUDA_VISIBLE_DEVICES:-0}"
+echo "granted GPUs: ${GPUS[*]}" >> results/environment.txt
+for i in "${!PLANS[@]}"; do
+  OUT=results/run; [ ${#PLANS[@]} -gt 1 ] && OUT=results/run_$i
+  CUDA_VISIBLE_DEVICES=${GPUS[$i]} "$RT/bin/python" bench/run_cells.py --plan "${PLANS[$i]}" --models "$CACHE/models" --out "$OUT" \
+    --port $((8000 + i)) --deadline "$DEADLINE" > results/run_cells_$i.log 2>&1 &
+done
+wait
 echo "end $(date -Is)" >> results/environment.txt

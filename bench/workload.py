@@ -67,8 +67,9 @@ def main():
     picked, too_long = [], 0
     for idx in order:
         r = rows[idx]
-        ids = tok.apply_chat_template(r['messages'], add_generation_prompt=True, enable_thinking=False, tokenize=True)
-        n_in = len(ids)
+        # render the exact prompt the server will build, then count its tokens (robust to the template API's return type)
+        text = tok.apply_chat_template(r['messages'], add_generation_prompt=True, enable_thinking=False, tokenize=False)
+        n_in = len(tok(text, add_special_tokens=False)['input_ids'])
         if n_in > a.max_input_tokens:
             too_long += 1
             continue

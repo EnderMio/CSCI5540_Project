@@ -9,7 +9,7 @@ separating capacity effects (KV admission, preemption, recomputation, queueing) 
 (drafting, verification, runtime overhead). Reproduction and characterization; no new decoding algorithm is promised.
 
 - Methods: AR, n-gram prompt lookup, EAGLE-3, independent small-model drafter.
-- Target: Qwen3-4B, non-thinking mode. Drafter: Qwen3-0.6B. EAGLE-3 head: `AngelSlim/Qwen3-4B_eagle3` (to verify).
+- Target: Qwen3-4B, non-thinking mode. Drafter: Qwen3-0.6B. EAGLE-3 head: `AngelSlim/Qwen3-4B_eagle3` (loads and drafts in vLLM 0.32).
 - Workloads: InstructCoder (code editing), SPEED-Bench (general).
 - Primary metric: goodput (requests meeting TTFT and mean-TPOT SLOs per second).
 
@@ -21,7 +21,7 @@ separating capacity effects (KV admission, preemption, recomputation, queueing) 
 | Model/data staging | Pinned HF revisions, copied to the GPU node | staged on gpu33 |
 | `bench/workload.py` | Sample prompts, record length distributions, stratify by input length, seeded Poisson (later bursty) arrival schedule | works (pilot) |
 | `bench/client.py` | Replay one schedule against the vLLM OpenAI server with streaming; per-request send/first-token/token/finish times, errors | works (pilot) |
-| `bench/scrape.py` | Poll `/metrics`: KV usage, running/waiting, preemptions, spec-decode drafted/accepted tokens | todo |
+| `/metrics` scraper (inside `bench/client.py`) | Poll KV usage, running/waiting, preemptions, spec-decode drafted/accepted tokens | works (pilot) |
 | `bench/server.py` | Launch vLLM per method with an explicit memory ceiling or KV block cap; record the actual allocation from logs | works (pilot) |
 | `bench/metrics.py` | Goodput, SLO attainment, p50/p95 latency, queueing, committed tokens per step, unstable-overload flag | works (pilot) |
 | `bench/microbench.py` | Fixed-batch drafting/verification/overhead timing (supports, does not replace, online runs) | todo |

@@ -31,8 +31,8 @@ CAPACITY_PATTERNS = {
 def spec_config(method, models, k):
     if method == 'ar':
         return None
-    if method == 'ngram':
-        return dict(method='ngram', num_speculative_tokens=k, prompt_lookup_max=4, prompt_lookup_min=2)
+    if method in ('ngram', 'ngram_gpu'):  # same lookup window; ngram runs the proposer on CPU, ngram_gpu on the GPU
+        return dict(method=method, num_speculative_tokens=k, prompt_lookup_max=4, prompt_lookup_min=2)
     if method == 'eagle3':
         return dict(method='eagle3', model=str(Path(models) / EAGLE3), num_speculative_tokens=k)
     if method == 'draft':
@@ -102,7 +102,7 @@ def stop(proc, timeout=60):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--method', choices=['ar', 'ngram', 'eagle3', 'draft'], required=True)
+    ap.add_argument('--method', choices=['ar', 'ngram', 'ngram_gpu', 'eagle3', 'draft'], required=True)
     ap.add_argument('--k', type=int, default=3, help='draft length (num_speculative_tokens)')
     ap.add_argument('--models', required=True)
     ap.add_argument('--gpu-util', type=float, default=0.85)

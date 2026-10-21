@@ -58,12 +58,16 @@ def main():
         if info['healthy']:
             for rate in cfg['rates']:
                 cdir = sdir / f'rate{rate:g}'
+                # either a fixed request count, or enough requests to cover duration_s of arrivals at this rate
+                limit = plan.get('limit', 0)
+                if plan.get('duration_s'):
+                    limit = max(plan.get('min_requests', 30), int(rate * plan['duration_s'] + 0.999))
                 cmd = [sys.executable, str(here / 'client.py'), '--trace', plan['trace'], '--rate', str(rate),
                        '--url', f'http://127.0.0.1:{a.port}', '--max-tokens', str(plan.get('max_tokens', 512)),
-                       '--limit', str(plan.get('limit', 0)), '--out', str(cdir)]
+                       '--limit', str(limit), '--out', str(cdir)]
                 t = time.time()
                 r = subprocess.run(cmd, capture_output=True, text=True)
-                entry['cells'].append(dict(rate=rate, returncode=r.returncode, seconds=round(time.time() - t, 1),
+                entry['cells'].append(dict(rate=rate, n_requests=limit, returncode=r.returncode, seconds=round(time.time() - t, 1),
                                            stdout=r.stdout[-500:], stderr=r.stderr[-1500:]))
         entry['server_returncode'] = server.stop(proc)
         log.append(entry)

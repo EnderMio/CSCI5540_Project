@@ -52,6 +52,8 @@ def main():
     ap.add_argument('--seed', type=int, default=5540)
     ap.add_argument('--max-input-tokens', type=int, default=4096)
     ap.add_argument('--strata', default='256,1024', help='input-length stratum boundaries in tokens')
+    ap.add_argument('--part', choices=['all', 'calib', 'main'], default='all',
+                    help='disjoint halves by a hash of source_id: SLOs are fixed on calib, comparisons run on main')
     ap.add_argument('--out', required=True)
     a = ap.parse_args()
 
@@ -60,6 +62,9 @@ def main():
     rows = list((load_instructcoder if a.dataset == 'instructcoder' else load_speedbench)(a.data))
     placeholders = sum(1 for r in rows if r.get('placeholder'))
     rows = [r for r in rows if not r.get('placeholder')]
+    if a.part != 'all':
+        half = lambda sid: int(hashlib.sha256(sid.encode()).hexdigest(), 16) % 2
+        rows = [r for r in rows if half(r['source_id']) == (0 if a.part == 'calib' else 1)]
 
     rng = np.random.default_rng(a.seed)
     order = rng.permutation(len(rows))
@@ -88,7 +93,7 @@ def main():
             f.write(json.dumps(dict(id=i, t_unit=float(t), **r)) + '\n')
     lens = np.array([r['input_tokens'] for r in picked])
     meta = dict(dataset=a.dataset, data=str(a.data), data_sha256=sha256(a.data), tokenizer=str(a.tokenizer),
-                n=a.n, seed=a.seed, max_input_tokens=a.max_input_tokens, strata_bounds=bounds,
+                n=a.n, seed=a.seed, part=a.part, max_input_tokens=a.max_input_tokens, strata_bounds=bounds,
                 skipped_placeholders=placeholders, skipped_too_long=too_long,
                 input_tokens=dict(p10=float(np.percentile(lens, 10)), p50=float(np.median(lens)),
                                   p90=float(np.percentile(lens, 90)), max=int(lens.max())),

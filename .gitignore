@@ -1,0 +1,7 @@
+# generated traces, raw run outputs and staged data stay out of git (regenerated from seeds / pinned revisions)
+traces/
+runs/
+results/
+data/
+*.tar
+__pycache__/

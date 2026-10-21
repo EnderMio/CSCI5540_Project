@@ -1,0 +1,13 @@
+{
+ "purpose": "Feasibility: every method starts on one RTX 3090 with Qwen3-4B, generates, and reports KV capacity; the block override works. Not a measurement.",
+ "trace": "traces/ic_pilot_n64",
+ "max_tokens": 256,
+ "limit": 16,
+ "servers": [
+  {"name": "ar", "method": "ar", "gpu_util": 0.85, "rates": [0.5]},
+  {"name": "ngram_k3", "method": "ngram", "k": 3, "gpu_util": 0.85, "rates": [0.5]},
+  {"name": "eagle3_k3", "method": "eagle3", "k": 3, "gpu_util": 0.85, "rates": [0.5]},
+  {"name": "draft_k3", "method": "draft", "k": 3, "gpu_util": 0.85, "rates": [0.5]},
+  {"name": "ar_blocks1024", "method": "ar", "num_gpu_blocks": 1024, "gpu_util": 0.85, "rates": [0.5]}
+ ]
+}

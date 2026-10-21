@@ -1,0 +1,76 @@
+"""Run a plan of (server configuration x arrival rates) cells inside one GPU job.
+
+For each server configuration the vLLM server is started once, every listed arrival rate is replayed against it
+(same trace), and the server is stopped before the next configuration. A failed start is recorded as an outcome.
+
+Plan file (JSON):
+  {"trace": "traces/instructcoder_v1", "max_tokens": 512, "limit": 0,
+   "servers": [{"name": "ar", "method": "ar", "gpu_util": 0.85, "rates": [1, 2, 4]},
+               {"name": "eagle3_k3", "method": "eagle3", "k": 3, "gpu_util": 0.85, "rates": [1, 2, 4]}]}
+
+Usage:
+  python bench/run_cells.py --plan plans/pilot.json --models /path/models --out runs/pilot
+"""
+import argparse
+import json
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import server  # noqa: E402
+
+
+def gpu_memory_used():
+    r = subprocess.run(['nvidia-smi', '--query-gpu=memory.used', '--format=csv,noheader,nounits'],
+                       capture_output=True, text=True)
+    return [int(x) for x in r.stdout.split()] if r.returncode == 0 else None
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--plan', required=True)
+    ap.add_argument('--models', required=True)
+    ap.add_argument('--out', required=True)
+    ap.add_argument('--port', type=int, default=8000)
+    ap.add_argument('--deadline', type=float, default=0, help='unix time after which no new server is started')
+    a = ap.parse_args()
+    plan = json.load(open(a.plan))
+    out = Path(a.out)
+    out.mkdir(parents=True, exist_ok=True)
+    (out / 'plan.json').write_text(json.dumps(plan, indent=1))
+    here = Path(__file__).resolve().parent
+    log = []
+    for cfg in plan['servers']:
+        if a.deadline and time.time() > a.deadline:
+            log.append(dict(name=cfg['name'], skipped='deadline'))
+            continue
+        sdir = out / cfg['name']
+        before = gpu_memory_used()
+        proc, info = server.launch(sdir, cfg.get('startup_timeout', 900), python=sys.executable, models=a.models,
+                                   method=cfg['method'], k=cfg.get('k', 3), gpu_util=cfg.get('gpu_util', 0.85),
+                                   num_gpu_blocks=cfg.get('num_gpu_blocks'),
+                                   max_model_len=cfg.get('max_model_len', 8192),
+                                   max_num_seqs=cfg.get('max_num_seqs', 256), port=a.port)
+        entry = dict(name=cfg['name'], healthy=info['healthy'], capacity=info['capacity'], gpu_mem_before=before,
+                     gpu_mem_serving=gpu_memory_used(), cells=[])
+        if info['healthy']:
+            for rate in cfg['rates']:
+                cdir = sdir / f'rate{rate:g}'
+                cmd = [sys.executable, str(here / 'client.py'), '--trace', plan['trace'], '--rate', str(rate),
+                       '--url', f'http://127.0.0.1:{a.port}', '--max-tokens', str(plan.get('max_tokens', 512)),
+                       '--limit', str(plan.get('limit', 0)), '--out', str(cdir)]
+                t = time.time()
+                r = subprocess.run(cmd, capture_output=True, text=True)
+                entry['cells'].append(dict(rate=rate, returncode=r.returncode, seconds=round(time.time() - t, 1),
+                                           stdout=r.stdout[-500:], stderr=r.stderr[-1500:]))
+        entry['server_returncode'] = server.stop(proc)
+        log.append(entry)
+        (out / 'run_log.json').write_text(json.dumps(log, indent=1))
+        print(json.dumps({k: entry[k] for k in ('name', 'healthy', 'capacity')}), flush=True)
+    (out / 'run_log.json').write_text(json.dumps(log, indent=1))
+
+
+if __name__ == '__main__':
+    main()

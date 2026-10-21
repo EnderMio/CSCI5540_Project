@@ -1,0 +1,59 @@
+# Working Plan
+
+Living document. The proposal (28 Sep 2026) defines scope; this file tracks how we execute it.
+
+## Scope (from the proposal)
+
+Controlled measurement of when speculative decoding (SD) improves an online service under a fixed GPU memory budget,
+separating capacity effects (KV admission, preemption, recomputation, queueing) from execution costs
+(drafting, verification, runtime overhead). Reproduction and characterization; no new decoding algorithm is promised.
+
+- Methods: AR, n-gram prompt lookup, EAGLE-3, independent small-model drafter.
+- Target: Qwen3-4B, non-thinking mode. Drafter: Qwen3-0.6B. EAGLE-3 head: `AngelSlim/Qwen3-4B_eagle3` (to verify).
+- Workloads: InstructCoder (code editing), SPEED-Bench (general).
+- Primary metric: goodput (requests meeting TTFT and mean-TPOT SLOs per second).
+
+## Pipeline components
+
+| Component | Purpose | Status |
+| --- | --- | --- |
+| Runtime | Relocatable Python 3.12 + vLLM 0.32.0 (torch 2.13, CUDA 13) for nodes without internet | building |
+| Model/data staging | Pinned HF revisions, copied to the GPU node | todo |
+| `bench/workload.py` | Sample prompts, record length distributions, stratify by input length, seeded Poisson (later bursty) arrival schedule | todo |
+| `bench/client.py` | Replay one schedule against the vLLM OpenAI server with streaming; per-request send/first-token/token/finish times, errors | todo |
+| `bench/scrape.py` | Poll `/metrics`: KV usage, running/waiting, preemptions, spec-decode drafted/accepted tokens | todo |
+| `bench/server.py` | Launch vLLM per method with an explicit memory ceiling or KV block cap; record the actual allocation from logs | todo |
+| `bench/metrics.py` | Goodput, SLO attainment, p50/p95 latency, queueing, committed tokens per step, unstable-overload flag | todo |
+| `bench/microbench.py` | Fixed-batch drafting/verification/overhead timing (supports, does not replace, online runs) | todo |
+
+## Two comparisons (proposal section 4)
+
+1. **Deployment comparison:** same total GPU memory ceiling (`gpu_memory_utilization`); each method pays its own
+   weights, KV and buffers, so KV capacity differs by method. The actual number of KV blocks is logged.
+2. **Capacity-controlled diagnostic:** cap target KV blocks at a common feasible value (`num_gpu_blocks_override`)
+   while keeping each method's real overheads. Note: in vLLM V1 a block also holds KV for drafter attention layers,
+   so the same block count equalizes token capacity, not bytes. Record both.
+
+## Milestone: checkpoint presentation (2 Nov)
+
+- [ ] All four methods start and generate on one RTX 3090 with Qwen3-4B (feasibility; any incompatibility is a result).
+- [ ] KV capacity is controllable and the actual allocation is logged.
+- [ ] Replay client and metrics work end to end on a short trace.
+- [ ] First online sweep on InstructCoder: 4 methods x 3 arrival rates x 2 memory ceilings, one repetition,
+      plus the fixed-batch microbenchmark.
+- [ ] Greedy-output agreement check between AR and each SD method on a fixed prompt set.
+
+## Decisions to make with the group
+
+- SLO thresholds (TTFT, mean TPOT): fixed on a disjoint pilot before main runs.
+- Memory ceilings and the common KV cap for the diagnostic.
+- Output length cap, sampling (greedy for agreement checks; temperature for main runs?).
+- Draft lengths to sweep (small supported set).
+
+## Compute constraints (measured 22 Oct)
+
+- Course partition `csci5540`: nodes gpu33/gpu35 (8x RTX 3090 each). Per user: 1 job, 2 GPUs, 3 h wall time.
+- Compute and login nodes have **no internet access** (PyPI, Hugging Face, GitHub unreachable):
+  the runtime, model weights and datasets are prepared elsewhere and copied in.
+- Node `/dev/shm` 189 GB free, RAM 377 GB, NVIDIA driver 610.57 (CUDA 13.3).
+- The home quota is about 2.4 GB, too small for weights or the runtime.

@@ -1,0 +1,29 @@
+#!/bin/bash
+# Runs inside a GPU job on a node without internet access.
+#   $CACHE  node-local cache holding runtime-vllm032-v1/ and models/ (staged once, verified by SHA-256)
+#   $INBOX  per-job directory holding code.tar; results/ in it is returned
+# Usage: node_job.sh PLAN_JSON TRACE_ARGS...   (TRACE_ARGS are passed to bench/workload.py when the trace is absent)
+set -euo pipefail
+PLAN=$1; shift
+RT=$CACHE/runtime-vllm032-v1/runtime
+export XDG_CACHE_HOME=$CACHE/xdg VLLM_CACHE_ROOT=$CACHE/vllm-cache HF_HOME=$CACHE/hf \
+       TRITON_CACHE_DIR=$CACHE/triton TORCHINDUCTOR_CACHE_DIR=$CACHE/inductor FLASHINFER_WORKSPACE_BASE=$CACHE/flashinfer \
+       HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 VLLM_NO_USAGE_STATS=1 DO_NOT_TRACK=1 TOKENIZERS_PARALLELISM=false
+ulimit -n "$(ulimit -Hn)"
+cd "$INBOX"
+tar -xf code.tar
+mkdir -p results
+{
+  echo "host $(hostname) job ${SLURM_JOB_ID:-none} start $(date -Is)"
+  nvidia-smi --query-gpu=index,name,driver_version,memory.used,memory.total --format=csv
+  "$RT/bin/python" -c 'import sys, torch, vllm; print(sys.version.split()[0], "torch", torch.__version__, "cuda", torch.version.cuda, "vllm", vllm.__version__, torch.cuda.get_device_name(0))'
+} > results/environment.txt 2>&1
+(cd "$CACHE/models" && sha256sum -c --quiet MANIFEST.sha256) > results/models_verify.txt 2>&1 && echo "models OK" >> results/models_verify.txt
+TRACE=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["trace"])' "$PLAN")
+if [ ! -e "$TRACE/requests.jsonl" ]; then
+  "$RT/bin/python" bench/workload.py --tokenizer "$CACHE/models/Qwen--Qwen3-4B" --out "$TRACE" "$@" > results/workload.log 2>&1
+fi
+mkdir -p results/traces && cp -r "$TRACE" results/traces/
+DEADLINE=$(( $(date +%s) + ${RUN_SECONDS:-9000} ))
+"$RT/bin/python" bench/run_cells.py --plan "$PLAN" --models "$CACHE/models" --out results/run --deadline "$DEADLINE"
+echo "end $(date -Is)" >> results/environment.txt

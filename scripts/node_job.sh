@@ -9,6 +9,9 @@ RT=$CACHE/runtime-vllm032-v1/runtime
 export XDG_CACHE_HOME=$CACHE/xdg VLLM_CACHE_ROOT=$CACHE/vllm-cache HF_HOME=$CACHE/hf \
        TRITON_CACHE_DIR=$CACHE/triton TORCHINDUCTOR_CACHE_DIR=$CACHE/inductor FLASHINFER_WORKSPACE_BASE=$CACHE/flashinfer \
        HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 VLLM_NO_USAGE_STATS=1 DO_NOT_TRACK=1 TOKENIZERS_PARALLELISM=false
+# Nodes have no ninja/nvcc on PATH; FlashInfer's top-k/top-p sampler would JIT-compile during engine warm-up and fail.
+# Greedy decoding does not use it; random sampling falls back to the PyTorch sampler.
+export VLLM_USE_FLASHINFER_SAMPLER=0
 ulimit -n "$(ulimit -Hn)"
 cd "$INBOX"
 tar -xf code.tar

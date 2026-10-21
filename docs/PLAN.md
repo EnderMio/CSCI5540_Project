@@ -17,13 +17,13 @@ separating capacity effects (KV admission, preemption, recomputation, queueing) 
 
 | Component | Purpose | Status |
 | --- | --- | --- |
-| Runtime | Relocatable Python 3.12 + vLLM 0.32.0 (torch 2.13, CUDA 13) for nodes without internet | building |
-| Model/data staging | Pinned HF revisions, copied to the GPU node | todo |
-| `bench/workload.py` | Sample prompts, record length distributions, stratify by input length, seeded Poisson (later bursty) arrival schedule | todo |
-| `bench/client.py` | Replay one schedule against the vLLM OpenAI server with streaming; per-request send/first-token/token/finish times, errors | todo |
+| Runtime | Relocatable Python 3.12 + vLLM 0.32.0 (torch 2.13, CUDA 13) for nodes without internet | staged on gpu33, verified |
+| Model/data staging | Pinned HF revisions, copied to the GPU node | staged on gpu33 |
+| `bench/workload.py` | Sample prompts, record length distributions, stratify by input length, seeded Poisson (later bursty) arrival schedule | works (pilot) |
+| `bench/client.py` | Replay one schedule against the vLLM OpenAI server with streaming; per-request send/first-token/token/finish times, errors | works (pilot) |
 | `bench/scrape.py` | Poll `/metrics`: KV usage, running/waiting, preemptions, spec-decode drafted/accepted tokens | todo |
-| `bench/server.py` | Launch vLLM per method with an explicit memory ceiling or KV block cap; record the actual allocation from logs | todo |
-| `bench/metrics.py` | Goodput, SLO attainment, p50/p95 latency, queueing, committed tokens per step, unstable-overload flag | todo |
+| `bench/server.py` | Launch vLLM per method with an explicit memory ceiling or KV block cap; record the actual allocation from logs | works (pilot) |
+| `bench/metrics.py` | Goodput, SLO attainment, p50/p95 latency, queueing, committed tokens per step, unstable-overload flag | works (pilot) |
 | `bench/microbench.py` | Fixed-batch drafting/verification/overhead timing (supports, does not replace, online runs) | todo |
 
 ## Two comparisons (proposal section 4)
@@ -36,12 +36,12 @@ separating capacity effects (KV admission, preemption, recomputation, queueing) 
 
 ## Milestone: checkpoint presentation (2 Nov)
 
-- [ ] All four methods start and generate on one RTX 3090 with Qwen3-4B (feasibility; any incompatibility is a result).
-- [ ] KV capacity is controllable and the actual allocation is logged.
-- [ ] Replay client and metrics work end to end on a short trace.
+- [x] All four methods start and generate on one RTX 3090 with Qwen3-4B (`docs/PILOT_20261022.md`).
+- [x] KV capacity is controllable and the actual allocation is logged.
+- [x] Replay client and metrics work end to end on a short trace.
 - [ ] First online sweep on InstructCoder: 4 methods x 3 arrival rates x 2 memory ceilings, one repetition,
       plus the fixed-batch microbenchmark.
-- [ ] Greedy-output agreement check between AR and each SD method on a fixed prompt set.
+- [ ] Greedy-output agreement check between AR and each SD method, against an AR-vs-AR rerun baseline (exact agreement fails even for AR with a different block cap).
 
 ## Decisions to make with the group
 

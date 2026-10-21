@@ -56,7 +56,7 @@ def main():
         entry = dict(name=cfg['name'], healthy=info['healthy'], capacity=info['capacity'], gpu_mem_before=before,
                      gpu_mem_serving=gpu_memory_used(), cells=[])
         if info['healthy']:
-            for rate in cfg['rates']:
+            for rate in cfg.get('rates', []):
                 cdir = sdir / f'rate{rate:g}'
                 # either a fixed request count, or enough requests to cover duration_s of arrivals at this rate
                 limit = plan.get('limit', 0)
@@ -68,6 +68,15 @@ def main():
                 t = time.time()
                 r = subprocess.run(cmd, capture_output=True, text=True)
                 entry['cells'].append(dict(rate=rate, n_requests=limit, returncode=r.returncode, seconds=round(time.time() - t, 1),
+                                           stdout=r.stdout[-500:], stderr=r.stderr[-1500:]))
+            for conc in cfg.get('concurrency', []):  # closed-loop execution-cost cells (bench/microbench.py)
+                cdir = sdir / f'conc{conc}'
+                cmd = [sys.executable, str(here / 'microbench.py'), '--trace', plan['trace'], '--concurrency', str(conc),
+                       '--duration', str(plan.get('bench_s', 60)), '--warmup', str(plan.get('bench_warmup_s', 10)),
+                       '--url', f'http://127.0.0.1:{a.port}', '--max-tokens', str(plan.get('max_tokens', 512)), '--out', str(cdir)]
+                t = time.time()
+                r = subprocess.run(cmd, capture_output=True, text=True)
+                entry['cells'].append(dict(concurrency=conc, returncode=r.returncode, seconds=round(time.time() - t, 1),
                                            stdout=r.stdout[-500:], stderr=r.stderr[-1500:]))
         entry['server_returncode'] = server.stop(proc)
         log.append(entry)

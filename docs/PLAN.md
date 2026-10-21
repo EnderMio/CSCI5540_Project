@@ -24,7 +24,7 @@ separating capacity effects (KV admission, preemption, recomputation, queueing) 
 | `/metrics` scraper (inside `bench/client.py`) | Poll KV usage, running/waiting, preemptions, spec-decode drafted/accepted tokens | works (pilot) |
 | `bench/server.py` | Launch vLLM per method with an explicit memory ceiling or KV block cap; record the actual allocation from logs | works (pilot) |
 | `bench/metrics.py` | Goodput, SLO attainment, p50/p95 latency, queueing, committed tokens per step, unstable-overload flag | works (pilot) |
-| `bench/microbench.py` | Fixed-batch drafting/verification/overhead timing (supports, does not replace, online runs) | todo |
+| `bench/microbench.py` | Closed-loop fixed concurrency (B = 1..64): tokens/s, TPOT, tokens per step, implied step time; execution cost without queueing (supports, does not replace, online runs) | tested on the fake server; plans `microbench_{a,b}.json` |
 
 ## Two comparisons (proposal section 4)
 

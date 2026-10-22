@@ -49,7 +49,21 @@ def main():
             row.append(f"{s['goodput_rps']:.2f}{'' if ok else '*'}")
         lines.append(f'| {name} | {cap[name]} | ' + ' | '.join(row) + f" | {'—' if best is None else f'{best:g}'} |")
     lines += ['', 'Cells show goodput (requests meeting both SLOs per second); * marks attainment below the threshold or an '
-              'unstable queue.']
+              'unstable queue.', '',
+              'SLO attainment per cell. The maximum sustainable rate flips on small differences near the threshold; compare '
+              'methods on the same arrival schedule by these curves.', '',
+              '| Server | ' + ' | '.join(f'{r:g}' for r in rates) + ' |', '| --- | ' + ' | '.join('---:' for _ in rates) + ' |']
+    for name in sorted(table):
+        lines.append(f'| {name} | ' + ' | '.join('—' if table[name].get(r) is None else f"{table[name][r]['slo_attainment']:.2f}"
+                                                for r in rates) + ' |')
+    # the realized arrival rate in the measurement window depends only on the trace's schedule, not on the server
+    real = {}
+    for name in table:
+        for r, s in table[name].items():
+            w = s['window']
+            real.setdefault(r, s['n_window'] / (w[1] - w[0]) if w[1] > w[0] else float('nan'))
+    lines += ['', 'Realized arrival rate in the measurement window (req/s): ' +
+              ', '.join(f'{r:g} -> {real[r]:.2f}' for r in rates if r in real) + '.']
     text = '\n'.join(lines) + '\n'
     print(text)
     if a.out:

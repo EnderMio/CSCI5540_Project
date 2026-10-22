@@ -28,7 +28,11 @@ async def one_request(session, a, r, t0, served):
     body = dict(model=served, messages=r['messages'], max_tokens=a.max_tokens, temperature=a.temperature,
                 stream=True, stream_options=dict(include_usage=True, continuous_usage_stats=True),
                 chat_template_kwargs=dict(enable_thinking=False))
-    if a.seed is not None:
+    if getattr(a, 'top_p', None) is not None:
+        body['top_p'] = a.top_p
+    if getattr(a, 'top_k', None) is not None:
+        body['top_k'] = a.top_k
+    if a.seed is not None:  # a per-request seed makes vLLM fall back from FlashInfer to the PyTorch sampler
         body['seed'] = a.seed
     try:
         async with session.post(f'{a.url}/v1/chat/completions', json=body) as resp:
@@ -111,6 +115,8 @@ def main():
     ap.add_argument('--url', default='http://127.0.0.1:8000')
     ap.add_argument('--max-tokens', type=int, default=512)
     ap.add_argument('--temperature', type=float, default=0.0)
+    ap.add_argument('--top-p', type=float, default=None)
+    ap.add_argument('--top-k', type=int, default=None)
     ap.add_argument('--seed', type=int, default=None)
     ap.add_argument('--limit', type=int, default=0, help='use only the first N requests')
     ap.add_argument('--request-timeout', type=float, default=900.0)

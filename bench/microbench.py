@@ -99,6 +99,8 @@ def main():
     ap.add_argument('--url', default='http://127.0.0.1:8000')
     ap.add_argument('--max-tokens', type=int, default=1024)
     ap.add_argument('--temperature', type=float, default=0.0)
+    ap.add_argument('--top-p', type=float, default=None)
+    ap.add_argument('--top-k', type=int, default=None)
     ap.add_argument('--seed', type=int, default=None)
     ap.add_argument('--request-timeout', type=float, default=900.0)
     ap.add_argument('--scrape-interval', type=float, default=0.5)

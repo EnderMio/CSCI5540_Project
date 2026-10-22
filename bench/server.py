@@ -9,6 +9,7 @@ Usage (blocks until the server is healthy, leaves it running, writes server.json
 """
 import argparse
 import json
+import os
 import re
 import subprocess
 import sys
@@ -57,13 +58,14 @@ def build_args(python, models, method, k, gpu_util, num_gpu_blocks, max_model_le
     return args, sc
 
 
-def launch(out, startup_timeout=900, **kw):
-    """Start vLLM, wait for /health; return (process, info). The caller stops the process."""
+def launch(out, startup_timeout=900, env=None, **kw):
+    """Start vLLM, wait for /health; return (process, info). The caller stops the process. `env` adds server environment
+    variables (e.g. VLLM_USE_FLASHINFER_SAMPLER) on top of the job's."""
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     args, sc = build_args(**kw)
     log = open(out / 'server.log', 'w')
-    proc = subprocess.Popen(args, stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
+    proc = subprocess.Popen(args, stdout=log, stderr=subprocess.STDOUT, start_new_session=True, env={**os.environ, **(env or {})})
     t0 = time.time()
     healthy = False
     while time.time() - t0 < startup_timeout and proc.poll() is None:
@@ -80,7 +82,7 @@ def launch(out, startup_timeout=900, **kw):
         m = re.findall(pat, text)
         if m:
             cap[key] = m[-1]
-    info = dict(method=kw['method'], k=kw['k'], spec_config=sc, args=args, pid=proc.pid, healthy=healthy,
+    info = dict(method=kw['method'], k=kw['k'], spec_config=sc, args=args, env=env or {}, pid=proc.pid, healthy=healthy,
                 startup_s=time.time() - t0, returncode=proc.poll(), capacity=cap)
     (out / 'server.json').write_text(json.dumps(info, indent=1))
     return proc, info

@@ -49,7 +49,7 @@ separating capacity effects (KV admission, preemption, recomputation, queueing) 
 - Memory ceilings and the common KV cap for the diagnostic.
 - Output length cap, sampling (greedy for agreement checks; temperature for main runs?).
 - Draft lengths to sweep (small supported set).
-- FlashInfer sampler: the pilot disables it (`VLLM_USE_FLASHINFER_SAMPLER=0`) because nodes lack ninja/nvcc. That deviates from vLLM's default; greedy runs are unaffected. For sampled runs, either keep the PyTorch sampler for all methods, or install FlashInfer's precompiled kernels (`vllm download-kernels`: flashinfer-cubin and flashinfer-jit-cache 0.7.0.post1+cu130) into the runtime and restage.
+- FlashInfer sampler: decided 22 Oct, install FlashInfer's precompiled kernels so sampled runs match vLLM's default (`docs/RUNTIME_V2_20261022.md`, runtime v2). Repetitions 1–3 are greedy on runtime v1 and do not use the sampler.
 
 ## Compute constraints (measured 22 Oct)
 

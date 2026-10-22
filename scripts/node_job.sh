@@ -1,18 +1,22 @@
 #!/bin/bash
 # Runs inside a GPU job on a node without internet access.
-#   $CACHE  node-local cache holding runtime-vllm032-v1/ and models/ (staged once, verified by SHA-256)
+#   $CACHE  node-local cache holding runtime-vllm032-v{1,2}/ and models/ (staged, tars verified by SHA-256; can be wiped)
 #   $INBOX  per-job directory holding code.tar; results/ in it is returned
 # Usage: node_job.sh PLAN_JSON[,PLAN_JSON...] TRACE_ARGS...   (one plan per GPU, run in parallel; TRACE_ARGS go to
 #        bench/workload.py when a trace is absent)
 set -euo pipefail
 PLAN=$1; shift
-RT=$CACHE/runtime-vllm032-v1/runtime
+# RUNTIME picks the staged runtime: v1 = vLLM 0.32.0 as built; v2 = v1 plus FlashInfer's precompiled kernels
+# (flashinfer-cubin, flashinfer-jit-cache sm80/sm89), so its top-k/top-p sampler needs no JIT compiler on the node.
+RUNTIME=${RUNTIME:-runtime-vllm032-v1}
+RT=$CACHE/$RUNTIME/runtime
 export XDG_CACHE_HOME=$CACHE/xdg VLLM_CACHE_ROOT=$CACHE/vllm-cache HF_HOME=$CACHE/hf \
        TRITON_CACHE_DIR=$CACHE/triton TORCHINDUCTOR_CACHE_DIR=$CACHE/inductor FLASHINFER_WORKSPACE_BASE=$CACHE/flashinfer \
        HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 VLLM_NO_USAGE_STATS=1 DO_NOT_TRACK=1 TOKENIZERS_PARALLELISM=false
-# Nodes have no ninja/nvcc on PATH; FlashInfer's top-k/top-p sampler would JIT-compile during engine warm-up and fail.
-# Greedy decoding does not use it; random sampling falls back to the PyTorch sampler.
-export VLLM_USE_FLASHINFER_SAMPLER=0
+# Nodes have no ninja/nvcc on PATH. With v1, FlashInfer's top-k/top-p sampler would JIT-compile during engine warm-up and
+# fail, so it is off (greedy decoding does not use it). With v2 it is on and explicit, so a missing kernel fails loudly
+# instead of silently falling back. A server's plan entry can still override it ("env").
+if [ "$RUNTIME" = runtime-vllm032-v1 ]; then export VLLM_USE_FLASHINFER_SAMPLER=0; else export VLLM_USE_FLASHINFER_SAMPLER=1; fi
 ulimit -n "$(ulimit -Hn)"
 cd "$INBOX"
 tar -xf code.tar
@@ -21,6 +25,7 @@ mkdir -p results
   echo "host $(hostname) job ${SLURM_JOB_ID:-none} start $(date -Is)"
   nvidia-smi --query-gpu=index,name,driver_version,memory.used,memory.total --format=csv
   "$RT/bin/python" -c 'import sys, torch, vllm; print(sys.version.split()[0], "torch", torch.__version__, "cuda", torch.version.cuda, "vllm", vllm.__version__, torch.cuda.get_device_name(0))'
+  echo "runtime $RUNTIME VLLM_USE_FLASHINFER_SAMPLER=$VLLM_USE_FLASHINFER_SAMPLER"; "$RT/bin/python" -m pip list 2>/dev/null | grep -i flashinfer
 } > results/environment.txt 2>&1
 # Full SHA-256 check runs once after staging (marker file); later jobs only confirm every manifest file is present.
 if [ -e "$CACHE/models/MANIFEST_OK" ]; then

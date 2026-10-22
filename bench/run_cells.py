@@ -41,14 +41,18 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     (out / 'plan.json').write_text(json.dumps(plan, indent=1))
     here = Path(__file__).resolve().parent
+    # sampling, e.g. {"temperature": 0.7, "top_p": 0.9}, per server or for the whole plan; default greedy.
+    # No per-request seed: it makes vLLM fall back from FlashInfer to the PyTorch sampler.
+    flags = lambda d: [x for k, v in d.items() for x in (f"--{k.replace('_', '-')}", str(v))]
     log = []
     for cfg in plan['servers']:
         if a.deadline and time.time() > a.deadline:
             log.append(dict(name=cfg['name'], skipped='deadline'))
             continue
         sdir = out / cfg['name']
+        sampling = flags(cfg.get('sampling', plan.get('sampling', {})))
         before = gpu_memory_used()
-        proc, info = server.launch(sdir, cfg.get('startup_timeout', 900), python=sys.executable, models=a.models,
+        proc, info = server.launch(sdir, cfg.get('startup_timeout', 900), env=cfg.get('env'), python=sys.executable, models=a.models,
                                    method=cfg['method'], k=cfg.get('k', 3), gpu_util=cfg.get('gpu_util', 0.85),
                                    num_gpu_blocks=cfg.get('num_gpu_blocks'),
                                    max_model_len=cfg.get('max_model_len', 8192),
@@ -64,7 +68,7 @@ def main():
                     limit = max(plan.get('min_requests', 30), int(rate * plan['duration_s'] + 0.999))
                 cmd = [sys.executable, str(here / 'client.py'), '--trace', cfg.get('trace', plan['trace']), '--rate', str(rate),
                        '--url', f'http://127.0.0.1:{a.port}', '--max-tokens', str(plan.get('max_tokens', 512)),
-                       '--limit', str(limit), '--out', str(cdir)]
+                       '--limit', str(limit), '--out', str(cdir)] + sampling
                 t = time.time()
                 r = subprocess.run(cmd, capture_output=True, text=True)
                 entry['cells'].append(dict(rate=rate, n_requests=limit, returncode=r.returncode, seconds=round(time.time() - t, 1),
@@ -73,7 +77,7 @@ def main():
                 cdir = sdir / f'conc{conc}'
                 cmd = [sys.executable, str(here / 'microbench.py'), '--trace', cfg.get('trace', plan['trace']), '--concurrency', str(conc),
                        '--duration', str(plan.get('bench_s', 60)), '--warmup', str(plan.get('bench_warmup_s', 10)),
-                       '--url', f'http://127.0.0.1:{a.port}', '--max-tokens', str(plan.get('max_tokens', 512)), '--out', str(cdir)]
+                       '--url', f'http://127.0.0.1:{a.port}', '--max-tokens', str(plan.get('max_tokens', 512)), '--out', str(cdir)] + sampling
                 t = time.time()
                 r = subprocess.run(cmd, capture_output=True, text=True)
                 entry['cells'].append(dict(concurrency=conc, returncode=r.returncode, seconds=round(time.time() - t, 1),

@@ -1,0 +1,57 @@
+{
+ "purpose": "Runtime v2 check (vLLM 0.32.0 + FlashInfer precompiled kernels, no JIT compiler on the node). 1) With VLLM_USE_FLASHINFER_SAMPLER=1, sampled requests (temperature 0.7, top-p 0.9, no per-request seed) run and the server log says 'Using FlashInfer for top-p & top-k sampling'. 2) The sampler's cost: the same closed-loop cells with the PyTorch sampler (VLLM_USE_FLASHINFER_SAMPLER=0). 3) Greedy cells at 2 and 3 req/s on the main trace, to compare with repetition 2 (runtime v1); greedy decoding does not use the sampler, so these should agree within run-to-run noise.",
+ "trace": "traces/ic_main_n800",
+ "max_tokens": 1024,
+ "duration_s": 90,
+ "min_requests": 30,
+ "bench_s": 60,
+ "bench_warmup_s": 10,
+ "servers": [
+  {
+   "name": "ar_u85_fi",
+   "method": "ar",
+   "k": 3,
+   "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9
+   },
+   "concurrency": [
+    1,
+    8,
+    32
+   ],
+   "gpu_util": 0.85,
+   "max_model_len": 2048
+  },
+  {
+   "name": "ar_u85_torch",
+   "method": "ar",
+   "k": 3,
+   "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9
+   },
+   "env": {
+    "VLLM_USE_FLASHINFER_SAMPLER": "0"
+   },
+   "concurrency": [
+    1,
+    8,
+    32
+   ],
+   "gpu_util": 0.85,
+   "max_model_len": 2048
+  },
+  {
+   "name": "ar_u85_greedy",
+   "method": "ar",
+   "k": 3,
+   "rates": [
+    2,
+    3
+   ],
+   "gpu_util": 0.85,
+   "max_model_len": 2048
+  }
+ ]
+}

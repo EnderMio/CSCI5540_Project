@@ -62,7 +62,7 @@ def main():
                 limit = plan.get('limit', 0)
                 if plan.get('duration_s'):
                     limit = max(plan.get('min_requests', 30), int(rate * plan['duration_s'] + 0.999))
-                cmd = [sys.executable, str(here / 'client.py'), '--trace', plan['trace'], '--rate', str(rate),
+                cmd = [sys.executable, str(here / 'client.py'), '--trace', cfg.get('trace', plan['trace']), '--rate', str(rate),
                        '--url', f'http://127.0.0.1:{a.port}', '--max-tokens', str(plan.get('max_tokens', 512)),
                        '--limit', str(limit), '--out', str(cdir)]
                 t = time.time()
@@ -71,7 +71,7 @@ def main():
                                            stdout=r.stdout[-500:], stderr=r.stderr[-1500:]))
             for conc in cfg.get('concurrency', []):  # closed-loop execution-cost cells (bench/microbench.py)
                 cdir = sdir / f'conc{conc}'
-                cmd = [sys.executable, str(here / 'microbench.py'), '--trace', plan['trace'], '--concurrency', str(conc),
+                cmd = [sys.executable, str(here / 'microbench.py'), '--trace', cfg.get('trace', plan['trace']), '--concurrency', str(conc),
                        '--duration', str(plan.get('bench_s', 60)), '--warmup', str(plan.get('bench_warmup_s', 10)),
                        '--url', f'http://127.0.0.1:{a.port}', '--max-tokens', str(plan.get('max_tokens', 512)), '--out', str(cdir)]
                 t = time.time()

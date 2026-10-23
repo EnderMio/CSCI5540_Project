@@ -39,9 +39,9 @@ separating capacity effects (KV admission, preemption, recomputation, queueing) 
 - [x] All four methods start and generate on one RTX 3090 with Qwen3-4B (`docs/PILOT_20261022.md`).
 - [x] KV capacity is controllable and the actual allocation is logged.
 - [x] Replay client and metrics work end to end on a short trace.
-- [ ] First online sweep on InstructCoder: 4 methods x 3 arrival rates x 2 memory ceilings, one repetition,
-      plus the fixed-batch microbenchmark.
-- [ ] Greedy-output agreement check between AR and each SD method, against an AR-vs-AR rerun baseline (exact agreement fails even for AR with a different block cap).
+- [x] First online sweep on InstructCoder: 4 methods x 3 arrival rates x 2 memory ceilings, one repetition,
+      plus the fixed-batch microbenchmark (three repetitions, `docs/MAIN_REP1_20261022.md` to `docs/MAIN_REP3_20261022.md`).
+- [x] Greedy-output agreement check between AR and each SD method, against an AR-vs-AR rerun baseline (`docs/MAIN_REP3_20261022.md`, item 5).
 
 ## Decisions to make with the group
 

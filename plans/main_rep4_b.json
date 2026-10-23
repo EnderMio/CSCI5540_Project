@@ -1,0 +1,159 @@
+{
+ "purpose": "Repetition 4: the same 800 prompts as repetition 2 (traces/ic_main_n800) replayed under three new Poisson arrival schedules (bench/reschedule.py, arrival seeds 5560-5562), so that method differences can be compared within a schedule and their spread measured across four schedules (with repetition 2). Cells: the configurations the findings rest on (600-block cap: AR, EAGLE-3, drafter; 0.45 and 0.50 ceilings: AR, EAGLE-3) at rates 2-3.5. Runtime v1, greedy, as repetition 2. Servers are ordered by schedule, so a deadline cut loses the last schedule, not a configuration.",
+ "trace": "traces/ic_main_n800",
+ "max_tokens": 1024,
+ "duration_s": 90,
+ "min_requests": 30,
+ "servers": [
+  {
+   "name": "ar_u45_a5560",
+   "method": "ar",
+   "k": 3,
+   "gpu_util": 0.45,
+   "max_model_len": 2048,
+   "trace": "traces/ic_main_n800_a5560",
+   "rates": [
+    2,
+    2.5,
+    2.75,
+    3,
+    3.5
+   ]
+  },
+  {
+   "name": "eagle3_k2_u45_a5560",
+   "method": "eagle3",
+   "k": 2,
+   "gpu_util": 0.45,
+   "max_model_len": 2048,
+   "trace": "traces/ic_main_n800_a5560",
+   "rates": [
+    2,
+    2.5,
+    2.75,
+    3,
+    3.5
+   ]
+  },
+  {
+   "name": "eagle3_k2_u50_a5560",
+   "method": "eagle3",
+   "k": 2,
+   "gpu_util": 0.5,
+   "max_model_len": 2048,
+   "trace": "traces/ic_main_n800_a5560",
+   "rates": [
+    2,
+    2.5,
+    2.75,
+    3,
+    3.5
+   ]
+  },
+  {
+   "name": "ar_u45_a5561",
+   "method": "ar",
+   "k": 3,
+   "gpu_util": 0.45,
+   "max_model_len": 2048,
+   "trace": "traces/ic_main_n800_a5561",
+   "rates": [
+    2,
+    2.5,
+    2.75,
+    3,
+    3.5
+   ]
+  },
+  {
+   "name": "eagle3_k2_u45_a5561",
+   "method": "eagle3",
+   "k": 2,
+   "gpu_util": 0.45,
+   "max_model_len": 2048,
+   "trace": "traces/ic_main_n800_a5561",
+   "rates": [
+    2,
+    2.5,
+    2.75,
+    3,
+    3.5
+   ]
+  },
+  {
+   "name": "eagle3_k2_u50_a5561",
+   "method": "eagle3",
+   "k": 2,
+   "gpu_util": 0.5,
+   "max_model_len": 2048,
+   "trace": "traces/ic_main_n800_a5561",
+   "rates": [
+    2,
+    2.5,
+    2.75,
+    3,
+    3.5
+   ]
+  },
+  {
+   "name": "ar_u45_a5562",
+   "method": "ar",
+   "k": 3,
+   "gpu_util": 0.45,
+   "max_model_len": 2048,
+   "trace": "traces/ic_main_n800_a5562",
+   "rates": [
+    2,
+    2.5,
+    2.75,
+    3,
+    3.5
+   ]
+  },
+  {
+   "name": "eagle3_k2_u45_a5562",
+   "method": "eagle3",
+   "k": 2,
+   "gpu_util": 0.45,
+   "max_model_len": 2048,
+   "trace": "traces/ic_main_n800_a5562",
+   "rates": [
+    2,
+    2.5,
+    2.75,
+    3,
+    3.5
+   ]
+  },
+  {
+   "name": "eagle3_k2_u50_a5562",
+   "method": "eagle3",
+   "k": 2,
+   "gpu_util": 0.5,
+   "max_model_len": 2048,
+   "trace": "traces/ic_main_n800_a5562",
+   "rates": [
+    2,
+    2.5,
+    2.75,
+    3,
+    3.5
+   ]
+  },
+  {
+   "name": "ar_u50_a5562",
+   "method": "ar",
+   "k": 3,
+   "gpu_util": 0.5,
+   "max_model_len": 2048,
+   "trace": "traces/ic_main_n800_a5562",
+   "rates": [
+    2,
+    2.5,
+    2.75,
+    3,
+    3.5
+   ]
+  }
+ ]
+}

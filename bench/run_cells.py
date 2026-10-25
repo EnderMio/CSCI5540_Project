@@ -4,12 +4,16 @@ For each server configuration the vLLM server is started once, every listed arri
 (same trace), and the server is stopped before the next configuration. A failed start is recorded as an outcome.
 
 Plan file (JSON):
-  {"trace": "traces/instructcoder_v1", "max_tokens": 512, "limit": 0,
+  {"trace": "traces/ic_main_n800", "max_tokens": 512, "limit": 0,
+   "server_defaults": {"target": "qwen3-8b", "gpu_mem_gib": 22},
    "servers": [{"name": "ar", "method": "ar", "gpu_util": 0.85, "rates": [1, 2, 4]},
-               {"name": "eagle3_k3", "method": "eagle3", "k": 3, "gpu_util": 0.85, "rates": [1, 2, 4]}]}
+               {"name": "eagle3_k3", "method": "eagle3", "k": 3, "kv_cache_dtype": "fp8", "concurrency": [1, 16, 64]}]}
+Server keys (see bench/server.py): method, k, target, dtype, kv_cache_dtype, prefix_caching, kv_offload_gib, gpu_util |
+gpu_mem_gib | num_gpu_blocks | kv_tokens, block_size, draft_model, spec_extra, extra_args, env, sampling, max_model_len,
+max_num_seqs, trace, rates (open loop), concurrency (closed loop). server_defaults apply to every server unless overridden.
 
 Usage:
-  python bench/run_cells.py --plan plans/pilot.json --models /path/models --out runs/pilot
+  python bench/run_cells.py --plan plans/b300/smoke.json --models /path/models --out runs/smoke
 """
 import argparse
 import json
@@ -49,16 +53,22 @@ def main():
         if a.deadline and time.time() > a.deadline:
             log.append(dict(name=cfg['name'], skipped='deadline'))
             continue
+        cfg = {**plan.get('server_defaults', {}), **cfg}
         sdir = out / cfg['name']
         sampling = flags(cfg.get('sampling', plan.get('sampling', {})))
         before = gpu_memory_used()
+        mem, total = server.memory_args(cfg.get('gpu_util', 0.85), cfg.get('gpu_mem_gib'), cfg.get('kv_tokens'),
+                                        cfg.get('num_gpu_blocks'), cfg.get('block_size'))
         proc, info = server.launch(sdir, cfg.get('startup_timeout', 900), env=cfg.get('env'), python=sys.executable, models=a.models,
-                                   method=cfg['method'], k=cfg.get('k', 3), gpu_util=cfg.get('gpu_util', 0.85),
-                                   num_gpu_blocks=cfg.get('num_gpu_blocks'),
+                                   method=cfg['method'], k=cfg.get('k', 3), target=cfg.get('target', 'qwen3-8b'),
+                                   dtype=cfg.get('dtype', 'bfloat16'), kv_cache_dtype=cfg.get('kv_cache_dtype', 'auto'),
+                                   prefix_caching=cfg.get('prefix_caching', False), kv_offload_gib=cfg.get('kv_offload_gib'),
+                                   block_size=cfg.get('block_size'), draft_model=cfg.get('draft_model'),
+                                   spec_extra=cfg.get('spec_extra'), extra_args=cfg.get('extra_args'),
                                    max_model_len=cfg.get('max_model_len', 8192),
-                                   max_num_seqs=cfg.get('max_num_seqs', 256), port=a.port)
+                                   max_num_seqs=cfg.get('max_num_seqs', 256), port=a.port, **mem)
         entry = dict(name=cfg['name'], healthy=info['healthy'], capacity=info['capacity'], gpu_mem_before=before,
-                     gpu_mem_serving=gpu_memory_used(), cells=[])
+                     gpu_mem_serving=gpu_memory_used(), gpu_total_gib=total, memory=mem, cells=[])
         if info['healthy']:
             for rate in cfg.get('rates', []):
                 cdir = sdir / f'rate{rate:g}'

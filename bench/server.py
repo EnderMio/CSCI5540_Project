@@ -1,14 +1,17 @@
 """Launch a vLLM OpenAI server for one method and memory setting; record the KV capacity actually allocated.
 
-Methods: ar | ngram | eagle3 | draft. Memory is set either as a total GPU memory ceiling
-(--gpu-memory-utilization, deployment comparison) or as a fixed KV block count (--num-gpu-blocks-override,
-capacity-controlled diagnostic). Prefix caching is disabled to keep the interpretation bounded (proposal section 4).
+Targets are Qwen3 models staged under --models as <org>--<name> (TARGETS below); every target shares one tokenizer.
+SD methods: ar | ngram | ngram_gpu | suffix | eagle3 | draft | dflash. KV options: KV dtype (auto/fp8), prefix caching
+(off by default), CPU offload of KV blocks. Memory is set as a total GPU memory ceiling, either a fraction
+(--gpu-memory-utilization) or absolute GiB converted with the card's total memory (emulating a smaller card), or as a
+fixed KV block count (--num-gpu-blocks-override, capacity-controlled diagnostic).
 
 Usage (blocks until the server is healthy, leaves it running, writes server.json; run_cells.py uses launch/stop):
   python bench/server.py --method eagle3 --k 3 --models /path/models --gpu-util 0.85 --out runs/<cell> &
 """
 import argparse
 import json
+import math
 import os
 import re
 import subprocess
@@ -17,9 +20,15 @@ import time
 import urllib.request
 from pathlib import Path
 
-TARGET = 'Qwen--Qwen3-4B'
 DRAFT = 'Qwen--Qwen3-0.6B'
-EAGLE3 = 'AngelSlim--Qwen3-4B_eagle3'
+# Per-target drafters. EAGLE-3 and DFlash heads are trained per target; these are public checkpoints still to be loaded
+# in vLLM (plans/b300/smoke.json). A plan can override with "draft_model".
+TARGETS = {
+    'qwen3-8b': dict(path='Qwen--Qwen3-8B', eagle3='AngelSlim--Qwen3-8B_eagle3', dflash='z-lab--Qwen3-8B-DFlash-b16'),
+    'qwen3-8b-awq': dict(path='Qwen--Qwen3-8B-AWQ', eagle3='AngelSlim--Qwen3-8B_eagle3', dflash='z-lab--Qwen3-8B-DFlash-b16'),
+    'qwen3-32b': dict(path='Qwen--Qwen3-32B', eagle3='AngelSlim--Qwen3-32B_eagle3', dflash=None),
+}
+METHODS = ['ar', 'ngram', 'ngram_gpu', 'suffix', 'eagle3', 'draft', 'dflash']
 CAPACITY_PATTERNS = {
     'kv_cache_tokens': r'GPU KV cache size: ([\d,]+) tokens',
     'max_concurrency': r'Maximum concurrency for ([\d,]+) tokens per request: ([\d.]+)x',
@@ -29,33 +38,66 @@ CAPACITY_PATTERNS = {
 }
 
 
-def spec_config(method, models, k):
+def spec_config(method, models, k, target='qwen3-8b', draft_model=None, spec_extra=None):
+    """speculative_config for vLLM; spec_extra is merged last (e.g. lookup window, or a load-based disable threshold)."""
     if method == 'ar':
         return None
+    t = TARGETS[target]
     if method in ('ngram', 'ngram_gpu'):  # same lookup window; ngram runs the proposer on CPU, ngram_gpu on the GPU
-        return dict(method=method, num_speculative_tokens=k, prompt_lookup_max=4, prompt_lookup_min=2)
-    if method == 'eagle3':
-        return dict(method='eagle3', model=str(Path(models) / EAGLE3), num_speculative_tokens=k)
-    if method == 'draft':
-        return dict(method='draft_model', model=str(Path(models) / DRAFT), num_speculative_tokens=k)
-    raise ValueError(method)
+        sc = dict(method=method, num_speculative_tokens=k, prompt_lookup_max=4, prompt_lookup_min=2)
+    elif method == 'suffix':  # SuffixDecoding; needs arctic-inference in the runtime. k is the maximum draft length.
+        sc = dict(method='suffix', num_speculative_tokens=k)
+    elif method in ('eagle3', 'dflash', 'draft'):
+        name = draft_model or (DRAFT if method == 'draft' else t[method])
+        if not name:
+            raise ValueError(f'no {method} drafter registered for {target}; set "draft_model" in the plan')
+        sc = dict(method='draft_model' if method == 'draft' else method, model=str(Path(models) / name), num_speculative_tokens=k)
+    else:
+        raise ValueError(method)
+    return {**sc, **(spec_extra or {})}
 
 
 def no_proxy_opener():
     return urllib.request.build_opener(urllib.request.ProxyHandler({}))
 
 
-def build_args(python, models, method, k, gpu_util, num_gpu_blocks, max_model_len, max_num_seqs, port):
-    args = [python, '-m', 'vllm.entrypoints.openai.api_server', '--model', str(Path(models) / TARGET),
-            '--served-model-name', 'qwen3-4b', '--port', str(port), '--dtype', 'bfloat16', '--seed', '0',
-            '--gpu-memory-utilization', str(gpu_util), '--max-model-len', str(max_model_len),
-            '--max-num-seqs', str(max_num_seqs), '--no-enable-prefix-caching']
+def gpu_total_gib():
+    """Total memory of the first visible GPU (nvidia-smi ignores CUDA_VISIBLE_DEVICES, so pass its first entry)."""
+    dev = os.environ.get('CUDA_VISIBLE_DEVICES', '0').split(',')[0]
+    r = subprocess.run(['nvidia-smi', '-i', dev, '--query-gpu=memory.total', '--format=csv,noheader,nounits'],
+                       capture_output=True, text=True, check=True)
+    return int(r.stdout.split()[0]) / 1024
+
+
+def build_args(python, models, method, k, gpu_util, num_gpu_blocks, max_model_len, max_num_seqs, port, target='qwen3-8b',
+               dtype='bfloat16', kv_cache_dtype='auto', prefix_caching=False, kv_offload_gib=None, block_size=None,
+               draft_model=None, spec_extra=None, extra_args=None):
+    args = [python, '-m', 'vllm.entrypoints.openai.api_server', '--model', str(Path(models) / TARGETS[target]['path']),
+            '--served-model-name', target, '--port', str(port), '--dtype', dtype, '--seed', '0',
+            '--gpu-memory-utilization', f'{gpu_util:.4f}', '--max-model-len', str(max_model_len),
+            '--max-num-seqs', str(max_num_seqs), '--kv-cache-dtype', kv_cache_dtype,
+            '--enable-prefix-caching' if prefix_caching else '--no-enable-prefix-caching']
+    if block_size:
+        args += ['--block-size', str(block_size)]
     if num_gpu_blocks:
         args += ['--num-gpu-blocks-override', str(num_gpu_blocks)]
-    sc = spec_config(method, models, k)
+    if kv_offload_gib:  # vLLM's native CPU offloading connector; it keeps evicted blocks for reuse, so it needs prefix caching
+        args += ['--kv-offloading-backend', 'native', '--kv-offloading-size', str(kv_offload_gib)]
+    sc = spec_config(method, models, k, target, draft_model, spec_extra)
     if sc:
         args += ['--speculative-config', json.dumps(sc)]
-    return args, sc
+    return args + list(extra_args or []), sc
+
+
+def memory_args(gpu_util=0.85, gpu_mem_gib=None, kv_tokens=None, num_gpu_blocks=None, block_size=None):
+    """Resolve the memory setting: an absolute ceiling in GiB overrides the fraction; a KV token cap becomes a block count."""
+    total = None
+    if gpu_mem_gib:
+        total = gpu_total_gib()
+        gpu_util = gpu_mem_gib / total
+    if kv_tokens:
+        num_gpu_blocks = math.ceil(kv_tokens / (block_size or 16))
+    return dict(gpu_util=gpu_util, num_gpu_blocks=num_gpu_blocks), total
 
 
 def launch(out, startup_timeout=900, env=None, **kw):
@@ -82,15 +124,14 @@ def launch(out, startup_timeout=900, env=None, **kw):
         m = re.findall(pat, text)
         if m:
             cap[key] = m[-1]
-    info = dict(method=kw['method'], k=kw['k'], spec_config=sc, args=args, env=env or {}, pid=proc.pid, healthy=healthy,
-                startup_s=time.time() - t0, returncode=proc.poll(), capacity=cap)
+    info = dict(method=kw['method'], k=kw['k'], target=kw.get('target', 'qwen3-8b'), spec_config=sc, args=args, env=env or {},
+                pid=proc.pid, healthy=healthy, startup_s=time.time() - t0, returncode=proc.poll(), capacity=cap)
     (out / 'server.json').write_text(json.dumps(info, indent=1))
     return proc, info
 
 
 def stop(proc, timeout=60):
     """SIGINT the server's process group, then SIGKILL if it does not exit."""
-    import os
     import signal
     if proc.poll() is None:
         os.killpg(proc.pid, signal.SIGINT)
@@ -104,11 +145,19 @@ def stop(proc, timeout=60):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--method', choices=['ar', 'ngram', 'ngram_gpu', 'eagle3', 'draft'], required=True)
+    ap.add_argument('--method', choices=METHODS, required=True)
     ap.add_argument('--k', type=int, default=3, help='draft length (num_speculative_tokens)')
+    ap.add_argument('--target', choices=sorted(TARGETS), default='qwen3-8b')
     ap.add_argument('--models', required=True)
+    ap.add_argument('--dtype', default='bfloat16')
+    ap.add_argument('--kv-cache-dtype', default='auto', help='auto | fp8 | fp8_e4m3 | fp8_e5m2')
+    ap.add_argument('--prefix-caching', action='store_true')
+    ap.add_argument('--kv-offload-gib', type=float, default=None, help='CPU memory for offloaded KV blocks')
     ap.add_argument('--gpu-util', type=float, default=0.85)
+    ap.add_argument('--gpu-mem-gib', type=float, default=None, help='absolute memory ceiling; overrides --gpu-util')
     ap.add_argument('--num-gpu-blocks', type=int, default=None, help='fixed KV block cap (diagnostic)')
+    ap.add_argument('--kv-tokens', type=int, default=None, help='fixed KV token cap, converted to blocks')
+    ap.add_argument('--block-size', type=int, default=None)
     ap.add_argument('--max-model-len', type=int, default=8192)
     ap.add_argument('--max-num-seqs', type=int, default=256)
     ap.add_argument('--port', type=int, default=8000)
@@ -116,9 +165,11 @@ def main():
     ap.add_argument('--startup-timeout', type=float, default=900)
     ap.add_argument('--out', required=True)
     a = ap.parse_args()
-    proc, info = launch(a.out, a.startup_timeout, python=a.python, models=a.models, method=a.method, k=a.k,
-                        gpu_util=a.gpu_util, num_gpu_blocks=a.num_gpu_blocks, max_model_len=a.max_model_len,
-                        max_num_seqs=a.max_num_seqs, port=a.port)
+    mem, _ = memory_args(a.gpu_util, a.gpu_mem_gib, a.kv_tokens, a.num_gpu_blocks, a.block_size)
+    proc, info = launch(a.out, a.startup_timeout, python=a.python, models=a.models, method=a.method, k=a.k, target=a.target,
+                        dtype=a.dtype, kv_cache_dtype=a.kv_cache_dtype, prefix_caching=a.prefix_caching,
+                        kv_offload_gib=a.kv_offload_gib, block_size=a.block_size, max_model_len=a.max_model_len,
+                        max_num_seqs=a.max_num_seqs, port=a.port, **mem)
     print(json.dumps(info, indent=1))
     sys.exit(0 if info['healthy'] else 1)
 

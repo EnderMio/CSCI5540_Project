@@ -5,7 +5,7 @@ The primary choice is (a, b) = (5, 1.5); (3, 1.25) and (10, 2) are the sensitivi
 method and rate, achieved request throughput, latency percentiles and whether the queue was unstable, so the main
 study's rate grid can bracket every method's transition.
 
-Usage: python bench/calibrate.py runs/calib-v1/results/run [--out docs/CALIB_SUMMARY.md]
+Usage: python bench/calibrate.py runs/<calib job>/results/run [--out FILE]
 """
 import argparse
 import json

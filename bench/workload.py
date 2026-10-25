@@ -4,8 +4,8 @@ The schedule is generated once at unit rate (cumulative Exp(1) gaps) and scaled 
 method and every arrival rate sees the same prompt order and the same relative arrival pattern (common random numbers).
 
 Usage:
-  python bench/workload.py --dataset instructcoder --data /path/valid.json --tokenizer /path/Qwen3-4B \
-      --n 600 --seed 5540 --out traces/instructcoder_v1
+  python bench/workload.py --dataset instructcoder --data /path/valid.json --tokenizer /path/Qwen--Qwen3-8B \
+      --n 800 --part main --seed 5540 --out traces/ic_main_n800
 """
 import argparse
 import hashlib
@@ -43,13 +43,68 @@ def load_speedbench(path):
         yield dict(source_id=r['question_id'], messages=[dict(role='user', content=turn)], category=r['category'])
 
 
+def read_rows(path):
+    """Rows of a local .json (list), .jsonl, .jsonl.gz or .parquet file."""
+    path = str(path)
+    if path.endswith('.parquet'):
+        import pyarrow.parquet as pq
+        return pq.read_table(path).to_pylist()
+    if path.endswith('.json'):
+        return json.load(open(path))
+    import gzip
+    with (gzip.open(path, 'rt') if path.endswith('.gz') else open(path)) as f:
+        return [json.loads(l) for l in f if l.strip()]
+
+
+def user(text):
+    return [dict(role='user', content=text)]
+
+
+def load_mtbench(path):
+    """FastChat MT-Bench question.jsonl (question_id, category, turns); first turn only."""
+    for r in read_rows(path):
+        yield dict(source_id=f"mtbench-{r['question_id']}", messages=user(r['turns'][0]), category=r['category'])
+
+
+def load_humaneval(path):
+    """HumanEval.jsonl(.gz): complete the function from its signature and docstring."""
+    for r in read_rows(path):
+        yield dict(source_id=r['task_id'], messages=user(f"Complete the following Python function.\n\n```python\n{r['prompt']}```"))
+
+
+def load_gsm8k(path):
+    for i, r in enumerate(read_rows(path)):
+        yield dict(source_id=f'gsm8k-{i}', messages=user(f"{r['question']}\n\nSolve step by step; put the final answer after ####."))
+
+
+def load_aime(path):
+    """AIME problems (e.g. HuggingFaceH4/aime_2024: id, problem)."""
+    for i, r in enumerate(read_rows(path)):
+        yield dict(source_id=f"aime-{r.get('id', i)}", messages=user(f"{r['problem']}\n\nPut the final answer in \\boxed{{}}."))
+
+
+def load_longbench_v2(path):
+    """LongBench v2 data.json: long context plus a four-choice question (zero-shot template of the benchmark)."""
+    for r in read_rows(path):
+        text = (f"Please read the following text and answer the question below.\n\n<text>\n{r['context'].strip()}\n</text>\n\n"
+                f"What is the correct answer to this question: {r['question'].strip()}\nChoices:\n"
+                + ''.join(f"({c}) {r['choice_' + c].strip()}\n" for c in 'ABCD')
+                + '\nFormat your response as follows: "The correct answer is (insert answer here)".')
+        yield dict(source_id=f"longbench-v2-{r['_id']}", messages=user(text), category=r['domain'], length_class=r['length'])
+
+
+LOADERS = dict(instructcoder=load_instructcoder, speedbench=load_speedbench, mtbench=load_mtbench, humaneval=load_humaneval,
+               gsm8k=load_gsm8k, aime=load_aime, longbench_v2=load_longbench_v2)
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--dataset', choices=['instructcoder', 'speedbench'], required=True)
+    ap.add_argument('--dataset', choices=sorted(LOADERS), required=True)
     ap.add_argument('--data', required=True)
     ap.add_argument('--tokenizer', required=True, help='target model directory (chat template + tokenizer)')
     ap.add_argument('--n', type=int, required=True)
     ap.add_argument('--seed', type=int, default=5540)
+    ap.add_argument('--min-input-tokens', type=int, default=0, help='with --max-input-tokens, selects a length bin (e.g. 8K-32K)')
     ap.add_argument('--max-input-tokens', type=int, default=4096)
     ap.add_argument('--strata', default='256,1024', help='input-length stratum boundaries in tokens')
     ap.add_argument('--part', choices=['all', 'calib', 'main'], default='all',
@@ -59,9 +114,10 @@ def main():
 
     from transformers import AutoTokenizer
     tok = AutoTokenizer.from_pretrained(a.tokenizer)
-    rows = list((load_instructcoder if a.dataset == 'instructcoder' else load_speedbench)(a.data))
+    rows = list(LOADERS[a.dataset](a.data))
     placeholders = sum(1 for r in rows if r.get('placeholder'))
     rows = [r for r in rows if not r.get('placeholder')]
+    assert rows, f'no usable rows in {a.data}'
     if a.part != 'all':
         half = lambda sid: int(hashlib.sha256(sid.encode()).hexdigest(), 16) % 2
         rows = [r for r in rows if half(r['source_id']) == (0 if a.part == 'calib' else 1)]
@@ -69,7 +125,7 @@ def main():
     rng = np.random.default_rng(a.seed)
     order = rng.permutation(len(rows))
     bounds = [int(x) for x in a.strata.split(',')]
-    picked, too_long = [], 0
+    picked, too_long, too_short = [], 0, 0
     for idx in order:
         r = rows[idx]
         # render the exact prompt the server will build, then count its tokens (robust to the template API's return type)
@@ -77,6 +133,9 @@ def main():
         n_in = len(tok(text, add_special_tokens=False)['input_ids'])
         if n_in > a.max_input_tokens:
             too_long += 1
+            continue
+        if n_in < a.min_input_tokens:
+            too_short += 1
             continue
         r = dict(r, input_tokens=n_in, stratum=int(np.searchsorted(bounds, n_in, side='right')))
         picked.append(r)
@@ -93,8 +152,8 @@ def main():
             f.write(json.dumps(dict(id=i, t_unit=float(t), **r)) + '\n')
     lens = np.array([r['input_tokens'] for r in picked])
     meta = dict(dataset=a.dataset, data=str(a.data), data_sha256=sha256(a.data), tokenizer=str(a.tokenizer),
-                n=a.n, seed=a.seed, part=a.part, max_input_tokens=a.max_input_tokens, strata_bounds=bounds,
-                skipped_placeholders=placeholders, skipped_too_long=too_long,
+                n=a.n, seed=a.seed, part=a.part, min_input_tokens=a.min_input_tokens, max_input_tokens=a.max_input_tokens,
+                strata_bounds=bounds, skipped_placeholders=placeholders, skipped_too_long=too_long, skipped_too_short=too_short,
                 input_tokens=dict(p10=float(np.percentile(lens, 10)), p50=float(np.median(lens)),
                                   p90=float(np.percentile(lens, 90)), max=int(lens.max())),
                 strata_counts=np.bincount([r['stratum'] for r in picked], minlength=len(bounds) + 1).tolist(),

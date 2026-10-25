@@ -7,7 +7,7 @@ The baseline is AR against AR: the same prompt served at different loads (cells 
 For two sets of outputs keyed by request id (same trace), report over the shared ids: exact-match rate, and for mismatches
 the relative position of the first differing character (0 = differs at once, 1 = differs only at the end).
 
-Usage: python bench/agreement.py RUN_DIR [RUN_DIR ...] [--ref ar_u85] [--out FILE]
+Usage: python bench/agreement.py RUN_DIR [RUN_DIR ...] --ref ar_full [--out FILE]
   RUN_DIR holds one directory per server (run_log.json), each with rate*/requests.jsonl cells. Servers are named
   <method>_<setting>; a server name may appear in several RUN_DIRs (e.g. repetitions), which are then kept apart.
 """
@@ -58,7 +58,7 @@ def pooled(a_cells, b_cells):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('runs', nargs='+')
-    ap.add_argument('--ref', default='ar_u85', help='AR server every other server is compared with')
+    ap.add_argument('--ref', required=True, help='AR server every other server is compared with')
     ap.add_argument('--out', default=None)
     a = ap.parse_args()
     servers = {}

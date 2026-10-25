@@ -1,0 +1,376 @@
+{
+ "purpose": "Tier A closed loop on B300: qwen3-8b, memory m80 {'gpu_mem_gib': 80}. Every SD method and k against AR at the same KV dtype; B is truncated by KV in effect (check kv_usage_max / preemptions per cell).",
+ "trace": "traces/ic_main_n800",
+ "max_tokens": 1024,
+ "bench_s": 60,
+ "bench_warmup_s": 10,
+ "server_defaults": {
+  "target": "qwen3-8b",
+  "max_model_len": 8192,
+  "gpu_mem_gib": 80
+ },
+ "servers": [
+  {
+   "name": "ar_m80",
+   "method": "ar",
+   "kv_cache_dtype": "auto",
+   "concurrency": [
+    1,
+    4,
+    16,
+    64,
+    256
+   ]
+  },
+  {
+   "name": "ngram_gpu_k2_m80",
+   "method": "ngram_gpu",
+   "k": 2,
+   "kv_cache_dtype": "auto",
+   "concurrency": [
+    1,
+    4,
+    16,
+    64,
+    256
+   ]
+  },
+  {
+   "name": "ngram_gpu_k4_m80",
+   "method": "ngram_gpu",
+   "k": 4,
+   "kv_cache_dtype": "auto",
+   "concurrency": [
+    1,
+    4,
+    16,
+    64,
+    256
+   ]
+  },
+  {
+   "name": "ngram_gpu_k8_m80",
+   "method": "ngram_gpu",
+   "k": 8,
+   "kv_cache_dtype": "auto",
+   "concurrency": [
+    1,
+    4,
+    16,
+    64,
+    256
+   ]
+  },
+  {
+   "name": "suffix_k8_m80",
+   "method": "suffix",
+   "k": 8,
+   "kv_cache_dtype": "auto",
+   "concurrency": [
+    1,
+    4,
+    16,
+    64,
+    256
+   ]
+  },
+  {
+   "name": "suffix_k16_m80",
+   "method": "suffix",
+   "k": 16,
+   "kv_cache_dtype": "auto",
+   "concurrency": [
+    1,
+    4,
+    16,
+    64,
+    256
+   ]
+  },
+  {
+   "name": "draft_k2_m80",
+   "method": "draft",
+   "k": 2,
+   "kv_cache_dtype": "auto",
+   "concurrency": [
+    1,
+    4,
+    16,
+    64,
+    256
+   ]
+  },
+  {
+   "name": "draft_k4_m80",
+   "method": "draft",
+   "k": 4,
+   "kv_cache_dtype": "auto",
+   "concurrency": [
+    1,
+    4,
+    16,
+    64,
+    256
+   ]
+  },
+  {
+   "name": "draft_k8_m80",
+   "method": "draft",
+   "k": 8,
+   "kv_cache_dtype": "auto",
+   "concurrency": [
+    1,
+    4,
+    16,
+    64,
+    256
+   ]
+  },
+  {
+   "name": "eagle3_k2_m80",
+   "method": "eagle3",
+   "k": 2,
+   "kv_cache_dtype": "auto",
+   "concurrency": [
+    1,
+    4,
+    16,
+    64,
+    256
+   ]
+  },
+  {
+   "name": "eagle3_k4_m80",
+   "method": "eagle3",
+   "k": 4,
+   "kv_cache_dtype": "auto",
+   "concurrency": [
+    1,
+    4,
+    16,
+    64,
+    256
+   ]
+  },
+  {
+   "name": "eagle3_k8_m80",
+   "method": "eagle3",
+   "k": 8,
+   "kv_cache_dtype": "auto",
+   "concurrency": [
+    1,
+    4,
+    16,
+    64,
+    256
+   ]
+  },
+  {
+   "name": "dflash_k8_m80",
+   "method": "dflash",
+   "k": 8,
+   "kv_cache_dtype": "auto",
+   "concurrency": [
+    1,
+    4,
+    16,
+    64,
+    256
+   ]
+  },
+  {
+   "name": "dflash_k16_m80",
+   "method": "dflash",
+   "k": 16,
+   "kv_cache_dtype": "auto",
+   "concurrency": [
+    1,
+    4,
+    16,
+    64,
+    256
+   ]
+  },
+  {
+   "name": "ar_m80_fp8",
+   "method": "ar",
+   "kv_cache_dtype": "fp8",
+   "concurrency": [
+    1,
+    4,
+    16,
+    64,
+    256
+   ]
+  },
+  {
+   "name": "ngram_gpu_k2_m80_fp8",
+   "method": "ngram_gpu",
+   "k": 2,
+   "kv_cache_dtype": "fp8",
+   "concurrency": [
+    1,
+    4,
+    16,
+    64,
+    256
+   ]
+  },
+  {
+   "name": "ngram_gpu_k4_m80_fp8",
+   "method": "ngram_gpu",
+   "k": 4,
+   "kv_cache_dtype": "fp8",
+   "concurrency": [
+    1,
+    4,
+    16,
+    64,
+    256
+   ]
+  },
+  {
+   "name": "ngram_gpu_k8_m80_fp8",
+   "method": "ngram_gpu",
+   "k": 8,
+   "kv_cache_dtype": "fp8",
+   "concurrency": [
+    1,
+    4,
+    16,
+    64,
+    256
+   ]
+  },
+  {
+   "name": "suffix_k8_m80_fp8",
+   "method": "suffix",
+   "k": 8,
+   "kv_cache_dtype": "fp8",
+   "concurrency": [
+    1,
+    4,
+    16,
+    64,
+    256
+   ]
+  },
+  {
+   "name": "suffix_k16_m80_fp8",
+   "method": "suffix",
+   "k": 16,
+   "kv_cache_dtype": "fp8",
+   "concurrency": [
+    1,
+    4,
+    16,
+    64,
+    256
+   ]
+  },
+  {
+   "name": "draft_k2_m80_fp8",
+   "method": "draft",
+   "k": 2,
+   "kv_cache_dtype": "fp8",
+   "concurrency": [
+    1,
+    4,
+    16,
+    64,
+    256
+   ]
+  },
+  {
+   "name": "draft_k4_m80_fp8",
+   "method": "draft",
+   "k": 4,
+   "kv_cache_dtype": "fp8",
+   "concurrency": [
+    1,
+    4,
+    16,
+    64,
+    256
+   ]
+  },
+  {
+   "name": "draft_k8_m80_fp8",
+   "method": "draft",
+   "k": 8,
+   "kv_cache_dtype": "fp8",
+   "concurrency": [
+    1,
+    4,
+    16,
+    64,
+    256
+   ]
+  },
+  {
+   "name": "eagle3_k2_m80_fp8",
+   "method": "eagle3",
+   "k": 2,
+   "kv_cache_dtype": "fp8",
+   "concurrency": [
+    1,
+    4,
+    16,
+    64,
+    256
+   ]
+  },
+  {
+   "name": "eagle3_k4_m80_fp8",
+   "method": "eagle3",
+   "k": 4,
+   "kv_cache_dtype": "fp8",
+   "concurrency": [
+    1,
+    4,
+    16,
+    64,
+    256
+   ]
+  },
+  {
+   "name": "eagle3_k8_m80_fp8",
+   "method": "eagle3",
+   "k": 8,
+   "kv_cache_dtype": "fp8",
+   "concurrency": [
+    1,
+    4,
+    16,
+    64,
+    256
+   ]
+  },
+  {
+   "name": "dflash_k8_m80_fp8",
+   "method": "dflash",
+   "k": 8,
+   "kv_cache_dtype": "fp8",
+   "concurrency": [
+    1,
+    4,
+    16,
+    64,
+    256
+   ]
+  },
+  {
+   "name": "dflash_k16_m80_fp8",
+   "method": "dflash",
+   "k": 16,
+   "kv_cache_dtype": "fp8",
+   "concurrency": [
+    1,
+    4,
+    16,
+    64,
+    256
+   ]
+  }
+ ]
+}

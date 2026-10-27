@@ -31,12 +31,15 @@ verification). Reproduction and characterization; no new decoding algorithm.
 | Main sweep, repetition 2 (KV-bound regime) | `docs/MAIN_REP2_20261022.md` | `summaries/main-rep2_cells.csv` |
 | Main sweep, repetition 3 (second arrival schedule, microbenchmark) | `docs/MAIN_REP3_20261022.md` | `summaries/main-rep3b_cells.csv`, `summaries/main-rep3b_microbench.csv` |
 | Runtime v2 check (FlashInfer sampler) | `docs/RUNTIME_V2_20261022.md` | `summaries/fi-check-v1_*.csv` |
+| Main sweep, repetition 4 (four arrival schedules, same requests) | `docs/MAIN_REP4_20261023.md` | `summaries/main-rep4-r_cells.csv` |
+| KV-budget criterion (reanalysis, no new runs) | `docs/CRITERION_20261027.md` | `bench/criterion.py` on the repetition-4 and microbenchmark CSVs |
 
 Main findings so far (details in the reports):
 - **Same total memory:** AR beats EAGLE-3. EAGLE-3's fixed overhead (about 0.95 GiB) takes 36–43% of AR's KV capacity.
 - **Same number of KV tokens:** EAGLE-3 wins. Requests finish sooner and hold KV for less time.
 - **Microbenchmark:** EAGLE-3 stops paying off near 32 running requests, the draft model between 16 and 32, n-gram near 16.
 - **Comparing methods:** one arrival schedule per rate supports the ordering of methods, not their absolute maximum sustainable rates. Compare SLO-attainment curves on the same schedule.
+- **Why the two comparisons disagree:** the rate ratio is predicted by each method's microbenchmark throughput at the concurrency its own KV capacity allows (Little's law), within about 0.05 of the online results with no fitted parameters. Speculation wins when its throughput at its own KV-limited concurrency beats AR's at AR's.
 
 ### Reading the summary CSVs
 

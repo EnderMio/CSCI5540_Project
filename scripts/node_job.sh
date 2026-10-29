@@ -41,7 +41,7 @@ done
 # A Tier A plan is 24-28 servers, about 4-5 h; servers still unstarted at the deadline are skipped (run_cells.py
 # prints them), so raise RUN_SECONDS or split the plan rather than losing its tail.
 DEADLINE=$(( $(date +%s) + ${RUN_SECONDS:-14400} ))
-echo "run deadline $(date -Is -d "@$DEADLINE" 2>/dev/null || date -r "$DEADLINE" -Is) (RUN_SECONDS=${RUN_SECONDS:-14400})" >> results/environment.txt
+echo "run deadline $(date -d "@$DEADLINE" +%FT%T 2>/dev/null || date -r "$DEADLINE" +%FT%T) (RUN_SECONDS=${RUN_SECONDS:-14400})" >> results/environment.txt
 # GPUs granted by Slurm (physical ids may not be 0..n-1); plan i runs on the i-th granted GPU
 IFS=',' read -r -a GPUS <<< "${CUDA_VISIBLE_DEVICES:-0}"
 echo "granted GPUs: ${GPUS[*]}" >> results/environment.txt

@@ -34,7 +34,8 @@ async def worker(session, a, reqs, i, t0, t_end, served, out):
 
 async def main_async(a):
     a.rate = 1.0
-    reqs = [json.loads(l) for l in open(Path(a.trace) / 'requests.jsonl')]
+    with open(Path(a.trace) / 'requests.jsonl') as f:
+        reqs = [json.loads(l) for l in f]
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     timeout = aiohttp.ClientTimeout(total=a.request_timeout)
@@ -58,7 +59,8 @@ async def main_async(a):
 
 
 def summarize(run, w0, w1):
-    recs = [json.loads(l) for l in open(Path(run) / 'requests.jsonl')]
+    with open(Path(run) / 'requests.jsonl') as f:
+        recs = [json.loads(l) for l in f]
     tokens = steps = 0
     for r in recs:  # committed tokens inside the window, from consecutive cumulative counts
         prev = 0

@@ -61,7 +61,12 @@ class ServerMixin:
         port = free_port()
         proc = subprocess.Popen([sys.executable, str(FAKE), '--port', str(port), *map(str, args)],
                                 stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        self.addCleanup(proc.kill)
+
+        def stop():  # kill and reap, so no child is left behind and Popen has nothing to warn about
+            proc.kill()
+            proc.wait(10)
+
+        self.addCleanup(stop)
         deadline = time.time() + 20
         while time.time() < deadline:
             try:
@@ -145,7 +150,8 @@ class ClientAgainstFakeServer(ServerMixin, unittest.TestCase):
         out, printed = self.bench('client.py', port, '--rate', 8)
         self.assertEqual(printed['errors'], 0)
         self.assertEqual(printed['n'], 8)
-        recs = [json.loads(l) for l in open(out / 'requests.jsonl')]
+        with open(out / 'requests.jsonl') as f:
+            recs = [json.loads(l) for l in f]
         self.assertEqual(len(recs), 8)
         self.assertTrue(all(r['completion_tokens'] == 12 for r in recs))
         self.assertTrue((out / 'metrics.jsonl').read_text())

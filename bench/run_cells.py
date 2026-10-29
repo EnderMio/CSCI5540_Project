@@ -40,7 +40,8 @@ def main():
     ap.add_argument('--port', type=int, default=8000)
     ap.add_argument('--deadline', type=float, default=0, help='unix time after which no new server is started')
     a = ap.parse_args()
-    plan = json.load(open(a.plan))
+    with open(a.plan) as f:
+        plan = json.load(f)
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     (out / 'plan.json').write_text(json.dumps(plan, indent=1))

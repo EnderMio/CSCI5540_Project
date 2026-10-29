@@ -46,7 +46,8 @@ def main():
     for (m, r), cdir in cells.items():
         row = {k: metrics.summarize(cdir, t, p, a.warmup, a.cooldown) for k, (t, p) in slos.items()}
         s = row['primary']
-        reqs = [json.loads(l) for l in open(cdir / 'requests.jsonl')]
+        with open(cdir / 'requests.jsonl') as fh:
+            reqs = [json.loads(l) for l in fh]
         span = max(x['finished'] for x in reqs) - min(x['scheduled'] for x in reqs)
         f = lambda v, sc=1, d=2: '—' if v is None else f'{sc * v:.{d}f}'
         lines.append(f"| {m} | {r:g} | {len(reqs)} | {sum(1 for x in reqs if not x['error']) / span:.2f} | "

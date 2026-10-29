@@ -33,10 +33,11 @@ def outputs(sdir):
             continue
         # the closed loop replays the trace cyclically, so a request id can appear several times: keep its first output
         texts = {}
-        for line in open(f):
-            r = json.loads(line)
-            if not r['error'] and r['finish_reason'] in ('stop', 'length'):
-                texts.setdefault(r['id'], r['text'])
+        with open(f) as fh:
+            for line in fh:
+                r = json.loads(line)
+                if not r['error'] and r['finish_reason'] in ('stop', 'length'):
+                    texts.setdefault(r['id'], r['text'])
         out[cdir.name[4:]] = texts
     return out
 

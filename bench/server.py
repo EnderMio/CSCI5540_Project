@@ -109,8 +109,11 @@ def launch(out, startup_timeout=900, env=None, **kw):
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     args, sc = build_args(**kw)
-    log = open(out / 'server.log', 'w')
-    proc = subprocess.Popen(args, stdout=log, stderr=subprocess.STDOUT, start_new_session=True, env={**os.environ, **(env or {})})
+    # Popen duplicates the handle into the child, so the parent closes its own copy here rather than holding one open
+    # per server for the whole job.
+    with open(out / 'server.log', 'w') as log:
+        proc = subprocess.Popen(args, stdout=log, stderr=subprocess.STDOUT, start_new_session=True,
+                                env={**os.environ, **(env or {})})
     t0 = time.time()
     healthy = False
     while time.time() - t0 < startup_timeout and proc.poll() is None:

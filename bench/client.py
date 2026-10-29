@@ -83,7 +83,8 @@ async def scrape(session, a, t0, stop, path):
 
 
 async def main_async(a):
-    reqs = [json.loads(l) for l in open(Path(a.trace) / 'requests.jsonl')]
+    with open(Path(a.trace) / 'requests.jsonl') as f:
+        reqs = [json.loads(l) for l in f]
     if a.limit:
         reqs = reqs[:a.limit]
     out = Path(a.out)

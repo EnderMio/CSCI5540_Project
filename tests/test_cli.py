@@ -147,7 +147,7 @@ class MetricsCalibrateCompare(unittest.TestCase):
         cell = open_loop_run() / 'ar' / 'rate1'
         out = run('metrics.py', cell, '--slo-ttft', '2', '--slo-tpot', '0.1', '--warmup', '1', '--cooldown', '1')
         s = json.loads((cell / 'summary.json').read_text())
-        self.assertEqual(s['slo_ttft'], 2.0)
+        self.assertEqual(s['slo_ttft'], 2.0)  # the summary records the SLOs it was given
         self.assertGreater(s['goodput_rps'], 0)
         self.assertIn('goodput_rps', out)
 

@@ -30,7 +30,9 @@ def half(source_id):
 
 def load_instructcoder(path):
     """InstructCoder rows: instruction, input (code), output (reference). The prompt asks for the edited code."""
-    for i, r in enumerate(json.load(open(path))):
+    with open(path) as f:
+        rows = json.load(f)
+    for i, r in enumerate(rows):
         text = f"{r['instruction'].strip()}\n\n```\n{r['input'].rstrip()}\n```"
         yield dict(source_id=f'instructcoder-valid-{i}', messages=[dict(role='user', content=text)],
                    reference_chars=len(r['output']))
@@ -55,7 +57,8 @@ def read_rows(path):
         import pyarrow.parquet as pq
         return pq.read_table(path).to_pylist()
     if path.endswith('.json'):
-        return json.load(open(path))
+        with open(path) as f:
+            return json.load(f)
     import gzip
     with (gzip.open(path, 'rt') if path.endswith('.gz') else open(path)) as f:
         return [json.loads(l) for l in f if l.strip()]

@@ -33,8 +33,9 @@ def per_request(r):
 def scalar_series(path):
     """metrics.jsonl -> {metric name (labels summed): [(t, value)]}"""
     series = defaultdict(list)
-    for line in open(path):
-        rec = json.loads(line)
+    with open(path) as fh:
+        records = [json.loads(line) for line in fh]
+    for rec in records:
         if 'm' not in rec:
             continue
         acc = defaultdict(float)
@@ -51,7 +52,8 @@ def window_delta(s, t0, t1):
 
 
 def summarize(run, slo_ttft, slo_tpot, warmup, cooldown):
-    reqs = [per_request(json.loads(l)) for l in open(Path(run) / 'requests.jsonl')]
+    with open(Path(run) / 'requests.jsonl') as f:
+        reqs = [per_request(json.loads(l)) for l in f]
     last_arrival = max(r['scheduled'] for r in reqs)
     w0, w1 = warmup, last_arrival - cooldown
     win = [r for r in reqs if w0 <= r['scheduled'] <= w1]

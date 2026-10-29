@@ -30,7 +30,8 @@ def load(runs):
     out = {}
     for run in map(Path, runs):
         for f in run.glob('*/conc*/summary.json'):
-            out.setdefault(f.parent.parent.name, {})[int(f.parent.name[4:])] = json.load(open(f))
+            with open(f) as fh:
+                out.setdefault(f.parent.parent.name, {})[int(f.parent.name[4:])] = json.load(fh)
     return out
 
 

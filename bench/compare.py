@@ -3,7 +3,7 @@
 A rate is sustainable when SLO attainment is at least --attain (default 0.9) and the queue is stable. SLOs come from the
 calib-half calibration (calibration.json written by calibrate.py), so they are fixed before the main runs are read.
 
-Usage: python bench/compare.py --calib runs/calib-v1/results/run/calibration.json RUN_DIR [RUN_DIR ...] [--out FILE]
+Usage: python bench/compare.py --calib runs/<calib job>/results/run/calibration.json RUN_DIR [RUN_DIR ...] [--out FILE]
 """
 import argparse
 import json
@@ -23,10 +23,12 @@ def main():
     ap.add_argument('--cooldown', type=float, default=5.0)
     ap.add_argument('--out', default=None)
     a = ap.parse_args()
-    slo = json.load(open(a.calib))['slos'][a.setting]
+    with open(a.calib) as f:
+        slo = json.load(f)['slos'][a.setting]
     table, cap, rates = defaultdict(dict), {}, set()
     for run in map(Path, a.runs):
-        log = {e['name']: e for e in json.load(open(run / 'run_log.json'))}
+        with open(run / 'run_log.json') as f:
+            log = {e['name']: e for e in json.load(f)}
         for name, e in log.items():
             cap[name] = (e.get('capacity') or {}).get('kv_cache_tokens', '—')
             for cdir in (run / name).glob('rate*'):

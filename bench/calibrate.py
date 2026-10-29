@@ -5,7 +5,7 @@ The primary choice is (a, b) = (5, 1.5); (3, 1.25) and (10, 2) are the sensitivi
 method and rate, achieved request throughput, latency percentiles and whether the queue was unstable, so the main
 study's rate grid can bracket every method's transition.
 
-Usage: python bench/calibrate.py runs/calib-v1/results/run [--out docs/CALIB_SUMMARY.md]
+Usage: python bench/calibrate.py runs/<calib job>/results/run [--out FILE]
 """
 import argparse
 import json
@@ -46,7 +46,8 @@ def main():
     for (m, r), cdir in cells.items():
         row = {k: metrics.summarize(cdir, t, p, a.warmup, a.cooldown) for k, (t, p) in slos.items()}
         s = row['primary']
-        reqs = [json.loads(l) for l in open(cdir / 'requests.jsonl')]
+        with open(cdir / 'requests.jsonl') as fh:
+            reqs = [json.loads(l) for l in fh]
         span = max(x['finished'] for x in reqs) - min(x['scheduled'] for x in reqs)
         f = lambda v, sc=1, d=2: '—' if v is None else f'{sc * v:.{d}f}'
         lines.append(f"| {m} | {r:g} | {len(reqs)} | {sum(1 for x in reqs if not x['error']) / span:.2f} | "

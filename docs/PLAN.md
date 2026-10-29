@@ -1,57 +1,76 @@
 # Working Plan
 
-Living document. The proposal (28 Sep 2026) defines scope; this file tracks how we execute it.
+Living document. `docs/proposal.tex` defines scope; this file tracks how we execute it. GPU-specific plans:
+`docs/B300_PLAN.md`.
 
 ## Scope (from the proposal)
 
-Controlled measurement of when speculative decoding (SD) improves an online service under a fixed GPU memory budget,
-separating capacity effects (KV admission, preemption, recomputation, queueing) from execution costs
-(drafting, verification, runtime overhead). Reproduction and characterization; no new decoding algorithm is promised.
-
-- Methods: AR, n-gram prompt lookup, EAGLE-3, independent small-model drafter.
-- Target: Qwen3-4B, non-thinking mode. Drafter: Qwen3-0.6B. EAGLE-3 head: `AngelSlim/Qwen3-4B_eagle3` (loads and drafts in vLLM 0.32).
-- Workloads: InstructCoder (code editing), SPEED-Bench (general).
-- Primary metric: goodput (requests meeting TTFT and mean-TPOT SLOs per second).
+On top of a production-default vLLM stack, which SD method to use, when to enable it, and with which KV techniques, across
+GPUs with different memory and bandwidth.
+- SD: n-gram, SuffixDecoding, Qwen3-0.6B draft model, EAGLE-3, DFlash; fixed k and dynamic SD.
+- KV: prefix caching, CPU offload, FP8 KV (Tier A, serving engine); KIVI, SnapKV, StreamingLLM and compressed-KV
+  self-drafting (Tier B, Transformers + kvpress).
+- Targets: Qwen3-8B-AWQ, Qwen3-8B, Qwen3-32B, non-thinking mode. Drafter: Qwen3-0.6B.
+- Metrics: tau, c and S = tau / c; TTFT, TPOT, throughput, goodput; KV capacity, preemptions.
 
 ## Pipeline components
 
 | Component | Purpose | Status |
 | --- | --- | --- |
-| Runtime | Relocatable Python 3.12 + vLLM 0.32.0 (torch 2.13, CUDA 13) for nodes without internet | staged on gpu33, verified |
-| Model/data staging | Pinned HF revisions, copied to the GPU node | staged on gpu33 |
-| `bench/workload.py` | Sample prompts, record length distributions, stratify by input length, seeded Poisson (later bursty) arrival schedule | works (pilot) |
-| `bench/client.py` | Replay one schedule against the vLLM OpenAI server with streaming; per-request send/first-token/token/finish times, errors | works (pilot) |
-| `/metrics` scraper (inside `bench/client.py`) | Poll KV usage, running/waiting, preemptions, spec-decode drafted/accepted tokens | works (pilot) |
-| `bench/server.py` | Launch vLLM per method with an explicit memory ceiling or KV block cap; record the actual allocation from logs | works (pilot) |
-| `bench/metrics.py` | Goodput, SLO attainment, p50/p95 latency, queueing, committed tokens per step, unstable-overload flag | works (pilot) |
-| `bench/microbench.py` | Closed-loop fixed concurrency (B = 1..64): tokens/s, TPOT, tokens per step, implied step time; execution cost without queueing (supports, does not replace, online runs) | tested on the fake server; plans `microbench_{a,b}.json` |
+| Runtime | Relocatable Python + vLLM per GPU architecture, staged for nodes without internet | B300 runtime to build |
+| Model/data staging | Pinned HF revisions, copied to the GPU node, SHA-256 manifest | to stage for B300 |
+| `bench/workload.py` | Sample prompts (InstructCoder, SPEED-Bench, MT-Bench, HumanEval, GSM8K, AIME, LongBench v2), length bins, seeded Poisson arrivals, disjoint calib/main halves | loaders tested on small files |
+| `bench/client.py` | Open-loop replay with streaming; per-request timings; `/metrics` scraper (KV usage, queue, preemptions, SD acceptance) | works |
+| `bench/server.py` | Launch vLLM per target, SD method and KV option, with a memory ceiling (fraction or GiB) or KV cap; record the actual allocation | new options untested on GPU |
+| `bench/run_cells.py` | Run a plan (servers x arrival rates / concurrencies) in one job | works |
+| `bench/metrics.py` | Goodput, SLO attainment, latency percentiles, queueing, committed tokens per step, unstable-overload flag | works |
+| `bench/microbench.py` | Closed-loop fixed concurrency: tokens/s, TPOT, committed tokens per engine step (`tau_obs`), implied step time | tested on the fake server |
+| `bench/speedup.py` | tau, c and S = tau / c per concurrency against AR, crossover B*, best k per concurrency, oracle dynamic SD | tested on the fake server |
+| `bench/calibrate.py`, `bench/compare.py` | SLOs from AR light-load medians on the calib half; goodput, attainment and maximum sustainable rate | works |
+| `bench/agreement.py` | Greedy-output agreement of SD against AR, with an AR-vs-AR baseline; open-loop and closed-loop cells | works |
 
-## Two comparisons (proposal section 4)
+## Tests
 
-1. **Deployment comparison:** same total GPU memory ceiling (`gpu_memory_utilization`); each method pays its own
-   weights, KV and buffers, so KV capacity differs by method. The actual number of KV blocks is logged.
-2. **Capacity-controlled diagnostic:** cap target KV blocks at a common feasible value (`num_gpu_blocks_override`)
-   while keeping each method's real overheads. Note: in vLLM V1 a block also holds KV for drafter attention layers,
-   so the same block count equalizes token capacity, not bytes. Record both.
+`python -m unittest discover -s tests -t tests` (about 15 s, needs only numpy and aiohttp) covers the summarizers, the
+plan generator, the vLLM argument construction and the report scripts, the last run end to end against
+`tests/fake_server.py`. `tests/README.md` says what each file covers and what only a GPU job can check.
 
-## Milestone: checkpoint presentation (2 Nov)
+## Two comparisons
 
-- [x] All four methods start and generate on one RTX 3090 with Qwen3-4B (`docs/PILOT_20261022.md`).
-- [x] KV capacity is controllable and the actual allocation is logged.
-- [x] Replay client and metrics work end to end on a short trace.
-- [x] First online sweep on InstructCoder: 4 methods x 3 arrival rates x 2 memory ceilings, one repetition,
-      plus the fixed-batch microbenchmark (three repetitions, `docs/MAIN_REP1_20261022.md` to `docs/MAIN_REP3_20261022.md`).
-- [x] Greedy-output agreement check between AR and each SD method, against an AR-vs-AR rerun baseline (`docs/MAIN_REP3_20261022.md`, item 5).
+1. **Deployment comparison:** same total GPU memory ceiling; each method pays its own weights, KV and buffers, so KV
+   capacity differs by method. The actual number of KV blocks is logged.
+2. **Capacity-controlled diagnostic:** cap target KV blocks at a common value (`num_gpu_blocks_override`) while keeping
+   each method's real overheads. In vLLM V1 a block also holds KV for drafter attention layers, so the same block count
+   equalizes token capacity, not bytes. Record both.
+
+## Measurement rules
+
+- Report the KV capacity logged per server start; it can vary between starts with identical settings.
+- Compare methods by SLO-attainment curves on the same arrival schedule, and report the realized arrival rate next to the
+  nominal one; the maximum sustainable rate alone flips on small differences near the threshold.
+- Exact greedy agreement is not a pass/fail test: batch-dependent numerics change AR's own outputs. Compare SD against an
+  AR-vs-AR baseline, and check task quality separately.
+- Fix SLOs and draft lengths on the calib half before reading the main half.
 
 ## Decisions to make with the group
 
-- SLO thresholds (TTFT, mean TPOT): fixed on a disjoint pilot before main runs.
-- Memory ceilings and the common KV cap for the diagnostic.
-- Output length cap, sampling (greedy for agreement checks; temperature for main runs?).
-- Draft lengths to sweep (small supported set).
-- FlashInfer sampler: decided 22 Oct, install FlashInfer's precompiled kernels so sampled runs match vLLM's default (`docs/RUNTIME_V2_20261022.md`, runtime v2). Repetitions 1–3 are greedy on runtime v1 and do not use the sampler.
+- SLO rule shared by all cards (the proposal's fixed p90 TPOT ≤ 100 ms and TTFT ≤ 2 s, or multiples of AR's light-load
+  medians per card).
+- Sampling for main runs (greedy for agreement checks; temperature 0.7 as in the proposal).
+- Multi-turn/agentic client for prefix caching and CPU offload.
 
-## Compute constraints (measured 22 Oct)
+## Milestone: checkpoint presentation (2 Nov)
+
+Status of the first study (EnderMio: Qwen3-4B on one RTX 3090, results in `members/EnderMio/`):
+
+- [x] All four methods start and generate on one RTX 3090 with Qwen3-4B (`members/EnderMio/docs/PILOT_20261022.md`).
+- [x] KV capacity is controllable and the actual allocation is logged.
+- [x] Replay client and metrics work end to end on a short trace.
+- [x] First online sweep on InstructCoder: 4 methods x 3 arrival rates x 2 memory ceilings, one repetition,
+      plus the fixed-batch microbenchmark (three repetitions, `members/EnderMio/docs/MAIN_REP1_20261022.md` to `members/EnderMio/docs/MAIN_REP3_20261022.md`).
+- [x] Greedy-output agreement check between AR and each SD method, against an AR-vs-AR rerun baseline (`members/EnderMio/docs/MAIN_REP3_20261022.md`, item 5).
+
+## Compute constraints: CSE cluster (measured 22 Oct)
 
 - Course partition `csci5540`: nodes gpu33/gpu35 (8x RTX 3090 each). Per user: 1 job, 2 GPUs, 3 h wall time.
 - Compute and login nodes have **no internet access** (PyPI, Hugging Face, GitHub unreachable):

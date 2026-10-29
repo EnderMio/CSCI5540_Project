@@ -2,7 +2,8 @@
 
 B workers each send one request at a time, back to back, taking trace requests i, i + B, ... so about B requests are
 always running. Measured over [warmup, duration]: output tokens per second (from the cumulative token counts streamed
-with every chunk), per-request TPOT, and SD acceptance from /metrics. Sweeping B at each method separates execution cost
+with every chunk), per-request TPOT, committed tokens per engine step (`tau_obs`, counted from the streamed chunks) and
+SD acceptance from /metrics. Sweeping B at each method separates execution cost
 (drafting, verification of k + 1 tokens per request, runtime overhead) from the capacity and queueing effects of the
 open-loop runs. B must stay below the KV limit; the run records KV usage and preemptions to show whether it did.
 
@@ -33,7 +34,8 @@ async def worker(session, a, reqs, i, t0, t_end, served, out):
 
 async def main_async(a):
     a.rate = 1.0
-    reqs = [json.loads(l) for l in open(Path(a.trace) / 'requests.jsonl')]
+    with open(Path(a.trace) / 'requests.jsonl') as f:
+        reqs = [json.loads(l) for l in f]
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     timeout = aiohttp.ClientTimeout(total=a.request_timeout)
@@ -57,20 +59,23 @@ async def main_async(a):
 
 
 def summarize(run, w0, w1):
-    recs = [json.loads(l) for l in open(Path(run) / 'requests.jsonl')]
-    tokens = 0
+    with open(Path(run) / 'requests.jsonl') as f:
+        recs = [json.loads(l) for l in f]
+    tokens = steps = 0
     for r in recs:  # committed tokens inside the window, from consecutive cumulative counts
         prev = 0
         for t, n, _ in r['chunks']:
             if n is None:
                 continue
-            if w0 <= t <= w1:
+            if w0 <= t <= w1 and n > prev:
                 tokens += n - prev
+                steps += 1  # one streamed chunk per engine step per request
             prev = n
     per = [metrics.per_request(r) for r in recs]
     inside = [p for p, r in zip(per, recs) if p['ok'] and r['sent'] >= w0 and r['finished'] <= w1 and p['tpot']]
     s = dict(window=[w0, w1], tokens_per_s=tokens / (w1 - w0), n_requests_inside=len(inside),
-             errors=sum(1 for r in recs if r['error']),
+             errors=sum(1 for r in recs if r['error']), request_steps=steps,
+             tau_obs=tokens / steps if steps else None,
              tpot_p50=float(np.median([p['tpot'] for p in inside])) if inside else None,
              tokens_per_chunk=float(np.median([p['tokens_per_chunk'] for p in inside if p['tokens_per_chunk']])) if inside else None)
     mpath = Path(run) / 'metrics.jsonl'
@@ -84,9 +89,15 @@ def summarize(run, w0, w1):
         s.update(running_mean=float(np.mean(running)) if running else None, kv_usage_max=max(kv) if kv else None,
                  preemptions=metrics.window_delta(get('vllm:num_preemptions_total'), w0, w1),
                  sd_mean_accept_len=1 + accepted / drafts if drafts else None)
-        # engine step time implied by throughput: running requests x committed tokens per step / tokens per second
+        # Engine step time, from the observed steps alone: each streamed chunk is one engine step for one request, so the
+        # window holds about request_steps / running_mean engine steps. This needs no acceptance-length estimate.
+        if s['running_mean'] and steps:
+            s['step_ms'] = 1000 * s['running_mean'] * (w1 - w0) / steps
+        # The same quantity from /metrics acceptance, kept for comparison with runs summarized before tau_obs existed.
+        # It uses sd_mean_accept_len, which averages only over steps that proposed a draft: n-gram and SuffixDecoding
+        # propose nothing when the lookup misses, so their tau (and hence this step time) is overstated.
         if s['running_mean'] and s['tokens_per_s']:
-            s['step_ms'] = 1000 * s['running_mean'] * (s.get('sd_mean_accept_len') or 1.0) / s['tokens_per_s']
+            s['step_ms_from_tau'] = 1000 * s['running_mean'] * (s.get('sd_mean_accept_len') or 1.0) / s['tokens_per_s']
     return s
 
 

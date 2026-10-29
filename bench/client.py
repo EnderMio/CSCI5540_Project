@@ -5,8 +5,8 @@ is part of the measurement. Streaming chunks are timestamped; with continuous us
 cumulative completion-token count, so tokens committed per engine step are observable for SD methods.
 
 Usage:
-  python bench/client.py --trace traces/instructcoder_v1 --rate 2.0 --url http://127.0.0.1:8000 \
-      --model qwen3-4b --max-tokens 512 --out runs/<cell>
+  python bench/client.py --trace traces/ic_main_n800 --rate 2.0 --url http://127.0.0.1:8000 \
+      --max-tokens 512 --out runs/<cell>
 """
 import argparse
 import asyncio
@@ -83,7 +83,8 @@ async def scrape(session, a, t0, stop, path):
 
 
 async def main_async(a):
-    reqs = [json.loads(l) for l in open(Path(a.trace) / 'requests.jsonl')]
+    with open(Path(a.trace) / 'requests.jsonl') as f:
+        reqs = [json.loads(l) for l in f]
     if a.limit:
         reqs = reqs[:a.limit]
     out = Path(a.out)

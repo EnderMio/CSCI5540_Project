@@ -16,9 +16,10 @@ verification). Reproduction and characterization; no new decoding algorithm.
 | `docs/` | Shared by the group: the proposal, the working plan, group decisions |
 | `members/<github-account>/` | Each member's own experiments: `docs/` (one report per experiment), `plans/` (JSON plans, each fully specifying one job), `members/EnderMio/summaries/` (one small CSV per run). See `members/README.md` |
 | `members/EnderMio/summaries/` | Per-cell CSVs of the Qwen3-4B / RTX 3090 runs. **Start here for analysis and plots.** |
+| `docs/proposal.tex`, `docs/B300_PLAN.md`, `plans/b300/` | The current proposal; mihara-bot's B300 plan and its plans (Qwen3-8B / 32B, more SD methods and KV options) |
+| `tests/` | GPU-free tests of the pipeline (`python -m unittest discover -s tests -t tests`; see `tests/README.md`) |
 | `bench/` | The pipeline: workload sampling, vLLM server launch, replay client, metrics, comparison, microbenchmark |
 | `scripts/node_job.sh` | What runs on the GPU node |
-| `tests/fake_server.py` | A fake OpenAI-compatible server for testing the client without a GPU |
 
 ## Results so far (EnderMio: Qwen3-4B on one RTX 3090)
 

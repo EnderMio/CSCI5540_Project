@@ -1,7 +1,9 @@
 """Minimal stand-in for the vLLM OpenAI server, for testing client.py and metrics.py without a GPU.
 
 Streams `tokens_per_step` tokens every `step_s` seconds with continuous usage stats, serves /v1/models and a
-Prometheus-style /metrics with the counters metrics.py reads.
+Prometheus-style /metrics with the counters metrics.py reads. With --draft-every N, only every N-th step proposes a
+draft, so the acceptance counters cover fewer steps than the stream does and the two tau estimates diverge as they do
+for n-gram and SuffixDecoding.
 
 Usage: python tests/fake_server.py --port 8011 --step-s 0.02 --tokens-per-step 2 --max-tokens 40
 """
@@ -37,15 +39,20 @@ async def chat(request):
     resp = web.StreamResponse(headers={'Content-Type': 'text/event-stream'})
     await resp.prepare(request)
     STATE['running'] += 1
-    sent = 0
+    sent = step = 0
     try:
         while sent < n:
             await asyncio.sleep(a.step_s)
-            k = min(a.tokens_per_step, n - sent)
+            step += 1
+            # with --draft-every N only every N-th step proposes a draft, as n-gram and SuffixDecoding do when their
+            # lookup misses; a step without a draft commits one token and is counted in no /metrics draft counter
+            drafting = step % a.draft_every == 0
+            k = min(a.tokens_per_step if drafting else 1, n - sent)
             sent += k
-            STATE['drafts'] += 1
-            STATE['drafted'] += 3
-            STATE['accepted'] += k - 1
+            if drafting:
+                STATE['drafts'] += 1
+                STATE['drafted'] += a.tokens_per_step
+                STATE['accepted'] += k - 1
             fin = 'length' if sent >= n else None
             ev = dict(choices=[dict(index=0, delta=dict(content=' tok' * k), finish_reason=fin)],
                       usage=dict(prompt_tokens=10, completion_tokens=sent, total_tokens=10 + sent))
@@ -61,6 +68,7 @@ def main():
     ap.add_argument('--port', type=int, default=8011)
     ap.add_argument('--step-s', type=float, default=0.02)
     ap.add_argument('--tokens-per-step', type=int, default=2)
+    ap.add_argument('--draft-every', type=int, default=1, help='propose a draft only every N-th step (1 = every step)')
     ap.add_argument('--max-tokens', type=int, default=40)
     a = ap.parse_args()
     app = web.Application()

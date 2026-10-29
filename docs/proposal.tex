@@ -1,0 +1,177 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{mathptmx}
+\usepackage[left=17mm,right=17mm,top=15mm,bottom=17mm]{geometry}
+\usepackage{microtype}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{caption}
+\captionsetup{font=footnotesize,skip=2pt}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[pagebackref=true,breaklinks=true,colorlinks=true,bookmarks=false]{hyperref}
+\definecolor{deepred}{HTML}{940000}
+\hypersetup{linkcolor=deepred}
+\hypersetup{urlcolor  = [rgb]{0.4,0.15,0.95}}
+\hypersetup{citecolor=[rgb]{0.4,0.15,0.95}}
+\usepackage[capitalize,noabbrev]{cleveref}
+\renewcommand*{\backref}[1]{}          % keep the bibliography compact
+\renewcommand*{\backrefalt}[4]{}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\titleformat{\section}{\fontsize{11.2}{13}\selectfont\bfseries}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{5pt}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\setlist{nosep,leftmargin=1.4em,topsep=1pt}
+\setlength{\textfloatsep}{6pt}
+\setlength{\abovecaptionskip}{3pt}
+\newcommand{\para}[1]{\textbf{#1}\ }
+
+\begin{document}
+\fontsize{10.5}{12.7}\selectfont
+\begin{center}
+{\fontsize{16}{18}\selectfont\bfseries When Does Speculative Decoding Pay Off under KV-Cache Pressure?\par}
+\vspace{3pt}
+{\fontsize{9}{11}\selectfont CSCI5540 Machine Learning Systems \textbar{} Group 5 \textbar{} Project Proposal \textbar{} 28 September 2026\par}
+\vspace{3pt}
+{\fontsize{8.5}{10.5}\selectfont
+Xinlin Zhuang (1155281095@link.cuhk.edu.hk) \quad
+Qihang Chen (1155262299@link.cuhk.edu.hk) \quad
+Sicheng Leng (1155265483@link.cuhk.edu.hk)\\
+Yuanzhe SHI (1155262316@link.cuhk.edu.hk) \quad
+Zihao Wang (1155273149@link.cuhk.edu.hk)\par}
+\end{center}
+\vspace{-6pt}
+
+%======================================================================
+\section{Motivation}
+
+Large language model (LLM) decoding is memory-bound: each step streams the model weights and every request's KV cache from HBM to emit only one token per request. 
+Two complementary techniques address this bottleneck from different angles. \textbf{Speculative decoding} (SD)~\citep{leviathan2023fast} amortizes one target forward pass over several drafted tokens without changing the output distribution; for example, EAGLE-3~\citep{li2025eagle3} and DFlash~\citep{chen2026dflash} report 3-6$\times$ single-request speedups. \textbf{KV-cache management}, including paging~\citep{kwon2023vllm}, prefix reuse~\citep{zheng2024sglang}, quantization~\citep{liu2024kivi}, eviction~\citep{li2024snapkv,xiao2024streamingllm}, and tiered or disaggregated storage~\citep{liu2025lmcache,qin2024mooncake}, improves memory efficiency and increases effective KV capacity.
+
+Production stacks increasingly use both techniques: KV management is always on, while SD is enabled selectively and increasingly adapted to system load~\citep{huang2025adaspec}. 
+Their benefits, however, are not independent. 
+SD and KV management share the same constrained GPU resources, creating three tensions:
+\begin{itemize}
+\item \para{Capacity.} For Qwen3-8B~\citep{yang2025qwen3} in FP16 ($\approx$144KB of KV per token), a 22GB GPU keeps only $\approx$16K tokens of KV. 
+Adding a Qwen3-0.6B drafter, with its own weights and KV cache, cuts this to $\approx$4.5K tokens, whereas an 80GB GPU still keeps $>$200K. On 8GB cards, an 8B model fits only in 4-bit, leaving little room for a separate drafter.
+\item \para{Compute.} Verifying $k{+}1$ tokens per request is nearly free only while decoding remains memory-bound. Large batches or wide drafts (e.g., DFlash's 16-token blocks) can hit the compute roof, especially on weaker GPUs.
+\item \para{Fidelity.} Lossy KV compression perturbs the hidden states used by feature-level drafters; conversely, compressed KV can itself serve as a lossless drafter~\citep{yao2026vericache,sadhukhan2025magicdec,tiwari2025quantspec}.
+\end{itemize}
+
+Therefore, SD performance depends not only on the SD method, but also on KV management, workload, and hardware. 
+Recent production studies~\citep{liu2026sdillusion,kim2026specllm,abramovich2026speedbench} already show that SD method rankings can flip with batch size, but largely fix the KV configuration and focus on datacenter GPUs. 
+How SD and KV management should be \textit{jointly configured} across realistic memory and compute budgets, especially on \textit{consumer-level} GPUs, remains underexplored.
+
+
+\section{Objectives}
+
+Our core question is: \textit{On top of a production-default KV stack, which SD method should be used, when should it be enabled, and with which KV techniques, and how does the answer shift from an 8GB consumer card to a 141GB H200?} 
+Specifically, we aim to:
+\textbf{(O1)} build a reproducible SD$\times$KV benchmark on real serving engines, reporting speedup as $S=\tau/c$ (acceptance length $\tau$ over relative step cost $c$)~\citep{kim2026specllm} alongside KV metrics;
+\textbf{(O2)} locate each SD method's crossover concurrency $B^\star$, beyond which SD stops paying off, and compare \textit{fixed-off}, \textit{fixed-on}, and \textit{dynamic} SD;
+\textbf{(O3)} quantify which KV techniques, lossless and lossy, compose with which SD methods;
+\textbf{(O4)} attribute cross-GPU differences to capacity vs. bandwidth/compute, and distill the results into a decision guide.
+
+\section{Method}
+
+We treat a serving configuration as two knobs, the SD method and the KV technique, on top of a fixed production baseline (\cref{tab:space}), and measure every combination on the same requests across GPUs.
+
+\begin{center}
+\footnotesize
+\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\linewidth}{@{}l l X@{}}
+\toprule
+& \textbf{Methods tested} & \textbf{How it works / what it costs} \\
+\midrule
+Baseline & production default & PagedAttention + prefix caching + chunked prefill + CUDA graphs, SD off \\
+\addlinespace[1pt]
+SD & model-free: n-gram, SuffixDecoding~\citep{oliaro2025suffix} & copies continuations from prompt/past outputs; free, helps on repetitive text \\
+   & draft model: Qwen3-0.6B & small LM drafts token by token; general, but needs own weights \textit{and} own KV \\
+   & feature head: EAGLE-3~\citep{li2025eagle3} & one-layer head reading the target's hidden states; tiny, trained per target \\
+   & block-parallel: DFlash~\citep{chen2026dflash} & diffusion drafter proposes up to 16 tokens in one pass; wide verification \\
+   & policy: fixed $k$ / dynamic~\citep{huang2025adaspec} & $k\in\{2,4,8\}$ ($\{8,16\}$ for DFlash); dynamic SD shrinks or disables $k$ under load \\
+\addlinespace[1pt]
+KV & lossless: prefix caching, CPU offload~\citep{liu2025lmcache} & reuse KV of shared prompts; spill KV to host RAM over PCIe when HBM is full \\
+   & lossy: FP8/INT8, KIVI~\citep{liu2024kivi}, SnapKV~\citep{li2024snapkv}, StreamingLLM~\citep{xiao2024streamingllm} & fewer bytes or tokens (eviction via kvpress~\citep{devoto2025kvpress}); may change output \\
+   & bridge: self-drafting~\citep{yao2026vericache,sadhukhan2025magicdec} & draft with the compressed KV, verify with the full KV, so the output stays exact \\
+\bottomrule
+\end{tabularx}
+\captionof{table}{The complete design space of this study. Note that each SD option is combined with each KV option on top of the baseline.}
+\label{tab:space}
+\end{center}
+\vspace{-4pt}
+
+\para{Three tiers.} The full grid is too large, so we work by priority.
+\textbf{Tier A (core; serving engines)}: every SD row $\times$ \{prefix caching on/off, GPU-only vs.\ CPU offload, FP16 vs.\ FP8/INT8 KV\} on vLLM~\citep{kwon2023vllm}, cross-checked on SGLang~\citep{zheng2024sglang}. Each configuration runs \textit{offline} (a fixed batch of requests, measuring peak throughput) and \textit{online} (Poisson arrivals at increasing rates, measuring latency until the server saturates).
+\textbf{Tier B (analysis; Transformers + kvpress)}: serving engines do not support eviction or 2-bit KV, so we write a minimal SD loop, compress the target's KV by 2/4/8$\times$, and record how much $\tau$ drops for EAGLE-3 and DFlash and at which token lossy decoding first diverges from full-KV decoding. 
+Compressed-KV self-drafting is the lossless reference here.
+\textbf{Tier C (stretch)}: long-context requests whose KV exceeds HBM and is offloaded, testing whether SD becomes \textit{more} valuable when every decode step fetches KV over PCIe (3.0-5.0 across our GPUs). 
+
+\para{Analysis.}
+(i) \textit{Speedup decomposition}: $S=\tau/c$~\citep{kim2026specllm}, where $\tau$ is the number of tokens committed per SD step (draft quality) and $c$ is the time of one SD step relative to one normal decode step (system overhead). It shows whether a method loses because drafts are rejected or because drafting and verification cost too much.
+(ii) \textit{Step-time model}: $T_{\text{step}}\approx\max\!\big((W+B L s_{\text{kv}})/\mathrm{BW},\;F B(k{+}1)/P\big)+T_{\text{draft}}$, with weight bytes $W$, batch $B$, context $L$, KV bytes per token $s_{\text{kv}}$, bandwidth $\mathrm{BW}$, FLOPs per token $F$ and peak compute $P$. At small $B$ the memory term dominates, so verifying $k$ extra tokens is almost free; as $B(k{+}1)$ grows the compute term takes over and SD stops paying off. This yields the crossover $B^\star$; the fitted model predicts $B^\star$ for untested GPUs.
+(iii) \textit{Capacity vs.\ bandwidth}: on the H100/H200 we cap the KV pool to each consumer card's budget (vLLM's GPU-block override), so the same GPU is compared with and without the capacity limit; the natural pairs in \cref{tab:hw} give a second, independent check.
+(iv) \textit{Fairness}: $k$ is tuned per (GPU, concurrency) cell (best and fixed $k$ reported); greedy outputs must match the baseline token-for-token; 3 runs per cell.
+
+\section{Experimental Settings}
+
+\noindent\begin{minipage}[t]{0.585\linewidth}\vspace{0pt}
+\para{Hardware and software.} Six single GPUs, four architecture generations, no tensor parallelism (\cref{tab:hw}). \textit{Natural pairs} isolate one factor: 3070\,Ti/4060 in bandwidth (2.2$\times$), 2080\,Ti/3070\,Ti in memory (2.75$\times$); H200/H100 share an architecture but differ in memory (1.8$\times$) and bandwidth (2.4$\times$). Tier A uses vLLM (pinned), cross-checked with SGLang on Hopper; Tier B uses Transformers + kvpress. Turing lacks BF16/FP8 tensor cores and FlashAttention-2, so the 2080\,Ti runs FP16 on Triton/FlashInfer with INT8 KV.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.395\linewidth}\vspace{0pt}
+\footnotesize
+\renewcommand{\arraystretch}{1.0}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llllll@{}}
+\toprule
+\textbf{GPU} & \textbf{Arch.} & \textbf{Mem.} & \textbf{BW} & \textbf{PCIe} & \textbf{KV} \\
+\midrule
+RTX 5060    & Blackwell & 8\,GB   & 448\,GB/s & 5.0\,$\times$8  & FP8 \\
+RTX 4060    & Ada       & 8\,GB   & 272\,GB/s & 4.0\,$\times$8  & FP8 \\
+RTX 3070 Ti & Ampere    & 8\,GB   & 608\,GB/s & 4.0\,$\times$16 & FP8$^\ddagger$ \\
+RTX 2080 Ti & Turing    & 22\,GB  & 616\,GB/s & 3.0\,$\times$16 & INT8 \\
+H100 PCIe   & Hopper    & 80\,GB  & 2.0\,TB/s & 5.0             & FP8 \\
+H200        & Hopper    & 141\,GB & 4.8\,TB/s & 5.0             & FP8 \\
+\bottomrule
+\end{tabular}
+\captionof{table}{GPUs used; KV = low-precision KV format (besides FP16). 
+$^\ddagger$Storage only (no FP8 tensor cores).}
+\label{tab:hw}
+\end{minipage}
+
+\para{Models.} All targets are Qwen3 (one tokenizer, so one drafter serves all). 
+Qwen3-8B-AWQ (4-bit weights) runs on every GPU to isolate hardware effects (We will use Qwen3-4B instead if 8\,GB is too tight); Qwen3-8B (FP16) runs on the 2080\,Ti/H100/H200 and Qwen3-32B (BF16) on the H100/H200, where on the H100 it keeps only $\approx$17K KV tokens, like 8B on the 2080\,Ti. Drafters are public EAGLE-3/DFlash checkpoints and Qwen3-0.6B; we also report how much $\tau$ drops on 4-bit targets.
+
+\para{Workloads.} SPEED-Bench~\citep{abramovich2026speedbench}, MT-Bench (chat, low acceptance), HumanEval (code, high acceptance), GSM8K/AIME (long outputs), LongBench v2 (8-32K inputs, KV-heavy), and LMCache agentic traces (multi-turn, prefix reuse).
+
+\para{Preliminary protocol and metrics.} 
+\textit{Offline}: fixed batches of $\{1,4,16,64,256\}$ requests (truncated by memory) for peak throughput; 
+\textit{online}: Poisson arrivals at rising rates until the SLO (p90 TPOT $\le$100\,ms, TTFT $\le$2\,s) breaks, for goodput. 
+Inputs $\{$1K, 8K, 32K$\}$, outputs $\{256, 2\text{K}\}$, temperature $\{0, 0.7\}$; 3 runs after warm-up. 
+Metrics: $\tau$, $S$, $c$; TTFT, TPOT, throughput, goodput; preemption-free concurrency, HBM breakdown; accuracy and first divergence (lossy only).
+
+\section{Expected Outcomes}
+
+(1) Takeaways: a benchmark harness, an SD$\times$KV$\times$GPU compatibility matrix, a decision guide, and a step-time model. 
+(2) Hypotheses: (i) on 8\,GB cards only model-free SD and light heads pay off, and draft-model SD loses to no-SD on the 2080\,Ti; (ii) the model-to-memory ratio, not the GPU class, decides rankings; (iii) $B^\star$ grows with context length, while DFlash's lead over EAGLE-3 shrinks with load; (iv) FP8/INT8 KV compounds SD's gains, whereas lossy KV lowers $\tau$.
+
+%===========end
+\vspace{-2pt}
+\begingroup
+\fontsize{7.5}{8.8}\selectfont
+\setlength{\bibsep}{0pt}
+\setlength{\columnsep}{12pt}
+\renewcommand{\refname}{\vspace{-8pt}\fontsize{11.2}{13}\selectfont References}
+\begin{multicols}{2}
+\bibliographystyle{compactnat}
+\bibliography{refs}
+\end{multicols}
+\endgroup
+\end{document}

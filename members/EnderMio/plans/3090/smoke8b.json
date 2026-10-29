@@ -1,0 +1,118 @@
+{
+ "purpose": "Feasibility on one RTX 3090 (not a measurement): every 8B target x SD method starts and generates at the full card; FP8 KV starts. Check server.log for each failure.",
+ "trace": "traces/ic_pilot_n64",
+ "max_tokens": 256,
+ "limit": 16,
+ "server_defaults": {
+  "gpu_util": 0.9,
+  "max_model_len": 8192
+ },
+ "servers": [
+  {
+   "name": "qwen3-8b-awq_ar",
+   "target": "qwen3-8b-awq",
+   "method": "ar",
+   "rates": [
+    0.5
+   ]
+  },
+  {
+   "name": "qwen3-8b-awq_ngram_gpu_k2",
+   "target": "qwen3-8b-awq",
+   "method": "ngram_gpu",
+   "k": 2,
+   "rates": [
+    0.5
+   ]
+  },
+  {
+   "name": "qwen3-8b-awq_draft_k2",
+   "target": "qwen3-8b-awq",
+   "method": "draft",
+   "k": 2,
+   "rates": [
+    0.5
+   ]
+  },
+  {
+   "name": "qwen3-8b-awq_eagle3_k2",
+   "target": "qwen3-8b-awq",
+   "method": "eagle3",
+   "k": 2,
+   "rates": [
+    0.5
+   ]
+  },
+  {
+   "name": "qwen3-8b-awq_dflash_k8",
+   "target": "qwen3-8b-awq",
+   "method": "dflash",
+   "k": 8,
+   "rates": [
+    0.5
+   ]
+  },
+  {
+   "name": "qwen3-8b-awq_ar_fp8",
+   "target": "qwen3-8b-awq",
+   "method": "ar",
+   "kv_cache_dtype": "fp8",
+   "rates": [
+    0.5
+   ]
+  },
+  {
+   "name": "qwen3-8b_ar",
+   "target": "qwen3-8b",
+   "method": "ar",
+   "rates": [
+    0.5
+   ]
+  },
+  {
+   "name": "qwen3-8b_ngram_gpu_k2",
+   "target": "qwen3-8b",
+   "method": "ngram_gpu",
+   "k": 2,
+   "rates": [
+    0.5
+   ]
+  },
+  {
+   "name": "qwen3-8b_draft_k2",
+   "target": "qwen3-8b",
+   "method": "draft",
+   "k": 2,
+   "rates": [
+    0.5
+   ]
+  },
+  {
+   "name": "qwen3-8b_eagle3_k2",
+   "target": "qwen3-8b",
+   "method": "eagle3",
+   "k": 2,
+   "rates": [
+    0.5
+   ]
+  },
+  {
+   "name": "qwen3-8b_dflash_k8",
+   "target": "qwen3-8b",
+   "method": "dflash",
+   "k": 8,
+   "rates": [
+    0.5
+   ]
+  },
+  {
+   "name": "qwen3-8b_ar_fp8",
+   "target": "qwen3-8b",
+   "method": "ar",
+   "kv_cache_dtype": "fp8",
+   "rates": [
+    0.5
+   ]
+  }
+ ]
+}

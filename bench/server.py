@@ -27,6 +27,7 @@ DRAFT = 'Qwen--Qwen3-0.6B'
 # Per-target drafters. EAGLE-3 and DFlash heads are trained per target; these are public checkpoints still to be loaded
 # in vLLM (plans/b300/smoke.json). A plan can override with "draft_model".
 TARGETS = {
+    'qwen3-4b': dict(path='Qwen--Qwen3-4B', eagle3='AngelSlim--Qwen3-4B_eagle3', dflash=None),  # EnderMio's RTX 3090 study (members/EnderMio/)
     'qwen3-8b': dict(path='Qwen--Qwen3-8B', eagle3='AngelSlim--Qwen3-8B_eagle3', dflash='z-lab--Qwen3-8B-DFlash-b16'),
     'qwen3-8b-awq': dict(path='Qwen--Qwen3-8B-AWQ', eagle3='AngelSlim--Qwen3-8B_eagle3', dflash='z-lab--Qwen3-8B-DFlash-b16'),
     'qwen3-32b': dict(path='Qwen--Qwen3-32B', eagle3='AngelSlim--Qwen3-32B_eagle3', dflash=None),

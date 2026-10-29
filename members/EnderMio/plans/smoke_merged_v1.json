@@ -1,0 +1,20 @@
+{
+ "purpose": "Not a measurement. (1) The shared code after the 10-29 merge runs on one RTX 3090 with Qwen3-4B: every method we use starts and generates, and the new options (ngram on GPU, FP8 KV, prefix caching, an absolute memory ceiling, closed-loop concurrency cells) start. (2) Cold versus warm start: each memory-ceiling server is started twice in a row with identical settings; repetition 4 suggested the first start of a model in a job reports about 0.6 GiB less KV. Code: branch qwen3-4b-target on top of main 8306a51 (adds the qwen3-4b target).",
+ "trace": "traces/ic_pilot_n64",
+ "max_tokens": 256,
+ "limit": 16,
+ "server_defaults": {"target": "qwen3-4b"},
+ "servers": [
+  {"name": "ar_u45_first", "method": "ar", "gpu_util": 0.45, "rates": [0.5]},
+  {"name": "ar_u45_second", "method": "ar", "gpu_util": 0.45, "rates": [0.5]},
+  {"name": "eagle3_k2_u45_first", "method": "eagle3", "k": 2, "gpu_util": 0.45, "rates": [0.5]},
+  {"name": "eagle3_k2_u45_second", "method": "eagle3", "k": 2, "gpu_util": 0.45, "rates": [0.5]},
+  {"name": "draft_k2_u45_first", "method": "draft", "k": 2, "gpu_util": 0.45, "rates": [0.5]},
+  {"name": "draft_k2_u45_second", "method": "draft", "k": 2, "gpu_util": 0.45, "rates": [0.5]},
+  {"name": "ngram_gpu_k2", "method": "ngram_gpu", "k": 2, "gpu_util": 0.90, "rates": [0.5]},
+  {"name": "ar_fp8kv", "method": "ar", "kv_cache_dtype": "fp8", "gpu_util": 0.90, "rates": [0.5]},
+  {"name": "ar_prefix", "method": "ar", "prefix_caching": true, "gpu_util": 0.90, "rates": [0.5]},
+  {"name": "ar_mem12gib", "method": "ar", "gpu_mem_gib": 12, "rates": [0.5]},
+  {"name": "eagle3_k2_closed", "method": "eagle3", "k": 2, "gpu_util": 0.90, "concurrency": [1, 8]}
+ ]
+}

@@ -34,6 +34,15 @@ def load(runs):
     return out
 
 
+def select_servers(data, ref, servers=None):
+    """Servers to compare with `ref`. Without an explicit list, only those sharing the reference's name suffix:
+    'ar_full' -> '_full', 'ar_m22_fp8' -> '_m22_fp8', 'ar' -> '' (every server, as in the single-setting plans)."""
+    if servers is not None:
+        return list(servers)
+    sfx = ref[2:] if ref.startswith('ar') else ''
+    return sorted(n for n in data if n != ref and n.endswith(sfx))
+
+
 def crossover(points):
     """points: [(B, S)] sorted by B. First B where S crosses 1 from above, interpolated in log B."""
     for (b0, s0), (b1, s1) in zip(points, points[1:]):
@@ -57,9 +66,7 @@ def main():
     data = load(a.runs)
     assert a.ref in data, f'no closed-loop cells for {a.ref}; found {sorted(data)}'
     ref = data[a.ref]
-    # 'ar_full' -> '_full', 'ar_m22_fp8' -> '_m22_fp8', 'ar' -> '' (every server, as in the single-setting plans)
-    sfx = a.ref[2:] if a.ref.startswith('ar') else ''
-    names = a.servers if a.servers is not None else sorted(n for n in data if n != a.ref and n.endswith(sfx))
+    names = select_servers(data, a.ref, a.servers)
     bs = sorted(ref)
     f = lambda v, d=2: '—' if v is None else f'{v:.{d}f}'
     tau_of = lambda s: (s.get('tau_obs') if a.tau == 'obs' else s.get('sd_mean_accept_len')) or 1.0

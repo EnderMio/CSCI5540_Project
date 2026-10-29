@@ -29,6 +29,12 @@ GPUs with different memory and bandwidth.
 | `bench/calibrate.py`, `bench/compare.py` | SLOs from AR light-load medians on the calib half; goodput, attainment and maximum sustainable rate | works |
 | `bench/agreement.py` | Greedy-output agreement of SD against AR, with an AR-vs-AR baseline; open-loop and closed-loop cells | works |
 
+## Tests
+
+`python -m unittest discover -s tests -t tests` (about 15 s, needs only numpy and aiohttp) covers the summarizers, the
+plan generator, the vLLM argument construction and the report scripts, the last run end to end against
+`tests/fake_server.py`. `tests/README.md` says what each file covers and what only a GPU job can check.
+
 ## Two comparisons
 
 1. **Deployment comparison:** same total GPU memory ceiling; each method pays its own weights, KV and buffers, so KV

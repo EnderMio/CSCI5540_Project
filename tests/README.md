@@ -1,0 +1,32 @@
+# Tests
+
+GPU-free checks of the benchmark harness: the summarizers, the plan generator, the vLLM argument construction, and the
+report scripts run end to end against `tests/fake_server.py`. They need only `numpy` and `aiohttp`, which the staged
+runtime already has, so they also run on a GPU node before a job.
+
+```
+python -m unittest discover -s tests -t tests          # all of them, about 15 s
+python -m unittest discover -s tests -t tests -v       # one line per test
+python tests/test_microbench.py                        # one file
+python -m unittest discover -s tests -t tests -k tau   # by name
+```
+
+| File | Covers |
+| --- | --- |
+| `test_server.py` | the `speculative_config` of every SD method, the memory resolution, the vLLM command line, and the regexes that read the KV capacity out of a server log |
+| `test_microbench.py` | `tau_obs` and the step time, including a method that proposes a draft only on some steps |
+| `test_metrics.py` | per-request latencies, the /metrics series, window deltas, goodput and the instability flag |
+| `test_speedup.py` | which servers a reference is compared with, and where S crosses 1 |
+| `test_agreement.py` | reading open-loop and closed-loop output cells, and comparing two sets of outputs |
+| `test_workload.py` | every dataset loader, the local file readers, and the calib/main split |
+| `test_plans.py` | the committed `plans/b300/*.json` against the generator, and that every server in them yields a command |
+| `test_cli.py` | `speedup`, `agreement`, `metrics`, `calibrate`, `compare` and `run_cells` as a job runs them |
+| `test_fake_server.py` | the fake server's own accounting, and the client and microbenchmark against it |
+
+Two tests need `pyarrow` (a real SPEED-Bench parquet file) and skip without it; the same two cases also run against a
+stub, so the loader is covered either way.
+
+What these cannot cover is anything that needs a real engine: that vLLM streams one chunk per engine step (the
+assumption `tau_obs` rests on), that `dtype=auto` loads the AWQ weights in FP16, whether the 8 GiB emulation fits a
+drafter, and whether the `/metrics` names and the offload flags match the installed vLLM. `docs/B300_PLAN.md` lists
+those as the first things a GPU job checks.

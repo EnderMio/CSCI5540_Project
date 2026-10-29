@@ -23,6 +23,11 @@ def sha256(path):
     return h.hexdigest()
 
 
+def half(source_id):
+    """Which half a prompt belongs to: 0 calib, 1 main. A stable hash of the source id, so the split never moves."""
+    return int(hashlib.sha256(source_id.encode()).hexdigest(), 16) % 2
+
+
 def load_instructcoder(path):
     """InstructCoder rows: instruction, input (code), output (reference). The prompt asks for the edited code."""
     for i, r in enumerate(json.load(open(path))):
@@ -119,7 +124,6 @@ def main():
     rows = [r for r in rows if not r.get('placeholder')]
     assert rows, f'no usable rows in {a.data}'
     if a.part != 'all':
-        half = lambda sid: int(hashlib.sha256(sid.encode()).hexdigest(), 16) % 2
         rows = [r for r in rows if half(r['source_id']) == (0 if a.part == 'calib' else 1)]
 
     rng = np.random.default_rng(a.seed)

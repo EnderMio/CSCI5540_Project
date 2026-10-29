@@ -13,26 +13,25 @@ verification). Reproduction and characterization; no new decoding algorithm.
 
 | Path | Contents |
 | --- | --- |
-| `docs/PLAN.md` | Working plan, milestones, open decisions |
-| `docs/*_2026MMDD.md` | One report per experiment: setup, predictions written before the run, results |
-| `summaries/` | One small CSV per run: every server × arrival-rate cell, plus microbenchmark cells. **Start here for analysis and plots.** |
-| `plans/` | JSON plans; each fully specifies one job (servers, memory settings, rates, trace) |
+| `docs/` | Shared by the group: the proposal, the working plan, group decisions |
+| `members/<github-account>/` | Each member's own experiments: `docs/` (one report per experiment), `plans/` (JSON plans, each fully specifying one job), `members/EnderMio/summaries/` (one small CSV per run). See `members/README.md` |
+| `members/EnderMio/summaries/` | Per-cell CSVs of the Qwen3-4B / RTX 3090 runs. **Start here for analysis and plots.** |
 | `bench/` | The pipeline: workload sampling, vLLM server launch, replay client, metrics, comparison, microbenchmark |
 | `scripts/node_job.sh` | What runs on the GPU node |
 | `tests/fake_server.py` | A fake OpenAI-compatible server for testing the client without a GPU |
 
-## Results so far
+## Results so far (EnderMio: Qwen3-4B on one RTX 3090)
 
 | Run | Report | Summary files |
 | --- | --- | --- |
-| Feasibility pilot | `docs/PILOT_20261022.md` | — |
-| Calibration (SLOs) and draft-length tuning | `docs/CALIB_20261022.md` | `summaries/slos.json`, `summaries/ktune-v1_cells.csv` |
-| Main sweep, repetition 1 | `docs/MAIN_REP1_20261022.md` | `summaries/main-rep1_cells.csv` |
-| Main sweep, repetition 2 (KV-bound regime) | `docs/MAIN_REP2_20261022.md` | `summaries/main-rep2_cells.csv` |
-| Main sweep, repetition 3 (second arrival schedule, microbenchmark) | `docs/MAIN_REP3_20261022.md` | `summaries/main-rep3b_cells.csv`, `summaries/main-rep3b_microbench.csv` |
-| Runtime v2 check (FlashInfer sampler) | `docs/RUNTIME_V2_20261022.md` | `summaries/fi-check-v1_*.csv` |
-| Main sweep, repetition 4 (four arrival schedules, same requests) | `docs/MAIN_REP4_20261023.md` | `summaries/main-rep4-r_cells.csv` |
-| KV-budget criterion (reanalysis, no new runs) | `docs/CRITERION_20261027.md` | `bench/criterion.py` on the repetition-4 and microbenchmark CSVs |
+| Feasibility pilot | `members/EnderMio/docs/PILOT_20261022.md` | — |
+| Calibration (SLOs) and draft-length tuning | `members/EnderMio/docs/CALIB_20261022.md` | `members/EnderMio/summaries/slos.json`, `members/EnderMio/summaries/ktune-v1_cells.csv` |
+| Main sweep, repetition 1 | `members/EnderMio/docs/MAIN_REP1_20261022.md` | `members/EnderMio/summaries/main-rep1_cells.csv` |
+| Main sweep, repetition 2 (KV-bound regime) | `members/EnderMio/docs/MAIN_REP2_20261022.md` | `members/EnderMio/summaries/main-rep2_cells.csv` |
+| Main sweep, repetition 3 (second arrival schedule, microbenchmark) | `members/EnderMio/docs/MAIN_REP3_20261022.md` | `members/EnderMio/summaries/main-rep3b_cells.csv`, `members/EnderMio/summaries/main-rep3b_microbench.csv` |
+| Runtime v2 check (FlashInfer sampler) | `members/EnderMio/docs/RUNTIME_V2_20261022.md` | `members/EnderMio/summaries/fi-check-v1_*.csv` |
+| Main sweep, repetition 4 (four arrival schedules, same requests) | `members/EnderMio/docs/MAIN_REP4_20261023.md` | `members/EnderMio/summaries/main-rep4-r_cells.csv` |
+| KV-budget criterion (reanalysis, no new runs) | `members/EnderMio/docs/CRITERION_20261027.md` | `bench/criterion.py` on the repetition-4 and microbenchmark CSVs |
 
 Main findings so far (details in the reports):
 - **Same total memory:** AR beats EAGLE-3. EAGLE-3's fixed overhead (about 0.95 GiB) takes 36–43% of AR's KV capacity.
@@ -45,18 +44,20 @@ Main findings so far (details in the reports):
 
 - `*_cells.csv`: one row per (server, nominal rate).
   - `rate_realized` is the arrival rate actually seen in the measurement window. It can differ from `rate_nominal` by 10–20%.
-  - `attainment_*` and `goodput_rps_*` are given for the tight, primary and loose SLOs in `summaries/slos.json`. Primary is the main setting.
+  - `attainment_*` and `goodput_rps_*` are given for the tight, primary and loose SLOs in `members/EnderMio/summaries/slos.json`. Primary is the main setting.
   - `unstable` means the queue kept growing or requests were unfinished.
   - Latencies are in seconds.
   - `sd_*` columns are empty for AR.
 - `*_microbench.csv`: closed loop at fixed concurrency. `step_ms` is the engine step time implied by throughput.
-- Regenerate with `python bench/export_summaries.py --calib <calibration.json> --out summaries <run>/results ...`.
+- Regenerate with `python bench/export_summaries.py --calib <calibration.json> --out members/EnderMio/summaries <run>/results ...`.
 
 The raw per-request logs (about 2 GB so far) are not in git. Ask Yuanzhe if you need them.
 
 ## Working together
 
-- `bench/`, `plans/` and `scripts/` (the pipeline) are changed only by Yuanzhe. Please put your own work in your own folder, such as `analysis/` or `slides/`.
+- Your own plans, reports, summaries, analysis and slides go in `members/<your-github-account>/`. Do not delete or edit files in another member's folder; ask them first if something should move.
+- Shared code (`bench/`, `scripts/`, `tests/`) changes through a branch and a merge request; the GPU-free tests (`python -m unittest discover -s tests -t tests`) must pass. Do not remove a feature another member's plans still use.
+- Each report or plan records the code commit it ran on, so old records stay reproducible after the shared code changes.
 - Pull before you push.
 - Experiments run on the CSE cluster's `csci5540` partition. The cluster-specific submission scripts are kept outside this repository, because they contain account details. A how-to-run guide will be added if others need to run jobs.
 

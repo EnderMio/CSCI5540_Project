@@ -53,16 +53,32 @@ and vLLM V1 preempts by recomputation, not swapping. So:
 - `bench/server.py`: targets (`qwen3-8b`, `qwen3-8b-awq`, `qwen3-32b`) with per-target drafters; methods
   `suffix` and `dflash`; `dtype`, `kv_cache_dtype`, `prefix_caching`, `kv_offload_gib`, `gpu_mem_gib`, `kv_tokens`,
   `block_size`, `draft_model`, `spec_extra`, `extra_args`. The served model name is the target key. Defaults: Qwen3-8B,
-  BF16, auto KV dtype, prefix caching off.
+  `dtype=auto`, auto KV dtype, prefix caching off. `auto` keeps each checkpoint's dtype (BF16 for Qwen3, FP16 for the
+  AWQ build); it no longer forces BF16 onto the FP16 AWQ weights. A plan still sets `dtype` to make cards comparable.
 - `bench/run_cells.py`: passes every option through; `server_defaults` in a plan apply to every server; logs the resolved
   memory setting and the card's total memory.
 - `bench/workload.py`: loaders for MT-Bench, HumanEval, GSM8K, AIME and LongBench v2 (local files: json, jsonl, jsonl.gz,
   parquet); `--min-input-tokens` with `--max-input-tokens` selects a length bin (1K / 8K / 32K).
-- `bench/speedup.py`: from closed-loop cells, tau, c and S = tau / c per B against AR, the crossover B*, and the oracle
-  dynamic-SD envelope. Tested on `tests/fake_server.py`.
+- `bench/speedup.py`: from closed-loop cells, tau, c and S = tau / c per B against AR, the crossover B*, the oracle
+  dynamic-SD envelope, and the draft-length table (best k per B against one fixed k; proposal, analysis iv). Without
+  `--servers` it compares only the servers sharing the reference's name suffix, so `--ref ar_full` is not held against
+  the `_full_fp8` servers of the same plan. Tested on `tests/fake_server.py`.
+- `bench/microbench.py`: `tau_obs` is the committed tokens per engine step, counted from the streamed chunks, and
+  `step_ms` now follows from the observed steps alone. The /metrics acceptance length averages only over steps that
+  proposed a draft, so it overstates tau for n-gram and SuffixDecoding, which propose nothing when their lookup misses;
+  on a fake server that drafts every other step it reads 3.00 against the true 2.00, and the old `step_ms` was
+  overstated by the same factor. Both remain in the summary (`sd_mean_accept_len`, `step_ms_from_tau`), and
+  `speedup.py --tau metrics` reproduces the old reading.
+- `bench/agreement.py`: reads closed-loop `conc*` cells as well as open-loop `rate*` ones, so the Tier A plans (which
+  have only `conc*` cells) can be checked for output agreement. The closed loop replays the trace cyclically, so a
+  request id can recur; its first output is kept.
+- `bench/run_cells.py`: prints a closing summary naming the servers that were unhealthy or skipped at the deadline.
 - `scripts/node_job.sh`: `RUNTIME` is required (one runtime per GPU architecture); `TOKENIZER` sets the model used to
   build traces; logs compute capability and PCIe link.
-- `scripts/make_b300_plans.py` writes `plans/b300/`.
+- `scripts/make_b300_plans.py` writes `plans/b300/`. A memory setting may carry the server options its budget forces, so
+  the 8 GiB emulation sets `max_model_len=4096` in the Tier A plan as it already did in the smoke plan.
+- `scripts/node_job.sh`: `RUN_SECONDS` defaults to 14400 s, since one Tier A plan is about 4-5 h and servers unstarted
+  at the deadline are skipped; the resolved deadline is logged to `results/environment.txt`.
 
 ## Running order
 
@@ -93,6 +109,7 @@ and vLLM V1 preempts by recomputation, not swapping. So:
 - SLOs: the proposal fixes p90 TPOT ≤ 100 ms and TTFT ≤ 2 s; `bench/calibrate.py` derives multiples of AR's light-load
   medians instead. Pick one rule for all cards.
 - Qwen3-8B dtype: the proposal says FP16 (the 2080 Ti has no BF16). For cross-card comparability, decide whether the
-  B300 runs FP16 too (`dtype` in the plan).
+  B300 runs FP16 too (`dtype` in the plan). The default is now `auto`, which gives BF16 for Qwen3 and FP16 for the AWQ
+  build, so the plans still mix the two until this is decided.
 - Emulated budgets are approximate: the memory fraction covers weights, activations and CUDA graphs, while the real card
   also loses memory to the driver and display. Compare against the real consumer card where both exist.

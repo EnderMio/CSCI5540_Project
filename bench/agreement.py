@@ -8,8 +8,9 @@ For two sets of outputs keyed by request id (same trace), report over the shared
 the relative position of the first differing character (0 = differs at once, 1 = differs only at the end).
 
 Usage: python bench/agreement.py RUN_DIR [RUN_DIR ...] --ref ar_full [--out FILE]
-  RUN_DIR holds one directory per server (run_log.json), each with rate*/requests.jsonl cells. Servers are named
-  <method>_<setting>; a server name may appear in several RUN_DIRs (e.g. repetitions), which are then kept apart.
+  RUN_DIR holds one directory per server (run_log.json), each with rate*/ (open loop) or conc*/ (closed loop)
+  requests.jsonl cells. Servers are named <method>_<setting>; a server name may appear in several RUN_DIRs
+  (e.g. repetitions), which are then kept apart.
 """
 import argparse
 import json
@@ -20,14 +21,23 @@ from pathlib import Path
 import numpy as np
 
 
+CELLS = ('rate*', 'conc*')  # open-loop and closed-loop cell directories; both prefixes are four characters
+
+
 def outputs(sdir):
-    """{rate: {id: text}} for successful requests of one server."""
+    """{cell: {id: text}} for successful requests of one server, keyed by the cell's rate or concurrency."""
     out = {}
-    for cdir in sorted(Path(sdir).glob('rate*')):
+    for cdir in sorted(p for pat in CELLS for p in Path(sdir).glob(pat)):
         f = cdir / 'requests.jsonl'
-        if f.exists():
-            recs = [json.loads(l) for l in open(f)]
-            out[cdir.name[4:]] = {r['id']: r['text'] for r in recs if not r['error'] and r['finish_reason'] in ('stop', 'length')}
+        if not f.exists():
+            continue
+        # the closed loop replays the trace cyclically, so a request id can appear several times: keep its first output
+        texts = {}
+        for line in open(f):
+            r = json.loads(line)
+            if not r['error'] and r['finish_reason'] in ('stop', 'length'):
+                texts.setdefault(r['id'], r['text'])
+        out[cdir.name[4:]] = texts
     return out
 
 
@@ -45,7 +55,7 @@ def compare(a, b):
 
 
 def pooled(a_cells, b_cells):
-    """One output per id per side: the lowest-rate cell that has it (least batching)."""
+    """One output per id per side: the least-loaded cell that has it (lowest rate or concurrency, so least batching)."""
     def pick(cells):
         d = {}
         for rate in sorted(cells, key=float):
@@ -63,7 +73,7 @@ def main():
     a = ap.parse_args()
     servers = {}
     for k, run in enumerate(a.runs):
-        for sdir in sorted({p.parent.parent for p in Path(run).glob('*/rate*/requests.jsonl')}):
+        for sdir in sorted({p.parent.parent for pat in CELLS for p in Path(run).glob(f'*/{pat}/requests.jsonl')}):
             servers.setdefault(f'{sdir.name}@{k}', outputs(sdir))
     lines = ['## Within one server: the same prompt at different loads', '',
              '| Server | Cell pairs | Shared requests | Exact match | First difference (median position) |', '| --- | ---: | ---: | ---: | ---: |']
@@ -75,7 +85,7 @@ def main():
             fd = [r['first_diff_median'] for r in rs if r['first_diff_median'] is not None]
             lines.append(f'| {name} | {len(rs)} | {n} | {ex:.3f} | {np.median(fd):.2f} |' if fd else f'| {name} | {len(rs)} | {n} | {ex:.3f} | — |')
     refs = [s for s in servers if s.split('@')[0] == a.ref]
-    lines += ['', f'## Against {a.ref} (each side: the lowest-rate cell that served the request)', '',
+    lines += ['', f'## Against {a.ref} (each side: the least-loaded cell that served the request)', '',
               '| Server | Reference | Shared requests | Exact match | First difference (median position) |', '| --- | --- | ---: | ---: | ---: |']
     for ref in refs:
         for name in sorted(servers):

@@ -61,7 +61,7 @@ def main():
                                         cfg.get('num_gpu_blocks'), cfg.get('block_size'))
         proc, info = server.launch(sdir, cfg.get('startup_timeout', 900), env=cfg.get('env'), python=sys.executable, models=a.models,
                                    method=cfg['method'], k=cfg.get('k', 3), target=cfg.get('target', 'qwen3-8b'),
-                                   dtype=cfg.get('dtype', 'bfloat16'), kv_cache_dtype=cfg.get('kv_cache_dtype', 'auto'),
+                                   dtype=cfg.get('dtype', 'auto'), kv_cache_dtype=cfg.get('kv_cache_dtype', 'auto'),
                                    prefix_caching=cfg.get('prefix_caching', False), kv_offload_gib=cfg.get('kv_offload_gib'),
                                    block_size=cfg.get('block_size'), draft_model=cfg.get('draft_model'),
                                    spec_extra=cfg.get('spec_extra'), extra_args=cfg.get('extra_args'),
@@ -97,6 +97,11 @@ def main():
         (out / 'run_log.json').write_text(json.dumps(log, indent=1))
         print(json.dumps({k: entry[k] for k in ('name', 'healthy', 'capacity')}), flush=True)
     (out / 'run_log.json').write_text(json.dumps(log, indent=1))
+    # a plan longer than the job's deadline leaves servers unrun; say so here instead of only in run_log.json
+    skipped = [e['name'] for e in log if e.get('skipped')]
+    unhealthy = [e['name'] for e in log if not e.get('skipped') and not e.get('healthy')]
+    print(json.dumps(dict(servers=len(plan['servers']), ran=len(log) - len(skipped) - len(unhealthy),
+                          unhealthy=unhealthy, skipped_at_deadline=skipped)), flush=True)
 
 
 if __name__ == '__main__':

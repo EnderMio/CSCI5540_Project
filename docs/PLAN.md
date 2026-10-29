@@ -24,10 +24,10 @@ GPUs with different memory and bandwidth.
 | `bench/server.py` | Launch vLLM per target, SD method and KV option, with a memory ceiling (fraction or GiB) or KV cap; record the actual allocation | new options untested on GPU |
 | `bench/run_cells.py` | Run a plan (servers x arrival rates / concurrencies) in one job | works |
 | `bench/metrics.py` | Goodput, SLO attainment, latency percentiles, queueing, committed tokens per step, unstable-overload flag | works |
-| `bench/microbench.py` | Closed-loop fixed concurrency: tokens/s, TPOT, tokens per step, implied step time | tested on the fake server |
-| `bench/speedup.py` | tau, c and S = tau / c per concurrency against AR, crossover B*, oracle dynamic SD | tested on the fake server |
+| `bench/microbench.py` | Closed-loop fixed concurrency: tokens/s, TPOT, committed tokens per engine step (`tau_obs`), implied step time | tested on the fake server |
+| `bench/speedup.py` | tau, c and S = tau / c per concurrency against AR, crossover B*, best k per concurrency, oracle dynamic SD | tested on the fake server |
 | `bench/calibrate.py`, `bench/compare.py` | SLOs from AR light-load medians on the calib half; goodput, attainment and maximum sustainable rate | works |
-| `bench/agreement.py` | Greedy-output agreement of SD against AR, with an AR-vs-AR baseline | works |
+| `bench/agreement.py` | Greedy-output agreement of SD against AR, with an AR-vs-AR baseline; open-loop and closed-loop cells | works |
 
 ## Two comparisons
 

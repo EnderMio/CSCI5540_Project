@@ -16,9 +16,11 @@ import json
 from pathlib import Path
 
 TARGETS = ['qwen3-8b-awq', 'qwen3-8b', 'qwen3-32b']
-# memory settings per target: full card, and the budgets of cards that target runs on in the proposal (table 2)
+# memory settings per target: full card, and the budgets of cards that target runs on in the proposal (table 2).
+# A setting may also carry server options the budget forces, such as the shorter context the 8 GiB emulation needs.
 MEMORY = {
-    'qwen3-8b-awq': {'full': dict(gpu_util=0.90), 'm8': dict(gpu_mem_gib=8), 'm22': dict(gpu_mem_gib=22)},
+    'qwen3-8b-awq': {'full': dict(gpu_util=0.90), 'm8': dict(gpu_mem_gib=8, max_model_len=4096),
+                     'm22': dict(gpu_mem_gib=22)},
     'qwen3-8b': {'full': dict(gpu_util=0.90), 'm22': dict(gpu_mem_gib=22), 'm80': dict(gpu_mem_gib=80)},
     'qwen3-32b': {'full': dict(gpu_util=0.90), 'm80': dict(gpu_mem_gib=80), 'm141': dict(gpu_mem_gib=141)},
 }
@@ -44,7 +46,7 @@ def smoke():
                 dict(name=f'{t}_ar_offload', target=t, method='ar', prefix_caching=True, kv_offload_gib=64),
                 dict(name=f'{t}_eagle3_k2_offload', target=t, method='eagle3', k=2, prefix_caching=True, kv_offload_gib=64)]
     t = 'qwen3-8b-awq'
-    servers += [dict(name=f'{t}_{m}_m8', target=t, method=m, k=2, gpu_mem_gib=8, max_model_len=4096)
+    servers += [dict(name=f'{t}_{m}_m8', target=t, method=m, k=2, **MEMORY[t]['m8'])
                 for m in ('ar', 'ngram_gpu', 'eagle3', 'draft')]
     for s in servers:
         s['rates'] = [0.5]
@@ -63,7 +65,7 @@ def tier_a(target, setting, mem, trace):
     return dict(purpose=f'Tier A closed loop on B300: {target}, memory {setting} {mem}. Every SD method and k against AR at the '
                         'same KV dtype; B is truncated by KV in effect (check kv_usage_max / preemptions per cell).',
                 trace=trace, max_tokens=1024, bench_s=60, bench_warmup_s=10,
-                server_defaults=dict(target=target, max_model_len=8192, **mem), servers=servers)
+                server_defaults={'target': target, 'max_model_len': 8192, **mem}, servers=servers)
 
 
 def calib(target, trace):

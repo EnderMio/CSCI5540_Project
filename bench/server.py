@@ -6,6 +6,9 @@ SD methods: ar | ngram | ngram_gpu | suffix | eagle3 | draft | dflash. KV option
 (--gpu-memory-utilization) or absolute GiB converted with the card's total memory (emulating a smaller card), or as a
 fixed KV block count (--num-gpu-blocks-override, capacity-controlled diagnostic).
 
+The weight dtype defaults to `auto`, which keeps each checkpoint's own dtype (BF16 for Qwen3, FP16 for the AWQ build);
+a plan sets `dtype` explicitly to make the cards comparable (the proposal runs Qwen3-8B in FP16, as Turing has no BF16).
+
 Usage (blocks until the server is healthy, leaves it running, writes server.json; run_cells.py uses launch/stop):
   python bench/server.py --method eagle3 --k 3 --models /path/models --gpu-util 0.85 --out runs/<cell> &
 """
@@ -70,7 +73,7 @@ def gpu_total_gib():
 
 
 def build_args(python, models, method, k, gpu_util, num_gpu_blocks, max_model_len, max_num_seqs, port, target='qwen3-8b',
-               dtype='bfloat16', kv_cache_dtype='auto', prefix_caching=False, kv_offload_gib=None, block_size=None,
+               dtype='auto', kv_cache_dtype='auto', prefix_caching=False, kv_offload_gib=None, block_size=None,
                draft_model=None, spec_extra=None, extra_args=None):
     args = [python, '-m', 'vllm.entrypoints.openai.api_server', '--model', str(Path(models) / TARGETS[target]['path']),
             '--served-model-name', target, '--port', str(port), '--dtype', dtype, '--seed', '0',
@@ -149,7 +152,8 @@ def main():
     ap.add_argument('--k', type=int, default=3, help='draft length (num_speculative_tokens)')
     ap.add_argument('--target', choices=sorted(TARGETS), default='qwen3-8b')
     ap.add_argument('--models', required=True)
-    ap.add_argument('--dtype', default='bfloat16')
+    ap.add_argument('--dtype', default='auto',
+                    help="auto keeps each checkpoint's own dtype: BF16 for Qwen3, FP16 for the AWQ build")
     ap.add_argument('--kv-cache-dtype', default='auto', help='auto | fp8 | fp8_e4m3 | fp8_e5m2')
     ap.add_argument('--prefix-caching', action='store_true')
     ap.add_argument('--kv-offload-gib', type=float, default=None, help='CPU memory for offloaded KV blocks')

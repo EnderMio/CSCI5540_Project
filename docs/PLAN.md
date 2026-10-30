@@ -28,6 +28,8 @@ GPUs with different memory and bandwidth.
 | `bench/speedup.py` | tau, c and S = tau / c per concurrency against AR, crossover B*, best k per concurrency, oracle dynamic SD | tested on the fake server |
 | `bench/calibrate.py`, `bench/compare.py` | SLOs from AR light-load medians on the calib half; goodput, attainment and maximum sustainable rate | works |
 | `bench/agreement.py` | Greedy-output agreement of SD against AR, with an AR-vs-AR baseline; open-loop and closed-loop cells | works |
+| `bench/steptime.py` | Step-time model T(B, k) = a + bB + cB(k+1) + d per SD server, fitted on closed-loop cells; B* per server, and for other cards by bandwidth/compute ratios | tested on synthetic cells |
+| `bench/score.py` | Task quality (GSM8K, AIME, LongBench v2 accuracy; HumanEval pass@1 with `--execute`), joined to references through the trace | tested on synthetic cells |
 
 ## Tests
 

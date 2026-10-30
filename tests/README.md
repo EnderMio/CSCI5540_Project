@@ -18,9 +18,11 @@ python -m unittest discover -s tests -t tests -k tau   # by name
 | `test_metrics.py` | per-request latencies, the /metrics series, window deltas, goodput and the instability flag |
 | `test_speedup.py` | which servers a reference is compared with, and where S crosses 1 |
 | `test_agreement.py` | reading open-loop and closed-loop output cells, and comparing two sets of outputs |
+| `test_steptime.py` | that the fit recovers the step-time terms and each server's drafting cost, and that B* is where the modelled S is 1 |
+| `test_score.py` | answer extraction per dataset, the HumanEval harness, and joining outputs to references through the trace |
 | `test_workload.py` | every dataset loader, the local file readers, and the calib/main split |
 | `test_plans.py` | the committed `plans/b300/*.json` against the generator, and that every server in them yields a command |
-| `test_cli.py` | `speedup`, `agreement`, `metrics`, `calibrate`, `compare` and `run_cells` as a job runs them |
+| `test_cli.py` | `speedup`, `steptime`, `score`, `agreement`, `metrics`, `calibrate`, `compare` and `run_cells` as a job runs them |
 | `test_fake_server.py` | the fake server's own accounting, and the client and microbenchmark against it |
 
 Two tests need `pyarrow` (a real SPEED-Bench parquet file) and skip without it; the same two cases also run against a

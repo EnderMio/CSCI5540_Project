@@ -120,6 +120,39 @@ class Speedup(unittest.TestCase):
 
 
 @unittest.skipIf(NO_NUMPY, 'needs numpy')
+class Steptime(unittest.TestCase):
+    def test_the_fit_and_the_crossover_table_are_written(self):
+        run_dir = closed_loop_run()
+        out_file = Path(tempfile.mkdtemp()) / 'steptime.md'
+        out = run('steptime.py', run_dir, '--ref', 'ar_full', '--card', 'small:0.25:0.1', '--out', out_file)
+        self.assertIn('| d (eagle3_k2_full) |', out)
+        self.assertIn('| d (eagle3_k4_full) |', out)
+        self.assertNotIn('_fp8', out)  # same server selection as speedup.py
+        self.assertIn('| measured card | small |', out)
+        js = json.loads(out_file.with_suffix('.json').read_text())
+        self.assertEqual(sorted(js['terms']['d']), ['eagle3_k2_full', 'eagle3_k4_full'])
+        self.assertEqual(sorted(js['crossover']), ['eagle3_k2_full@measured card', 'eagle3_k2_full@small',
+                                                   'eagle3_k4_full@measured card', 'eagle3_k4_full@small'])
+
+
+@unittest.skipIf(NO_NUMPY, 'needs numpy')
+class Score(unittest.TestCase):
+    def test_a_run_is_scored_against_the_dataset_through_its_trace(self):
+        tmp = Path(tempfile.mkdtemp())
+        data = tmp / 'gsm.jsonl'
+        data.write_text(''.join(json.dumps(dict(question=q, answer=f'#### {a}')) + '\n' for q, a in (('1+1?', 2), ('2+3?', 5))))
+        (tmp / 'trace').mkdir()
+        (tmp / 'trace' / 'requests.jsonl').write_text(
+            ''.join(json.dumps(dict(id=i, source_id=f'gsm8k-{i}')) + '\n' for i in range(2)))
+        for name, answers in (('ar_full', ('2', '5')), ('eagle3_k2_full_fp8', ('2', '6'))):
+            write_cell(tmp / 'run' / name / 'conc1',
+                       [request_record(i, 0.0, [(1.0, 2, 4)], text=f'#### {x}') for i, x in enumerate(answers)])
+        out = run('score.py', tmp / 'run', '--trace', tmp / 'trace', '--dataset', 'gsm8k', '--data', data)
+        self.assertIn('| ar_full | conc1 | 2 | 2 | 2 | 1.000 |', out)
+        self.assertIn('| eagle3_k2_full_fp8 | conc1 | 2 | 2 | 1 | 0.500 |', out)
+
+
+@unittest.skipIf(NO_NUMPY, 'needs numpy')
 class Agreement(unittest.TestCase):
     def test_closed_loop_runs_can_be_checked_at_all(self):
         run_dir = Path(tempfile.mkdtemp()) / 'run'

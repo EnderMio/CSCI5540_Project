@@ -150,13 +150,16 @@ def fetch(name, url, files, dest):
         for f in todo:
             lines += [f'{url}/{quote(f)}', f' dir={dest / Path(f).parent}', f' out={Path(f).name}', *(f' header={h}' for h in auth)]
         (dest / '.aria2_urls.txt').write_text('\n'.join(lines) + '\n')
-        subprocess.run(['aria2c', '--console-log-level=error', '--file-allocation=none', '--auto-file-renaming=false',
+        # --console-log-level=error drops aria2c's per-file notices, not its progress readout; the summary every 30 s
+        # (speed, ETA) also reaches a log when the output goes through tee
+        subprocess.run(['aria2c', '--console-log-level=error', '--show-console-readout=true', '--summary-interval=30',
+                        '--file-allocation=none', '--auto-file-renaming=false',
                         '-c', '-x', threads, '-s', threads, '-k', '1M', '-j', jobs, '--max-tries=10', '--retry-wait=5',
                         '--timeout=60', '-i', str(dest / '.aria2_urls.txt')])
     elif todo:
         for f in todo:
             (dest / f).parent.mkdir(parents=True, exist_ok=True)
-            subprocess.run(['wget', '-q', '--show-progress', '-c', '--tries=10', '--timeout=60',
+            subprocess.run(['wget', '-q', '--show-progress', '--progress=bar:force:noscroll', '-c', '--tries=10', '--timeout=60',
                             *(f'--header={h}' for h in auth), '-O', str(dest / f), f'{url}/{quote(f)}'])
     return [f for f, n in files.items() if size(dest / f) != n]
 

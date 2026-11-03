@@ -20,6 +20,8 @@
 #   PY         Python of the runtime (default $WORK/env/bin/python)
 #   RUN_HOURS  hours during which `run` starts new servers (default 3). A server already running finishes its cells,
 #              which takes up to about 15 min, so set it to the session length minus a quarter of an hour.
+#   PIP_INDEX_URL  package index for `setup` (default https://mirrors.aliyun.com/pypi/simple/; if slow, try
+#              https://pypi.tuna.tsinghua.edu.cn/simple/ or https://mirrors.ustc.edu.cn/pypi/simple/)
 #   HF_ENDPOINT  Hugging Face endpoint for `models` (default https://hf-mirror.com)
 #   HFD_THREADS, HFD_JOBS  aria2c connections per file (default 4) and files at once (default 5), as in hfd.sh
 #   HF_TOKEN   sent with every `models` request when set; public repos need none, so leave it unset with a mirror
@@ -70,16 +72,17 @@ setup() {
       python3 -m venv "$WORK/env"
     fi
   fi
-  # pip unpacks the wheels (several GB for torch and the CUDA libraries) and builds arctic-inference in TMPDIR, which
-  # defaults to /tmp on the system disk; the import checks below write their caches under $WORK/cache, not ~/.cache
+  # the installers unpack the wheels (several GB for torch and the CUDA libraries) and build arctic-inference in TMPDIR,
+  # which defaults to /tmp on the system disk; the import checks below write their caches under $WORK/cache, not ~/.cache
   caches
-  export TMPDIR=$WORK/tmp
+  export TMPDIR=$WORK/tmp PIP_INDEX_URL=${PIP_INDEX_URL:-https://mirrors.aliyun.com/pypi/simple/}
   mkdir -p "$TMPDIR"
-  "$PY" -m pip install -q --no-cache-dir -U pip
-  # no -q: several GB of wheels, so the progress bars show it is downloading rather than stuck
-  "$PY" -m pip install --no-cache-dir "vllm==$VLLM_VERSION" aiohttp numpy pyarrow
-  # SuffixDecoding; 0.3.0 is an sdist and is built here. Without it the suffix servers fail to start, and the plans are
-  # regenerated with --skip suffix.
+  "$PY" -m pip install -q --no-cache-dir -U pip uv
+  # uv downloads the wheels in parallel, much faster than pip here. It goes into the env ($PY) on the data disk, and
+  # --no-cache keeps it from caching the wheels in ~/.cache/uv on the system disk.
+  "$PY" -m uv pip install --python "$PY" --no-cache --index-url "$PIP_INDEX_URL" "vllm==$VLLM_VERSION" aiohttp numpy pyarrow
+  # SuffixDecoding; 0.3.0 is an sdist and is built here (pip, as before). Without it the suffix servers fail to start,
+  # and the plans are regenerated with --skip suffix.
   "$PY" -m pip install -q --no-cache-dir arctic-inference==0.3.0 || echo "warning: arctic-inference did not install; suffix servers will fail" >&2
   "$PY" -c 'import sys, torch, vllm; print(sys.version.split()[0], "torch", torch.__version__, "cuda", torch.version.cuda, "vllm", vllm.__version__)'
   [ $gpu = 0 ] || "$PY" -c 'import torch; assert torch.cuda.is_available(); print(torch.cuda.get_device_name(0))'
@@ -328,5 +331,5 @@ disk() {
 cmd=${1:-}; [ $# -gt 0 ] && shift
 case "$cmd" in
   setup | models | traces | run | status | report | pack | disk) "$cmd" "$@" ;;
-  *) sed -n '2,27p' "$0"; exit 1 ;;
+  *) sed -n '2,29p' "$0"; exit 1 ;;
 esac

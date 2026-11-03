@@ -1,7 +1,7 @@
 # Working Plan
 
 Living document. `docs/proposal.tex` defines scope; this file tracks how we execute it. GPU-specific plans:
-`docs/B300_PLAN.md`.
+`docs/B300_PLAN.md`, `docs/4090D_PLAN.md`.
 
 ## Scope (from the proposal)
 
@@ -22,7 +22,7 @@ GPUs with different memory and bandwidth.
 | `bench/workload.py` | Sample prompts (InstructCoder, SPEED-Bench, MT-Bench, HumanEval, GSM8K, AIME, LongBench v2), length bins, seeded Poisson arrivals, disjoint calib/main halves | loaders tested on small files |
 | `bench/client.py` | Open-loop replay with streaming; per-request timings; `/metrics` scraper (KV usage, queue, preemptions, SD acceptance) | works |
 | `bench/server.py` | Launch vLLM per target, SD method and KV option, with a memory ceiling (fraction or GiB) or KV cap; record the actual allocation | new options untested on GPU |
-| `bench/run_cells.py` | Run a plan (servers x arrival rates / concurrencies) in one job | works |
+| `bench/run_cells.py` | Run a plan (servers x arrival rates / concurrencies) in one job; `--resume` continues a plan split over sessions | works |
 | `bench/metrics.py` | Goodput, SLO attainment, latency percentiles, queueing, committed tokens per step, unstable-overload flag | works |
 | `bench/microbench.py` | Closed-loop fixed concurrency: tokens/s, TPOT, committed tokens per engine step (`tau_obs`), implied step time | tested on the fake server |
 | `bench/speedup.py` | tau, c and S = tau / c per concurrency against AR, crossover B*, best k per concurrency, oracle dynamic SD | tested on the fake server |

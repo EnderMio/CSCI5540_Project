@@ -14,6 +14,7 @@ max_num_seqs, trace, rates (open loop), concurrency (closed loop). server_defaul
 
 Usage:
   python bench/run_cells.py --plan plans/b300/smoke.json --models /path/models --out runs/smoke
+  python bench/run_cells.py ... --resume     # same --out: skip the servers an interrupted run already finished
 """
 import argparse
 import json
@@ -39,11 +40,19 @@ def main():
     ap.add_argument('--out', required=True)
     ap.add_argument('--port', type=int, default=8000)
     ap.add_argument('--deadline', type=float, default=0, help='unix time after which no new server is started')
+    ap.add_argument('--resume', action='store_true',
+                    help='keep the servers of an earlier run_log.json in --out that started and whose cells all exited 0; '
+                         'run the rest (for a plan split over several sessions)')
     a = ap.parse_args()
     with open(a.plan) as f:
         plan = json.load(f)
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
+    done = {}
+    if a.resume and (out / 'run_log.json').exists():
+        with open(out / 'run_log.json') as f:
+            done = {e['name']: e for e in json.load(f)
+                    if e.get('healthy') and all(c['returncode'] == 0 for c in e['cells'])}
     (out / 'plan.json').write_text(json.dumps(plan, indent=1))
     here = Path(__file__).resolve().parent
     # sampling, e.g. {"temperature": 0.7, "top_p": 0.9}, per server or for the whole plan; default greedy.
@@ -51,6 +60,9 @@ def main():
     flags = lambda d: [x for k, v in d.items() for x in (f"--{k.replace('_', '-')}", str(v))]
     log = []
     for cfg in plan['servers']:
+        if cfg['name'] in done:
+            log.append(dict(done[cfg['name']], resumed=True))
+            continue
         if a.deadline and time.time() > a.deadline:
             log.append(dict(name=cfg['name'], skipped='deadline'))
             continue
@@ -102,7 +114,8 @@ def main():
     skipped = [e['name'] for e in log if e.get('skipped')]
     unhealthy = [e['name'] for e in log if not e.get('skipped') and not e.get('healthy')]
     print(json.dumps(dict(servers=len(plan['servers']), ran=len(log) - len(skipped) - len(unhealthy),
-                          unhealthy=unhealthy, skipped_at_deadline=skipped)), flush=True)
+                          resumed=sum(1 for e in log if e.get('resumed')), unhealthy=unhealthy,
+                          skipped_at_deadline=skipped)), flush=True)
 
 
 if __name__ == '__main__':

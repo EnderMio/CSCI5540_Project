@@ -22,7 +22,8 @@ python -m unittest discover -s tests -t tests -k tau   # by name
 | `test_score.py` | answer extraction per dataset, the HumanEval harness, and joining outputs to references through the trace |
 | `test_workload.py` | every dataset loader, the local file readers, and the calib/main split |
 | `test_plans.py` | the committed `plans/b300/*.json` against the generator, and that every server in them yields a command |
-| `test_cli.py` | `speedup`, `steptime`, `score`, `agreement`, `metrics`, `calibrate`, `compare` and `run_cells` as a job runs them |
+| `test_plans_4090d.py` | the same for `plans/4090d/*.json`, plus the orderings a session cut short relies on (AR and every method's first k first, each warm-up right before its server) and the names shared with the B300 plans |
+| `test_cli.py` | `speedup`, `steptime`, `score`, `agreement`, `metrics`, `calibrate`, `compare` and `run_cells` (including `--resume`) as a job runs them |
 | `test_fake_server.py` | the fake server's own accounting, and the client and microbenchmark against it |
 
 Two tests need `pyarrow` (a real SPEED-Bench parquet file) and skip without it; the same two cases also run against a

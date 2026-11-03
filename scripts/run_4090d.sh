@@ -76,7 +76,8 @@ setup() {
   export TMPDIR=$WORK/tmp
   mkdir -p "$TMPDIR"
   "$PY" -m pip install -q --no-cache-dir -U pip
-  "$PY" -m pip install -q --no-cache-dir "vllm==$VLLM_VERSION" aiohttp numpy pyarrow
+  # no -q: several GB of wheels, so the progress bars show it is downloading rather than stuck
+  "$PY" -m pip install --no-cache-dir "vllm==$VLLM_VERSION" aiohttp numpy pyarrow
   # SuffixDecoding; 0.3.0 is an sdist and is built here. Without it the suffix servers fail to start, and the plans are
   # regenerated with --skip suffix.
   "$PY" -m pip install -q --no-cache-dir arctic-inference==0.3.0 || echo "warning: arctic-inference did not install; suffix servers will fail" >&2

@@ -71,7 +71,8 @@ setup() {
     fi
   fi
   # pip unpacks the wheels (several GB for torch and the CUDA libraries) and builds arctic-inference in TMPDIR, which
-  # defaults to /tmp on the system disk
+  # defaults to /tmp on the system disk; the import checks below write their caches under $WORK/cache, not ~/.cache
+  caches
   export TMPDIR=$WORK/tmp
   mkdir -p "$TMPDIR"
   "$PY" -m pip install -q --no-cache-dir -U pip

@@ -19,6 +19,8 @@
 #   RUN_HOURS  hours during which `run` starts new servers (default 3). A server already running finishes its cells,
 #              which takes up to about 15 min, so set it to the session length minus a quarter of an hour.
 #   HF_ENDPOINT  Hugging Face endpoint for `models` (default https://hf-mirror.com)
+#   HFD_THREADS, HFD_JOBS  aria2c connections per file (default 4) and files at once (default 5), as in hfd.sh
+#   HF_TOKEN   sent with every `models` request when set; public repos need none, so leave it unset with a mirror
 # Run `run` inside tmux or with nohup so a dropped SSH connection does not stop it:
 #   tmux new -s bench 'RUN_HOURS=3.5 scripts/run_4090d.sh run 2>&1 | tee -a run_4090d.log'
 set -euo pipefail
@@ -81,26 +83,90 @@ setup() {
 }
 
 models() {
-  need_py
-  caches
+  # After hfd.sh (hf-mirror): list the files at the pinned revision, then download them with aria2c, several connections
+  # per file and several files at once, continuing partial files (-c); with wget -c when aria2c is missing. Needs only
+  # curl and python3, not the runtime, so it can run before setup (AutoDL's no-GPU mode). Ctrl-C and rerun to resume.
+  command -v curl > /dev/null || die "curl not found"
+  local tool=aria2c
+  if ! command -v aria2c > /dev/null; then
+    command -v wget > /dev/null || die "neither aria2c nor wget found; apt-get install -y aria2"
+    tool=wget
+    echo "warning: aria2c not found, so wget downloads one file at a time over one connection (apt-get install -y aria2)" >&2
+  fi
   export HF_ENDPOINT=${HF_ENDPOINT:-https://hf-mirror.com}
   # revisions pinned on 3 Nov 2026; models are stored as <org>--<name>, which bench/server.py expects
-  "$PY" - "$MODELS" "$(dirname "$DATA")" <<'EOF'
-import sys
+  python3 - "$MODELS" "$(dirname "$DATA")" "$tool" <<'EOF'
+import json, os, subprocess, sys
 from pathlib import Path
-from huggingface_hub import hf_hub_download, snapshot_download
-REPOS = {'Qwen/Qwen3-8B-AWQ': '4da05a8edb55c6046cce958586c33b61da07bb79',
-         'Qwen/Qwen3-8B': 'b968826d9c46dd6066d109eabc6255188de91218',
-         'Qwen/Qwen3-0.6B': 'c1899de289a04d12100db370d81485cdf75e47ca',
-         'AngelSlim/Qwen3-8B_eagle3': '9629dfce7a4a10564dd48d3e5485c3976095653c',
-         'z-lab/Qwen3-8B-DFlash-b16': '9b41424b7109f9c5413454f481b09a82b85333f4'}
-DATASET = ('likaixin/InstructCoder', '6a778a720284d6520b56bd03d5c3070930d41071')
-models, data = Path(sys.argv[1]), Path(sys.argv[2])
-for repo, rev in REPOS.items():
-    print(repo, rev, flush=True)
-    snapshot_download(repo, revision=rev, local_dir=models / repo.replace('/', '--'))
-hf_hub_download(DATASET[0], 'valid.json', repo_type='dataset', revision=DATASET[1], local_dir=data)
-(models / 'REVISIONS.txt').write_text(''.join(f'{r} {v}\n' for r, v in [*REPOS.items(), DATASET]))
+from urllib.parse import quote
+
+MODELS = {'Qwen/Qwen3-8B-AWQ': '4da05a8edb55c6046cce958586c33b61da07bb79',
+          'Qwen/Qwen3-8B': 'b968826d9c46dd6066d109eabc6255188de91218',
+          'Qwen/Qwen3-0.6B': 'c1899de289a04d12100db370d81485cdf75e47ca',
+          'AngelSlim/Qwen3-8B_eagle3': '9629dfce7a4a10564dd48d3e5485c3976095653c',
+          'z-lab/Qwen3-8B-DFlash-b16': '9b41424b7109f9c5413454f481b09a82b85333f4'}
+# hf-mirror redirects dataset metadata requests to huggingface.co, so the one file needed is listed here with its size
+DATASET = ('likaixin/InstructCoder', '6a778a720284d6520b56bd03d5c3070930d41071', {'valid.json': 7299209})
+models, data, tool = Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3]
+endpoint = os.environ['HF_ENDPOINT'].rstrip('/')
+token = os.environ.get('HF_TOKEN')
+auth = [f'Authorization: Bearer {token}'] if token else []
+if token and 'huggingface.co' not in endpoint:
+    print(f'warning: HF_TOKEN is sent to {endpoint}; public repos need no token', flush=True)
+threads, jobs = os.environ.get('HFD_THREADS', '4'), os.environ.get('HFD_JOBS', '5')
+
+
+def listing(repo, rev):
+    """{path: size} of a model at a revision (curl follows the mirror's redirects; urllib on Python < 3.11 does not)."""
+    cmd = ['curl', '-fsSL', '--retry', '3', '-m', '60', f'{endpoint}/api/models/{repo}/revision/{rev}?blobs=true']
+    for h in auth:
+        cmd += ['-H', h]
+    meta = json.loads(subprocess.run(cmd, check=True, capture_output=True, text=True).stdout)
+    assert meta['sha'] == rev, f"{repo}: asked for {rev}, got {meta['sha']}"
+    return {s['rfilename']: s['size'] for s in meta['siblings']}
+
+
+def size(path):
+    return path.stat().st_size if path.is_file() else -1
+
+
+def fetch(name, url, files, dest):
+    """Download what is missing or partial; return the files whose size is still wrong."""
+    for f, n in files.items():
+        if size(dest / f) > n:  # longer than the real file (an error page, another revision): start it over
+            (dest / f).unlink()
+    todo = {f: n for f, n in files.items() if size(dest / f) != n or (dest / f'{f}.aria2').exists()}
+    print(f'{name}: {len(files) - len(todo)}/{len(files)} files present, {len(todo)} to download '
+          f'({sum(todo.values()) / 1e9:.2f} GB)', flush=True)
+    if todo and tool == 'aria2c':
+        dest.mkdir(parents=True, exist_ok=True)
+        lines = []
+        for f in todo:
+            lines += [f'{url}/{quote(f)}', f' dir={dest / Path(f).parent}', f' out={Path(f).name}', *(f' header={h}' for h in auth)]
+        (dest / '.aria2_urls.txt').write_text('\n'.join(lines) + '\n')
+        subprocess.run(['aria2c', '--console-log-level=error', '--file-allocation=none', '--auto-file-renaming=false',
+                        '-c', '-x', threads, '-s', threads, '-k', '1M', '-j', jobs, '--max-tries=10', '--retry-wait=5',
+                        '--timeout=60', '-i', str(dest / '.aria2_urls.txt')])
+    elif todo:
+        for f in todo:
+            (dest / f).parent.mkdir(parents=True, exist_ok=True)
+            subprocess.run(['wget', '-q', '--show-progress', '-c', '--tries=10', '--timeout=60',
+                            *(f'--header={h}' for h in auth), '-O', str(dest / f), f'{url}/{quote(f)}'])
+    return [f for f, n in files.items() if size(dest / f) != n]
+
+
+bad = {}
+for repo, rev in MODELS.items():
+    print(f'== {repo} {rev}', flush=True)
+    bad[repo] = fetch(repo, f'{endpoint}/{repo}/resolve/{rev}', listing(repo, rev), models / repo.replace('/', '--'))
+repo, rev, files = DATASET
+print(f'== {repo} {rev}', flush=True)
+bad[repo] = fetch(repo, f'{endpoint}/datasets/{repo}/resolve/{rev}', files, data)
+bad = {r: fs for r, fs in bad.items() if fs}
+if bad:
+    sys.exit(f'incomplete (rerun `scripts/run_4090d.sh models` to resume): {bad}')
+(models / 'REVISIONS.txt').write_text(''.join(f'{r} {v}\n' for r, v in [*MODELS.items(), DATASET[:2]]))
+print('all files present at their expected sizes')
 EOF
   du -sh "$MODELS"/*--* "$DATA"
 }
@@ -226,5 +292,5 @@ disk() {
 cmd=${1:-}; [ $# -gt 0 ] && shift
 case "$cmd" in
   setup | models | traces | run | status | report | pack | disk) "$cmd" "$@" ;;
-  *) sed -n '2,23p' "$0"; exit 1 ;;
+  *) sed -n '2,25p' "$0"; exit 1 ;;
 esac

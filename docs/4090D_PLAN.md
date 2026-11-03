@@ -54,7 +54,7 @@ Differences from the B300 plans, all forced by the time budget or the card:
 ```bash
 # on the host, inside the repository on the data disk (/root/autodl-tmp/...)
 scripts/run_4090d.sh setup     # conda env, vLLM 0.32.0, arctic-inference  (no GPU needed)
-scripts/run_4090d.sh models    # about 25-30 GB through hf-mirror, pinned revisions  (no GPU needed)
+scripts/run_4090d.sh models    # 26.9 GB through hf-mirror with aria2c, pinned revisions  (no GPU, no env needed)
 scripts/run_4090d.sh traces    # tokenizes InstructCoder  (no GPU needed)
 tmux new -s bench 'RUN_HOURS=3.5 scripts/run_4090d.sh run 2>&1 | tee -a run_4090d.log'
 scripts/run_4090d.sh status    # any time; `status smoke` lists each server's start and KV capacity
@@ -96,6 +96,10 @@ Instance and session rules:
   default `HF_ENDPOINT` (hf-mirror) needs no acceleration. Turn it off afterwards with
   `unset http_proxy https_proxy`. `run` sets `NO_PROXY` for the local server either way.
 
+- **`models` downloads like hfd.sh.** It lists the files at the pinned revision and fetches them with aria2c
+  (`apt-get install -y aria2`; 4 connections per file and 5 files at once, `HFD_THREADS`/`HFD_JOBS`), or wget
+  without it. It needs only curl and python3, so it can run before `setup`. Ctrl-C and rerun to resume; it checks
+  every file's size at the end.
 - **Do the first three steps without a GPU.** On AutoDL, use "无卡模式开机" (no-GPU mode); it bills at a much lower
   rate.
 - **Driver.** vLLM 0.32.0's wheel uses torch 2.13.0+cu130, so the host's driver must support CUDA 13.0. When renting,

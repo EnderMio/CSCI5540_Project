@@ -3,9 +3,11 @@
 # Every step is idempotent, and `run` resumes where the last session stopped, so a session can end at any point.
 #
 #   scripts/run_4090d.sh setup          Python 3.12 env with vLLM (pinned), plus arctic-inference for SuffixDecoding
-#   scripts/run_4090d.sh models         models and the InstructCoder file at pinned revisions (HF_ENDPOINT, default hf-mirror)
+#   scripts/run_4090d.sh models [all]   Qwen3-8B-AWQ, the three drafters and the InstructCoder file (10.5 GB) at pinned
+#                                       revisions; `all` adds Qwen3-8B (BF16, 16.4 GB) for the qwen3-8b plans
 #   scripts/run_4090d.sh traces         traces/ic_pilot_n64, ic_main_n800, ic_calib_n1000 (seed 5540, as on the other cards)
-#   scripts/run_4090d.sh run [PLAN..]   plans/4090d in priority order (default: all of them), until RUN_HOURS have passed
+#   scripts/run_4090d.sh run [PLAN..]   plans/4090d in priority order (default: all of them, the AWQ part first), until
+#                                       RUN_HOURS have passed; a plan whose models are not downloaded yet is skipped
 #   scripts/run_4090d.sh status [PLAN]  progress per plan; with a plan name, every server's start and KV capacity
 #   scripts/run_4090d.sh report         bench/speedup.py and bench/steptime.py for each Tier A plan with results
 #   scripts/run_4090d.sh pack           results/4090d and the trace metadata in one tarball to download
@@ -86,6 +88,8 @@ models() {
   # After hfd.sh (hf-mirror): list the files at the pinned revision, then download them with aria2c, several connections
   # per file and several files at once, continuing partial files (-c); with wget -c when aria2c is missing. Needs only
   # curl and python3, not the runtime, so it can run before setup (AutoDL's no-GPU mode). Ctrl-C and rerun to resume.
+  local which=${1:-}
+  [ -z "$which" ] || [ "$which" = all ] || die "usage: scripts/run_4090d.sh models [all]"
   command -v curl > /dev/null || die "curl not found"
   local tool=aria2c
   if ! command -v aria2c > /dev/null; then
@@ -95,7 +99,7 @@ models() {
   fi
   export HF_ENDPOINT=${HF_ENDPOINT:-https://hf-mirror.com}
   # revisions pinned on 3 Nov 2026; models are stored as <org>--<name>, which bench/server.py expects
-  python3 - "$MODELS" "$(dirname "$DATA")" "$tool" <<'EOF'
+  python3 - "$MODELS" "$(dirname "$DATA")" "$tool" "$which" <<'EOF'
 import json, os, subprocess, sys
 from pathlib import Path
 from urllib.parse import quote
@@ -105,6 +109,8 @@ MODELS = {'Qwen/Qwen3-8B-AWQ': '4da05a8edb55c6046cce958586c33b61da07bb79',
           'Qwen/Qwen3-0.6B': 'c1899de289a04d12100db370d81485cdf75e47ca',
           'AngelSlim/Qwen3-8B_eagle3': '9629dfce7a4a10564dd48d3e5485c3976095653c',
           'z-lab/Qwen3-8B-DFlash-b16': '9b41424b7109f9c5413454f481b09a82b85333f4'}
+if sys.argv[4] != 'all':  # Qwen3-8B (BF16, 16.4 GB) only serves the qwen3-8b plans, which run after the AWQ part
+    del MODELS['Qwen/Qwen3-8B']
 # hf-mirror redirects dataset metadata requests to huggingface.co, so the one file needed is listed here with its size
 DATASET = ('likaixin/InstructCoder', '6a778a720284d6520b56bd03d5c3070930d41071', {'valid.json': 7299209})
 models, data, tool = Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3]
@@ -162,10 +168,16 @@ for repo, rev in MODELS.items():
 repo, rev, files = DATASET
 print(f'== {repo} {rev}', flush=True)
 bad[repo] = fetch(repo, f'{endpoint}/datasets/{repo}/resolve/{rev}', files, data)
+# REVISIONS.txt lists every repo whose files are all present; `run` skips a plan whose models are not in it
+revisions = models / 'REVISIONS.txt'
+listed = dict(line.split() for line in revisions.read_text().splitlines() if line.strip()) if revisions.exists() else {}
+listed = {r: v for r, v in listed.items() if not bad.get(r)}  # incomplete now, whatever an earlier run listed
+listed.update((r, v) for r, v in [*MODELS.items(), DATASET[:2]] if not bad[r])
+models.mkdir(parents=True, exist_ok=True)
+revisions.write_text(''.join(f'{r} {v}\n' for r, v in listed.items()))
 bad = {r: fs for r, fs in bad.items() if fs}
 if bad:
     sys.exit(f'incomplete (rerun `scripts/run_4090d.sh models` to resume): {bad}')
-(models / 'REVISIONS.txt').write_text(''.join(f'{r} {v}\n' for r, v in [*MODELS.items(), DATASET[:2]]))
 print('all files present at their expected sizes')
 EOF
   du -sh "$MODELS"/*--* "$DATA"
@@ -179,7 +191,8 @@ traces() {
   build() {
     local name=$1; shift
     [ -e "traces/$name/requests.jsonl" ] && { echo "traces/$name exists"; return; }
-    "$PY" bench/workload.py --dataset instructcoder --data "$DATA" --tokenizer "$MODELS/Qwen--Qwen3-8B" --seed 5540 \
+    # Qwen3-8B, Qwen3-8B-AWQ and Qwen3-0.6B ship byte-identical tokenizer files, so the traces match the other cards'
+    "$PY" bench/workload.py --dataset instructcoder --data "$DATA" --tokenizer "$MODELS/Qwen--Qwen3-8B-AWQ" --seed 5540 \
       --out "traces/$name" "$@" > /dev/null
     echo "traces/$name built"
   }
@@ -215,6 +228,24 @@ run() {
     P=$(basename "$P" .json)
     local plan=plans/4090d/$P.json out=$RES/$P
     [ -e "$plan" ] || die "no $plan"
+    local missing
+    missing=$("$PY" - "$plan" "$MODELS" <<'EOF'
+import json, sys
+from pathlib import Path
+sys.path.insert(0, 'bench')
+import server
+plan, models = json.load(open(sys.argv[1])), Path(sys.argv[2])
+revisions = models / 'REVISIONS.txt'
+present = set(revisions.read_text().split()[::2]) if revisions.exists() else set()
+need = set()
+for s in plan['servers']:
+    cfg = {**plan.get('server_defaults', {}), **s}
+    t = server.TARGETS[cfg.get('target', 'qwen3-8b')]
+    need |= {t['path'], server.DRAFT if s['method'] == 'draft' else t.get(s['method'])}
+print(' '.join(sorted(n.replace('--', '/', 1) for n in need if n and n.replace('--', '/', 1) not in present)))
+EOF
+)
+    if [ -n "$missing" ]; then echo "$P: skipped, not downloaded: $missing (scripts/run_4090d.sh models [all])"; continue; fi
     if [ -e "$out/DONE" ]; then echo "$P: done earlier"; continue; fi
     if [ "$(date +%s)" -ge "$deadline" ]; then echo "$P: not started, RUN_HOURS reached"; continue; fi
     local trace
@@ -292,5 +323,5 @@ disk() {
 cmd=${1:-}; [ $# -gt 0 ] && shift
 case "$cmd" in
   setup | models | traces | run | status | report | pack | disk) "$cmd" "$@" ;;
-  *) sed -n '2,25p' "$0"; exit 1 ;;
+  *) sed -n '2,27p' "$0"; exit 1 ;;
 esac

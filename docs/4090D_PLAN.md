@@ -20,18 +20,29 @@ What the card adds:
 
 `scripts/make_4090d_plans.py` writes `plans/4090d/`. It follows `scripts/make_b300_plans.py`: the same targets, methods,
 draft lengths, KV dtypes and server names (`ar_full`, `eagle3_k2_full_fp8`, …), so `bench/speedup.py --ref ar_full`
-reads every card the same way. Each plan below runs in the listed order. The hours are estimates: about 11 min per measured server
-including its warm-up, and about 3 min per cold smoke start.
+reads every card the same way. The plans run in the listed order. The hours are estimates: about 11 min per measured
+server including its warm-up, and about 3 min per cold smoke start.
+
+The plans come in two parts:
+- **AWQ part.** It needs Qwen3-8B-AWQ, the three drafters and the InstructCoder file: 10.5 GB, the default of
+  `scripts/run_4090d.sh models`.
+- **BF16 part.** It also needs Qwen3-8B, another 16.4 GB (`models all`). That download can run while the AWQ part
+  runs.
+
+`run` skips any plan whose models are not yet in `models/REVISIONS.txt`.
 
 | # | Plan | Measured servers | Hours | What it answers |
 | --- | --- | --- | --- | --- |
-| 0 | `smoke` | 21 | about 1 | each target × method, FP8 KV and 8 GiB start and generate (16 requests each) |
+| **AWQ part** | | | **about 5.5** | |
+| 0 | `smoke_qwen3-8b-awq` | 14 | about 0.7 | each method, FP8 KV and 8 GiB start and generate (16 requests each) |
 | 1 | `tierA_qwen3-8b-awq_full_auto` | 14 | about 2.5 | the cross-card anchor: every method and k against AR |
-| 2 | `tierA_qwen3-8b_full_auto` | 14 | about 2.5 | the same for FP16/BF16 weights, where KV is scarce (about 25K tokens) |
-| 3 | `tierA_qwen3-8b-awq_full_fp8` | 6 | about 1.1 | FP8 KV against FP16 KV, each method at its first k |
-| 4 | `tierA_qwen3-8b_full_fp8` | 6 | about 1.1 | the same at BF16 weights, where doubling KV matters most |
-| 5 | `tierA_qwen3-8b-awq_m8_auto` | 6 | about 1 | 8 GiB emulation, to compare against the real 4060 |
-| 6 | `calib_qwen3-8b-awq` | 3 | about 0.5 | open-loop load calibration (SLOs), if time remains |
+| 2 | `tierA_qwen3-8b-awq_full_fp8` | 6 | about 1.1 | FP8 KV against FP16 KV, each method at its first k |
+| 3 | `tierA_qwen3-8b-awq_m8_auto` | 6 | about 1 | 8 GiB emulation, to compare against the real 4060 |
+| 4 | `calib_qwen3-8b-awq` | 3 | about 0.5 | open-loop load calibration (SLOs) |
+| **BF16 part** | | | **about 4** | |
+| 5 | `smoke_qwen3-8b` | 7 | about 0.4 | each method and FP8 KV start with BF16 weights |
+| 6 | `tierA_qwen3-8b_full_auto` | 14 | about 2.5 | every method and k where KV is scarce (about 25K tokens); with plan 1, how much tau drops on 4-bit weights |
+| 7 | `tierA_qwen3-8b_full_fp8` | 6 | about 1.1 | FP8 KV at BF16 weights, where doubling KV matters most |
 
 That is about 10 GPU-hours in all. Plans 0–1 are the minimum useful set.
 
@@ -54,13 +65,14 @@ Differences from the B300 plans, all forced by the time budget or the card:
 ```bash
 # on the host, inside the repository on the data disk (/root/autodl-tmp/...)
 scripts/run_4090d.sh setup     # conda env, vLLM 0.32.0, arctic-inference  (no GPU needed)
-scripts/run_4090d.sh models    # 26.9 GB through hf-mirror with aria2c, pinned revisions  (no GPU, no env needed)
-scripts/run_4090d.sh traces    # tokenizes InstructCoder  (no GPU needed)
+scripts/run_4090d.sh models    # AWQ part, 10.5 GB through hf-mirror with aria2c, pinned revisions  (no GPU, no env needed)
+scripts/run_4090d.sh traces    # tokenizes InstructCoder with Qwen3-8B-AWQ's tokenizer  (no GPU needed)
 tmux new -s bench 'RUN_HOURS=3.5 scripts/run_4090d.sh run 2>&1 | tee -a run_4090d.log'
-scripts/run_4090d.sh status    # any time; `status smoke` lists each server's start and KV capacity
+scripts/run_4090d.sh status    # any time; `status smoke_qwen3-8b-awq` lists each server's start and KV capacity
 scripts/run_4090d.sh report    # bench/speedup.py and bench/steptime.py per Tier A plan
 scripts/run_4090d.sh pack      # results_4090d_<date>.tar.gz to download
 scripts/run_4090d.sh disk      # data-disk use, and what grew on the system disk
+scripts/run_4090d.sh models all   # Qwen3-8B for the BF16 part, e.g. in a second tmux window while the AWQ part runs
 ```
 
 ### AutoDL notes (from autodl.com/docs: env, qa1, miniconda, huggingface, save_money, instance_data, network_turbo)
@@ -74,7 +86,7 @@ This project needs about 38-41 GB, all on the data disk:
 
 | Item | Size |
 | --- | --- |
-| Models | 26.9 GB |
+| Models | 10.5 GB for the AWQ part, 26.9 GB with Qwen3-8B |
 | Env | about 8.5 GB |
 | Compile caches | 1-3 GB |
 | Results | 1-2 GB |
@@ -115,7 +127,7 @@ Instance and session rules:
 
 ## After the smoke
 
-Check `scripts/run_4090d.sh status smoke`, and `server.log` for each server that did not start.
+Check `scripts/run_4090d.sh status smoke_qwen3-8b-awq` (and `smoke_qwen3-8b` later), and `server.log` for each server that did not start.
 - **SuffixDecoding** needs `arctic-inference` to build and to load in vLLM 0.32.
 - **DFlash's** method name in vLLM is unconfirmed (`docs/B300_PLAN.md`).
 - **The 8 GiB servers** may not fit a drafter.

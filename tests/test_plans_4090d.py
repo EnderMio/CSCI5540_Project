@@ -60,8 +60,23 @@ class Committed(unittest.TestCase):
     def test_the_run_order_names_every_plan_once_smoke_first(self):
         self.assertEqual(sorted(make_plans.ORDER), sorted(committed()))
         self.assertEqual(len(make_plans.ORDER), len(set(make_plans.ORDER)))
-        self.assertEqual(make_plans.ORDER[0], 'smoke')
+        self.assertEqual(make_plans.ORDER[0], 'smoke_qwen3-8b-awq')
         self.assertEqual(make_plans.ORDER[1], 'tierA_qwen3-8b-awq_full_auto')  # the target every card runs
+
+    def test_every_awq_plan_runs_before_any_bf16_plan(self):
+        # the AWQ part needs 10.5 GB of downloads; Qwen3-8B (16.4 GB) may still be downloading while it runs
+        targets = [{s.get('target', committed()[n].get('server_defaults', {}).get('target')) for s in committed()[n]['servers']}
+                   for n in make_plans.ORDER]
+        self.assertTrue(all(len(t) == 1 for t in targets))
+        order = [t.pop() for t in targets]
+        self.assertEqual(order, sorted(order, key=lambda t: t != 'qwen3-8b-awq'))
+        self.assertEqual(make_plans.ORDER[order.index('qwen3-8b')], 'smoke_qwen3-8b')
+
+    def test_each_smoke_plan_starts_one_target_before_its_tier_a_plans(self):
+        for t in make_plans.TARGETS:
+            with self.subTest(target=t):
+                self.assertEqual({s['target'] for s in committed()[f'smoke_{t}']['servers']}, {t})
+                self.assertLess(make_plans.ORDER.index(f'smoke_{t}'), make_plans.ORDER.index(f'tierA_{t}_full_auto'))
 
     def test_skip_leaves_a_method_out_of_every_plan(self):
         for name, plan in generate('--skip', 'suffix,dflash').items():
@@ -142,10 +157,12 @@ class Structure(unittest.TestCase):
         b300 = json.loads((ROOT / 'plans/b300/tierA_qwen3-8b-awq_m8.json').read_text())['server_defaults']
         d = committed()['tierA_qwen3-8b-awq_m8_auto']['server_defaults']
         self.assertEqual((d['gpu_mem_gib'], d['max_model_len']), (b300['gpu_mem_gib'], b300['max_model_len']))
-        for s in committed()['smoke']['servers']:
-            if s['name'].endswith('_m8'):
-                with self.subTest(server=s['name']):
-                    self.assertEqual((s['gpu_mem_gib'], s['max_model_len']), (8, 4096))
+        m8 = [s for s in committed()['smoke_qwen3-8b-awq']['servers'] if s['name'].endswith('_m8')]
+        self.assertTrue(m8)
+        self.assertFalse([s for s in committed()['smoke_qwen3-8b']['servers'] if 'gpu_mem_gib' in s])  # BF16 cannot fit 8 GiB
+        for s in m8:
+            with self.subTest(server=s['name']):
+                self.assertEqual((s['gpu_mem_gib'], s['max_model_len']), (8, 4096))
 
     def test_the_closed_loop_stops_at_64_and_is_a_subset_of_the_b300_grid(self):
         b300 = json.loads((ROOT / 'plans/b300/tierA_qwen3-8b_full.json').read_text())['servers'][0]['concurrency']
@@ -156,9 +173,9 @@ class Structure(unittest.TestCase):
                         self.assertEqual(s['concurrency'], [1, 4, 16, 64])
                         self.assertTrue(set(s['concurrency']) <= set(b300))
 
-    def test_the_smoke_plan_starts_every_target_and_method_once_on_the_full_card(self):
-        plan = committed()['smoke']
-        pairs = {(s['target'], s['method']) for s in plan['servers'] if 'gpu_mem_gib' not in s}
+    def test_the_smoke_plans_start_every_target_and_method_on_the_full_card(self):
+        servers = committed()['smoke_qwen3-8b-awq']['servers'] + committed()['smoke_qwen3-8b']['servers']
+        pairs = {(s['target'], s['method']) for s in servers if 'gpu_mem_gib' not in s}
         for t in make_plans.TARGETS:
             for m in ['ar', *methods()]:
                 with self.subTest(target=t, method=m):

@@ -1,7 +1,7 @@
 # Working Plan
 
 Living document. `docs/proposal.tex` defines scope; this file tracks how we execute it. GPU-specific plans:
-`docs/B300_PLAN.md`, `docs/4090D_PLAN.md`.
+`docs/B300_PLAN.md`, `docs/4090D_PLAN.md`, `docs/H200_PLAN.md`.
 
 ## Scope (from the proposal)
 

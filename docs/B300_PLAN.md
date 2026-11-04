@@ -95,7 +95,7 @@ and vLLM V1 preempts by recomputation, not swapping. So:
    | --- | --- |
    | Qwen3-8B-AWQ | full card, 8 GiB, 22 GiB |
    | Qwen3-8B | full card, 22 GiB, 80 GiB |
-   | Qwen3-32B | full card, 80 GiB, 141 GiB |
+   | Qwen3-32B | full card, 80 GiB, 126 GiB (the real H200's 0.90 × 140.4 GiB) |
 
    - Each plan: AR and every SD method × k, at BF16 and FP8 KV, B ∈ {1, 4, 16, 64, 256}.
    - About 24–28 servers and 4–5 hours per plan. Set `RUN_SECONDS` above its default of 9000 s, or split the plan.

@@ -18,11 +18,12 @@ from pathlib import Path
 TARGETS = ['qwen3-8b-awq', 'qwen3-8b', 'qwen3-32b']
 # memory settings per target: full card, and the budgets of cards that target runs on in the proposal (table 2).
 # A setting may also carry server options the budget forces, such as the shorter context the 8 GiB emulation needs.
+# m126 is what the real H200 gets at gpu_util 0.90 (0.90 x 140.4 GiB), so it lines up with plans/h200 at 32B.
 MEMORY = {
     'qwen3-8b-awq': {'full': dict(gpu_util=0.90), 'm8': dict(gpu_mem_gib=8, max_model_len=4096),
                      'm22': dict(gpu_mem_gib=22)},
     'qwen3-8b': {'full': dict(gpu_util=0.90), 'm22': dict(gpu_mem_gib=22), 'm80': dict(gpu_mem_gib=80)},
-    'qwen3-32b': {'full': dict(gpu_util=0.90), 'm80': dict(gpu_mem_gib=80), 'm141': dict(gpu_mem_gib=141)},
+    'qwen3-32b': {'full': dict(gpu_util=0.90), 'm80': dict(gpu_mem_gib=80), 'm126': dict(gpu_mem_gib=126)},
 }
 # draft lengths per method (proposal: k in {2, 4, 8}, {8, 16} for DFlash); SuffixDecoding's k is its maximum draft length
 K = dict(ngram_gpu=[2, 4, 8], suffix=[8, 16], draft=[2, 4, 8], eagle3=[2, 4, 8], dflash=[8, 16])

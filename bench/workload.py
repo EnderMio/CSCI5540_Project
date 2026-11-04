@@ -10,6 +10,8 @@ Usage:
 import argparse
 import hashlib
 import json
+import sys
+import time
 from pathlib import Path
 
 import numpy as np
@@ -21,6 +23,11 @@ def sha256(path):
         for b in iter(lambda: f.read(1 << 20), b''):
             h.update(b)
     return h.hexdigest()
+
+
+def progress(msg, t0):
+    """Progress on stderr, so stdout keeps only the meta JSON."""
+    print(f'[{time.time() - t0:6.1f}s] {msg}', file=sys.stderr, flush=True)
 
 
 def half(source_id):
@@ -119,9 +126,12 @@ def main():
                     help='disjoint halves by a hash of source_id: SLOs are fixed on calib, comparisons run on main')
     ap.add_argument('--out', required=True)
     a = ap.parse_args()
+    t0 = time.time()
 
+    progress(f'loading the tokenizer from {a.tokenizer}', t0)
     from transformers import AutoTokenizer
     tok = AutoTokenizer.from_pretrained(a.tokenizer)
+    progress(f'reading {a.data}', t0)
     rows = list(LOADERS[a.dataset](a.data))
     placeholders = sum(1 for r in rows if r.get('placeholder'))
     rows = [r for r in rows if not r.get('placeholder')]
@@ -129,8 +139,10 @@ def main():
     if a.part != 'all':
         rows = [r for r in rows if half(r['source_id']) == (0 if a.part == 'calib' else 1)]
 
+    progress(f'{len(rows)} rows in part {a.part}; tokenizing until {a.n} fit', t0)
     rng = np.random.default_rng(a.seed)
     order = rng.permutation(len(rows))
+    step = max(1, a.n // 10)
     bounds = [int(x) for x in a.strata.split(',')]
     picked, too_long, too_short = [], 0, 0
     for idx in order:
@@ -146,6 +158,9 @@ def main():
             continue
         r = dict(r, input_tokens=n_in, stratum=int(np.searchsorted(bounds, n_in, side='right')))
         picked.append(r)
+        if len(picked) % step == 0 or len(picked) == a.n:
+            progress(f'picked {len(picked)}/{a.n} (scanned {len(picked) + too_long + too_short}, '
+                     f'{too_long} too long, {too_short} too short)', t0)
         if len(picked) == a.n:
             break
     assert len(picked) == a.n, f'only {len(picked)} usable prompts'
@@ -166,6 +181,8 @@ def main():
                 strata_counts=np.bincount([r['stratum'] for r in picked], minlength=len(bounds) + 1).tolist(),
                 arrival='poisson, unit rate; replay scales t_unit by 1/rate')
     (out / 'meta.json').write_text(json.dumps(meta, indent=1))
+    progress(f'wrote {out}/requests.jsonl and meta.json (input tokens p50 {meta["input_tokens"]["p50"]:.0f}, '
+             f'max {meta["input_tokens"]["max"]})', t0)
     print(json.dumps(meta, indent=1))
 
 

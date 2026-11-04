@@ -216,7 +216,9 @@ traces() {
   build() {
     local name=$1; shift
     [ -e "traces/$name/requests.jsonl" ] && { echo "traces/$name exists"; return; }
-    # every Qwen3 target ships byte-identical tokenizer files, so the traces match the other cards'
+    echo "== traces/$name ($*): bench/workload.py with $PY"
+    # every Qwen3 target ships byte-identical tokenizer files, so the traces match the other cards'. The progress goes to
+    # stderr; stdout (the meta JSON, also in traces/$name/meta.json) is dropped.
     "$PY" bench/workload.py --dataset instructcoder --data "$DATA" --tokenizer "$MODELS/Qwen--Qwen3-8B-AWQ" --seed 5540 \
       --out "traces/$name" "$@" > /dev/null
     echo "traces/$name built"

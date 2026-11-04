@@ -103,8 +103,9 @@ Differences from the B300 plans:
 ## Running
 
 ```bash
-# on the host: clone onto the largest local NVMe disk; WORK needs about 125 GB free (94 GB models, 8.5 GB env, caches)
-export WORK=/path/on/nvme/csci5540   # default $HOME/csci5540; export the same WORK in every session
+# on the host: clone onto the largest local disk, which needs about 125 GB free (94 GB models, 8.5 GB env, caches).
+# Everything goes under the clone: the env, models, data and caches in work/ (git-ignored; WORK overrides it),
+# traces/ and results/h200/ next to it.
 sudo apt-get install -y aria2 tmux   # aria2c downloads with several connections; wget works without it
 scripts/run_h200.sh setup            # Python 3.12 env (conda, else uv, else venv), vLLM 0.32.0, arctic-inference
 scripts/run_h200.sh models           # AWQ part, 10.5 GB, pinned revisions
@@ -117,7 +118,7 @@ scripts/run_h200.sh pack             # results_h200_<date>.tar.gz to copy off th
 scripts/run_h200.sh disk             # free space and what the project occupies
 ```
 
-`run` skips a plan whose models are not yet in `$WORK/models/REVISIONS.txt` and picks it up in the next session. So
+`run` skips a plan whose models are not yet in `work/models/REVISIONS.txt` and picks it up in the next session. So
 `run` can start while `models all` is still downloading. Then rerun `run` once the download finishes, so that the
 skipped smoke and Tier A plans for Qwen3-8B and Qwen3-32B run.
 

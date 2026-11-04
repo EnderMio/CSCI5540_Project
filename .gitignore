@@ -4,4 +4,8 @@ runs/
 results/
 data/
 *.tar
+*.tar.gz
+*.log
+# scripts/run_h200.sh's env, models, data and caches (WORK)
+work/
 __pycache__/

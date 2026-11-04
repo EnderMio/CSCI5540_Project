@@ -15,9 +15,10 @@
 #   scripts/run_h200.sh disk           free space and what this project occupies
 #
 # Environment:
-#   WORK       directory for the env, models, data and caches (default $HOME/csci5540). It needs about 125 GB free:
-#              94 GB of models, 8.5 GB of env, a few GB of compile caches. Put it on the largest local disk (NVMe, not a
-#              network mount: the 32B target loads 65 GB per server start).
+#   WORK       directory for the env, models, data and caches (default work/ in this repository, git-ignored, so
+#              everything stays in the directory the repository was cloned into). It needs about 125 GB free: 94 GB of
+#              models, 8.5 GB of env, a few GB of compile caches. Clone onto the largest local disk (NVMe or an attached
+#              cloud disk, not a network mount: the 32B target loads 65 GB per server start).
 #   PY         Python of the runtime (default $WORK/env/bin/python)
 #   RUN_HOURS  hours during which `run` starts new servers (default 24). A server already running finishes its cells,
 #              which takes up to about 20 min, so on a rented host set it to the session length minus 20 minutes.
@@ -30,7 +31,7 @@
 #   tmux new -s bench 'scripts/run_h200.sh run 2>&1 | tee -a run_h200.log'
 set -euo pipefail
 cd "$(dirname "$0")/.."
-WORK=${WORK:-$HOME/csci5540}
+WORK=${WORK:-$PWD/work}  # $PWD is the repository root after the cd above
 PY=${PY:-$WORK/env/bin/python}
 MODELS=$WORK/models
 DATA=$WORK/data/instructcoder/valid.json

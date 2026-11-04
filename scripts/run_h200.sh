@@ -280,8 +280,10 @@ EOF
     [ -e "$trace/requests.jsonl" ] || die "no $trace; run traces first"
     mkdir -p "$out"
     echo "$P: running ($(date +%T))"
-    "$PY" bench/run_cells.py --plan "$plan" --models "$MODELS" --out "$out" --resume --deadline "$deadline" >> "$out.log" 2>&1 \
-      || echo "$P: bench/run_cells.py failed, see $out.log"
+    # stdout (a JSON line per server, the summary last) goes to $out.log, which the DONE check below reads; the progress
+    # on stderr (each server's start, KV capacity and cells) goes to the terminal and to $out/progress.log
+    { "$PY" bench/run_cells.py --plan "$plan" --models "$MODELS" --out "$out" --resume --deadline "$deadline" 2>&1 >> "$out.log" \
+        | tee -a "$out/progress.log"; } || echo "$P: bench/run_cells.py failed, see $out/progress.log"
     # every server was attempted and some started: the plan is done even if a method could not start (status lists
     # them; delete DONE to retry). If none started, something is wrong with the host, so the next session retries all.
     if tail -1 "$out.log" | "$PY" -c 'import json, sys; s = json.loads(sys.stdin.read()); sys.exit(s["skipped_at_deadline"] or not s["ran"])'; then

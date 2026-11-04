@@ -103,9 +103,10 @@ def memory_args(gpu_util=0.85, gpu_mem_gib=None, kv_tokens=None, num_gpu_blocks=
     return dict(gpu_util=gpu_util, num_gpu_blocks=num_gpu_blocks), total
 
 
-def launch(out, startup_timeout=900, env=None, **kw):
+def launch(out, startup_timeout=900, env=None, progress=None, **kw):
     """Start vLLM, wait for /health; return (process, info). The caller stops the process. `env` adds server environment
-    variables (e.g. VLLM_USE_FLASHINFER_SAMPLER) on top of the job's."""
+    variables (e.g. VLLM_USE_FLASHINFER_SAMPLER) on top of the job's. `progress`, if given, is called with the seconds
+    waited so far about once a minute while the server is still starting."""
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     args, sc = build_args(**kw)
@@ -116,7 +117,11 @@ def launch(out, startup_timeout=900, env=None, **kw):
                                 env={**os.environ, **(env or {})})
     t0 = time.time()
     healthy = False
+    beat = t0
     while time.time() - t0 < startup_timeout and proc.poll() is None:
+        if progress and time.time() - beat >= 60:
+            beat = time.time()
+            progress(beat - t0)
         try:
             healthy = no_proxy_opener().open(f"http://127.0.0.1:{kw['port']}/health", timeout=2).status == 200
         except Exception:

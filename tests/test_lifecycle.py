@@ -138,7 +138,7 @@ class RunnerRegression(unittest.TestCase):
             run_cells.run_plan(self.args)
 
     def test_a_zero_exit_client_with_failed_requests_does_not_pass(self):
-        def client(cmd):
+        def client(cmd, **kw):
             out = Path(cmd[cmd.index('--out') + 1])
             out.mkdir(parents=True)
             (out / 'requests.jsonl').write_text(json.dumps(dict(error='HTTP 500', text='', finish_reason=None)) + '\n')

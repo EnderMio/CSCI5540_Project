@@ -24,6 +24,7 @@ import contextlib
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -58,6 +59,135 @@ def last_err(stderr):
 
 def gpu_memory_used():
     return lifecycle.gpu_memory_used()
+
+
+# Progress is printed as whole lines (stderr goes through tee into progress.log, where a redrawn bar would be garbage).
+METRIC_RE = re.compile(r'^(vllm:[A-Za-z0-9_]+)(?:\{[^}]*\})? ([0-9.eE+-]+)$')
+
+
+def scrape_metrics(port, timeout=3):
+    """vLLM's /metrics, each name summed over its labels (engines, finish reasons); {} if the server does not answer."""
+    try:
+        text = server.no_proxy_opener().open(f'http://127.0.0.1:{port}/metrics', timeout=timeout).read().decode()
+    except Exception:
+        return {}
+    out = {}
+    for line in text.splitlines():
+        m = METRIC_RE.match(line)
+        if m:
+            out[m.group(1)] = out.get(m.group(1), 0.0) + float(m.group(2))
+    return out
+
+
+def bar(frac, width=20):
+    n = round(max(0.0, min(1.0, frac)) * width)
+    return '[' + '#' * n + '.' * (width - n) + ']'
+
+
+def hms(seconds):
+    s = int(max(0, seconds))
+    return f'{s // 3600}:{s % 3600 // 60:02d}:{s % 60:02d}'
+
+
+def clock(t):
+    same_day = time.localtime(t)[:3] == time.localtime()[:3]
+    return time.strftime('%H:%M' if same_day else '%m-%d %H:%M', time.localtime(t))
+
+
+def cell_result(stdout):
+    """The client's last stdout line (a JSON summary), shortened for the progress line."""
+    try:
+        r = json.loads(stdout.strip().splitlines()[-1])
+    except (ValueError, IndexError):
+        return ''
+    parts = [f"{r['tokens_per_s']:.0f} tok/s" if r.get('tokens_per_s') is not None else '',
+             f"{r['n']} requests" if 'n' in r else '',
+             f"{r['errors']} errors" if r.get('errors') else '', f"{r['invalid']} invalid" if r.get('invalid') else '']
+    return ', '.join(p for p in parts if p)
+
+
+def cell_outcome(r, validation):
+    """', 1832 tok/s, 412 requests', plus the exit code or the failed validation, for a cell's 'done' line."""
+    summary = cell_result(r.stdout)
+    out = f', {summary}' if summary else ''
+    if r.returncode != 0:
+        out += f', EXIT {r.returncode}: {last_err(r.stderr)}'
+    elif not validation.get('ok'):
+        out += f", INVALID ({validation.get('invalid', '?')} bad of {validation.get('n', '?')} requests)"
+    return out
+
+
+class PlanProgress:
+    """Servers and cells finished in this invocation, elapsed time, and the time left estimated from the start/stop
+    overhead and cell durations seen so far (rough defaults until the first server has finished)."""
+
+    def __init__(self, plan, todo, now=time.time):
+        self.now = now
+        self.t0 = now()
+        self.servers_total = len(todo)
+        self.cells_total = sum(len(c.get('rates', [])) + len(c.get('concurrency', [])) for c in todo)
+        self.servers_started = self.servers_done = self.cells_done = 0
+        self.cell_s, self.overhead_s = [], []
+        self.cell_guess = (plan.get('bench_s') or plan.get('duration_s') or 60) + 20
+        self.overhead_guess = 180  # start (weights, compile, CUDA graphs) + stop + memory release
+
+    def left(self):
+        mean = lambda xs, d: sum(xs) / len(xs) if xs else d
+        return ((self.cells_total - self.cells_done) * mean(self.cell_s, self.cell_guess)
+                + (self.servers_total - self.servers_started) * mean(self.overhead_s, self.overhead_guess))
+
+    def line(self):
+        elapsed, left = self.now() - self.t0, self.left()
+        pct = 100 * elapsed / (elapsed + left) if elapsed + left > 0 else 100
+        return (f'plan {pct:.0f}%: {self.servers_done}/{self.servers_total} servers, '
+                f'{self.cells_done}/{self.cells_total} cells, {hms(elapsed)} elapsed, '
+                + ('done' if self.servers_done >= self.servers_total else f'~{hms(left)} left (ETA {clock(self.now() + left)})'))
+
+
+class CellMonitor:
+    """Called by lifecycle.run_client every --heartbeat seconds during a cell: the cell's phase and a bar, plus the
+    server's running/waiting requests, KV usage, generation rate and SD acceptance since the previous heartbeat."""
+
+    def __init__(self, tag, label, port, duration=None, warmup=0, n_requests=None, now=time.time, scrape=scrape_metrics):
+        self.tag, self.label, self.port = tag, label, port
+        self.duration, self.warmup, self.n_requests = duration, warmup, n_requests
+        self.now, self.scrape = now, scrape
+        self.t0 = self.t_prev = now()
+        self.first = self.prev = scrape(port)
+
+    def status(self):
+        t, m = self.now() - self.t0, self.scrape(self.port)
+        g = lambda d, k: d.get(k, 0.0)
+        if self.duration:
+            phase = 'warm-up' if t < self.warmup else 'measuring' if t < self.duration else 'draining'
+            parts = [f'{phase} {bar(t / self.duration)} {t:.0f}/{self.duration:.0f} s']
+        else:
+            done = g(m, 'vllm:request_success_total') - g(self.first, 'vllm:request_success_total') if m else 0
+            n = self.n_requests or 0
+            parts = [f'{bar(done / n if n else 0)} {done:.0f}/{n} requests, {t:.0f} s']
+        if m:
+            dt = max(1e-9, self.now() - self.t_prev)
+            delta = lambda k: g(m, k) - g(self.prev, k)
+            parts.append(f"running {g(m, 'vllm:num_requests_running'):.0f}, waiting {g(m, 'vllm:num_requests_waiting'):.0f}, "
+                         f"KV {100 * g(m, 'vllm:kv_cache_usage_perc'):.0f}%")
+            if 'vllm:generation_tokens_total' in m:
+                parts.append(f"{delta('vllm:generation_tokens_total') / dt:.0f} tok/s")
+            drafts = delta('vllm:spec_decode_num_drafts_total')
+            if drafts > 0:
+                parts.append(f"accept {1 + delta('vllm:spec_decode_num_accepted_tokens_total') / drafts:.2f}")
+            preempt = g(m, 'vllm:num_preemptions_total') - g(self.first, 'vllm:num_preemptions_total')
+            if preempt > 0:
+                parts.append(f'{preempt:.0f} preemptions')
+            self.prev, self.t_prev = m, self.now()
+        else:
+            parts.append('server /metrics not answering')
+        return f'{self.tag}: {self.label} ' + ', '.join(parts)
+
+    def __call__(self):
+        try:
+            say(self.status())
+        except Exception as exc:  # a progress line must never fail a cell
+            say(f'{self.tag}: {self.label} heartbeat failed: {exc}')
 
 
 def fingerprint(plan, cfg, models):
@@ -107,6 +237,8 @@ def main():
     ap.add_argument('--fail-fast', action='store_true', help='stop the plan on any failed server or cell')
     ap.add_argument('--max-idle-mib', type=int, default=1024, help='maximum GPU memory occupied before the first server')
     ap.add_argument('--release-timeout', type=float, default=60)
+    ap.add_argument('--heartbeat', type=float, default=20,
+                    help='seconds between progress lines while a cell runs (phase, KV usage, tok/s); 0 turns them off')
     ap.add_argument('--resume', action='store_true',
                     help='keep the servers of an earlier run_log.json in --out that started and whose cells all exited 0; '
                          'run the rest (for a plan split over several sessions)')
@@ -136,7 +268,11 @@ def run_plan(a):
     log = []
     n_servers = len(plan['servers'])
     blocked = None
-    say(f"{a.plan}: {n_servers} servers" + (f", {len(done)} kept from an earlier run" if done else ''))
+    heartbeat = getattr(a, 'heartbeat', 20)
+    progress = PlanProgress(plan, [{**plan.get('server_defaults', {}), **s} for s in plan['servers'] if s['name'] not in done])
+    say(f"{a.plan}: {n_servers} servers" + (f", {len(done)} kept from an earlier run" if done else '')
+        + f"; {progress.servers_total} to run with {progress.cells_total} cells, "
+        f"roughly {hms(progress.left())} (ETA {clock(time.time() + progress.left())}; refined as servers finish)")
     with contextlib.ExitStack() as stack:
         locked = False
         for i, cfg in enumerate(plan['servers'], 1):
@@ -152,6 +288,8 @@ def run_plan(a):
                 log.append(dict(name=cfg['name'], skipped='deadline'))
                 say(f'{tag}: skipped, past the deadline')
                 continue
+            progress.servers_started += 1
+            t_server, cells_time = time.time(), 0.0
             digest = fingerprint(plan, cfg, a.models)
             cfg = {**plan.get('server_defaults', {}), **cfg}
             sdir = out / cfg['name']
@@ -206,30 +344,41 @@ def run_plan(a):
                         cmd = [sys.executable, str(here / 'client.py'), '--trace', cfg.get('trace', plan['trace']), '--rate', str(rate),
                                '--url', f'http://127.0.0.1:{a.port}', '--max-tokens', str(plan.get('max_tokens', 512)),
                                '--limit', str(limit), '--out', str(cdir)] + sampling
-                        t = time.time()
-                        say(f'{tag}: rate {rate:g}, {limit} requests')
-                        r = lifecycle.run_client(cmd)
-                        entry['cells'].append(dict(rate=rate, n_requests=limit, returncode=r.returncode, seconds=round(time.time() - t, 1),
-                                                   stdout=r.stdout[-500:], stderr=r.stderr[-1500:]))
                         with open(Path(cfg.get('trace', plan['trace'])) / 'requests.jsonl') as trace_file:
                             trace_count = sum(1 for line in trace_file if line.strip())
                         expected = min(limit, trace_count) if limit else trace_count
+                        t = time.time()
+                        say(f'{tag}: rate {rate:g}, {expected} requests')
+                        monitor = CellMonitor(tag, f'rate {rate:g}', a.port, n_requests=expected) if heartbeat > 0 else None
+                        r = lifecycle.run_client(cmd, heartbeat=monitor, interval=heartbeat)
+                        entry['cells'].append(dict(rate=rate, n_requests=limit, returncode=r.returncode, seconds=round(time.time() - t, 1),
+                                                   stdout=r.stdout[-500:], stderr=r.stderr[-1500:]))
                         entry['cells'][-1]['validation'] = validate_requests(cdir, expected)
+                        cells_time += time.time() - t
+                        progress.cells_done += 1
+                        progress.cell_s.append(time.time() - t)
                         say(f'{tag}: rate {rate:g} done in {time.time() - t:.0f} s'
-                            + ('' if r.returncode == 0 else f', EXIT {r.returncode}: {last_err(r.stderr)}'))
+                            + cell_outcome(r, entry['cells'][-1]['validation']) + f' | {progress.line()}')
                     for conc in cfg.get('concurrency', []):  # closed-loop execution-cost cells (bench/microbench.py)
                         cdir = sdir / f'conc{conc}'
                         cmd = [sys.executable, str(here / 'microbench.py'), '--trace', cfg.get('trace', plan['trace']), '--concurrency', str(conc),
                                '--duration', str(plan.get('bench_s', 60)), '--warmup', str(plan.get('bench_warmup_s', 10)),
                                '--url', f'http://127.0.0.1:{a.port}', '--max-tokens', str(plan.get('max_tokens', 512)), '--out', str(cdir)] + sampling
                         t = time.time()
-                        say(f"{tag}: B={conc}, {plan.get('bench_warmup_s', 10)} s warm-up + {plan.get('bench_s', 60)} s")
-                        r = lifecycle.run_client(cmd)
+                        bench_s, warmup_s = plan.get('bench_s', 60), plan.get('bench_warmup_s', 10)
+                        # microbench measures [warmup, duration], then lets the requests in flight finish
+                        say(f'{tag}: B={conc}, {bench_s} s (first {warmup_s} s not measured) + drain')
+                        monitor = (CellMonitor(tag, f'B={conc}', a.port, duration=bench_s, warmup=warmup_s)
+                                   if heartbeat > 0 else None)
+                        r = lifecycle.run_client(cmd, heartbeat=monitor, interval=heartbeat)
                         entry['cells'].append(dict(concurrency=conc, returncode=r.returncode, seconds=round(time.time() - t, 1),
                                                    stdout=r.stdout[-500:], stderr=r.stderr[-1500:]))
                         entry['cells'][-1]['validation'] = validate_requests(cdir)
+                        cells_time += time.time() - t
+                        progress.cells_done += 1
+                        progress.cell_s.append(time.time() - t)
                         say(f'{tag}: B={conc} done in {time.time() - t:.0f} s'
-                            + ('' if r.returncode == 0 else f', EXIT {r.returncode}: {last_err(r.stderr)}'))
+                            + cell_outcome(r, entry['cells'][-1]['validation']) + f' | {progress.line()}')
             except (KeyboardInterrupt, SystemExit):
                 entry['interrupted'] = True
                 raise
@@ -258,7 +407,11 @@ def run_plan(a):
             log.append(entry)
             (out / 'run_log.json').write_text(json.dumps(log, indent=1))
             print(json.dumps({k: entry[k] for k in ('name', 'healthy', 'capacity')}), flush=True)
-            say(f'{tag}: stopped')
+            progress.servers_done += 1
+            # a server that did not start still has cells counted in the estimate; drop them
+            progress.cells_total -= len(cfg.get('rates', [])) + len(cfg.get('concurrency', [])) - len(entry['cells'])
+            progress.overhead_s.append(time.time() - t_server - cells_time)
+            say(f"{tag}: stopped, {'passed' if passed(entry) else 'FAILED'} | {progress.line()}")
     (out / 'run_log.json').write_text(json.dumps(log, indent=1))
     # a plan longer than the job's deadline leaves servers unrun; say so here instead of only in run_log.json
     skipped = [e['name'] for e in log if e.get('skipped')]

@@ -265,7 +265,11 @@ run() {
     nvidia-smi --query-gpu=index,name,driver_version,memory.used,memory.total,compute_cap,power.limit,power.max_limit,pcie.link.gen.max,pcie.link.width.max,clocks.max.sm,clocks.max.memory --format=csv || true
     "$PY" -c 'import sys, torch, vllm; print(sys.version.split()[0], "torch", torch.__version__, "cuda", torch.version.cuda, "vllm", vllm.__version__)' || true
   } >> "$RES/environment.txt" 2>&1
+  local n_plans=${#plans[@]} i_plan=0 t_run
+  t_run=$(date +%s)
+  echo "== $n_plans plans: ${plans[*]}"
   for P in "${plans[@]}"; do
+    i_plan=$((i_plan + 1))
     P=$(basename "$P" .json)
     local plan=plans/h200/$P.json out=$RES/$P
     [ -e "$plan" ] || die "no $plan"
@@ -294,7 +298,7 @@ EOF
     [ -e "$trace/requests.jsonl" ] || die "no $trace; run traces first"
     mkdir -p "$out"
     rm -f "$out/DONE"
-    echo "$P: running ($(date +%T))"
+    echo "== [plan $i_plan/$n_plans] $P: running ($(date +%T), $(( ($(date +%s) - t_run) / 60 )) min into this session)"
     # stdout (a JSON line per server, the summary last) goes to $out.log, which the DONE check below reads; the progress
     # on stderr (each server's start, KV capacity and cells) goes to the terminal and to $out/progress.log
     "$PY" bench/run_cells.py --plan "$plan" --models "$MODELS" --out "$out" --resume --strict --deadline "$deadline" \
@@ -308,7 +312,7 @@ EOF
       return "$rc"
     fi
     touch "$out/DONE"
-    echo "$P: $(tail -1 "$out.log")"
+    echo "== [plan $i_plan/$n_plans] $P: done ($(date +%T)): $(tail -1 "$out.log")"
   done
   status
 }

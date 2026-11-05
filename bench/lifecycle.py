@@ -84,12 +84,18 @@ def shutdown_signals():
             signal.signal(s, handler)
 
 
-def run_client(cmd):
-    """A client is also cleaned when its runner is interrupted."""
+def run_client(cmd, heartbeat=None, interval=20):
+    """A client is also cleaned when its runner is interrupted. `heartbeat`, if given, is called every `interval`
+    seconds while the client runs (retrying communicate() after a timeout loses no output)."""
     proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                             text=True, start_new_session=True)
     try:
-        stdout, stderr = proc.communicate()
+        while True:
+            try:
+                stdout, stderr = proc.communicate(timeout=interval if heartbeat and interval > 0 else None)
+                break
+            except subprocess.TimeoutExpired:
+                heartbeat()
         return subprocess.CompletedProcess(cmd, proc.returncode, stdout, stderr)
     finally:
         stop_group(proc)

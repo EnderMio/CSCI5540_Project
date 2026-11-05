@@ -67,6 +67,10 @@
    "target": "qwen3-8b-awq",
    "method": "ar",
    "kv_cache_dtype": "fp8",
+   "extra_args": [
+    "--attention-backend",
+    "FLASHINFER"
+   ],
    "rates": [
     2
    ]
@@ -77,6 +81,10 @@
    "method": "eagle3",
    "k": 2,
    "kv_cache_dtype": "fp8",
+   "extra_args": [
+    "--attention-backend",
+    "FLASHINFER"
+   ],
    "rates": [
     2
    ]

@@ -104,6 +104,16 @@ class Committed(unittest.TestCase):
 
 
 class Structure(unittest.TestCase):
+    def test_awq_fp8_uses_flashinfer_in_smoke_and_formal_plan(self):
+        ps = committed()
+        for s in ps['smoke_qwen3-8b-awq']['servers']:
+            if s.get('kv_cache_dtype') == 'fp8':
+                self.assertEqual(s['extra_args'], ['--attention-backend', 'FLASHINFER'])
+        defaults = ps['tierA_qwen3-8b-awq_full_fp8']['server_defaults']
+        self.assertEqual(defaults['extra_args'], ['--attention-backend', 'FLASHINFER'])
+        self.assertNotIn('dtype', defaults)
+        self.assertNotIn('extra_args', ps['tierA_qwen3-8b-awq_full_auto']['server_defaults'])
+
     def test_every_server_has_a_unique_name_and_a_method(self):
         for name, plan in committed().items():
             with self.subTest(plan=name):

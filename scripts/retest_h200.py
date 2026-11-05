@@ -1,4 +1,4 @@
-"""Staged H200 recovery: lifecycle, full-card smoke, ceilings, then tuned m8 feasibility.
+"""Staged H200 recovery: lifecycle, ordinary KV, independent FP8, ceilings, then m8 feasibility.
 
 Run via scripts/retest_h200.sh so WORK, PY, offline models and caches match run_h200.sh.
 No old results are changed. --out PATH --resume resumes only matching, verified cells.
@@ -27,21 +27,79 @@ def build_plans(stage, targets, eager=False):
         dflash = next(s for s in p['servers'] if s['method'] == 'dflash' and 'gpu_mem_gib' not in s)
         p['servers'] = [dict(ar, name='ar_before'), dict(dflash, name='dflash'), dict(ar, name='ar_after')]
         result['lifecycle'] = p
-    for phase in ('full', 'ceilings', 'm8'):
+    for phase in ('full', 'fp8', 'ceilings', 'm8'):
         if stage not in ('all', phase):
             continue
         for target in targets:
-            if (phase == 'm8') != (target == 'qwen3-8b-awq') and phase != 'full':
+            if (phase == 'm8') != (target == 'qwen3-8b-awq') and phase not in ('full', 'fp8'):
                 continue
             p = plans.smoke(target, list(plans.K))
-            p['servers'] = [s for s in p['servers'] if ('gpu_mem_gib' in s) == (phase != 'full')]
+            if phase == 'fp8':
+                p['servers'] = [s for s in p['servers'] if s.get('kv_cache_dtype') == 'fp8']
+                if target == 'qwen3-8b-awq':
+                    # Paired auto/FP8 runs under the same backend; retain FP16 activations.
+                    pairs = []
+                    for s in p['servers']:
+                        pairs += [dict(s, name=s['name'].removesuffix('_fp8') + '_auto_flashinfer', kv_cache_dtype='auto'),
+                                  dict(s, name=s['name'] + '_flashinfer')]
+                    p['servers'] = pairs
+            elif phase == 'full':
+                p['servers'] = [s for s in p['servers'] if 'gpu_mem_gib' not in s and s.get('kv_cache_dtype', 'auto') == 'auto']
+            else:
+                p['servers'] = [s for s in p['servers'] if 'gpu_mem_gib' in s]
             # Feasibility sweep: a tight AR failure must not hide a smaller suffix configuration.
-            p['stop_on_baseline_failure'] = phase == 'full'
+            p['stop_on_baseline_failure'] = phase in ('full', 'fp8')
             if phase == 'm8' and eager:
                 for s in p['servers']:
                     s['extra_args'] = [*s.get('extra_args', []), '--enforce-eager']
-            result[f'{phase}_{target}' + ('_eager' if phase == 'm8' and eager else '')] = p
+            suffix = '_flashinfer' if phase == 'fp8' and target == 'qwen3-8b-awq' else ''
+            suffix += '_eager' if phase == 'm8' and eager else ''
+            result[f'{phase}_{target}' + suffix] = p
     return result
+
+
+def safe_to_continue(name, returncode, summary, entries):
+    """A configuration failure need not block other targets; host/cleanup failures must."""
+    if name == 'lifecycle' or returncode != 1 or not summary or not entries:
+        return False
+    if summary.get('complete'):
+        return False  # nonzero exit with a PASS summary is a runner failure, not a configuration result
+    if summary.get('blocked') not in (None, 'baseline_or_cell_failed'):
+        return False
+    attempted = [e for e in entries if not e.get('skipped')]
+    return bool(attempted) and all(e.get('cleanup_ok') and not e.get('error') and not e.get('interrupted')
+                                  and (e.get('failure') or {}).get('kind') != 'gpu_busy' for e in attempted)
+
+
+def execute_plans(commands, out, results):
+    """Preserve earlier stage records on resume and report an aggregate failure at the end."""
+    failures = []
+    for name, cmd in commands:
+        print(f'== {name}', flush=True)
+        summary_path, entries_path = out / name / 'summary.json', out / name / 'run_log.json'
+        def stamp(path):
+            st = path.stat() if path.exists() else None
+            return (st.st_ino, st.st_mtime_ns, st.st_size) if st else None
+        old_stamp = stamp(summary_path)
+        returncode = lifecycle.run_foreground(cmd, cwd=ROOT, log_path=out / f'{name}.log')
+        # A lock/preflight error can happen before run_cells replaces an old summary.
+        summary = json.loads(summary_path.read_text()) if stamp(summary_path) not in (None, old_stamp) else None
+        entries = json.loads(entries_path.read_text()) if entries_path.exists() else []
+        if returncode == 0 and (not summary or not summary.get('complete')):
+            returncode = 1
+        results[name] = dict(returncode=returncode, summary=summary)
+        (out / 'retest_summary.json').write_text(json.dumps(results, indent=1))
+        if returncode:
+            failures.append(name)
+            if not safe_to_continue(name, returncode, summary, entries):
+                print(f'{name}: lifecycle, host or runner failure; stopping. Inspect {out / name}.', flush=True)
+                return 1
+            print(f'{name}: configuration failed, GPU cleanup passed; continuing independent plans.', flush=True)
+    if failures:
+        print(f'Incomplete plans: {", ".join(failures)}. See {out / "retest_summary.json"}', flush=True)
+        return 1
+    print(f'All selected stages passed: {out / "retest_summary.json"}', flush=True)
+    return 0
 
 
 def cleanup_pid(pid):
@@ -89,7 +147,13 @@ def preflight(models, selected, out, max_idle_mib, cleanup_pids):
                    gpu=lifecycle.gpu_query('name,uuid,driver_version,memory.total,memory.used'),
                    models=str(models), code=subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=ROOT,
                                                           capture_output=True, text=True).stdout.strip())
-        (out / 'environment.json').write_text(json.dumps(env, indent=1))
+        # Retain the environment of earlier attempts as well as the latest one.
+        history = out / 'environments'
+        history.mkdir(exist_ok=True)
+        previous = out / 'environment.json'
+        if previous.exists():
+            (history / f'{uuid.uuid4().hex}.json').write_bytes(previous.read_bytes())
+        previous.write_text(json.dumps(env, indent=1))
     # Run this in a separate process: its CUDA context must be gone before the benchmark starts.
 
 
@@ -106,7 +170,7 @@ def validate_inputs(models, selected):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('stage', nargs='?', default='all', choices=['all', 'lifecycle', 'full', 'ceilings', 'm8'])
+    ap.add_argument('stage', nargs='?', default='all', choices=['all', 'lifecycle', 'full', 'fp8', 'ceilings', 'm8'])
     ap.add_argument('--targets', nargs='+', choices=plans.TARGETS, default=plans.TARGETS)
     ap.add_argument('--out', type=Path, help='new result directory (required with --resume)')
     ap.add_argument('--resume', action='store_true')
@@ -132,6 +196,11 @@ def main():
     if out.exists() and not a.resume:
         ap.error(f'{out} already exists; choose a new directory or use --resume')
     out.mkdir(parents=True, exist_ok=True)
+    with lifecycle.file_lock(out / '.retest.lock'):
+        run_retest(a, selected, out)
+
+
+def run_retest(a, selected, out):
     (out / 'plans').mkdir(exist_ok=True)
     print(f'Retest results: {out}', flush=True)
     commands = []
@@ -157,18 +226,9 @@ def main():
         probe += ['--cleanup-pid', str(pid)]
     if lifecycle.run_foreground(probe, cwd=ROOT):
         raise SystemExit('Preflight failed; no benchmark started.')
-    results = {}
-    for name, cmd in commands:
-        print(f'== {name}', flush=True)
-        returncode = lifecycle.run_foreground(cmd, cwd=ROOT, log_path=out / f'{name}.log')
-        summary = out / name / 'summary.json'
-        results[name] = dict(returncode=returncode,
-                             summary=json.loads(summary.read_text()) if summary.exists() else None)
-        (out / 'retest_summary.json').write_text(json.dumps(results, indent=1))
-        if returncode:
-            print(f'{name} did not fully pass; inspect {out / name}. Remaining stages were not started.', flush=True)
-            raise SystemExit(returncode if returncode > 0 else 1)
-    print(f'All selected stages passed: {out / "retest_summary.json"}', flush=True)
+    previous = out / 'retest_summary.json'
+    results = json.loads(previous.read_text()) if a.resume and previous.exists() else {}
+    raise SystemExit(execute_plans(commands, out, results))
 
 
 if __name__ == '__main__':

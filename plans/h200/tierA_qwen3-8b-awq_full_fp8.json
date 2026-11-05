@@ -7,7 +7,11 @@
  "server_defaults": {
   "target": "qwen3-8b-awq",
   "gpu_util": 0.9,
-  "max_model_len": 8192
+  "max_model_len": 8192,
+  "extra_args": [
+   "--attention-backend",
+   "FLASHINFER"
+  ]
  },
  "servers": [
   {

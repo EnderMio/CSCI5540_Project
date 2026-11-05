@@ -72,14 +72,21 @@ def by_priority(methods, every_k):
     return [(m, K[m][i]) for i in range(depth) for m in methods if i < len(K[m])]
 
 
+def attention_options(target, kv):
+    # H200 + AWQ uses FP16 activations. FA3's FP8 path requires BF16 output and fails
+    # profiling in vLLM 0.32. Keep the activation dtype and select FlashInfer for FP8 KV.
+    return {'extra_args': ['--attention-backend', 'FLASHINFER']} if target == 'qwen3-8b-awq' and kv == 'fp8' else {}
+
+
 def smoke(t, methods):
     ms = target_methods(t, methods)
     em = SMOKE_MEMORY[t]
     servers = [dict(name=f'{t}_ar', target=t, method='ar')]
     servers += [dict(name=f'{t}_{m}_k{k}', target=t, method=m, k=k) for m, k in by_priority(ms, False)]
-    servers.append(dict(name=f'{t}_ar_fp8', target=t, method='ar', kv_cache_dtype='fp8'))
+    servers.append(dict(name=f'{t}_ar_fp8', target=t, method='ar', kv_cache_dtype='fp8', **attention_options(t, 'fp8')))
     if 'eagle3' in ms:
-        servers.append(dict(name=f'{t}_eagle3_k2_fp8', target=t, method='eagle3', k=2, kv_cache_dtype='fp8'))
+        servers.append(dict(name=f'{t}_eagle3_k2_fp8', target=t, method='eagle3', k=2, kv_cache_dtype='fp8',
+                            **attention_options(t, 'fp8')))
     servers.append(dict(name=f'{t}_ar_{em}', target=t, method='ar', **MEMORY[em]))
     servers += [dict(name=f'{t}_{m}_k{k}_{em}', target=t, method=m, k=k, **MEMORY[em]) for m, k in by_priority(ms, False)]
     for s in servers:
@@ -104,7 +111,7 @@ def tier_a(target, setting, kv, methods, every_k):
                         'dtype; each measured server follows a start-only warm-up (*_warmup). B is truncated by KV in effect '
                         '(check kv_usage_max / preemptions per cell).',
                 trace='traces/ic_main_n800', max_tokens=1024, bench_s=60, bench_warmup_s=10,
-                server_defaults={'target': target, **MEMORY[setting]}, servers=servers)
+                server_defaults={'target': target, **MEMORY[setting], **attention_options(target, kv)}, servers=servers)
 
 
 def calib(target, methods):

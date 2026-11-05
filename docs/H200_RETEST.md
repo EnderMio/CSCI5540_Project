@@ -4,6 +4,31 @@ The November 5 results contain 30 starts blocked by a surviving DFlash EngineCor
 negative KV budgets. Keep `results/h200/` as the original evidence. The retest creates new output directories and
 does not use the old `DONE` files.
 
+The subsequent `h200_retest_20261105T032052Z_5cefe3` passed lifecycle and all six ordinary-KV AWQ methods. Its AWQ
+FP8 baseline failed FA3's output-dtype check. The `full` stage now contains only ordinary KV, and the separate `fp8`
+stage selects FlashInfer for AWQ while retaining FP16 activations. It also tests same-backend auto-KV controls for
+AR and EAGLE3. BF16 targets keep their existing backend selection.
+
+After syncing this fix through Git, retry just that failing branch in the existing result directory:
+
+```bash
+bash scripts/run_h200.sh retest fp8 --targets qwen3-8b-awq \
+  --out results/h200_retest_20261105T032052Z_5cefe3 --resume
+```
+
+This runs four configurations in a new `fp8_qwen3-8b-awq_flashinfer/` subdirectory: AR auto, AR FP8, EAGLE3 auto,
+EAGLE3 FP8, all with `--attention-backend FLASHINFER`. It does not rerun the six passed FA3/auto configurations.
+Then continue the untested branches (or use this command directly to continue everything):
+
+```bash
+bash scripts/run_h200.sh retest all \
+  --out results/h200_retest_20261105T032052Z_5cefe3 --resume
+```
+
+The passed lifecycle and ordinary-KV results remain resumable: this fix changes the plan generator and orchestrator,
+not the measured configurations or `bench/` harness. The usual fingerprint checks still require the same runtime,
+model location and environment. Earlier stage summaries and environment snapshots are preserved.
+
 ## Run on the H200 host
 
 Commit and push the fixes on `feat_zxl`, then update the existing H200 checkout with Git. Keep its `work/`, models,
@@ -27,8 +52,11 @@ ps -eo user,pid,ppid,pgid,sid,args | grep -E 'vllm|EngineCore'
 # Recommended first check: AR -> DFlash -> AR, including real requests and memory release after every stop.
 bash scripts/run_h200.sh retest lifecycle --out results/h200_retest_lifecycle_01
 
-# Full-card methods and FP8; these retain the original full-card scheduler settings.
+# Full-card methods with ordinary KV; the original full-card scheduler settings are retained.
 bash scripts/run_h200.sh retest full --out results/h200_retest_full_01
+
+# Independent FP8 stage, including paired FlashInfer controls for AWQ.
+bash scripts/run_h200.sh retest fp8 --out results/h200_retest_fp8_01
 
 # BF16 8B at 22 GiB and 32B at 80 GiB.
 bash scripts/run_h200.sh retest ceilings --out results/h200_retest_ceilings_01
@@ -39,8 +67,10 @@ bash scripts/run_h200.sh retest m8 --out results/h200_retest_m8_01
 
 Alternatively, `bash scripts/run_h200.sh retest all` runs those stages in order and prints a unique output directory.
 Run inside tmux. Each stage writes a `.log`, each plan writes `run_log.json` and `summary.json`, and the root writes
-`environment.json` and `retest_summary.json`. A failed stage returns nonzero and prevents subsequent stages from
-starting. Within an m8 feasibility plan, budget failures are recorded and the other methods are still tested.
+`environment.json` and `retest_summary.json`. A configuration failure with successful cleanup is recorded and other
+independent plans continue; the overall command still exits nonzero if any selected plan failed. Lifecycle, runner,
+GPU-busy, signal and cleanup failures stop the run immediately. Within an m8 feasibility plan, budget failures are
+recorded and the other methods are still tested. The `full` and `fp8` stages each require their own AR baseline.
 `--targets qwen3-8b-awq` restricts model selection; `--port 8010` changes the port.
 
 If the preflight reports old GPU allocations, identify the current same-user vLLM PID first. The explicit cleanup
@@ -95,3 +125,8 @@ Before collecting Tier A numbers, inspect the new smoke results and explicitly e
 infeasible. `run_h200.sh run` now writes `DONE` only for complete passes, stops on an incomplete plan, and validates
 resume records even when an older `DONE` exists. Text agreement and workload correctness remain separate from these
 transport/feasibility checks; the existing `bench/agreement.py` can compare repeated AR and speculative outputs.
+
+The committed AWQ FP8 smoke entries and Tier A FP8 plan also use FlashInfer, so formal runs do not silently return
+to the failing FA3 combination. The ordinary-KV full-card anchor remains FA3. Comparing their timings includes a
+backend change: use a same-FlashInfer auto-KV control for a quantitative KV-dtype comparison. The new paired smoke
+controls verify feasibility only; they are not a substitute for a full matched performance sweep.

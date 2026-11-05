@@ -2,6 +2,9 @@
 
 For the November 5 interrupted smoke, use [H200_RETEST.md](H200_RETEST.md). It documents fresh staged runs,
 explicit orphan cleanup, stricter pass criteria, and the revised m8 scheduler settings.
+The later retest verified all six AWQ methods with ordinary KV. AWQ FP8 now explicitly selects FlashInfer to avoid
+FA3's FP16/FP8 output-dtype conflict; the retest includes paired FlashInfer auto-KV controls. Full and FP8 retest
+stages are separate, and cleanly stopped configuration failures do not block independent retest plans.
 
 The H200 is the Hopper rung of the hardware ladder: the proposal's original datacenter card, now available as one GPU on
 a host in the US. With the B300 it is one of only two cards that hold Qwen3-32B in BF16. The host has direct access to
@@ -157,7 +160,7 @@ Host notes:
 Check `scripts/run_h200.sh status smoke_<target>` for each target, and read `server.log` for each server that did not
 start.
 - **SuffixDecoding** needs `arctic-inference` to build and to load in vLLM 0.32.
-- **DFlash's** method name in vLLM is unconfirmed (`docs/B300_PLAN.md`). There is no 32B head.
+- **DFlash** (`method=dflash`) passed the H200 AWQ ordinary-KV retest. There is no 32B head.
 - **The 32B EAGLE-3 head** (`AngelSlim/Qwen3-32B_eagle3`) ships as `pytorch_model.bin`, not safetensors. It is the first
   load of that head on any card.
 - **The tight ceilings** (8 GiB AWQ, 22 GiB BF16, 80 GiB 32B) may not fit a drafter.

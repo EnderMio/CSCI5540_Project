@@ -14,6 +14,7 @@ verification). Reproduction and characterization; no new decoding algorithm.
 | Path | Contents |
 | --- | --- |
 | `docs/` | Shared by the group: the proposal, the working plan, group decisions |
+| `docs/DATA.md` | Where the datasets and tokenizer come from (pinned revisions, SHA256) and the command that rebuilds each `traces/` directory |
 | `members/<github-account>/` | Each member's own experiments: `docs/` (one report per experiment), `plans/` (JSON plans, each fully specifying one job), `members/EnderMio/summaries/` (one small CSV per run). See `members/README.md` |
 | `members/EnderMio/summaries/` | Per-cell CSVs of the Qwen3-4B / RTX 3090 runs. **Start here for analysis and plots.** |
 | `docs/proposal.tex`, `docs/B300_PLAN.md`, `plans/b300/` | The current proposal; mihara-bot's B300 plan and its plans (Qwen3-8B / 32B, more SD methods and KV options) |

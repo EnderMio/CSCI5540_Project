@@ -3,5 +3,6 @@ traces/
 runs/
 results/
 data/
+models/
 *.tar
 __pycache__/

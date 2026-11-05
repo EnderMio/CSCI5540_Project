@@ -1,0 +1,97 @@
+# H200 smoke recovery and retest
+
+The November 5 results contain 30 starts blocked by a surviving DFlash EngineCore and six m8 configurations with
+negative KV budgets. Keep `results/h200/` as the original evidence. The retest creates new output directories and
+does not use the old `DONE` files.
+
+## Run on the H200 host
+
+Commit and push the fixes on `feat_zxl`, then update the existing H200 checkout with Git. Keep its `work/`, models,
+traces and original results. No source archive or manual file upload is needed. `WORK` and `PY` have the same meanings
+as in `run_h200.sh`; all commands below run from the repository root.
+
+```bash
+# On the H200 host, after the fixes have been pushed to feat_zxl:
+git switch feat_zxl
+git pull --ff-only
+
+# Run the complete staged retest through the existing entry point, preferably inside tmux.
+bash scripts/run_h200.sh retest all
+```
+
+```bash
+# Inspect current GPU processes. Do not reuse a PID from the historical log without checking it.
+nvidia-smi
+ps -eo user,pid,ppid,pgid,sid,args | grep -E 'vllm|EngineCore'
+
+# Recommended first check: AR -> DFlash -> AR, including real requests and memory release after every stop.
+bash scripts/run_h200.sh retest lifecycle --out results/h200_retest_lifecycle_01
+
+# Full-card methods and FP8; these retain the original full-card scheduler settings.
+bash scripts/run_h200.sh retest full --out results/h200_retest_full_01
+
+# BF16 8B at 22 GiB and 32B at 80 GiB.
+bash scripts/run_h200.sh retest ceilings --out results/h200_retest_ceilings_01
+
+# AWQ at 8 GiB, with all six methods and the tuned scheduler.
+bash scripts/run_h200.sh retest m8 --out results/h200_retest_m8_01
+```
+
+Alternatively, `bash scripts/run_h200.sh retest all` runs those stages in order and prints a unique output directory.
+Run inside tmux. Each stage writes a `.log`, each plan writes `run_log.json` and `summary.json`, and the root writes
+`environment.json` and `retest_summary.json`. A failed stage returns nonzero and prevents subsequent stages from
+starting. Within an m8 feasibility plan, budget failures are recorded and the other methods are still tested.
+`--targets qwen3-8b-awq` restricts model selection; `--port 8010` changes the port.
+
+If the preflight reports old GPU allocations, identify the current same-user vLLM PID first. The explicit cleanup
+option checks ownership and that the process belongs to a separate server session, then terminates that process group:
+
+```bash
+# Replace 123456 with the CURRENT PID you inspected, not a PID copied from the old smoke log.
+bash scripts/run_h200.sh retest lifecycle --cleanup-pid 123456 --out results/h200_retest_lifecycle_02
+```
+
+There is no global `pkill`. An unidentified or other-user process requires separate inspection. Default preflight
+requires at most 1024 MiB used on the selected GPU; `--max-idle-mib` can describe a known idle baseline, but should not
+be raised to accommodate a leftover inference server. Every stop also requires usage to return within 256 MiB of
+the pre-start baseline. Ctrl-C and SIGTERM clean the server and client groups; SIGKILL cannot run cleanup, so the
+next preflight catches any allocations left behind.
+
+## Resume or diagnose a failed run
+
+```bash
+# Reuse only verified cells with the same configuration, harness and runtime package versions.
+bash scripts/run_h200.sh retest full --out results/h200_retest_full_01 --resume
+
+# Optional m8 diagnostic without CUDA graphs; kept separate from normal measurements.
+bash scripts/run_h200.sh retest m8 --m8-eager --out results/h200_retest_m8_eager_01
+
+# Generate plans and inspect commands without a GPU or model downloads.
+python3 scripts/retest_h200.py all --dry-run --out /tmp/h200-retest-preview
+```
+
+An existing directory without `--resume` is rejected. Retried server directories are moved into that plan's
+`attempts/` directory before a fresh log is opened. Old results lacking the new validation/fingerprint are rerun.
+Use a new output directory after changing model files in place, driver libraries, or GPU hardware.
+
+The m8 settings are `gpu_mem_gib=8`, `max_model_len=4096`, `max_num_seqs=64` and
+`--max-num-batched-tokens 2048`. Both the H200 smoke and Tier A m8 plans use them. No method is silently removed:
+DFlash may still be infeasible because its model loading alone occupied 7.86 GiB. A KV budget failure is a recorded
+feasibility result, not a reason to relabel a larger budget as m8. Eager diagnostics are not interchangeable with
+CUDA Graph measurements. Record or align scheduler settings when comparing the H200 with other GPUs.
+
+## Pass criteria
+
+- Every expected request exists, has nonempty text, has no request error and ends with `stop` or `length`.
+- Every server stops, its process group is gone, and GPU memory returns to the baseline tolerance.
+- `summary.json` has `complete: true`. `healthy: true` alone is not a pass.
+- Full-card AR failure aborts the remaining configurations for that plan. GPU-busy and cleanup failures always abort.
+
+The preflight records torch/CUDA/vLLM and runs FP16/BF16 CUDA matrix operations in a separate short-lived process.
+This permits a correctly configured CUDA forward-compat installation rather than rejecting it solely on the
+kernel driver's advertised CUDA version. It does not prove every vLLM kernel works; the smoke checks those paths.
+
+Before collecting Tier A numbers, inspect the new smoke results and explicitly exclude only configurations proven
+infeasible. `run_h200.sh run` now writes `DONE` only for complete passes, stops on an incomplete plan, and validates
+resume records even when an older `DONE` exists. Text agreement and workload correctness remain separate from these
+transport/feasibility checks; the existing `bench/agreement.py` can compare repeated AR and speculative outputs.

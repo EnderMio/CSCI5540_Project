@@ -17,11 +17,14 @@ import json
 import math
 import os
 import re
+import socket
 import subprocess
 import sys
 import time
 import urllib.request
 from pathlib import Path
+
+from lifecycle import stop_group, shutdown_signals
 
 DRAFT = 'Qwen--Qwen3-0.6B'
 # Per-target drafters. EAGLE-3 and DFlash heads are trained per target; these are public checkpoints still to be loaded
@@ -35,7 +38,7 @@ METHODS = ['ar', 'ngram', 'ngram_gpu', 'suffix', 'eagle3', 'draft', 'dflash']
 CAPACITY_PATTERNS = {
     'kv_cache_tokens': r'GPU KV cache size: ([\d,]+) tokens',
     'max_concurrency': r'Maximum concurrency for ([\d,]+) tokens per request: ([\d.]+)x',
-    'available_kv_gib': r'Available KV cache memory: ([\d.]+) GiB',
+    'available_kv_gib': r'Available KV cache memory: (-?[\d.]+) GiB',
     'num_gpu_blocks': r'# GPU blocks: (\d+)',
     'model_weights_gib': r'Model loading took ([\d.]+) GiB',
 }
@@ -110,11 +113,23 @@ def launch(out, startup_timeout=900, env=None, progress=None, **kw):
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     args, sc = build_args(**kw)
+    # Never accept an old server's /health as the new server's readiness.
+    with socket.socket() as probe:
+        probe.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+        probe.bind(('127.0.0.1', kw['port']))
     # Popen duplicates the handle into the child, so the parent closes its own copy here rather than holding one open
     # per server for the whole job.
     with open(out / 'server.log', 'w') as log:
         proc = subprocess.Popen(args, stdout=log, stderr=subprocess.STDOUT, start_new_session=True,
                                 env={**os.environ, **(env or {})})
+    try:
+        return wait_for_server(proc, out, args, sc, startup_timeout, env, progress, kw)
+    except BaseException:
+        stop(proc)
+        raise
+
+
+def wait_for_server(proc, out, args, sc, startup_timeout, env, progress, kw):
     t0 = time.time()
     healthy = False
     beat = t0
@@ -136,22 +151,26 @@ def launch(out, startup_timeout=900, env=None, progress=None, **kw):
         if m:
             cap[key] = m[-1]
     info = dict(method=kw['method'], k=kw['k'], target=kw.get('target', 'qwen3-8b'), spec_config=sc, args=args, env=env or {},
-                pid=proc.pid, healthy=healthy, startup_s=time.time() - t0, returncode=proc.poll(), capacity=cap)
+                pid=proc.pid, healthy=healthy, startup_s=time.time() - t0, returncode=proc.poll(), capacity=cap,
+                failure=classify_failure(text) if not healthy else None)
     (out / 'server.json').write_text(json.dumps(info, indent=1))
     return proc, info
 
 
-def stop(proc, timeout=60):
-    """SIGINT the server's process group, then SIGKILL if it does not exit."""
-    import signal
-    if proc.poll() is None:
-        os.killpg(proc.pid, signal.SIGINT)
-        try:
-            proc.wait(timeout)
-        except subprocess.TimeoutExpired:
-            os.killpg(proc.pid, signal.SIGKILL)
-            proc.wait(30)
-    return proc.returncode
+def classify_failure(text):
+    if 'Free memory on device' in text and 'less than desired GPU memory utilization' in text:
+        kind = 'gpu_busy'
+    elif 'No available memory for the cache blocks' in text:
+        kind = 'kv_budget_exhausted'
+    else:
+        kind = 'startup_failed'
+    lines = [l.strip() for l in text.splitlines() if re.search(r'(?:Error|Exception):', l)]
+    root = next((l for l in lines if 'Engine core initialization failed' not in l), None)
+    return dict(kind=kind, detail=(root or 'No exception recorded; inspect server.log and startup timeout')[-1000:])
+
+
+def stop(proc, timeout=20):
+    return stop_group(proc, timeout)
 
 
 def main():
@@ -187,4 +206,5 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    with shutdown_signals():
+        main()

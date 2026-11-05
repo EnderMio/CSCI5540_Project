@@ -1,5 +1,8 @@
 # H200 plan (4 Nov 2026)
 
+For the November 5 interrupted smoke, use [H200_RETEST.md](H200_RETEST.md). It documents fresh staged runs,
+explicit orphan cleanup, stricter pass criteria, and the revised m8 scheduler settings.
+
 The H200 is the Hopper rung of the hardware ladder: the proposal's original datacenter card, now available as one GPU on
 a host in the US. With the B300 it is one of only two cards that hold Qwen3-32B in BF16. The host has direct access to
 PyPI and huggingface.co, so it needs no mirrors. Sessions can be of any length, and every run resumes where the last
@@ -123,8 +126,9 @@ scripts/run_h200.sh disk             # free space and what the project occupies
 skipped smoke and Tier A plans for Qwen3-8B and Qwen3-32B run.
 
 Host notes:
-- **Driver.** vLLM 0.32.0's wheel uses torch 2.13.0+cu130, so the driver must support CUDA 13.0 (driver 580 or newer).
-  `setup` and `run` both check. They also warn if GPU 0 is not compute capability 9.0, or if more than one GPU is
+- **Driver.** The runtime uses torch 2.13.0+cu130. Use a CUDA-13-compatible driver or a supported, configured CUDA
+  forward-compat installation. `run` tests CUDA execution; the retest probes both FP16 and BF16. The scripts also
+  warn if GPU 0 is not compute capability 9.0, or if more than one GPU is
   visible.
 - **H200 NVL or SXM.** A single H200 in a server is usually the NVL (PCIe) card, with a 600 W limit, against 700 W for
   the SXM. Both have 141 GB and 4.8 TB/s. `environment.txt` logs the power limit, SM and memory clocks, and the PCIe link
@@ -142,10 +146,11 @@ Host notes:
 - **RUN_HOURS** defaults to 24. No new server starts after it. On an hourly rental, set it to the session length minus
   20 minutes, since a running 32B server can take that long to finish its cells.
 - **Resuming, DONE, interrupted runs.** These work as on the 4090D:
-  - `run` skips plans marked `DONE`.
-  - `bench/run_cells.py --resume` keeps every finished server.
-  - A method that never starts does not block `DONE`; delete `results/h200/<plan>/DONE` to retry.
-  - `run` stops leftover vLLM servers at start and at exit.
+  - `DONE` means all servers and request validations passed. Old markers do not bypass validation.
+  - `bench/run_cells.py --resume` keeps verified results with matching fingerprints; changed or legacy results rerun.
+  - A failed or incomplete plan stops `run` before later plans. Inspect it before resuming.
+  - Every server's process group is cleaned even when its leader has exited; the next start requires idle GPU memory.
+    Historical leftovers are handled explicitly as described in `H200_RETEST.md`, never with a global `pkill`.
 
 ## After the smoke
 

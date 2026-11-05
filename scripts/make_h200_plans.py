@@ -40,7 +40,9 @@ TARGETS = ['qwen3-8b-awq', 'qwen3-8b', 'qwen3-32b']
 K = dict(eagle3=[2, 4, 8], ngram_gpu=[2, 4, 8], draft=[2, 4, 8], dflash=[8, 16], suffix=[8, 16])
 NO_DFLASH = {'qwen3-32b'}  # no public DFlash head registered in bench/server.py
 # the ceilings are the B300's emulations; the 8 GiB one needs the shorter context there too
-MEMORY = dict(full=dict(gpu_util=0.90, max_model_len=8192), m8=dict(gpu_mem_gib=8, max_model_len=4096),
+MEMORY = dict(full=dict(gpu_util=0.90, max_model_len=8192),
+              m8=dict(gpu_mem_gib=8, max_model_len=4096, max_num_seqs=64,
+                      extra_args=['--max-num-batched-tokens', '2048']),
               m22=dict(gpu_mem_gib=22, max_model_len=8192), m80=dict(gpu_mem_gib=80, max_model_len=8192))
 CONCURRENCY = dict(full=[1, 4, 16, 64, 256], m80=[1, 4, 16, 64], m22=[1, 4, 16, 64], m8=[1, 4, 16, 64])
 # per target, the emulation most likely not to fit a drafter: the smoke starts every method there
@@ -85,7 +87,8 @@ def smoke(t, methods):
     return dict(purpose=f'Feasibility on one H200 (not a measurement): {t} with every SD method starts and generates on the '
                         f'full card, FP8 KV starts, and every method starts at {MEMORY[em]["gpu_mem_gib"]} GiB. Check '
                         'server.log for each failure, then regenerate the plans with --skip for methods that cannot start.',
-                trace='traces/ic_pilot_n64', max_tokens=256, limit=16, server_defaults=dict(MEMORY['full']), servers=servers)
+                trace='traces/ic_pilot_n64', max_tokens=256, limit=16, server_defaults=dict(MEMORY['full']),
+                stop_on_baseline_failure=True, servers=servers)
 
 
 def tier_a(target, setting, kv, methods, every_k):

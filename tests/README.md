@@ -14,6 +14,8 @@ python -m unittest discover -s tests -t tests -k tau   # by name
 | File | Covers |
 | --- | --- |
 | `test_server.py` | the `speculative_config` of every SD method, the memory resolution, the vLLM command line, and the regexes that read the KV capacity out of a server log |
+| `test_lifecycle.py` | orphaned process groups, interrupted startup, occupied ports, failed requests, memory-release failures and unsafe resume records |
+| `test_retest_h200.py` | staged recovery order, unchanged full-card settings, tuned m8 budgets and separate eager diagnostics |
 | `test_microbench.py` | `tau_obs` and the step time, including a method that proposes a draft only on some steps |
 | `test_metrics.py` | per-request latencies, the /metrics series, window deltas, goodput and the instability flag |
 | `test_speedup.py` | which servers a reference is compared with, and where S crosses 1 |

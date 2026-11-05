@@ -13,6 +13,7 @@
 #   scripts/run_h200.sh report         bench/speedup.py and bench/steptime.py for each Tier A plan with results
 #   scripts/run_h200.sh pack           results/h200 and the trace metadata in one tarball to download
 #   scripts/run_h200.sh disk           free space and what this project occupies
+#   scripts/run_h200.sh retest [STAGE] fresh staged recovery (see scripts/retest_h200.sh --help)
 #
 # Environment:
 #   WORK       directory for the env, models, data and caches (default work/ in this repository, git-ignored, so
@@ -35,7 +36,7 @@ WORK=${WORK:-$PWD/work}  # $PWD is the repository root after the cd above
 PY=${PY:-$WORK/env/bin/python}
 MODELS=$WORK/models
 DATA=$WORK/data/instructcoder/valid.json
-RES=results/h200
+RES=${RES:-results/h200}
 VLLM_VERSION=0.32.0  # the version of the 3090, 4090D and B300 runtimes (torch 2.13.0+cu130)
 mkdir -p "$WORK"
 
@@ -65,7 +66,7 @@ check_driver() {
   local cuda cap
   cuda=$(nvidia-smi | sed -n 's/.*CUDA Version: \([0-9][0-9.]*\).*/\1/p' | head -1)
   # vLLM 0.32.0's PyPI wheel is built against torch 2.13.0+cu130, which needs a driver for CUDA 13.0 or newer (580+)
-  [ "${cuda%%.*}" -ge 13 ] 2> /dev/null || die "the driver supports CUDA ${cuda:-?}; vLLM $VLLM_VERSION needs 13.0 or newer"
+  [ "${cuda%%.*}" -ge 13 ] 2> /dev/null || echo "warning: driver advertises CUDA ${cuda:-?}; CUDA 13 needs a compatible driver or configured forward-compat libraries; run checks actual CUDA execution" >&2
   cap=$(nvidia-smi -i 0 --query-gpu=compute_cap --format=csv,noheader | tr -d ' ')
   [ "$cap" = 9.0 ] || echo "warning: GPU 0 has compute capability $cap, not Hopper's 9.0; the plans assume an H200" >&2
   [ "$(nvidia-smi -L | wc -l)" -eq 1 ] || echo "warning: more than one GPU visible; the servers use GPU ${CUDA_VISIBLE_DEVICES:-0}" >&2
@@ -228,15 +229,26 @@ traces() {
   build ic_calib_n2400 --n 2400 --part calib
 }
 
-stop_servers() {  # a vLLM server runs in its own session, so an interrupted run can leave one holding the GPU and port
-  pkill -INT -f vllm.entrypoints.openai.api_server 2> /dev/null && sleep 10 || true
-  pkill -KILL -f vllm.entrypoints.openai.api_server 2> /dev/null || true
+stop_runner() {
+  if [ -n "${active_runner:-}" ]; then
+    kill -TERM "$active_runner" 2>/dev/null || true
+    wait "$active_runner" 2>/dev/null || true
+  fi
+}
+
+retest() {
+  need_py
+  caches
+  export WORK HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 NO_PROXY=127.0.0.1,localhost no_proxy=127.0.0.1,localhost
+  exec "$PY" scripts/retest_h200.py "$@"
 }
 
 run() {
   need_py
   check_driver || die "no GPU visible"
   caches
+  # This process exits before any server starts, releasing its CUDA context.
+  "$PY" -c 'import torch; x=torch.ones((32,32),device="cuda",dtype=torch.bfloat16); y=x@x; torch.cuda.synchronize(); assert bool((y==32).all())'
   export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 NO_PROXY=127.0.0.1,localhost no_proxy=127.0.0.1,localhost
   ulimit -n "$(ulimit -Hn)" 2> /dev/null || true
   local plans=("$@")
@@ -244,8 +256,10 @@ run() {
   local deadline
   deadline=$(( $(date +%s) + $(awk -v h="${RUN_HOURS:-24}" 'BEGIN { printf "%d", h * 3600 }') ))
   mkdir -p "$RES"
-  stop_servers
-  trap stop_servers EXIT
+  local active_runner=
+  trap stop_runner EXIT
+  trap 'exit 130' INT
+  trap 'exit 143' TERM
   {  # a failed probe is logged, never fatal; the power limit tells the H200 NVL (PCIe, 600 W) from the SXM (700 W)
     echo "== session $(hostname) $(date +%FT%T) deadline $(date -d "@$deadline" +%FT%T 2> /dev/null || date -r "$deadline" +%FT%T) (RUN_HOURS=${RUN_HOURS:-24}) code $(git rev-parse --short HEAD 2> /dev/null || echo none)"
     nvidia-smi --query-gpu=index,name,driver_version,memory.used,memory.total,compute_cap,power.limit,power.max_limit,pcie.link.gen.max,pcie.link.width.max,clocks.max.sm,clocks.max.memory --format=csv || true
@@ -273,22 +287,27 @@ print(' '.join(sorted(n.replace('--', '/', 1) for n in need if n and n.replace('
 EOF
 )
     if [ -n "$missing" ]; then echo "$P: skipped, not in $MODELS/REVISIONS.txt: $missing (scripts/run_h200.sh models [all], with the same WORK)"; continue; fi
-    if [ -e "$out/DONE" ]; then echo "$P: done earlier"; continue; fi
+    # DONE is informational. The runner validates fingerprints and request outcomes before resuming.
     if [ "$(date +%s)" -ge "$deadline" ]; then echo "$P: not started, RUN_HOURS reached"; continue; fi
     local trace
     trace=$("$PY" -c 'import json, sys; print(json.load(open(sys.argv[1]))["trace"])' "$plan")
     [ -e "$trace/requests.jsonl" ] || die "no $trace; run traces first"
     mkdir -p "$out"
+    rm -f "$out/DONE"
     echo "$P: running ($(date +%T))"
     # stdout (a JSON line per server, the summary last) goes to $out.log, which the DONE check below reads; the progress
     # on stderr (each server's start, KV capacity and cells) goes to the terminal and to $out/progress.log
-    { "$PY" bench/run_cells.py --plan "$plan" --models "$MODELS" --out "$out" --resume --deadline "$deadline" 2>&1 >> "$out.log" \
-        | tee -a "$out/progress.log"; } || echo "$P: bench/run_cells.py failed, see $out/progress.log"
-    # every server was attempted and some started: the plan is done even if a method could not start (status lists
-    # them; delete DONE to retry). If none started, something is wrong with the host, so the next session retries all.
-    if tail -1 "$out.log" | "$PY" -c 'import json, sys; s = json.loads(sys.stdin.read()); sys.exit(s["skipped_at_deadline"] or not s["ran"])'; then
-      touch "$out/DONE"
+    "$PY" bench/run_cells.py --plan "$plan" --models "$MODELS" --out "$out" --resume --strict --deadline "$deadline" \
+        >> "$out.log" 2> >(tee -a "$out/progress.log" >&2) &
+    active_runner=$!
+    local rc=0
+    wait "$active_runner" || rc=$?
+    active_runner=
+    if [ "$rc" -ne 0 ]; then
+      echo "$P: incomplete or failed; stopping before later plans. See $out/run_log.json and progress.log" >&2
+      return "$rc"
     fi
+    touch "$out/DONE"
     echo "$P: $(tail -1 "$out.log")"
   done
   status
@@ -301,15 +320,17 @@ import json, sys
 from pathlib import Path
 res, one = Path(sys.argv[1]), sys.argv[2]
 sys.path.insert(0, 'scripts')
+sys.path.insert(0, 'bench')
+from run_cells import passed
 import make_h200_plans as m
 for name in ([one] if one else m.ORDER):
     plan = json.loads(Path(f'plans/h200/{name}.json').read_text())
     log_path = res / name / 'run_log.json'
     log = {e['name']: e for e in json.loads(log_path.read_text())} if log_path.exists() else {}
     measured = [s['name'] for s in plan['servers'] if not s['name'].endswith('_warmup')]
-    ok = [n for n in measured if log.get(n, {}).get('healthy') and all(c['returncode'] == 0 for c in log[n]['cells'])]
+    ok = [n for n in measured if passed(log.get(n, {}))]
     bad = [n for n in measured if n in log and not log[n].get('skipped') and not log[n].get('healthy')]
-    state = 'DONE' if (res / name / 'DONE').exists() else ('started' if log else 'not started')
+    state = 'PASS' if len(ok) == len(measured) else ('incomplete' if log else 'not started')
     print(f'{name:32s} {state:12s} {len(ok):2d}/{len(measured)} measured servers' + (f'  did not start: {", ".join(bad)}' if bad else ''))
     if one:
         for s in plan['servers']:
@@ -351,6 +372,6 @@ disk() {
 
 cmd=${1:-}; [ $# -gt 0 ] && shift
 case "$cmd" in
-  setup | models | traces | run | status | report | pack | disk) "$cmd" "$@" ;;
+  setup | models | traces | run | status | report | pack | disk | retest) "$cmd" "$@" ;;
   *) sed -n '2,30p' "$0"; exit 1 ;;
 esac

@@ -34,6 +34,8 @@ async def metrics(request):
 
 async def chat(request):
     a = request.app['args']
+    if a.failure == 'http':
+        return web.json_response(dict(error='injected failure'), status=500)
     body = await request.json()
     n = min(body.get('max_tokens', a.max_tokens), a.max_tokens)
     resp = web.StreamResponse(headers={'Content-Type': 'text/event-stream'})
@@ -53,8 +55,8 @@ async def chat(request):
                 STATE['drafts'] += 1
                 STATE['drafted'] += a.tokens_per_step
                 STATE['accepted'] += k - 1
-            fin = 'length' if sent >= n else None
-            ev = dict(choices=[dict(index=0, delta=dict(content=' tok' * k), finish_reason=fin)],
+            fin = 'length' if sent >= n and a.failure != 'unfinished' else None
+            ev = dict(choices=[dict(index=0, delta=dict(content='' if a.failure == 'empty' else ' tok' * k), finish_reason=fin)],
                       usage=dict(prompt_tokens=10, completion_tokens=sent, total_tokens=10 + sent))
             await resp.write(f'data: {json.dumps(ev)}\n\n'.encode())
         await resp.write(b'data: [DONE]\n\n')
@@ -70,6 +72,7 @@ def main():
     ap.add_argument('--tokens-per-step', type=int, default=2)
     ap.add_argument('--draft-every', type=int, default=1, help='propose a draft only every N-th step (1 = every step)')
     ap.add_argument('--max-tokens', type=int, default=40)
+    ap.add_argument('--failure', choices=['http', 'empty', 'unfinished'], default=None)
     a = ap.parse_args()
     app = web.Application()
     app['args'] = a

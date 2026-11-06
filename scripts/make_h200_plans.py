@@ -39,6 +39,10 @@ TARGETS = ['qwen3-8b-awq', 'qwen3-8b', 'qwen3-32b']
 # SuffixDecoding last since it needs arctic-inference built into the runtime)
 K = dict(eagle3=[2, 4, 8], ngram_gpu=[2, 4, 8], draft=[2, 4, 8], dflash=[8, 16], suffix=[8, 16])
 NO_DFLASH = {'qwen3-32b'}  # no public DFlash head registered in bench/server.py
+# (target, KV dtype) -> methods proven unable to start there on the H200 (vLLM 0.32), left out explicitly rather than
+# relabelled: AWQ runs FP16 activations, FA3 accepts FP8 KV only with BF16 output, and the DFlash drafter's attention
+# does not follow --attention-backend FLASHINFER, so it still reaches FA3 and fails (docs/H200_RETEST.md).
+INFEASIBLE = {('qwen3-8b-awq', 'fp8'): {'dflash'}}
 # the ceilings are the B300's emulations; the 8 GiB one needs the shorter context there too
 MEMORY = dict(full=dict(gpu_util=0.90, max_model_len=8192),
               m8=dict(gpu_mem_gib=8, max_model_len=4096, max_num_seqs=64,
@@ -62,8 +66,8 @@ ORDER = ['smoke_qwen3-8b-awq', 'tierA_qwen3-8b-awq_full_auto', 'smoke_qwen3-8b',
          'calib_qwen3-8b-awq', 'calib_qwen3-8b', 'calib_qwen3-32b']
 
 
-def target_methods(target, methods):
-    return [m for m in methods if not (m == 'dflash' and target in NO_DFLASH)]
+def target_methods(target, methods, kv='auto'):
+    return [m for m in methods if not (m == 'dflash' and target in NO_DFLASH) and m not in INFEASIBLE.get((target, kv), ())]
 
 
 def by_priority(methods, every_k):
@@ -101,7 +105,7 @@ def smoke(t, methods):
 def tier_a(target, setting, kv, methods, every_k):
     sfx = f'_{setting}' + ('_fp8' if kv == 'fp8' else '')
     cfgs = [dict(name=f'ar{sfx}', method='ar')] + \
-           [dict(name=f'{m}_k{k}{sfx}', method=m, k=k) for m, k in by_priority(target_methods(target, methods), every_k)]
+           [dict(name=f'{m}_k{k}{sfx}', method=m, k=k) for m, k in by_priority(target_methods(target, methods, kv), every_k)]
     servers = []
     for c in cfgs:
         servers.append(dict(c, name=c['name'] + '_warmup', kv_cache_dtype=kv))

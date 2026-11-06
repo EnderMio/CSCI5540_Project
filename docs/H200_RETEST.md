@@ -110,6 +110,26 @@ DFlash may still be infeasible because its model loading alone occupied 7.86 GiB
 feasibility result, not a reason to relabel a larger budget as m8. Eager diagnostics are not interchangeable with
 CUDA Graph measurements. Record or align scheduler settings when comparing the H200 with other GPUs.
 
+## Formal-run findings (6 Nov)
+
+**AWQ + FP8 KV + DFlash is infeasible on the H200 with vLLM 0.32.** In `tierA_qwen3-8b-awq_full_fp8` both
+`dflash_k8_full_fp8_warmup` and `dflash_k8_full_fp8` failed twice with `RuntimeError: mha_fwd ... hopper/flash_api.cpp:940,
+For FP16/BF16 input, output must have the same dtype as inputs. For FP8 input, output must have dtype BF16`. The plan
+selects FlashInfer, and AR, EAGLE3, ngram, draft and suffix all passed with it. The DFlash drafter's attention still
+reaches FlashAttention 3, which rejects FP16 activations with FP8 KV. `scripts/make_h200_plans.py` now leaves this one
+combination out (`INFEASIBLE`), and the plan has five measured servers. The resume fingerprint covers the plan without
+its server list plus each server's own entry, so the ten servers that passed are kept. Running AWQ with BF16 activations
+instead would change the activation dtype against every FP16 AWQ anchor (all cards, auto KV), so it is not done here.
+DFlash at FP8 KV is measured with BF16 activations in `tierA_qwen3-8b_full_fp8`.
+
+**FlashInfer JIT inside the first cells.** FlashInfer compiles kernels for new shapes on first use, and SuffixDecoding's
+variable draft length produces new speculative shapes during the first requests. The start-only warm-up sends no
+requests, so in the first `suffix_k8_full_fp8` run B=1 and B=4 included compilation: heartbeats showed 3–22 tok/s
+before recovering, and the cells reported 61 and 411 tok/s against AR's 233 and 912. Both cells passed validation and
+would otherwise be resumed. Rerun such a server after deleting its `run_log.json` entry (the old directory moves into
+`attempts/`). The compiled kernels are cached, so the rerun measures steady state. Check the heartbeats of any
+FlashInfer server for the same pattern.
+
 ## Pass criteria
 
 - Every expected request exists, has nonempty text, has no request error and ends with `stop` or `length`.

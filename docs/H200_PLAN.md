@@ -74,7 +74,7 @@ The plans run in the listed order. The hours are estimates per measured server, 
 | 4 | `smoke_qwen3-32b` | 12 | about 0.8 | each method (no DFlash head) and FP8 KV start; every method fits 80 GiB |
 | 5 | `tierA_qwen3-32b_full_auto` | 12 | about 3 | every method and k on the 32B target, KV-limited at B = 256; against the B300 |
 | **FP8 KV** | | | **about 4** | |
-| 6 | `tierA_qwen3-8b-awq_full_fp8` | 6 | about 1.3 | FP8 against FP16 KV, each method at its first k |
+| 6 | `tierA_qwen3-8b-awq_full_fp8` | 5 | about 1.1 | FP8 against FP16 KV, each method at its first k (no DFlash, see below) |
 | 7 | `tierA_qwen3-8b_full_fp8` | 6 | about 1.3 | the same at BF16 weights |
 | 8 | `tierA_qwen3-32b_full_fp8` | 5 | about 1.3 | where doubling KV should move B = 256 |
 | **Emulation** | | | **about 4.5** | |
@@ -160,7 +160,9 @@ Host notes:
 Check `scripts/run_h200.sh status smoke_<target>` for each target, and read `server.log` for each server that did not
 start.
 - **SuffixDecoding** needs `arctic-inference` to build and to load in vLLM 0.32.
-- **DFlash** (`method=dflash`) passed the H200 AWQ ordinary-KV retest. There is no 32B head.
+- **DFlash** (`method=dflash`) passed the H200 AWQ ordinary-KV retest. There is no 32B head. AWQ with FP8 KV cannot
+  start it in vLLM 0.32 and the plan leaves it out (`INFEASIBLE` in `scripts/make_h200_plans.py`, details in
+  `H200_RETEST.md`); `tierA_qwen3-8b_full_fp8` covers DFlash at FP8 KV with BF16 activations.
 - **The 32B EAGLE-3 head** (`AngelSlim/Qwen3-32B_eagle3`) ships as `pytorch_model.bin`, not safetensors. It is the first
   load of that head on any card.
 - **The tight ceilings** (8 GiB AWQ, 22 GiB BF16, 80 GiB 32B) may not fit a drafter.

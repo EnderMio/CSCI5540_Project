@@ -89,25 +89,6 @@
    ]
   },
   {
-   "name": "dflash_k8_full_fp8_warmup",
-   "method": "dflash",
-   "k": 8,
-   "kv_cache_dtype": "fp8"
-  },
-  {
-   "name": "dflash_k8_full_fp8",
-   "method": "dflash",
-   "k": 8,
-   "kv_cache_dtype": "fp8",
-   "concurrency": [
-    1,
-    4,
-    16,
-    64,
-    256
-   ]
-  },
-  {
    "name": "suffix_k8_full_fp8_warmup",
    "method": "suffix",
    "k": 8,

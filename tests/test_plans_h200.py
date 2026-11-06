@@ -46,8 +46,9 @@ def methods():
     return [m for m in make_plans.K if m in anchor]
 
 
-def target_methods(t):
-    return [m for m in methods() if not (m == 'dflash' and t in make_plans.NO_DFLASH)]
+def target_methods(t, kv='auto'):
+    return [m for m in methods() if not (m == 'dflash' and t in make_plans.NO_DFLASH)
+            and m not in make_plans.INFEASIBLE.get((t, kv), ())]
 
 
 def measured(plan):
@@ -114,6 +115,27 @@ class Structure(unittest.TestCase):
         self.assertNotIn('dtype', defaults)
         self.assertNotIn('extra_args', ps['tierA_qwen3-8b-awq_full_auto']['server_defaults'])
 
+    def test_only_awq_fp8_dflash_is_left_out_as_infeasible(self):
+        # FA3 rejects FP16 activations with FP8 KV and the DFlash drafter does not follow --attention-backend; with BF16
+        # activations (qwen3-8b) DFlash at FP8 KV stays in, and AWQ keeps DFlash at auto KV
+        self.assertEqual(make_plans.INFEASIBLE, {('qwen3-8b-awq', 'fp8'): {'dflash'}})
+        method_set = lambda name: {s['method'] for s in committed()[name]['servers']}
+        self.assertNotIn('dflash', method_set('tierA_qwen3-8b-awq_full_fp8'))
+        self.assertIn('dflash', method_set('tierA_qwen3-8b_full_fp8'))
+        self.assertIn('dflash', method_set('tierA_qwen3-8b-awq_full_auto'))
+        self.assertIn('dflash', method_set('tierA_qwen3-8b-awq_m22_auto'))
+
+    def test_leaving_out_a_server_keeps_the_fingerprints_of_the_others(self):
+        # resume matches results by fingerprint, which covers the plan without its server list and the server's own
+        # entry: dropping the infeasible servers must not make the passed ones rerun
+        import run_cells
+        plan = committed()['tierA_qwen3-8b-awq_full_fp8']
+        with_dflash = dict(plan, servers=plan['servers'] + [dict(name='dflash_k8_full_fp8', method='dflash', k=8,
+                                                                  kv_cache_dtype='fp8', concurrency=[1])])
+        for s in plan['servers']:
+            with self.subTest(server=s['name']):
+                self.assertEqual(run_cells.fingerprint(plan, s, '/m'), run_cells.fingerprint(with_dflash, s, '/m'))
+
     def test_every_server_has_a_unique_name_and_a_method(self):
         for name, plan in committed().items():
             with self.subTest(plan=name):
@@ -147,7 +169,7 @@ class Structure(unittest.TestCase):
             servers = measured(plan)
             with self.subTest(plan=name):
                 self.assertEqual(servers[0]['method'], 'ar')
-                ms = target_methods(target)
+                ms = target_methods(target, 'fp8' if name.endswith('_fp8') else 'auto')
                 self.assertEqual([(s['method'], s['k']) for s in servers[1:1 + len(ms)]], [(m, make_plans.K[m][0]) for m in ms])
 
     def test_the_server_names_kv_dtypes_and_ceilings_match_the_b300_plan_of_the_same_target_and_memory(self):
@@ -177,8 +199,9 @@ class Structure(unittest.TestCase):
         for name, target, _, plan in tier_a():
             ks = {(s['method'], s['k']) for s in measured(plan) if s['method'] != 'ar'}
             every = {(m, k) for m in target_methods(target) for k in make_plans.K[m]}
+            first = {(m, make_plans.K[m][0]) for m in target_methods(target, 'fp8' if name.endswith('_fp8') else 'auto')}
             with self.subTest(plan=name):
-                self.assertEqual(ks, every if name.endswith('_full_auto') else {(m, make_plans.K[m][0]) for m in target_methods(target)})
+                self.assertEqual(ks, every if name.endswith('_full_auto') else first)
 
     def test_b_reaches_256_only_on_the_full_card(self):
         b300 = json.loads((ROOT / 'plans/b300/tierA_qwen3-8b_full.json').read_text())['servers'][0]['concurrency']

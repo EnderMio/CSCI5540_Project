@@ -1,0 +1,16 @@
+smoke_qwen3-8b-awq               not started   0/14 measured servers
+tierA_qwen3-8b-awq_full_auto     PASS         14/14 measured servers
+smoke_qwen3-8b                   not started   0/14 measured servers
+tierA_qwen3-8b_full_auto         PASS         14/14 measured servers
+smoke_qwen3-32b                  not started   0/12 measured servers
+tierA_qwen3-32b_full_auto        PASS         12/12 measured servers
+tierA_qwen3-8b-awq_full_fp8      PASS          5/5 measured servers
+tierA_qwen3-8b_full_fp8          PASS          6/6 measured servers
+tierA_qwen3-32b_full_fp8         PASS          5/5 measured servers
+tierA_qwen3-8b-awq_m22_auto      PASS          6/6 measured servers
+tierA_qwen3-8b-awq_m8_auto       PASS          3/3 measured servers
+tierA_qwen3-8b_m22_auto          PASS          6/6 measured servers
+tierA_qwen3-32b_m80_auto         PASS          5/5 measured servers
+calib_qwen3-8b-awq               PASS          4/4 measured servers
+calib_qwen3-8b                   PASS          4/4 measured servers
+calib_qwen3-32b                  PASS          3/3 measured servers

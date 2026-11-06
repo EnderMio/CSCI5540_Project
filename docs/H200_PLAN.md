@@ -119,8 +119,9 @@ scripts/run_h200.sh traces           # tokenizes InstructCoder with Qwen3-8B-AWQ
 tmux new -s dl 'scripts/run_h200.sh models all 2>&1 | tee -a models.log'      # Qwen3-8B, Qwen3-32B, 32B EAGLE-3: 83 GB more
 tmux new -s bench 'scripts/run_h200.sh run 2>&1 | tee -a run_h200.log'
 scripts/run_h200.sh status           # any time; `status smoke_qwen3-32b` lists each server's start and KV capacity
-scripts/run_h200.sh report           # bench/speedup.py and bench/steptime.py per Tier A plan
-scripts/run_h200.sh pack             # results_h200_<date>.tar.gz to copy off the host
+scripts/run_h200.sh report           # speedup/steptime per Tier A plan, calibrate per calib plan, cell summaries:
+                                     # reports/h200/ and a small reports_h200_<date>.tar.gz to download
+scripts/run_h200.sh pack             # every raw cell, results_h200_<date>.tar.gz (large; report is enough for a write-up)
 scripts/run_h200.sh disk             # free space and what the project occupies
 ```
 

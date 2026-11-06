@@ -10,7 +10,8 @@
 #   scripts/run_h200.sh run [PLAN..]   plans/h200 in priority order (default: all of them), until RUN_HOURS have passed;
 #                                      a plan whose models are not downloaded yet is skipped
 #   scripts/run_h200.sh status [PLAN]  progress per plan; with a plan name, every server's start and KV capacity
-#   scripts/run_h200.sh report         bench/speedup.py and bench/steptime.py for each Tier A plan with results
+#   scripts/run_h200.sh report         speedup/steptime per Tier A plan and calibrate per calib plan, with each plan's
+#                                      cell summaries and KV capacity, in reports/h200 (REPORTS) and a small tarball
 #   scripts/run_h200.sh pack           results/h200 and the trace metadata in one tarball to download
 #   scripts/run_h200.sh disk           free space and what this project occupies
 #   scripts/run_h200.sh retest [STAGE] fresh staged recovery (see scripts/retest_h200.sh --help)
@@ -346,17 +347,60 @@ EOF
 }
 
 report() {
+  # Everything a write-up needs, apart from the raw cells, in one small folder ($REPORTS, default reports/h200), plus a
+  # tarball of it: a few hundred KB instead of the GBs of requests.jsonl/metrics.jsonl that `pack` carries.
   need_py
-  for d in "$RES"/tierA_*/; do
+  local out=${REPORTS:-reports/h200}
+  mkdir -p "$out"
+  local d name setting kv ref dest
+  for d in "$RES"/tierA_*/ "$RES"/calib_*/; do
     [ -e "$d/run_log.json" ] || continue
-    local name setting kv ref
     name=$(basename "$d")
-    kv=${name##*_}; setting=${name%_*}; setting=${setting##*_}
-    ref=ar_$setting$([ "$kv" = fp8 ] && echo _fp8)
-    echo "== $name (ref $ref)"
-    "$PY" bench/speedup.py "$d" --ref "$ref" | tee "$d/speedup.txt" || true
-    "$PY" bench/steptime.py "$d" --ref "$ref" > "$d/steptime.txt" 2>&1 || echo "steptime: see $d/steptime.txt"
+    dest=$out/$name
+    mkdir -p "$dest"
+    cp "$d/plan.json" "$dest/plan.json"
+    [ -e "$d/summary.json" ] && cp "$d/summary.json" "$dest/run_summary.json"
+    case "$name" in
+      tierA_*)
+        kv=${name##*_}; setting=${name%_*}; setting=${setting##*_}
+        # (an `$(... && echo _fp8)` substitution returns 1 for auto KV, which set -e turns into a silent exit)
+        if [ "$kv" = fp8 ]; then ref=ar_${setting}_fp8; else ref=ar_$setting; fi
+        echo "== $name (ref $ref)"
+        "$PY" bench/speedup.py "$d" --ref "$ref" --out "$dest/speedup.md" || echo "speedup failed for $name"
+        "$PY" bench/steptime.py "$d" --ref "$ref" --out "$dest/steptime.md" > "$dest/steptime.log" 2>&1 \
+          && rm -f "$dest/steptime.log" || echo "steptime failed for $name: see $dest/steptime.log"
+        ;;
+      calib_*)
+        echo "== $name"
+        "$PY" bench/calibrate.py "$d" --out "$dest/calibration.md" > /dev/null 2> "$dest/calibration.log" \
+          && rm -f "$dest/calibration.log" && cp "$d/calibration.json" "$dest/calibration.json" \
+          || echo "calibrate failed for $name: see $dest/calibration.log"
+        ;;
+    esac
+    # per-server KV capacity and outcome, and every closed-loop cell's summary (what the plots are drawn from)
+    "$PY" - "$d" "$dest/cells.json" <<'EOF'
+import json, sys
+from pathlib import Path
+sys.path.insert(0, 'bench')
+from run_cells import passed
+run, dest = Path(sys.argv[1]), Path(sys.argv[2])
+cells = {}
+for f in sorted(run.glob('*/conc*/summary.json')):  # attempts/<server>/conc* sit one level deeper and are left out
+    cells.setdefault(f.parent.parent.name, {})[int(f.parent.name[4:])] = json.loads(f.read_text())
+servers = {}
+for e in json.loads((run / 'run_log.json').read_text()):
+    servers[e['name']] = dict(passed=passed(e), healthy=e.get('healthy'), skipped=e.get('skipped'),
+                              capacity=e.get('capacity', {}), failure=(e.get('failure') or {}).get('detail'),
+                              cells={str(b): s for b, s in sorted(cells.get(e['name'], {}).items())})
+dest.write_text(json.dumps(servers, indent=1))
+EOF
   done
+  status > "$out/status.txt"
+  [ -e "$RES/environment.txt" ] && cp "$RES/environment.txt" "$out/environment.txt"
+  local tarball
+  tarball=reports_h200_$(date +%Y%m%d_%H%M).tar.gz
+  tar -czf "$tarball" "$out"
+  echo "reports in $out ($(du -sh "$out" | cut -f1)); to download: $tarball ($(du -h "$tarball" | cut -f1))"
 }
 
 pack() {

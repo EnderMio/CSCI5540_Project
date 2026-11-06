@@ -79,7 +79,7 @@ The plans run in the listed order. The hours are estimates per measured server, 
 | 8 | `tierA_qwen3-32b_full_fp8` | 5 | about 1.3 | where doubling KV should move B = 256 |
 | **Emulation** | | | **about 4.5** | |
 | 9 | `tierA_qwen3-8b-awq_m22_auto` | 6 | about 1.1 | against the 4090D's full card and the B300's m22 |
-| 10 | `tierA_qwen3-8b-awq_m8_auto` | 6 | about 1.1 | against the RTX 4060, the 4090D's m8 and the B300's m8 |
+| 10 | `tierA_qwen3-8b-awq_m8_auto` | 3 | about 0.6 | against the RTX 4060, the 4090D's m8 and the B300's m8 (AR, ngram, suffix only, see below) |
 | 11 | `tierA_qwen3-8b_m22_auto` | 6 | about 1.1 | KV-scarce BF16 (about 25K tokens), against the 4090D's `tierA_qwen3-8b_full_auto` |
 | 12 | `tierA_qwen3-32b_m80_auto` | 5 | about 1.1 | an 80 GB card's budget, against the B300's m80 |
 | **Calibration** | | | **about 2.5** | |
@@ -165,7 +165,9 @@ start.
   `H200_RETEST.md`); `tierA_qwen3-8b_full_fp8` covers DFlash at FP8 KV with BF16 activations.
 - **The 32B EAGLE-3 head** (`AngelSlim/Qwen3-32B_eagle3`) ships as `pytorch_model.bin`, not safetensors. It is the first
   load of that head on any card.
-- **The tight ceilings** (8 GiB AWQ, 22 GiB BF16, 80 GiB 32B) may not fit a drafter.
+- **The tight ceilings** (8 GiB AWQ, 22 GiB BF16, 80 GiB 32B) may not fit a drafter. At 8 GiB with CUDA graphs none fits:
+  EAGLE3, draft and DFlash are left out of `tierA_qwen3-8b-awq_m8_auto` (`INFEASIBLE`, details in `H200_RETEST.md`),
+  and AR, ngram and suffix start once their warm-up has written the compile cache. 22 and 80 GiB fit every method.
 - **Attention backend.** vLLM picks a Hopper backend (FlashAttention 3 or FlashInfer) that differs from Ada's. Record the
   backend `server.log` names for AUTO and FP8 KV. A cross-card step-time difference is then partly a kernel difference.
 

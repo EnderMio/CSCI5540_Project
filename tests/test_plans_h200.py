@@ -46,9 +46,9 @@ def methods():
     return [m for m in make_plans.K if m in anchor]
 
 
-def target_methods(t, kv='auto'):
+def target_methods(t, setting='full', kv='auto'):
     return [m for m in methods() if not (m == 'dflash' and t in make_plans.NO_DFLASH)
-            and m not in make_plans.INFEASIBLE.get((t, kv), ())]
+            and m not in make_plans.INFEASIBLE.get((t, setting, kv), ())]
 
 
 def measured(plan):
@@ -115,26 +115,36 @@ class Structure(unittest.TestCase):
         self.assertNotIn('dtype', defaults)
         self.assertNotIn('extra_args', ps['tierA_qwen3-8b-awq_full_auto']['server_defaults'])
 
-    def test_only_awq_fp8_dflash_is_left_out_as_infeasible(self):
-        # FA3 rejects FP16 activations with FP8 KV and the DFlash drafter does not follow --attention-backend; with BF16
-        # activations (qwen3-8b) DFlash at FP8 KV stays in, and AWQ keeps DFlash at auto KV
-        self.assertEqual(make_plans.INFEASIBLE, {('qwen3-8b-awq', 'fp8'): {'dflash'}})
+    def test_only_the_proven_infeasible_combinations_are_left_out(self):
+        # AWQ + FP8 KV: FA3 rejects FP16 activations with FP8 KV and the DFlash drafter does not follow
+        # --attention-backend. AWQ at 8 GiB: a drafter leaves no KV with CUDA graphs. Everything else stays in.
+        self.assertEqual(make_plans.INFEASIBLE, {('qwen3-8b-awq', 'full', 'fp8'): {'dflash'},
+                                                 ('qwen3-8b-awq', 'm8', 'auto'): {'eagle3', 'draft', 'dflash'}})
         method_set = lambda name: {s['method'] for s in committed()[name]['servers']}
-        self.assertNotIn('dflash', method_set('tierA_qwen3-8b-awq_full_fp8'))
+        self.assertEqual(method_set('tierA_qwen3-8b-awq_full_fp8'), {'ar', 'eagle3', 'ngram_gpu', 'draft', 'suffix'})
+        self.assertEqual(method_set('tierA_qwen3-8b-awq_m8_auto'), {'ar', 'ngram_gpu', 'suffix'})
         self.assertIn('dflash', method_set('tierA_qwen3-8b_full_fp8'))
         self.assertIn('dflash', method_set('tierA_qwen3-8b-awq_full_auto'))
         self.assertIn('dflash', method_set('tierA_qwen3-8b-awq_m22_auto'))
+
+    def test_the_smoke_still_probes_every_method_at_8_gib(self):
+        # the smoke records feasibility, so the exclusions apply to the Tier A plans only
+        at_8 = {s['method'] for s in committed()['smoke_qwen3-8b-awq']['servers'] if s.get('gpu_mem_gib') == 8}
+        self.assertEqual(at_8, {'ar', *target_methods('qwen3-8b-awq')})
 
     def test_leaving_out_a_server_keeps_the_fingerprints_of_the_others(self):
         # resume matches results by fingerprint, which covers the plan without its server list and the server's own
         # entry: dropping the infeasible servers must not make the passed ones rerun
         import run_cells
-        plan = committed()['tierA_qwen3-8b-awq_full_fp8']
-        with_dflash = dict(plan, servers=plan['servers'] + [dict(name='dflash_k8_full_fp8', method='dflash', k=8,
-                                                                  kv_cache_dtype='fp8', concurrency=[1])])
-        for s in plan['servers']:
-            with self.subTest(server=s['name']):
-                self.assertEqual(run_cells.fingerprint(plan, s, '/m'), run_cells.fingerprint(with_dflash, s, '/m'))
+        for name, extra in [('tierA_qwen3-8b-awq_full_fp8', dict(name='dflash_k8_full_fp8', method='dflash', k=8,
+                                                                   kv_cache_dtype='fp8', concurrency=[1])),
+                            ('tierA_qwen3-8b-awq_m8_auto', dict(name='eagle3_k2_m8', method='eagle3', k=2,
+                                                                  kv_cache_dtype='auto', concurrency=[1]))]:
+            plan = committed()[name]
+            fuller = dict(plan, servers=plan['servers'] + [extra])
+            for s in plan['servers']:
+                with self.subTest(plan=name, server=s['name']):
+                    self.assertEqual(run_cells.fingerprint(plan, s, '/m'), run_cells.fingerprint(fuller, s, '/m'))
 
     def test_every_server_has_a_unique_name_and_a_method(self):
         for name, plan in committed().items():
@@ -165,11 +175,11 @@ class Structure(unittest.TestCase):
 
     def test_a_tier_a_plan_starts_with_ar_then_every_method_at_its_first_k(self):
         # so a plan cut off by the end of a session still compares every method with AR
-        for name, target, _, plan in tier_a():
+        for name, target, setting, plan in tier_a():
             servers = measured(plan)
             with self.subTest(plan=name):
                 self.assertEqual(servers[0]['method'], 'ar')
-                ms = target_methods(target, 'fp8' if name.endswith('_fp8') else 'auto')
+                ms = target_methods(target, setting, 'fp8' if name.endswith('_fp8') else 'auto')
                 self.assertEqual([(s['method'], s['k']) for s in servers[1:1 + len(ms)]], [(m, make_plans.K[m][0]) for m in ms])
 
     def test_the_server_names_kv_dtypes_and_ceilings_match_the_b300_plan_of_the_same_target_and_memory(self):
@@ -196,10 +206,10 @@ class Structure(unittest.TestCase):
         self.assertIn(round(budget), {m.get('gpu_mem_gib') for m in b300.MEMORY['qwen3-32b'].values()})
 
     def test_the_full_k_sweep_runs_on_the_full_card_at_the_default_kv_dtype(self):
-        for name, target, _, plan in tier_a():
+        for name, target, setting, plan in tier_a():
             ks = {(s['method'], s['k']) for s in measured(plan) if s['method'] != 'ar'}
             every = {(m, k) for m in target_methods(target) for k in make_plans.K[m]}
-            first = {(m, make_plans.K[m][0]) for m in target_methods(target, 'fp8' if name.endswith('_fp8') else 'auto')}
+            first = {(m, make_plans.K[m][0]) for m in target_methods(target, setting, 'fp8' if name.endswith('_fp8') else 'auto')}
             with self.subTest(plan=name):
                 self.assertEqual(ks, every if name.endswith('_full_auto') else first)
 

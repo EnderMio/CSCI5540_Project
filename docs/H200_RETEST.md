@@ -122,6 +122,16 @@ its server list plus each server's own entry, so the ten servers that passed are
 instead would change the activation dtype against every FP16 AWQ anchor (all cards, auto KV), so it is not done here.
 DFlash at FP8 KV is measured with BF16 activations in `tierA_qwen3-8b_full_fp8`.
 
+**AWQ at 8 GiB fits no drafter.** In `tierA_qwen3-8b-awq_m8_auto` (CUDA graphs, `max_model_len=4096`,
+`max_num_seqs=64`, `--max-num-batched-tokens 2048`), AR, ngram and suffix started and passed. EAGLE3, draft and DFlash
+did not. This matches the retest's KV left after loading at the same settings: AR 0.43, ngram 0.08 and suffix 0.09 GiB,
+short of the 0.56 GiB one 4096-token request needs, then enough after the warm-up's compile cache (about 0.6 GiB, as
+noted in `scripts/make_h200_plans.py`). With a drafter the KV left was EAGLE3 -1.25, draft -1.08 and DFlash -3.08 GiB,
+and even the eager diagnostic started only EAGLE3 (0.79 GiB, 5,552 tokens). The three drafter methods are therefore
+recorded as infeasible at 8 GiB and left out of that Tier A plan (`INFEASIBLE`). They are not rerun under a larger
+budget with the same name. The three passed servers keep their fingerprints and resume. `smoke_qwen3-8b-awq` still
+probes every method at 8 GiB, since recording such failures is its job.
+
 **FlashInfer JIT inside the first cells.** FlashInfer compiles kernels for new shapes on first use, and SuffixDecoding's
 variable draft length produces new speculative shapes during the first requests. The start-only warm-up sends no
 requests, so in the first `suffix_k8_full_fp8` run B=1 and B=4 included compilation: heartbeats showed 3–22 tok/s

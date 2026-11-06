@@ -32,24 +32,6 @@
    ]
   },
   {
-   "name": "eagle3_k2_m8_warmup",
-   "method": "eagle3",
-   "k": 2,
-   "kv_cache_dtype": "auto"
-  },
-  {
-   "name": "eagle3_k2_m8",
-   "method": "eagle3",
-   "k": 2,
-   "kv_cache_dtype": "auto",
-   "concurrency": [
-    1,
-    4,
-    16,
-    64
-   ]
-  },
-  {
    "name": "ngram_gpu_k2_m8_warmup",
    "method": "ngram_gpu",
    "k": 2,
@@ -59,42 +41,6 @@
    "name": "ngram_gpu_k2_m8",
    "method": "ngram_gpu",
    "k": 2,
-   "kv_cache_dtype": "auto",
-   "concurrency": [
-    1,
-    4,
-    16,
-    64
-   ]
-  },
-  {
-   "name": "draft_k2_m8_warmup",
-   "method": "draft",
-   "k": 2,
-   "kv_cache_dtype": "auto"
-  },
-  {
-   "name": "draft_k2_m8",
-   "method": "draft",
-   "k": 2,
-   "kv_cache_dtype": "auto",
-   "concurrency": [
-    1,
-    4,
-    16,
-    64
-   ]
-  },
-  {
-   "name": "dflash_k8_m8_warmup",
-   "method": "dflash",
-   "k": 8,
-   "kv_cache_dtype": "auto"
-  },
-  {
-   "name": "dflash_k8_m8",
-   "method": "dflash",
-   "k": 8,
    "kv_cache_dtype": "auto",
    "concurrency": [
     1,

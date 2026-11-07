@@ -1,0 +1,21 @@
+{
+  "purpose": "RTX 4060 online calibration on the disjoint InstructCoder calibration trace. Derive the SLO and choose a rate grid for the main sweep; this is not the final result.",
+  "trace": "/data/traces/ic_calib_n600",
+  "max_tokens": 512,
+  "duration_s": 60,
+  "min_requests": 30,
+  "server_defaults": {
+    "target": "qwen3-8b-awq",
+    "gpu_util": 0.90,
+    "max_model_len": 4096,
+    "max_num_seqs": 32,
+    "dtype": "auto",
+    "kv_cache_dtype": "auto"
+  },
+  "servers": [
+    {"name": "ar", "method": "ar", "rates": [0.25, 0.5, 0.75, 1, 1.5, 2, 3, 4, 6]},
+    {"name": "ngram_gpu_k2", "method": "ngram_gpu", "k": 2, "rates": [0.25, 0.5, 0.75, 1, 1.5, 2, 3, 4, 6]},
+    {"name": "eagle3_k2", "method": "eagle3", "k": 2, "rates": [0.25, 0.5, 0.75, 1, 1.5, 2, 3, 4, 6]},
+    {"name": "draft_k2", "method": "draft", "k": 2, "rates": [0.25, 0.5, 0.75, 1, 1.5, 2, 3, 4, 6]}
+  ]
+}

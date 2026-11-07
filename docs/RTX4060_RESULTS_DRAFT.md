@@ -22,12 +22,12 @@
 | `microbench_auto` | 6/6 server entries complete; startup failures=0 | auto KV 闭环基准：AR、ngram2、suffix8 × 并发 1/4/16/64。 |
 | `microbench_auto_ksweep` | 6/6 server entries complete; startup failures=0 | auto KV k 扩展：ngram4/8、suffix16 × 并发 1/4/16/64。 |
 | `microbench_fp8` | 6/6 server entries complete; startup failures=0 | FP8 KV 闭环基准：AR、ngram2、suffix8 × 并发 1/4/16/64。 |
-| `microbench_auto_b256` | 待开始 | auto KV 扩展：AR、ngram k=2/4/8、Suffix k=8/16 @ B=256。 |
+| `microbench_auto_b256` | 0/12 server entries complete; startup failures=0 | auto KV 扩展：AR、ngram k=2/4/8、Suffix k=8/16 @ B=256。 |
 | `calib` | 6/6 server entries complete; startup failures=0 | 速率扫描：AR、ngram2、suffix8 × 9 个 arrival rates；用于确认饱和拐点。 |
 | `calib_lightload` | 2/2 server entries complete; startup failures=0 | 轻载 SLO 基线：AR @ 0.05 req/s，30 个请求；primary=(5×TTFT p50, 1.5×TPOT p50)。 |
 | `main_auto` | 6/6 server entries complete; startup failures=0 | 主实验：AR、GPU n-gram k=2、Suffix k=8 使用同一轨迹，覆盖 0.05–1 req/s 的 9 个速率点。 |
-| `lowload_2080_comparable` | 3/6 server entries complete; startup failures=0 | RTX 2080 Ti 对照：同一 InstructCoder 轨迹、4 个低负载速率，max_model_len=2048 / max_num_seqs=4。 |
-| `kvstress_1536` | 待开始 | 长上下文压力：32 条约 1.5K-token 提示、AR/ngram2/Suffix8，比较 KV 占用和服务延迟。 |
+| `lowload_2080_comparable` | 6/6 server entries complete; startup failures=0 | RTX 2080 Ti 对照：同一 InstructCoder 轨迹、4 个低负载速率，max_model_len=2048 / max_num_seqs=4。 |
+| `kvstress_1536` | 6/6 server entries complete; startup failures=0 | 长上下文压力：32 条约 1.5K-token 提示、AR/ngram2/Suffix8，比较 KV 占用和服务延迟。 |
 
 ## Closed-loop microbenchmark
 
@@ -71,6 +71,12 @@ Aggregate throughput and per-step metrics. The machine-readable CSVs preserve al
 | fp8 | suffix | 8 | 4 | 184.54 | 20.93 | 35.14 | 1.63 | 26.9 | 0 | 0 |
 | fp8 | suffix | 8 | 16 | 410.92 | 21.35 | 37.12 | 1.92 | 57.5 | 0 | 0 |
 | fp8 | suffix | 8 | 64 | 568.50 | — | 41.98 | 3.04 | 47.9 | 0 | 0 |
+| auto | ar | — | 256 | pending | — | — | — | — | — | — |
+| auto | ngram_gpu | 2 | 256 | pending | — | — | — | — | — | — |
+| auto | ngram_gpu | 4 | 256 | pending | — | — | — | — | — | — |
+| auto | ngram_gpu | 8 | 256 | pending | — | — | — | — | — | — |
+| auto | suffix | 8 | 256 | pending | — | — | — | — | — | — |
+| auto | suffix | 16 | 256 | pending | — | — | — | — | — | — |
 
 ## 在线校准与主实验
 
@@ -139,13 +145,18 @@ TTFT/TPOT SLO 由校准 trace 的 AR 低负载中位数确定：primary=(5×TTFT
 | `lowload_2080_comparable` | ar k— | 0.5 | 36 | 0.278 | 0.115 | 14.51/28.38 | 24.4/25.4 | 否（不稳定） | 44.7 | 0 | 已汇总 |
 | `lowload_2080_comparable` | ngram_gpu k2 | 0.05 | 27 | 1.000 | 0.034 | 0.30/0.42 | 17.5/20.4 | 是 | 20.7 | 0 | 已汇总 |
 | `lowload_2080_comparable` | ngram_gpu k2 | 0.1 | 25 | 1.000 | 0.064 | 0.22/0.37 | 17.7/20.2 | 是 | 23.9 | 0 | 已汇总 |
-| `lowload_2080_comparable` | ngram_gpu k2 | 0.25 | — | — | — | — | — | — | — | — | running / pending |
-| `lowload_2080_comparable` | ngram_gpu k2 | 0.5 | — | — | — | — | — | — | — | — | running / pending |
-| `lowload_2080_comparable` | suffix k8 | 0.05 | — | — | — | — | — | — | — | — | pending |
-| `lowload_2080_comparable` | suffix k8 | 0.1 | — | — | — | — | — | — | — | — | pending |
-| `lowload_2080_comparable` | suffix k8 | 0.25 | — | — | — | — | — | — | — | — | pending |
-| `lowload_2080_comparable` | suffix k8 | 0.5 | — | — | — | — | — | — | — | — | pending |
-| `kvstress_1536` | — | — | — | — | — | — | — | — | — | — | 待开始 |
+| `lowload_2080_comparable` | ngram_gpu k2 | 0.25 | 23 | 0.826 | 0.128 | 0.13/2.73 | 18.8/20.8 | 是 | 39.0 | 0 | 已汇总 |
+| `lowload_2080_comparable` | ngram_gpu k2 | 0.5 | 36 | 0.472 | 0.196 | 2.80/10.59 | 18.2/20.6 | 是 | 40.1 | 0 | 已汇总 |
+| `lowload_2080_comparable` | suffix k8 | 0.05 | 27 | 1.000 | 0.034 | 0.28/0.37 | 17.7/20.3 | 是 | 19.1 | 0 | 已汇总 |
+| `lowload_2080_comparable` | suffix k8 | 0.1 | 25 | 1.000 | 0.064 | 0.29/0.39 | 3.6/9.8 | 是 | 22.3 | 0 | 已汇总 |
+| `lowload_2080_comparable` | suffix k8 | 0.25 | 23 | 1.000 | 0.155 | 0.21/0.38 | 3.7/4.3 | 是 | 19.6 | 0 | 已汇总 |
+| `lowload_2080_comparable` | suffix k8 | 0.5 | 36 | 0.889 | 0.369 | 0.12/4.95 | 3.8/19.0 | 是 | 29.5 | 0 | 已汇总 |
+| `kvstress_1536` | ar k— | 0.25 | 26 | 0.577 | 0.155 | 1.08/9.60 | 35.3/42.6 | 是 | 99.8 | 0 | 已汇总 |
+| `kvstress_1536` | ar k— | 0.5 | 22 | 0.045 | 0.024 | 6.50/21.24 | 38.8/40.7 | 否（不稳定） | 100.0 | 0 | 已汇总 |
+| `kvstress_1536` | ngram_gpu k2 | 0.25 | 26 | 0.577 | 0.155 | 1.10/6.71 | 29.9/37.9 | 是 | 97.1 | 0 | 已汇总 |
+| `kvstress_1536` | ngram_gpu k2 | 0.5 | 22 | 0.227 | 0.122 | 3.42/14.25 | 34.2/39.7 | 否（不稳定） | 96.0 | 0 | 已汇总 |
+| `kvstress_1536` | suffix k8 | 0.25 | 26 | 0.577 | 0.155 | 1.10/6.31 | 29.5/38.9 | 是 | 98.2 | 0 | 已汇总 |
+| `kvstress_1536` | suffix k8 | 0.5 | 22 | 0.545 | 0.293 | 1.31/4.35 | 10.0/24.8 | 是 | 96.6 | 0 | 已汇总 |
 
 ## 显存可行性与结论占位
 

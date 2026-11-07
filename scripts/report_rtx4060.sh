@@ -66,6 +66,7 @@ python bench/write_4060_draft.py --results "$RESULT_ROOT" \
   --out docs/RTX4060_RESULTS_DRAFT.md
 python bench/build_cross_hardware_tables.py --root /workspace
 python bench/build_openloop_cross_hardware.py --root /workspace
+python bench/build_cross_hardware_regimes.py --root /workspace
 
 {
   echo "Recorded at (UTC): $(date -u +%FT%TZ)"

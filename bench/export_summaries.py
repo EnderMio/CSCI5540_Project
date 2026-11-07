@@ -24,7 +24,10 @@ CELL_COLS = ['run', 'part', 'server', 'method', 'k', 'server_config', 'target', 
              'preemptions', 'queue_time_mean', 'sd_acceptance_rate', 'sd_mean_accept_len', 'output_tokens', 'errors', 'unfinished']
 MB_COLS = ['run', 'part', 'server', 'method', 'k', 'server_config', 'target', 'gpu_util', 'dtype', 'kv_cache_dtype',
            'max_model_len', 'max_num_seqs', 'trace', 'concurrency', 'kv_cache_tokens', 'tokens_per_s', 'tpot_p50', 'step_ms',
-           'tau_obs', 'running_mean', 'kv_usage_max', 'preemptions', 'sd_mean_accept_len', 'n_requests_inside', 'errors']
+           'tau_obs', 'running_mean', 'kv_usage_max', 'preemptions', 'sd_mean_accept_len', 'n_requests_inside', 'errors',
+           'n_responses_active_in_window', 'ttft_p50_responses_active_in_window', 'ttft_p95_responses_active_in_window',
+           'tpot_p50_responses_active_in_window', 'tpot_p95_responses_active_in_window',
+           'e2e_p50_responses_active_in_window', 'e2e_p95_responses_active_in_window']
 
 
 def export(results, slos, out, warmup, cooldown):

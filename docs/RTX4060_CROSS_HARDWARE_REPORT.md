@@ -1,0 +1,135 @@
+# Cross-hardware speculative decoding results
+
+## Executive summary
+
+The first RTX 4060 wave is complete. It covers every 4060 method that could reserve enough KV cache on the physical 8-GiB card, the same-card auto-KV/FP8-KV comparison, a nine-rate calibration and main service sweep, a matched low-load comparison with the local RTX 2080 Ti data, a 1.5K-token KV-pressure study, and the B=256 saturation point. All runnable 4060 cells completed without request errors. EAGLE-3, Qwen3-0.6B draft, and DFlash were attempted in auto and FP8 KV smoke runs; all six starts failed because the target weights and draft left too little KV cache.
+
+At matched closed-loop concurrency on the 4060, GPU n-gram k=4 leads at B=1 and B=4, Suffix k=8 at B=16, and Suffix k=16 at B=64. The B=64 Suffix result includes seven preemptions. At B=256, Suffix k=16 reaches 372.2 tokens/s, or 1.35× the 4060 AR result, with no preemptions. This is a useful within-card result; absolute throughput across cards still reflects the large differences in memory budget, GPU architecture, and serving configuration.
+
+The comparison combines 4060 results with the local RTX 2080 Ti report and fetched RTX 3090, H100, and H200 branch snapshots. RTX 4090D and B300 appear in project plans but have no measured result tables in the fetched branches, so they are not presented as measured hardware.
+
+The 4060 experiment details and all cell-level results are in [RTX4060_RESULTS.md](RTX4060_RESULTS.md). This report uses only compatible result groups and keeps other model/precision regimes separate.
+
+## Scope and comparison rules
+
+- Primary shared target: Qwen3-8B-AWQ, InstructCoder `ic_main_n800`, greedy decoding. Input revision and file hashes are recorded in [`plans/rtx4060/input_manifest.json`](../plans/rtx4060/input_manifest.json).
+- Closed-loop comparisons report tokens/s and speedup against that card's own AR result. The common concurrency points are B=1/4/16/64. B=256 is reported separately because the 4060 and other cards use materially different `max_model_len`, `max_num_seqs`, and memory ceilings.
+- The 4060 is a physical 8-GiB desktop GPU with runtime/display reservations, `gpu_memory_utilization=0.86`, `max_model_len=4096`, and `max_num_seqs=8`. The 2080 Ti full-card scan used an 18-GiB budget, `max_model_len=8192`, `max_num_seqs=256`; H100/H200 full-card plans used their card's 90% memory allocation. These are deployment comparisons, not equal-memory tests.
+- SLOs are calibrated per card from its own light-load measurements. Raw latency and SLO-relative attainment are both shown; goodput under different card-specific SLOs is not a shared-SLA ranking.
+- Peak KV use, preemptions, request errors, and capacity failures are retained beside throughput. A zero-error cell is not a quality evaluation.
+- FP8-KV comparisons are within-card and within-method. Attention backend differences are retained as a caveat where branch records show a backend change.
+
+## Source audit
+
+| Hardware | Audited source | Measured scope and boundary |
+| --- | --- | --- |
+| RTX 4060 | Current `feat/cqh-4060` branch; Docker image `csci5540-4060:local4060`, ID `a8b8c6890998` | AWQ 8B auto/FP8 KV, B=1/4/16/64, B=256 auto-KV extension, 9-rate calibration and main scans, matched low-load and long-prompt studies. Raw `docker/4060/results/` is local and Git-ignored; plans, manifests, CSVs, figures, and reports are tracked. |
+| RTX 2080 Ti | Local folder `Qwen3-8B AWQ and FP16 results with full card v3`; copied audit snapshot in [`docs/cross_hardware_reference/2080ti/`](cross_hardware_reference/2080ti/). | AWQ full-card method scan B=1/4/16/64/256, low-load and 1.5K stress; separate FP16 AR-only baseline. The 1.5K raw trace/hash was not present in the archive. |
+| RTX 3090 | `origin/qwen3-4b-target` at `3574ad1`; snapshot in [`docs/cross_hardware_reference/3090/`](cross_hardware_reference/3090/). | Qwen3-8B-AWQ main repetitions 1–4 and a distinct Qwen3-4B repetition 5. Preserve repetitions and target size separately; do not pool Qwen3-4B with 8B. |
+| H100 | `origin/h100_zhw` at `9b15013`; [H100 result snapshot](cross_hardware_reference/h100/H100_RESULTS_20261107.md). | 445 source rows: 425 valid measurements and 20 capacity-excluded rows; AWQ 8B, BF16 8B/32B, auto/FP8 KV, full-card and memory ceilings, plus calibration. |
+| H200 | `origin/feat_zxl` at `4e0a4f7`; 13 measured report groups in [`docs/cross_hardware_reference/h200/`](cross_hardware_reference/h200/). | AWQ/BF16 8B and BF16 32B across full-card, FP8-KV, and fixed memory ceilings; retain each budget and model as a separate regime. |
+| RTX 4090D | `origin/feat_zxl` at `4e0a4f7`; [`4090D plan`](cross_hardware_reference/project_docs/4090D_PLAN.md). | Plans/instructions only; no measured result table in the fetched snapshot. |
+| B300 | `origin/feat_zxl` at `4e0a4f7`; [`B300 plan`](cross_hardware_reference/project_docs/B300_PLAN.md). | Plans/instructions only; no measured result table in the fetched snapshot. |
+
+The comparison follows the repository measurement rules: fix methods and SLOs using calibration data before reading the main trace, use actual KV allocation and realized arrival rates, and keep capacity exclusions separate from measured zero-throughput cells. See [`docs/cross_hardware_reference/project_docs/PLAN.md`](cross_hardware_reference/project_docs/PLAN.md) and the H100 [field guide](cross_hardware_reference/h100/README.md).
+
+## AWQ 8B closed-loop results
+
+### Best measured SD speedup at common concurrency
+
+Each value is the fastest measured SD configuration at that card/concurrency divided by that same card's AR throughput. The k and method are shown; ratios do not equate card capacity.
+
+| Card | B=1 | B=4 | B=16 | B=64 |
+| --- | --- | --- | --- | --- |
+| RTX 2080 Ti | 1.26× EAGLE-3 k2 | 1.16× EAGLE-3 k2 | 1.16× EAGLE-3 k2 | 1.24× EAGLE-3 k2 |
+| RTX 3090 | 1.87× EAGLE-3 k3 | 1.70× EAGLE-3 k3 | 1.46× EAGLE-3 k3 | 0.80× EAGLE-3 k3 |
+| H100 | 2.39× DFlash k16 | 1.74× EAGLE-3 k4 | 1.44× EAGLE-3 k2 | 1.34× Suffix k16 |
+| H200 | 2.45× DFlash k16 | 1.74× EAGLE-3 k4 | 1.43× EAGLE-3 k2 | 1.32× Suffix k16 |
+| RTX 4060, auto KV | 1.54× GPU n-gram k4 | 1.49× GPU n-gram k4 | 1.78× Suffix k8 | 2.89× Suffix k16* |
+
+`*` At B=64 the 4060 Suffix k16 cell had seven preemptions and 98.1% peak KV use. Treat its throughput as capacity-stressed. Full measurements are in [`awq8b_best_by_concurrency.csv`](../reports/cross_hardware/awq8b_best_by_concurrency.csv) and [`awq8b_microbench.csv`](../reports/cross_hardware/awq8b_microbench.csv). The 4060's cell-level curves are shown below.
+
+![RTX 4060 closed-loop throughput by concurrency](../reports/rtx4060/figures/microbench/tokens_s_vs_concurrency.svg)
+
+### B=256 saturation extension
+
+The following B=256 rows use the same Qwen3-8B-AWQ / InstructCoder family and 60-second measurement window, but not identical server limits. The 4060 used max sequence length 4096 and eight server sequences; the 2080 Ti used 8192 and 256. H100/H200 were full-card deployments. Use the per-card AR ratio as a method-effect comparison and absolute throughput as descriptive system performance.
+
+| Card | Resource mode | AR tokens/s | Best measured SD | SD tokens/s | SD / AR | Peak KV | Preemptions |
+| --- | --- | ---: | --- | ---: | ---: | ---: | ---: |
+| RTX 2080 Ti | full card, 18-GiB budget | 1301.5 | EAGLE-3 k2 | 1299.9 | 1.00× | 100.0% | 51 |
+| H100 | full card | 14493.9 | Suffix k16 | 18673.0 | 1.29× | 28.7% | 0 |
+| H200 | full card | 14769.3 | Suffix k16 | 18327.1 | 1.24× | 15.0% | 0 |
+| RTX 4060 | physical 8-GiB card, 0.86 GPU budget | 276.2 | Suffix k16 | 372.2 | 1.35× | 66.6% | 0 |
+
+The 2080 Ti's best B=256 EAGLE-3 row is not a clean stable win: it had 51 preemptions and full KV use. The RTX 3090 branch has no B=256 result. The 4060 method breakdown, including n-gram k2/k4/k8 and Suffix k8, is in [`microbench_auto_b256_microbench.csv`](../reports/rtx4060/microbench_auto_b256_microbench.csv); its six cells all had zero request errors and zero preemptions. B=256 was not fitted to the repository's eight-parameter step-time model because one concurrency point per method cannot identify that model; the measured step time remains in the CSV.
+
+## KV representation and resource regime
+
+On the 4060, FP8 KV raised AR throughput from 34.2/122.6/238.4/234.6 to 36.4/139.7/277.5/281.3 tokens/s at B=1/4/16/64 and expanded the available cache. The SD response was method dependent: Suffix k8 reached 568.5 tokens/s at B=64 with FP8 versus 644.8 with auto KV; FP8 removed the three preemptions seen in the auto cell. At B=64 the auto Suffix k16 result was faster (678.8 tokens/s) but had seven preemptions. These are measured trade-offs, not a universal FP8 speedup.
+
+The other hardware results include more precision and capacity regimes. [`model_regime_microbench.csv`](../reports/cross_hardware/model_regime_microbench.csv) contains 993 normalized rows and keeps model, precision, KV mode, resource ceiling, and source file explicit. It includes the RTX 2080 Ti FP16 AR-only sweep, RTX 3090 Qwen3-4B repetition 5, H100/H200 BF16 8B and 32B, and memory-ceiling/FP8 plans. These regimes establish what each card could run and how capacity changed; their absolute throughput must not be mixed into the AWQ 8B ranking.
+
+## Open-loop service and prompt-length pressure
+
+The complete [`awq_openloop.csv`](../reports/cross_hardware/awq_openloop.csv) has 663 cell records across the 2080 Ti, 3090, H100, H200, and 4060 snapshots. It preserves nominal and realized rate, card-specific SLO attainment/goodput, TTFT/TPOT, KV peak, preemptions, errors, trace, and source. It includes H100/H200 calibration, 3090 repetitions, 4060's main grid, and the comparable 2080 Ti low-load/stress measurements. Rates and SLOs vary between experiments, so the file is analyzed within each source regime instead of forming one global goodput rank.
+
+The 4060 primary SLO was calibrated from an independent light-load AR cell: TTFT 1.403 s and TPOT 37.1 ms. On its main grid, all three methods were stable and met the primary SLO at 0.5 req/s; at 1 req/s all three became queue-unstable. On the four-rate 2080 Ti comparison, queue stability and SLO attainment separated: at 0.5 req/s the 4060 Suffix queue was stable but only 88.9% of requests met its SLO. The 2080 Ti thresholds are independently calibrated, so its goodput column is not a shared absolute SLA. See [`main_auto_primary.md`](../reports/rtx4060/main_auto_primary.md), the 4060 [low-load cells](../reports/rtx4060/lowload_2080_comparable_cells.csv), and the 2080 Ti source report.
+
+The matched low-load protocol uses the same InstructCoder main trace, 1024-token output cap, 2048-token model limit, four server sequences, and offered rates 0.1/0.25/0.5 req/s. The two machines still have different GPU budgets, and each uses its own calibrated SLO.
+
+| Rate | Method | Card | TTFT p50 | TPOT p50 | Attainment | Goodput req/s |
+| ---: | --- | --- | ---: | ---: | ---: | ---: |
+| 0.25 | AR | RTX 2080 Ti | 23.468 s | 84.2 ms | 0.0% | 0.000 |
+| 0.25 | AR | RTX 4060 | 0.093 s | 25.0 ms | 78.3% | 0.121 |
+| 0.25 | GPU n-gram k2 | RTX 2080 Ti | 12.747 s | 62.8 ms | 0.0% | 0.000 |
+| 0.25 | GPU n-gram k2 | RTX 4060 | 0.128 s | 18.8 ms | 82.6% | 0.128 |
+| 0.25 | Suffix k8 | RTX 2080 Ti | 0.163 s | 10.7 ms | 87.0% | 0.135 |
+| 0.25 | Suffix k8 | RTX 4060 | 0.214 s | 3.7 ms | 100.0% | 0.155 |
+| 0.5 | AR | RTX 2080 Ti | 146.435 s | 82.4 ms | 0.0% | 0.000 |
+| 0.5 | AR | RTX 4060 | 14.507 s | 24.4 ms | 27.8% | 0.115 |
+| 0.5 | GPU n-gram k2 | RTX 2080 Ti | 92.494 s | 61.9 ms | 0.0% | 0.000 |
+| 0.5 | GPU n-gram k2 | RTX 4060 | 2.799 s | 18.2 ms | 47.2% | 0.196 |
+| 0.5 | Suffix k8 | RTX 2080 Ti | 0.179 s | 10.2 ms | 52.8% | 0.219 |
+| 0.5 | Suffix k8 | RTX 4060 | 0.120 s | 3.8 ms | 88.9% | 0.369 |
+
+These rows are descriptive: SLO attainment uses card-specific thresholds, so the raw latency and attainment columns must be read together. In particular, a nonzero goodput from one card does not establish that it meets the other card's SLA.
+
+The 1.5K stress runs use AWQ 8B, max model length 2048, eight server sequences, 256 output tokens, and offered rates 0.25/0.5 req/s. The 4060 trace is deterministically padded to 1,542 tokens; the 2080 Ti archive describes 1,538–1,552 token prompts but lacks the raw trace/hash, so exact per-prompt identity is unverified.
+
+| Rate | Method | RTX 2080 Ti TTFT / TPOT p50 | RTX 4060 TTFT / TPOT p50 | 2080 Ti peak KV / preemptions | 4060 peak KV / preemptions | Queue stable (2080 Ti / 4060) |
+| ---: | --- | ---: | ---: | ---: | ---: | --- |
+| 0.25 | AR | 0.955 s / 109.4 ms | 1.077 s / 35.3 ms | 15.7% / 0 | 99.8% / 4 | yes / yes |
+| 0.25 | GPU n-gram k2 | 0.942 s / 87.4 ms | 1.101 s / 29.9 ms | 15.4% / 0 | 97.1% / 0 | yes / yes |
+| 0.25 | Suffix k8 | 0.904 s / 74.9 ms | 1.100 s / 29.5 ms | 13.8% / 0 | 98.2% / 1 | yes / yes |
+| 0.5 | AR | 22.868 s / 109.1 ms | 6.499 s / 38.8 ms | 16.1% / 0 | 100.0% / 3 | no / no |
+| 0.5 | GPU n-gram k2 | 14.686 s / 95.3 ms | 3.424 s / 34.2 ms | 15.9% / 0 | 96.0% / 0 | no / no |
+| 0.5 | Suffix k8 | 0.962 s / 34.5 ms | 1.306 s / 10.0 ms | 15.8% / 0 | 96.6% / 0 | yes / yes |
+
+This is workload-shape/configuration alignment, not an equal-capacity or byte-for-byte trace match. It shows the 4060 running close to its KV ceiling while the 2080 Ti retains substantial cache headroom. The 4060 Suffix cell remained stable at 0.5 req/s, while AR and n-gram did not.
+
+## Interpretation and limits
+
+1. The 4060 completes a broad first wave for the methods its memory can host: closed-loop scaling and k sweeps, auto/FP8 KV, calibrated open-loop service, low-load comparison, long-context stress, and B=256.
+2. No one method wins all load points. GPU n-gram k4 is effective at small batches; Suffix gains more at larger batches, with KV preemption at B=64 auto KV. B=256 Suffix k16 is the best measured 4060 cell in this extension.
+3. Neural draft methods that work on other cards could not fit on the 4060 under the selected 4096-token target context: the smoke logs show too little KV cache after loading the target and draft. This is a real feasibility boundary, not an omitted successful timing result.
+4. H100/H200 and 3090 are substantially faster in absolute AWQ 8B throughput, but their much larger memory/bandwidth resources and serving limits differ. Method ratios against each card's AR baseline, cache use, preemptions, and fit feasibility are the more informative cross-card view.
+5. The common AWQ table is single-run per cell for several source snapshots; it does not supply uniform confidence intervals. The 3090 rows contain repeated runs but different schedules and a separate 4B repetition. The local 2080 Ti prompt-stress source is incomplete for exact trace matching.
+6. 4090D and B300 have no fetched measured cells. BF16/FP16 and 32B data remain separate regimes and do not constitute 4060 measurements. Task-quality scoring and exact-output agreement are not part of this first-wave report.
+
+## Reproducibility and data files
+
+The 4060 used Docker image `csci5540-4060:local4060` (`a8b8c6890998`), PyTorch 2.13.0+cu130, vLLM 0.32.0, Transformers 5.19.0, Python 3.12, and driver 610.88. The GPU was an NVIDIA RTX 4060, compute capability 8.9, 8188 MiB. The full environment is in [`environment.txt`](../reports/rtx4060/environment.txt); the experiment plans and input hashes are in [`plans/rtx4060/`](../plans/rtx4060/).
+
+The report pipeline regenerates the 4060 summaries/plots and the cross-hardware CSVs:
+
+First copy `docker/4060/.env.example` to `.env` and set the absolute model/data paths visible to Docker. See [`docker/4060/README.md`](../docker/4060/README.md).
+
+```bash
+IMAGE_ID=$(docker image inspect --format '{{.Id}}' csci5540-4060:local4060)
+docker compose --env-file docker/4060/.env -f docker/4060/compose.yaml run --rm --no-deps \
+  -e IMAGE_REFERENCE=csci5540-4060:local4060 -e IMAGE_ID="$IMAGE_ID" bench bash -lc \
+  'RESULT_ROOT=/results REPORT_ROOT=/workspace/reports/rtx4060 bash scripts/report_rtx4060.sh'
+```
+
+Cross-hardware normalized artifacts: [`awq8b_microbench.csv`](../reports/cross_hardware/awq8b_microbench.csv) (285 common closed-loop rows), [`awq8b_best_by_concurrency.csv`](../reports/cross_hardware/awq8b_best_by_concurrency.csv), [`awq_openloop.csv`](../reports/cross_hardware/awq_openloop.csv) (663 open-loop rows), and [`model_regime_microbench.csv`](../reports/cross_hardware/model_regime_microbench.csv) (993 model/precision/resource-regime rows). Each row retains its source file. Raw 4060 JSONL is local under the Git-ignored `docker/4060/results/`; reference snapshots and their branch revisions are retained under `docs/cross_hardware_reference/`.

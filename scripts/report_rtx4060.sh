@@ -39,8 +39,9 @@ python bench/steptime.py "$RESULT_ROOT/microbench_auto" "$RESULT_ROOT/microbench
   --ref ar_auto --out "$REPORT_ROOT/steptime_auto.md"
 python bench/speedup.py "$RESULT_ROOT/microbench_auto_b256" \
   --ref ar_auto_b256 --tau obs --out "$REPORT_ROOT/speedup_auto_b256.md"
-python bench/steptime.py "$RESULT_ROOT/microbench_auto_b256" \
-  --ref ar_auto_b256 --out "$REPORT_ROOT/steptime_auto_b256.md"
+# B=256 supplies one concurrency point per method, fewer than the eight parameters
+# in the multi-regime step-time model. Report observed step_ms in the exported CSV;
+# do not fit an underdetermined model for this single-concurrency extension.
 python bench/speedup.py "$RESULT_ROOT/microbench_fp8" --ref ar_fp8 --tau obs \
   --out "$REPORT_ROOT/speedup_fp8.md"
 python bench/steptime.py "$RESULT_ROOT/microbench_fp8" --ref ar_fp8 \
@@ -63,7 +64,8 @@ python bench/plot_4060.py --online "$REPORT_ROOT/lowload_2080_comparable_cells.c
 python bench/plot_4060.py --online "$REPORT_ROOT/kvstress_1536_cells.csv" \
   --out-dir "$REPORT_ROOT/figures/kvstress_1536"
 python bench/write_4060_draft.py --results "$RESULT_ROOT" \
-  --out docs/RTX4060_RESULTS_DRAFT.md
+  --out docs/RTX4060_RESULTS.md
+python bench/finalize_4060_results.py --path docs/RTX4060_RESULTS.md
 python bench/build_cross_hardware_tables.py --root /workspace
 python bench/build_openloop_cross_hardware.py --root /workspace
 python bench/build_cross_hardware_regimes.py --root /workspace

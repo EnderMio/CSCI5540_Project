@@ -6,3 +6,10 @@ data/
 models/
 *.tar
 __pycache__/
+# Project-local Python runtime, virtual environment and package cache
+/.python-runtime/
+/.venv/
+/.uv-cache/
+
+# H100 model weights, datasets and download metadata
+/work/h100/

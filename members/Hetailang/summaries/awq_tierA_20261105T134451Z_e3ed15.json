@@ -1,0 +1,151 @@
+{
+  "run_id": "awq_tierA_20261105T134451Z_e3ed15",
+  "started_utc": "2026-11-05T13:44:52.088394+00:00",
+  "pid": 11633,
+  "state": "failed",
+  "stage": "smoke",
+  "complete": false,
+  "expected_cells": 70,
+  "prior_lifecycle": "/data/260010071/CSCI5540_Project/results/h100/lifecycle_20261105T131300Z_ddca87",
+  "stages": {
+    "smoke": {
+      "servers": 4,
+      "ran": 4,
+      "passed": 4,
+      "complete": true,
+      "resumed": 0,
+      "unhealthy": [],
+      "failed_cells": [],
+      "skipped_at_deadline": [],
+      "skipped": [],
+      "blocked": null
+    }
+  },
+  "raw_result_directory": "/data/260010071/CSCI5540_Project/results/h100/awq_tierA_20261105T134451Z_e3ed15",
+  "commands": [
+    [
+      "/data/260010071/CSCI5540_Project/.venv/bin/python",
+      "/data/260010071/CSCI5540_Project/members/Hetailang/run_lifecycle_smoke.py",
+      "--preflight-only",
+      "--out",
+      "/data/260010071/CSCI5540_Project/results/h100/awq_tierA_20261105T134451Z_e3ed15",
+      "--cache-root",
+      "/tmp/csci5540-h100-runtime-0"
+    ],
+    [
+      "/data/260010071/CSCI5540_Project/.venv/bin/python",
+      "/data/260010071/CSCI5540_Project/results/h100/awq_tierA_20261105T134451Z_e3ed15/source/bench/workload.py",
+      "--dataset",
+      "instructcoder",
+      "--data",
+      "/data/260010071/CSCI5540_Project/work/h100/data/instructcoder/valid.json",
+      "--tokenizer",
+      "/data/260010071/CSCI5540_Project/work/h100/models/Qwen--Qwen3-8B-AWQ",
+      "--seed",
+      "5540",
+      "--part",
+      "main",
+      "--n",
+      "800",
+      "--out",
+      "/data/260010071/CSCI5540_Project/results/h100/awq_tierA_20261105T134451Z_e3ed15/trace_main"
+    ],
+    [
+      "/data/260010071/CSCI5540_Project/.venv/bin/python",
+      "/data/260010071/CSCI5540_Project/results/h100/awq_tierA_20261105T134451Z_e3ed15/source/bench/run_cells.py",
+      "--plan",
+      "/data/260010071/CSCI5540_Project/results/h100/awq_tierA_20261105T134451Z_e3ed15/plans/smoke.json",
+      "--models",
+      "/data/260010071/CSCI5540_Project/work/h100/models",
+      "--out",
+      "/data/260010071/CSCI5540_Project/results/h100/awq_tierA_20261105T134451Z_e3ed15/smoke",
+      "--port",
+      "8010",
+      "--strict",
+      "--fail-fast",
+      "--max-idle-mib",
+      "1024",
+      "--heartbeat",
+      "20"
+    ]
+  ],
+  "error": "SystemExit: 143",
+  "finished_utc": "2026-11-05T14:02:00.327029+00:00",
+  "completed_cells": 0,
+  "cells": [],
+  "notes": [
+    "One repetition; no confidence intervals.",
+    "Throughput uses seconds 10 through 60; requests in flight are allowed to finish.",
+    "Check preemptions and KV usage before interpreting step-time decomposition.",
+    "Exact text agreement is diagnostic, not a correctness score."
+  ],
+  "environment": {
+    "time_utc": "2026-11-05T13:45:06.369216+00:00",
+    "python": "3.11.15 (main, Apr  7 2026, 20:48:58) [Clang 22.1.1 ]",
+    "executable": "/data/260010071/CSCI5540_Project/.venv/bin/python",
+    "torch_cuda": "13.0",
+    "idle_memory_mib": [
+      0
+    ],
+    "gpu": "NVIDIA H100 80GB HBM3, GPU-e3b70358-80ba-8e3a-e76a-0d15c798b2f2, 580.95.05, 81559, 700.00, 9.0",
+    "packages": {
+      "torch": "2.13.0",
+      "vllm": "0.32.0",
+      "transformers": "5.19.0",
+      "flashinfer-python": "0.7.0.post1",
+      "arctic-inference": "0.3.0",
+      "numpy": "2.3.5",
+      "aiohttp": "3.14.5"
+    },
+    "code_commit": "1f91527e69eb95b79473268787b81646cbe64101",
+    "worktree_status": " M .gitignore\n M bench/client.py\n M bench/run_cells.py\n M bench/server.py\n M bench/workload.py\n M tests/fake_server.py\n M tests/test_cli.py\n M tests/test_fake_server.py\n?? bench/lifecycle.py\n?? members/Hetailang/\n?? proxy_bashrc.sh\n?? tests/test_lifecycle.py\n?? tests/test_progress.py\n",
+    "reference_commit": "334ba582883240dd49591356dab7de79c233e675",
+    "code_sha256": {
+      "bench/agreement.py": "61b4462e92ecda19f3bfaaf9eb4913bcba176ae6d6fa76f4289d5f5977e96974",
+      "bench/calibrate.py": "8e48f1fc4a67af492e6645abb174d1373de4edb0abea0e7620bf7e71bcaa4030",
+      "bench/client.py": "b9858ac7b9c025fc9d3202a70dddae55951d25d9ac32838b5734a1c2fec0db66",
+      "bench/compare.py": "3bc06dc20d799bb9309574bd9c986652daedefc10476b9b3f98a6658059c907f",
+      "bench/criterion.py": "fe76bf1a4982c06cf552e2a92e4c567cd18897954edfe64ed2e29831a7b1a6e1",
+      "bench/export_summaries.py": "2e55ca74c4bc607c1b6d2f7e8557374c8c0e423348d7b8595cf887d2b639b259",
+      "bench/lifecycle.py": "06235519af0704891e6d890243f1c721c45ba6d30a83655a2221a68f0a3ea3a4",
+      "bench/metrics.py": "f99883ab59d217694f375a4b4eb660d06f61dec65f72b55ef9a3b26670578a0f",
+      "bench/microbench.py": "bc248ab95bb3e37d5bdea535a7c4294374a41dc251037b3c2bf0861a8850cb85",
+      "bench/reschedule.py": "db8631bcb8268d5b5732be126f77bf1d526716498f6aa1b37aeb2bfd5256e96a",
+      "bench/run_cells.py": "1eb7379e2ef2441d925e0b8bb29012210043d6347ecb761fbb30e1d63d6d98dd",
+      "bench/server.py": "f9c2f6ab8b0a8f55d6c0aa46b706bbce47fda4731cce8c36f4ac750008046612",
+      "bench/speedup.py": "047ce28d84bae2cd2affda442f303ed5162103060b8fcf1aaadfdcbbf53b4330",
+      "bench/workload.py": "71d9dc9b2f274e6eb0521d5fb845ca73fff83a826c0d5dc8417e262d3379dd31",
+      "members/Hetailang/run_lifecycle_smoke.py": "04c57fed41f34787df9618d526535d15d3c97a1b9c5f944ca8ca3189cc624c5a",
+      "members/Hetailang/plans/lifecycle_qwen3-8b-awq.json": "030c6b1cbfa8a12203523bbb5f1d1964fa16d418fab7f156b0bf768e0b472830"
+    },
+    "runtime_environment": {
+      "HF_HOME": "/data/260010071/huggingface",
+      "HF_HUB_OFFLINE": "1",
+      "CUDA_VISIBLE_DEVICES": "0",
+      "VLLM_CACHE_ROOT": "/tmp/csci5540-h100-runtime-0/vllm",
+      "FLASHINFER_WORKSPACE_BASE": "/tmp/csci5540-h100-runtime-0/flashinfer",
+      "CUDA_CACHE_PATH": "/tmp/csci5540-h100-runtime-0/cuda"
+    },
+    "fp16_bf16_cuda_checks": true
+  },
+  "source_sha256": {
+    "bench/agreement.py": "61b4462e92ecda19f3bfaaf9eb4913bcba176ae6d6fa76f4289d5f5977e96974",
+    "bench/calibrate.py": "8e48f1fc4a67af492e6645abb174d1373de4edb0abea0e7620bf7e71bcaa4030",
+    "bench/client.py": "b9858ac7b9c025fc9d3202a70dddae55951d25d9ac32838b5734a1c2fec0db66",
+    "bench/compare.py": "3bc06dc20d799bb9309574bd9c986652daedefc10476b9b3f98a6658059c907f",
+    "bench/criterion.py": "fe76bf1a4982c06cf552e2a92e4c567cd18897954edfe64ed2e29831a7b1a6e1",
+    "bench/export_summaries.py": "2e55ca74c4bc607c1b6d2f7e8557374c8c0e423348d7b8595cf887d2b639b259",
+    "bench/lifecycle.py": "06235519af0704891e6d890243f1c721c45ba6d30a83655a2221a68f0a3ea3a4",
+    "bench/metrics.py": "f99883ab59d217694f375a4b4eb660d06f61dec65f72b55ef9a3b26670578a0f",
+    "bench/microbench.py": "bc248ab95bb3e37d5bdea535a7c4294374a41dc251037b3c2bf0861a8850cb85",
+    "bench/reschedule.py": "db8631bcb8268d5b5732be126f77bf1d526716498f6aa1b37aeb2bfd5256e96a",
+    "bench/run_cells.py": "1eb7379e2ef2441d925e0b8bb29012210043d6347ecb761fbb30e1d63d6d98dd",
+    "bench/server.py": "f9c2f6ab8b0a8f55d6c0aa46b706bbce47fda4731cce8c36f4ac750008046612",
+    "bench/speedup.py": "047ce28d84bae2cd2affda442f303ed5162103060b8fcf1aaadfdcbbf53b4330",
+    "bench/workload.py": "71d9dc9b2f274e6eb0521d5fb845ca73fff83a826c0d5dc8417e262d3379dd31",
+    "run_awq_experiments.py": "1d422815e09991189bf1333ca41edc5b6fb22c28c4b4eb27f7713ceec5cef61d",
+    "run_lifecycle_smoke.py": "04c57fed41f34787df9618d526535d15d3c97a1b9c5f944ca8ca3189cc624c5a",
+    "smoke_qwen3-8b-awq_remaining.json": "7f9215a11ac973116d17d66179c1dc5f949ab459f9f973f9337911eb6a477dda",
+    "tierA_qwen3-8b-awq_full_auto.json": "0a0dba37faba006e31d4c9ea5b0fe9c3d48b26f319098f9b6462653243f4d98f"
+  }
+}

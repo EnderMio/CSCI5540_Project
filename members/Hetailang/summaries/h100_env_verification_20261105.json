@@ -1,0 +1,39 @@
+{
+  "checked_at": "2026-11-05T12:37:24.359538+08:00",
+  "branch": "h100_zhw",
+  "code_commit": "1f91527e69eb95b79473268787b81646cbe64101",
+  "python": "3.11.15",
+  "executable": "/tmp/csci5540-h100-verify-260010071/bin/python",
+  "packages": {
+    "numpy": "2.3.5",
+    "aiohttp": "3.14.5",
+    "pyarrow": "26.0.1",
+    "torch": "2.13.0",
+    "vllm": "0.32.0",
+    "transformers": "5.19.0",
+    "arctic-inference": "0.3.0",
+    "flashinfer-python": "0.7.0.post1",
+    "torchaudio": "2.11.0",
+    "torchvision": "0.28.0"
+  },
+  "torch_cuda_version": "13.0",
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "compute_capability": [
+    9,
+    0
+  ],
+  "driver_query": "NVIDIA H100 80GB HBM3, 81559 MiB, 580.95.05, 9.0",
+  "checks": {
+    "package_imports": true,
+    "vllm_native_extension": true,
+    "cuda_matmul": true,
+    "unit_tests": {
+      "run": 143,
+      "passed": true
+    },
+    "vllm_server_help": true
+  },
+  "model_inference_tested": false,
+  "validation_environment": "temporary local environment with the same locked dependencies",
+  "project_venv_installation": "still in progress on the network filesystem"
+}

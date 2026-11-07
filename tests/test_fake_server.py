@@ -156,6 +156,18 @@ class ClientAgainstFakeServer(ServerMixin, unittest.TestCase):
         self.assertTrue(all(r['completion_tokens'] == 12 for r in recs))
         self.assertTrue((out / 'metrics.jsonl').read_text())
 
+    def test_http_empty_and_unfinished_responses_fail_the_client_but_keep_records(self):
+        for failure in ('http', 'empty', 'unfinished'):
+            with self.subTest(failure=failure):
+                port = self.server('--failure', failure, '--step-s', 0.001)
+                out = Path(tempfile.mkdtemp()) / 'cell'
+                r = subprocess.run([sys.executable, str(BENCH / 'client.py'), '--trace', str(self.trace(n=1)),
+                                    '--url', f'http://127.0.0.1:{port}', '--rate', '2', '--max-tokens', '2',
+                                    '--out', str(out)], capture_output=True, text=True)
+                self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+                self.assertEqual(json.loads(r.stdout)['invalid'], 1)
+                self.assertTrue((out / 'requests.jsonl').exists())
+
     def test_the_closed_loop_microbenchmark_measures_the_servers_real_step(self):
         port = self.server('--step-s', 0.02, '--tokens-per-step', 3)
         out, _ = self.bench('microbench.py', port, '--concurrency', 2, '--duration', 4, '--warmup', 1)

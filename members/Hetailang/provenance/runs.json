@@ -1,0 +1,510 @@
+{
+  "description": "Historical H100 run provenance. Runs used an uncommitted worktree on top of code_commit; source_sha256 identifies the actual measured files. Absolute paths inside original input records refer to the experiment host. The publication commit is not the historical run commit.",
+  "aggregate_counts": {
+    "expected_cells": 445,
+    "valid_cells": 425,
+    "capacity_excluded_cells": 20,
+    "request_records": 228258,
+    "request_errors": 0
+  },
+  "h200_reference_commit": "4e0a4f7b95afd19e3d02a9236d1b9b80c0daf9c1",
+  "models": {
+    "Qwen/Qwen3-8B-AWQ": "4da05a8edb55c6046cce958586c33b61da07bb79",
+    "Qwen/Qwen3-0.6B": "c1899de289a04d12100db370d81485cdf75e47ca",
+    "AngelSlim/Qwen3-8B_eagle3": "9629dfce7a4a10564dd48d3e5485c3976095653c",
+    "z-lab/Qwen3-8B-DFlash-b16": "9b41424b7109f9c5413454f481b09a82b85333f4",
+    "Qwen/Qwen3-8B": "b968826d9c46dd6066d109eabc6255188de91218",
+    "Qwen/Qwen3-32B": "9216db5781bf21249d130ec9da846c4624c16137",
+    "AngelSlim/Qwen3-32B_eagle3": "74789e1a6a4b705a71d040315d911b58fb2a80ef"
+  },
+  "dataset": {
+    "repo": "likaixin/InstructCoder",
+    "revision": "6a778a720284d6520b56bd03d5c3070930d41071",
+    "filename": "valid.json"
+  },
+  "runs": [
+    {
+      "run": "tierA_20261105T140729Z_dd021b",
+      "relative_directory": "results/h100/tierA_20261105T140729Z_dd021b",
+      "environment": {
+        "time_utc": "2026-11-05T14:08:23.119129+00:00",
+        "python": "3.11.15 (main, Apr  7 2026, 20:48:58) [Clang 22.1.1 ]",
+        "torch_cuda": "13.0",
+        "gpu": "NVIDIA H100 80GB HBM3, GPU-37d027bb-984d-f5e6-bab8-6353eef65b07, 580.95.05, 81559, 700.00, 9.0",
+        "packages": {
+          "torch": "2.13.0",
+          "vllm": "0.32.0",
+          "transformers": "5.19.0",
+          "flashinfer-python": "0.7.0.post1",
+          "arctic-inference": "0.3.0",
+          "numpy": "2.3.5",
+          "aiohttp": "3.14.5"
+        },
+        "code_commit": "1f91527e69eb95b79473268787b81646cbe64101",
+        "reference_commit": "334ba582883240dd49591356dab7de79c233e675",
+        "runtime_environment": {
+          "HF_HUB_OFFLINE": "1",
+          "CUDA_VISIBLE_DEVICES": "0",
+          "VLLM_CACHE_ROOT": "/tmp/csci5540-h100-runtime-0/vllm",
+          "FLASHINFER_WORKSPACE_BASE": "/tmp/csci5540-h100-runtime-0/flashinfer",
+          "CUDA_CACHE_PATH": "/tmp/csci5540-h100-runtime-0/cuda"
+        }
+      },
+      "original_state": "complete",
+      "original_complete": true,
+      "first_recorded_start_utc": "2026-11-05T14:07:30.579278+00:00",
+      "finished_utc": "2026-11-05T17:05:05.038690+00:00",
+      "source_sha256": {
+        "bench/agreement.py": "61b4462e92ecda19f3bfaaf9eb4913bcba176ae6d6fa76f4289d5f5977e96974",
+        "bench/calibrate.py": "8e48f1fc4a67af492e6645abb174d1373de4edb0abea0e7620bf7e71bcaa4030",
+        "bench/client.py": "b9858ac7b9c025fc9d3202a70dddae55951d25d9ac32838b5734a1c2fec0db66",
+        "bench/compare.py": "3bc06dc20d799bb9309574bd9c986652daedefc10476b9b3f98a6658059c907f",
+        "bench/criterion.py": "fe76bf1a4982c06cf552e2a92e4c567cd18897954edfe64ed2e29831a7b1a6e1",
+        "bench/export_summaries.py": "2e55ca74c4bc607c1b6d2f7e8557374c8c0e423348d7b8595cf887d2b639b259",
+        "bench/lifecycle.py": "06235519af0704891e6d890243f1c721c45ba6d30a83655a2221a68f0a3ea3a4",
+        "bench/metrics.py": "f99883ab59d217694f375a4b4eb660d06f61dec65f72b55ef9a3b26670578a0f",
+        "bench/microbench.py": "bc248ab95bb3e37d5bdea535a7c4294374a41dc251037b3c2bf0861a8850cb85",
+        "bench/reschedule.py": "db8631bcb8268d5b5732be126f77bf1d526716498f6aa1b37aeb2bfd5256e96a",
+        "bench/run_cells.py": "1eb7379e2ef2441d925e0b8bb29012210043d6347ecb761fbb30e1d63d6d98dd",
+        "bench/server.py": "f9c2f6ab8b0a8f55d6c0aa46b706bbce47fda4731cce8c36f4ac750008046612",
+        "bench/speedup.py": "047ce28d84bae2cd2affda442f303ed5162103060b8fcf1aaadfdcbbf53b4330",
+        "bench/workload.py": "71d9dc9b2f274e6eb0521d5fb845ca73fff83a826c0d5dc8417e262d3379dd31",
+        "members/Hetailang/run_awq_experiments.py": "c026886d1c79aa4415c0a64c8c9fedcf88717a47e7107bbc3204241499bf0dcd",
+        "members/Hetailang/run_lifecycle_smoke.py": "04c57fed41f34787df9618d526535d15d3c97a1b9c5f944ca8ca3189cc624c5a",
+        "members/Hetailang/plans/smoke_qwen3-8b-awq.json": "f76557343f6ec526dcb81de4e4cda9594b418503187bbff5827e1268c392c13a",
+        "members/Hetailang/plans/tierA_qwen3-8b-awq_full_auto.json": "0a0dba37faba006e31d4c9ea5b0fe9c3d48b26f319098f9b6462653243f4d98f"
+      },
+      "source_matches_published_worktree": true,
+      "trace_sha256": {
+        "trace/requests.jsonl": "41847f98e01e540a6d2ff767a37419abc8673fe440e189ef413382d2e82d32bf"
+      },
+      "original_record_sha256": {
+        "environment.json": "6f3a802c496a5417c9e99562e1c4b455bbaf6a738181ecf76678db5c5792f5ca",
+        "source_sha256.json": "9e313250b079d5cafdf1046b9c90a794d483b24dc75592c3e46dfa686c8d9764",
+        "inputs.json": "8627a9884615e4876973776c210dd34b30e89e3211d2c9a75393f1079b4a7404",
+        "status.json": "58349ac0ec90f715355a40ec6e597be8ea46138ed76ac60f7b70f837153d5ab3"
+      },
+      "input_identity": {
+        "stage": "tierA",
+        "models": "/data/260010071/CSCI5540_Project/work/h100/models",
+        "data": "/data/260010071/huggingface/hub/datasets--likaixin--InstructCoder/blobs/0b6ae99a057831f016258df3f564f826f5996302",
+        "data_sha256": "22e82c0fd4188083f287412d0f7f9f9f8f50919d04f9af9f4f3c439f6c55447b",
+        "model_revisions_sha256": "14577d97fb0853715372ac6c2f5437df1ae370244a23e67734255b53c2ecd204",
+        "model_config_sha256": {
+          "Qwen--Qwen3-8B-AWQ": "7457674d8044143cd4159e47deecf28fd6698a9826569094b60d7bead8f351ee",
+          "Qwen--Qwen3-0.6B": "660db3b73d788119c04535e48cf9be5f55bc3100841a718637ae695b442f27dd",
+          "AngelSlim--Qwen3-8B_eagle3": "360aa6861f74205c9b07dede8325b4638464d077c895f438e4ee20f0b2512dd7",
+          "z-lab--Qwen3-8B-DFlash-b16": "9834d608c9ca53d5548b415471ae9e8ebc9aab6cedfc2a7af95b6bd097373102"
+        },
+        "source_sha256": {
+          "bench/agreement.py": "61b4462e92ecda19f3bfaaf9eb4913bcba176ae6d6fa76f4289d5f5977e96974",
+          "bench/calibrate.py": "8e48f1fc4a67af492e6645abb174d1373de4edb0abea0e7620bf7e71bcaa4030",
+          "bench/client.py": "b9858ac7b9c025fc9d3202a70dddae55951d25d9ac32838b5734a1c2fec0db66",
+          "bench/compare.py": "3bc06dc20d799bb9309574bd9c986652daedefc10476b9b3f98a6658059c907f",
+          "bench/criterion.py": "fe76bf1a4982c06cf552e2a92e4c567cd18897954edfe64ed2e29831a7b1a6e1",
+          "bench/export_summaries.py": "2e55ca74c4bc607c1b6d2f7e8557374c8c0e423348d7b8595cf887d2b639b259",
+          "bench/lifecycle.py": "06235519af0704891e6d890243f1c721c45ba6d30a83655a2221a68f0a3ea3a4",
+          "bench/metrics.py": "f99883ab59d217694f375a4b4eb660d06f61dec65f72b55ef9a3b26670578a0f",
+          "bench/microbench.py": "bc248ab95bb3e37d5bdea535a7c4294374a41dc251037b3c2bf0861a8850cb85",
+          "bench/reschedule.py": "db8631bcb8268d5b5732be126f77bf1d526716498f6aa1b37aeb2bfd5256e96a",
+          "bench/run_cells.py": "1eb7379e2ef2441d925e0b8bb29012210043d6347ecb761fbb30e1d63d6d98dd",
+          "bench/server.py": "f9c2f6ab8b0a8f55d6c0aa46b706bbce47fda4731cce8c36f4ac750008046612",
+          "bench/speedup.py": "047ce28d84bae2cd2affda442f303ed5162103060b8fcf1aaadfdcbbf53b4330",
+          "bench/workload.py": "71d9dc9b2f274e6eb0521d5fb845ca73fff83a826c0d5dc8417e262d3379dd31",
+          "members/Hetailang/run_awq_experiments.py": "c026886d1c79aa4415c0a64c8c9fedcf88717a47e7107bbc3204241499bf0dcd",
+          "members/Hetailang/run_lifecycle_smoke.py": "04c57fed41f34787df9618d526535d15d3c97a1b9c5f944ca8ca3189cc624c5a",
+          "members/Hetailang/plans/smoke_qwen3-8b-awq.json": "f76557343f6ec526dcb81de4e4cda9594b418503187bbff5827e1268c392c13a",
+          "members/Hetailang/plans/tierA_qwen3-8b-awq_full_auto.json": "0a0dba37faba006e31d4c9ea5b0fe9c3d48b26f319098f9b6462653243f4d98f"
+        }
+      }
+    },
+    {
+      "run": "comparison_extra_ready_20261106",
+      "relative_directory": "results/h100/comparison_extra_ready_20261106",
+      "environment": {
+        "time_utc": "2026-11-06T12:17:19.042006+00:00",
+        "python": "3.11.15 (main, Apr  7 2026, 20:48:58) [Clang 22.1.1 ]",
+        "torch_cuda": "13.0",
+        "gpu": "NVIDIA H100 80GB HBM3, GPU-fd2d3328-9959-45a7-f85b-be6c0a75069d, 580.95.05, 81559, 700.00, 9.0",
+        "packages": {
+          "torch": "2.13.0",
+          "vllm": "0.32.0",
+          "transformers": "5.19.0",
+          "flashinfer-python": "0.7.0.post1",
+          "arctic-inference": "0.3.0",
+          "numpy": "2.3.5",
+          "aiohttp": "3.14.5"
+        },
+        "code_commit": "8b508c546a165b9e2d8a73fe969d8e9ab693b514",
+        "reference_commit": "4e0a4f7b95afd19e3d02a9236d1b9b80c0daf9c1",
+        "runtime_environment": {
+          "HF_HUB_OFFLINE": "1",
+          "CUDA_VISIBLE_DEVICES": "0",
+          "VLLM_CACHE_ROOT": "/tmp/csci5540-h100-runtime-0/vllm",
+          "FLASHINFER_WORKSPACE_BASE": "/tmp/csci5540-h100-runtime-0/flashinfer",
+          "CUDA_CACHE_PATH": "/tmp/csci5540-h100-runtime-0/cuda"
+        },
+        "visible_total_gib": 79.6474609375,
+        "gpu_configuration": [
+          "NVIDIA H100 80GB HBM3",
+          "580.95.05",
+          "81559",
+          "700.00",
+          "9.0"
+        ]
+      },
+      "original_state": "incomplete",
+      "original_complete": false,
+      "first_recorded_start_utc": "2026-11-06T12:16:59.602400+00:00",
+      "finished_utc": null,
+      "source_sha256": {
+        "bench/agreement.py": "61b4462e92ecda19f3bfaaf9eb4913bcba176ae6d6fa76f4289d5f5977e96974",
+        "bench/calibrate.py": "8e48f1fc4a67af492e6645abb174d1373de4edb0abea0e7620bf7e71bcaa4030",
+        "bench/client.py": "b9858ac7b9c025fc9d3202a70dddae55951d25d9ac32838b5734a1c2fec0db66",
+        "bench/compare.py": "3bc06dc20d799bb9309574bd9c986652daedefc10476b9b3f98a6658059c907f",
+        "bench/criterion.py": "fe76bf1a4982c06cf552e2a92e4c567cd18897954edfe64ed2e29831a7b1a6e1",
+        "bench/export_summaries.py": "2e55ca74c4bc607c1b6d2f7e8557374c8c0e423348d7b8595cf887d2b639b259",
+        "bench/lifecycle.py": "06235519af0704891e6d890243f1c721c45ba6d30a83655a2221a68f0a3ea3a4",
+        "bench/metrics.py": "f99883ab59d217694f375a4b4eb660d06f61dec65f72b55ef9a3b26670578a0f",
+        "bench/microbench.py": "bc248ab95bb3e37d5bdea535a7c4294374a41dc251037b3c2bf0861a8850cb85",
+        "bench/reschedule.py": "db8631bcb8268d5b5732be126f77bf1d526716498f6aa1b37aeb2bfd5256e96a",
+        "bench/run_cells.py": "1eb7379e2ef2441d925e0b8bb29012210043d6347ecb761fbb30e1d63d6d98dd",
+        "bench/server.py": "f9c2f6ab8b0a8f55d6c0aa46b706bbce47fda4731cce8c36f4ac750008046612",
+        "bench/speedup.py": "047ce28d84bae2cd2affda442f303ed5162103060b8fcf1aaadfdcbbf53b4330",
+        "bench/workload.py": "71d9dc9b2f274e6eb0521d5fb845ca73fff83a826c0d5dc8417e262d3379dd31",
+        "members/Hetailang/run_comparison_experiments.py": "139aaf9f251bc33c0a5140c122d7491fdf93a432ac60cbb307611fe63c99fd3e",
+        "members/Hetailang/run_awq_experiments.py": "c026886d1c79aa4415c0a64c8c9fedcf88717a47e7107bbc3204241499bf0dcd",
+        "members/Hetailang/run_lifecycle_smoke.py": "04c57fed41f34787df9618d526535d15d3c97a1b9c5f944ca8ca3189cc624c5a",
+        "members/Hetailang/download_assets.py": "7e0578eb514f8dbb5cc4ab683f479867580e660ce326527bd28d73cd5792d1ff",
+        "members/Hetailang/plans/h200_comparison/manifest.json": "536b87caffca2fbfec6b88fe5763cc1dd053e9358ded344b5d6025a38724b109",
+        "members/Hetailang/plans/h200_comparison/tierA_qwen3-8b-awq_full_fp8.json": "5676332016a7cd55af478489cf321f60b345e45eda5f607597b48169aeade4f5",
+        "members/Hetailang/plans/h200_comparison/tierA_qwen3-8b_full_auto.json": "bbf0a328cb65bab3d631eb7b85ee07fb5e8866fcda2d0fda716dc3cad8064525",
+        "members/Hetailang/plans/h200_comparison/tierA_qwen3-8b_full_fp8.json": "8132addf29fcc1dcda0bcc4598d50a757833a570048e3a7b44a1037e871d16a9",
+        "members/Hetailang/plans/h200_comparison/tierA_qwen3-8b-awq_m22_auto.json": "3c4c65429ceecfb53709f0cbfafd74e7e7edff2f4994a1a1dd7a40691ff89439",
+        "members/Hetailang/plans/h200_comparison/tierA_qwen3-8b-awq_m8_auto.json": "7ac3e81253b361188b1e3a8fd2a685bd2c49f07b6dbdde031cf0e81770aff342",
+        "members/Hetailang/plans/h200_comparison/tierA_qwen3-8b_m22_auto.json": "e25129cf28d3fb132aee86d29b8b25603077cbb3545af45a9374986b6ae17232",
+        "members/Hetailang/plans/h200_comparison/tierA_qwen3-32b_full_auto.json": "8b91ac806e1ea571a834f20a673a0707c9e9bf96961ea6e10431dad76a2132a3",
+        "members/Hetailang/plans/h200_comparison/tierA_qwen3-32b_full_fp8.json": "049f73d5433cc4afbd9ff2b6f842fee27f39c785a57c177986c79657a1f649cd",
+        "members/Hetailang/plans/h200_comparison/tierA_qwen3-32b_m80_auto.json": "ddc87cde4d5caf84a432d136e1a3eb7b2b27b0e71f5cdeddf5d8d444d932efd5",
+        "members/Hetailang/plans/h200_comparison/calib_qwen3-8b.json": "a0dfed69001bcf9deafd7b8899ce1dd9e7b03e7184dc6b96d6dab991b4a9b50a",
+        "members/Hetailang/plans/h200_comparison/calib_qwen3-8b-awq.json": "b5575095592a16d8a126c4d77c6b2199cdeba087f56d55c214270b9b3e5cce29",
+        "members/Hetailang/plans/h200_comparison/calib_qwen3-32b.json": "29646b0972863aa83e3624a8801949911318a2b905d63f637bed0306e78a27af"
+      },
+      "source_matches_published_worktree": true,
+      "trace_sha256": {
+        "traces/ic_main_n800/requests.jsonl": "41847f98e01e540a6d2ff767a37419abc8673fe440e189ef413382d2e82d32bf",
+        "traces/ic_calib_n2400/requests.jsonl": "eafef5ca3ed5a225a1a364023f7bf1445ebc43d6673982efebebcd5afb54bd89"
+      },
+      "original_record_sha256": {
+        "environment.json": "d2708e24fc6e525943eb5cef217b1b7c2bc7393aca7bc532cd1aba5bab7fd1cf",
+        "source_sha256.json": "22a59709d11c4f94337a722fd6ab8065f7d2c74b09f04e77689a96e888379728",
+        "inputs.json": "77245a4093994fb86b39f501741943ac5db20d1c993a24a24f126cd57f2da19e",
+        "status.json": "fe4affa06f8e32a5e534fe0c3b535a43b8c6eed489b86b1930172c86b8b8dde8"
+      },
+      "input_identity": {
+        "plans": [
+          "tierA_qwen3-8b-awq_full_fp8",
+          "tierA_qwen3-8b_full_auto",
+          "tierA_qwen3-8b_full_fp8",
+          "tierA_qwen3-8b-awq_m22_auto",
+          "tierA_qwen3-8b-awq_m8_auto",
+          "tierA_qwen3-8b_m22_auto",
+          "tierA_qwen3-32b_full_auto",
+          "tierA_qwen3-32b_full_fp8",
+          "tierA_qwen3-32b_m80_auto",
+          "calib_qwen3-8b",
+          "calib_qwen3-8b-awq",
+          "calib_qwen3-32b"
+        ],
+        "models": "/data/260010071/CSCI5540_Project/work/h100/models",
+        "data": "/data/260010071/huggingface/hub/datasets--likaixin--InstructCoder/blobs/0b6ae99a057831f016258df3f564f826f5996302",
+        "data_sha256": "22e82c0fd4188083f287412d0f7f9f9f8f50919d04f9af9f4f3c439f6c55447b",
+        "model_files": {
+          "AngelSlim/Qwen3-32B_eagle3": {
+            "revision": "74789e1a6a4b705a71d040315d911b58fb2a80ef",
+            "config_sha256": "5c21bdbbcdfae2f58b4d2a84ebb9601d74688b232a263ef16f0809aac9d2a561",
+            "shards": {
+              "pytorch_model.bin": 1455412094
+            }
+          },
+          "AngelSlim/Qwen3-8B_eagle3": {
+            "revision": "9629dfce7a4a10564dd48d3e5485c3976095653c",
+            "config_sha256": "360aa6861f74205c9b07dede8325b4638464d077c895f438e4ee20f0b2512dd7",
+            "shards": {
+              "pytorch_model.bin": 799493246
+            }
+          },
+          "Qwen/Qwen3-0.6B": {
+            "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+            "config_sha256": "660db3b73d788119c04535e48cf9be5f55bc3100841a718637ae695b442f27dd",
+            "shards": {
+              "model.safetensors": 1503300328
+            }
+          },
+          "Qwen/Qwen3-32B": {
+            "revision": "9216db5781bf21249d130ec9da846c4624c16137",
+            "config_sha256": "97e295b63283935788fac5e4f8860862a56d4089538cafc93f0431f2ebe483bb",
+            "shards": {
+              "model-00001-of-00017.safetensors": 3957109648,
+              "model-00002-of-00017.safetensors": 3900791760,
+              "model-00003-of-00017.safetensors": 3900791760,
+              "model-00004-of-00017.safetensors": 3900791800,
+              "model-00005-of-00017.safetensors": 3900791800,
+              "model-00006-of-00017.safetensors": 3900791800,
+              "model-00007-of-00017.safetensors": 3900791800,
+              "model-00008-of-00017.safetensors": 3900791800,
+              "model-00009-of-00017.safetensors": 3900791800,
+              "model-00010-of-00017.safetensors": 3900791800,
+              "model-00011-of-00017.safetensors": 3900791800,
+              "model-00012-of-00017.safetensors": 3900791800,
+              "model-00013-of-00017.safetensors": 3900791800,
+              "model-00014-of-00017.safetensors": 3900791800,
+              "model-00015-of-00017.safetensors": 3900791800,
+              "model-00016-of-00017.safetensors": 3900791800,
+              "model-00017-of-00017.safetensors": 3055341992
+            },
+            "index_sha256": "bed42c6c55274bc08a1f616bceb3bcb84b3f02cb6584c573bd18c6519291ecd0"
+          },
+          "Qwen/Qwen3-8B": {
+            "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+            "config_sha256": "f7c4eadfbbf522470667b797a3c89be2524832d2d599797248dc304fff447c30",
+            "shards": {
+              "model-00001-of-00005.safetensors": 3996250744,
+              "model-00002-of-00005.safetensors": 3993160032,
+              "model-00003-of-00005.safetensors": 3959604768,
+              "model-00004-of-00005.safetensors": 3187841392,
+              "model-00005-of-00005.safetensors": 1244659840
+            },
+            "index_sha256": "f9fdbcb91c23971c13ec5d5f2573d2349e8f61f2f049371ec699281748fdb1bc"
+          },
+          "Qwen/Qwen3-8B-AWQ": {
+            "revision": "4da05a8edb55c6046cce958586c33b61da07bb79",
+            "config_sha256": "7457674d8044143cd4159e47deecf28fd6698a9826569094b60d7bead8f351ee",
+            "shards": {
+              "model-00001-of-00002.safetensors": 4853922024,
+              "model-00002-of-00002.safetensors": 1244659840
+            },
+            "index_sha256": "ad18bc45a440aea0a3298ddfd41d01c48eb9afbd94345f6176c4290e1b524175"
+          },
+          "z-lab/Qwen3-8B-DFlash-b16": {
+            "revision": "9b41424b7109f9c5413454f481b09a82b85333f4",
+            "config_sha256": "9834d608c9ca53d5548b415471ae9e8ebc9aab6cedfc2a7af95b6bd097373102",
+            "shards": {
+              "model.safetensors": 2097259104
+            }
+          }
+        },
+        "source_sha256": {
+          "bench/agreement.py": "61b4462e92ecda19f3bfaaf9eb4913bcba176ae6d6fa76f4289d5f5977e96974",
+          "bench/calibrate.py": "8e48f1fc4a67af492e6645abb174d1373de4edb0abea0e7620bf7e71bcaa4030",
+          "bench/client.py": "b9858ac7b9c025fc9d3202a70dddae55951d25d9ac32838b5734a1c2fec0db66",
+          "bench/compare.py": "3bc06dc20d799bb9309574bd9c986652daedefc10476b9b3f98a6658059c907f",
+          "bench/criterion.py": "fe76bf1a4982c06cf552e2a92e4c567cd18897954edfe64ed2e29831a7b1a6e1",
+          "bench/export_summaries.py": "2e55ca74c4bc607c1b6d2f7e8557374c8c0e423348d7b8595cf887d2b639b259",
+          "bench/lifecycle.py": "06235519af0704891e6d890243f1c721c45ba6d30a83655a2221a68f0a3ea3a4",
+          "bench/metrics.py": "f99883ab59d217694f375a4b4eb660d06f61dec65f72b55ef9a3b26670578a0f",
+          "bench/microbench.py": "bc248ab95bb3e37d5bdea535a7c4294374a41dc251037b3c2bf0861a8850cb85",
+          "bench/reschedule.py": "db8631bcb8268d5b5732be126f77bf1d526716498f6aa1b37aeb2bfd5256e96a",
+          "bench/run_cells.py": "1eb7379e2ef2441d925e0b8bb29012210043d6347ecb761fbb30e1d63d6d98dd",
+          "bench/server.py": "f9c2f6ab8b0a8f55d6c0aa46b706bbce47fda4731cce8c36f4ac750008046612",
+          "bench/speedup.py": "047ce28d84bae2cd2affda442f303ed5162103060b8fcf1aaadfdcbbf53b4330",
+          "bench/workload.py": "71d9dc9b2f274e6eb0521d5fb845ca73fff83a826c0d5dc8417e262d3379dd31",
+          "members/Hetailang/run_comparison_experiments.py": "139aaf9f251bc33c0a5140c122d7491fdf93a432ac60cbb307611fe63c99fd3e",
+          "members/Hetailang/run_awq_experiments.py": "c026886d1c79aa4415c0a64c8c9fedcf88717a47e7107bbc3204241499bf0dcd",
+          "members/Hetailang/run_lifecycle_smoke.py": "04c57fed41f34787df9618d526535d15d3c97a1b9c5f944ca8ca3189cc624c5a",
+          "members/Hetailang/download_assets.py": "7e0578eb514f8dbb5cc4ab683f479867580e660ce326527bd28d73cd5792d1ff",
+          "members/Hetailang/plans/h200_comparison/manifest.json": "536b87caffca2fbfec6b88fe5763cc1dd053e9358ded344b5d6025a38724b109",
+          "members/Hetailang/plans/h200_comparison/tierA_qwen3-8b-awq_full_fp8.json": "5676332016a7cd55af478489cf321f60b345e45eda5f607597b48169aeade4f5",
+          "members/Hetailang/plans/h200_comparison/tierA_qwen3-8b_full_auto.json": "bbf0a328cb65bab3d631eb7b85ee07fb5e8866fcda2d0fda716dc3cad8064525",
+          "members/Hetailang/plans/h200_comparison/tierA_qwen3-8b_full_fp8.json": "8132addf29fcc1dcda0bcc4598d50a757833a570048e3a7b44a1037e871d16a9",
+          "members/Hetailang/plans/h200_comparison/tierA_qwen3-8b-awq_m22_auto.json": "3c4c65429ceecfb53709f0cbfafd74e7e7edff2f4994a1a1dd7a40691ff89439",
+          "members/Hetailang/plans/h200_comparison/tierA_qwen3-8b-awq_m8_auto.json": "7ac3e81253b361188b1e3a8fd2a685bd2c49f07b6dbdde031cf0e81770aff342",
+          "members/Hetailang/plans/h200_comparison/tierA_qwen3-8b_m22_auto.json": "e25129cf28d3fb132aee86d29b8b25603077cbb3545af45a9374986b6ae17232",
+          "members/Hetailang/plans/h200_comparison/tierA_qwen3-32b_full_auto.json": "8b91ac806e1ea571a834f20a673a0707c9e9bf96961ea6e10431dad76a2132a3",
+          "members/Hetailang/plans/h200_comparison/tierA_qwen3-32b_full_fp8.json": "049f73d5433cc4afbd9ff2b6f842fee27f39c785a57c177986c79657a1f649cd",
+          "members/Hetailang/plans/h200_comparison/tierA_qwen3-32b_m80_auto.json": "ddc87cde4d5caf84a432d136e1a3eb7b2b27b0e71f5cdeddf5d8d444d932efd5",
+          "members/Hetailang/plans/h200_comparison/calib_qwen3-8b.json": "a0dfed69001bcf9deafd7b8899ce1dd9e7b03e7184dc6b96d6dab991b4a9b50a",
+          "members/Hetailang/plans/h200_comparison/calib_qwen3-8b-awq.json": "b5575095592a16d8a126c4d77c6b2199cdeba087f56d55c214270b9b3e5cce29",
+          "members/Hetailang/plans/h200_comparison/calib_qwen3-32b.json": "29646b0972863aa83e3624a8801949911318a2b905d63f637bed0306e78a27af"
+        }
+      }
+    },
+    {
+      "run": "awq_m8_retest_ready_20261107",
+      "relative_directory": "results/h100/awq_m8_retest_ready_20261107",
+      "environment": {
+        "time_utc": "2026-11-07T08:55:22.049596+00:00",
+        "python": "3.11.15 (main, Apr  7 2026, 20:48:58) [Clang 22.1.1 ]",
+        "torch_cuda": "13.0",
+        "gpu": "NVIDIA H100 80GB HBM3, GPU-3161d18d-6cc1-fde2-7c36-424c38c89d4c, 580.95.05, 81559, 700.00, 9.0",
+        "packages": {
+          "torch": "2.13.0",
+          "vllm": "0.32.0",
+          "transformers": "5.19.0",
+          "flashinfer-python": "0.7.0.post1",
+          "arctic-inference": "0.3.0",
+          "numpy": "2.3.5",
+          "aiohttp": "3.14.5"
+        },
+        "code_commit": "8b508c546a165b9e2d8a73fe969d8e9ab693b514",
+        "reference_commit": "4e0a4f7b95afd19e3d02a9236d1b9b80c0daf9c1",
+        "runtime_environment": {
+          "HF_HUB_OFFLINE": "1",
+          "CUDA_VISIBLE_DEVICES": "0",
+          "VLLM_CACHE_ROOT": "/tmp/csci5540-h100-runtime-0/vllm",
+          "FLASHINFER_WORKSPACE_BASE": "/tmp/csci5540-h100-runtime-0/flashinfer",
+          "CUDA_CACHE_PATH": "/tmp/csci5540-h100-runtime-0/cuda"
+        },
+        "visible_total_gib": 79.6474609375,
+        "gpu_configuration": [
+          "NVIDIA H100 80GB HBM3",
+          "580.95.05",
+          "81559",
+          "700.00",
+          "9.0"
+        ]
+      },
+      "original_state": "complete",
+      "original_complete": true,
+      "first_recorded_start_utc": "2026-11-07T09:33:44.878482+00:00",
+      "finished_utc": null,
+      "source_sha256": {
+        "bench/agreement.py": "61b4462e92ecda19f3bfaaf9eb4913bcba176ae6d6fa76f4289d5f5977e96974",
+        "bench/calibrate.py": "8e48f1fc4a67af492e6645abb174d1373de4edb0abea0e7620bf7e71bcaa4030",
+        "bench/client.py": "b9858ac7b9c025fc9d3202a70dddae55951d25d9ac32838b5734a1c2fec0db66",
+        "bench/compare.py": "3bc06dc20d799bb9309574bd9c986652daedefc10476b9b3f98a6658059c907f",
+        "bench/criterion.py": "fe76bf1a4982c06cf552e2a92e4c567cd18897954edfe64ed2e29831a7b1a6e1",
+        "bench/export_summaries.py": "2e55ca74c4bc607c1b6d2f7e8557374c8c0e423348d7b8595cf887d2b639b259",
+        "bench/lifecycle.py": "06235519af0704891e6d890243f1c721c45ba6d30a83655a2221a68f0a3ea3a4",
+        "bench/metrics.py": "f99883ab59d217694f375a4b4eb660d06f61dec65f72b55ef9a3b26670578a0f",
+        "bench/microbench.py": "bc248ab95bb3e37d5bdea535a7c4294374a41dc251037b3c2bf0861a8850cb85",
+        "bench/reschedule.py": "db8631bcb8268d5b5732be126f77bf1d526716498f6aa1b37aeb2bfd5256e96a",
+        "bench/run_cells.py": "1eb7379e2ef2441d925e0b8bb29012210043d6347ecb761fbb30e1d63d6d98dd",
+        "bench/server.py": "f9c2f6ab8b0a8f55d6c0aa46b706bbce47fda4731cce8c36f4ac750008046612",
+        "bench/speedup.py": "047ce28d84bae2cd2affda442f303ed5162103060b8fcf1aaadfdcbbf53b4330",
+        "bench/workload.py": "71d9dc9b2f274e6eb0521d5fb845ca73fff83a826c0d5dc8417e262d3379dd31",
+        "members/Hetailang/run_comparison_experiments.py": "139aaf9f251bc33c0a5140c122d7491fdf93a432ac60cbb307611fe63c99fd3e",
+        "members/Hetailang/run_awq_experiments.py": "c026886d1c79aa4415c0a64c8c9fedcf88717a47e7107bbc3204241499bf0dcd",
+        "members/Hetailang/run_lifecycle_smoke.py": "04c57fed41f34787df9618d526535d15d3c97a1b9c5f944ca8ca3189cc624c5a",
+        "members/Hetailang/download_assets.py": "7e0578eb514f8dbb5cc4ab683f479867580e660ce326527bd28d73cd5792d1ff",
+        "members/Hetailang/plans/h200_comparison/manifest.json": "536b87caffca2fbfec6b88fe5763cc1dd053e9358ded344b5d6025a38724b109",
+        "members/Hetailang/plans/h200_comparison/tierA_qwen3-8b-awq_m8_auto.json": "7ac3e81253b361188b1e3a8fd2a685bd2c49f07b6dbdde031cf0e81770aff342",
+        "members/Hetailang/run_awq_m8_retest.py": "7674771b25dd3eebabb5b6246afd06fb813c3c0a3a5a871f568d9dfabade420c",
+        "members/Hetailang/run_h100_awq_m8.sh": "3f0a07ff906af60d29cd88fc661200c6b23205ac622a5b4a751471afcad03bcb"
+      },
+      "source_matches_published_worktree": true,
+      "trace_sha256": {
+        "traces/ic_main_n800/requests.jsonl": "41847f98e01e540a6d2ff767a37419abc8673fe440e189ef413382d2e82d32bf"
+      },
+      "original_record_sha256": {
+        "environment.json": "9649c2d4622c84aeec839689ecf7ef4bd7df99a7670d6d873d8fc2c4b9332983",
+        "source_sha256.json": "f1dd3ca73098ecf82372498e59ec8b4d75fcfe9b7a715d1e7be30415d901616e",
+        "inputs.json": "1f0757fdb53079c950b54492ef62e4981245bac886191bb53326fe8e7f657bc7",
+        "status.json": "8738068f527f399162da728008897f1999b23b450d7b0a42994750ca94ac2df7"
+      },
+      "input_identity": {
+        "plans": [
+          "tierA_qwen3-8b-awq_m8_auto"
+        ],
+        "models": "/data/260010071/CSCI5540_Project/work/h100/models",
+        "data": "/data/260010071/huggingface/hub/datasets--likaixin--InstructCoder/blobs/0b6ae99a057831f016258df3f564f826f5996302",
+        "data_sha256": "22e82c0fd4188083f287412d0f7f9f9f8f50919d04f9af9f4f3c439f6c55447b",
+        "model_files": {
+          "Qwen/Qwen3-8B-AWQ": {
+            "revision": "4da05a8edb55c6046cce958586c33b61da07bb79",
+            "config_sha256": "7457674d8044143cd4159e47deecf28fd6698a9826569094b60d7bead8f351ee",
+            "shards": {
+              "model-00001-of-00002.safetensors": 4853922024,
+              "model-00002-of-00002.safetensors": 1244659840
+            },
+            "index_sha256": "ad18bc45a440aea0a3298ddfd41d01c48eb9afbd94345f6176c4290e1b524175"
+          }
+        },
+        "source_sha256": {
+          "bench/agreement.py": "61b4462e92ecda19f3bfaaf9eb4913bcba176ae6d6fa76f4289d5f5977e96974",
+          "bench/calibrate.py": "8e48f1fc4a67af492e6645abb174d1373de4edb0abea0e7620bf7e71bcaa4030",
+          "bench/client.py": "b9858ac7b9c025fc9d3202a70dddae55951d25d9ac32838b5734a1c2fec0db66",
+          "bench/compare.py": "3bc06dc20d799bb9309574bd9c986652daedefc10476b9b3f98a6658059c907f",
+          "bench/criterion.py": "fe76bf1a4982c06cf552e2a92e4c567cd18897954edfe64ed2e29831a7b1a6e1",
+          "bench/export_summaries.py": "2e55ca74c4bc607c1b6d2f7e8557374c8c0e423348d7b8595cf887d2b639b259",
+          "bench/lifecycle.py": "06235519af0704891e6d890243f1c721c45ba6d30a83655a2221a68f0a3ea3a4",
+          "bench/metrics.py": "f99883ab59d217694f375a4b4eb660d06f61dec65f72b55ef9a3b26670578a0f",
+          "bench/microbench.py": "bc248ab95bb3e37d5bdea535a7c4294374a41dc251037b3c2bf0861a8850cb85",
+          "bench/reschedule.py": "db8631bcb8268d5b5732be126f77bf1d526716498f6aa1b37aeb2bfd5256e96a",
+          "bench/run_cells.py": "1eb7379e2ef2441d925e0b8bb29012210043d6347ecb761fbb30e1d63d6d98dd",
+          "bench/server.py": "f9c2f6ab8b0a8f55d6c0aa46b706bbce47fda4731cce8c36f4ac750008046612",
+          "bench/speedup.py": "047ce28d84bae2cd2affda442f303ed5162103060b8fcf1aaadfdcbbf53b4330",
+          "bench/workload.py": "71d9dc9b2f274e6eb0521d5fb845ca73fff83a826c0d5dc8417e262d3379dd31",
+          "members/Hetailang/run_comparison_experiments.py": "139aaf9f251bc33c0a5140c122d7491fdf93a432ac60cbb307611fe63c99fd3e",
+          "members/Hetailang/run_awq_experiments.py": "c026886d1c79aa4415c0a64c8c9fedcf88717a47e7107bbc3204241499bf0dcd",
+          "members/Hetailang/run_lifecycle_smoke.py": "04c57fed41f34787df9618d526535d15d3c97a1b9c5f944ca8ca3189cc624c5a",
+          "members/Hetailang/download_assets.py": "7e0578eb514f8dbb5cc4ab683f479867580e660ce326527bd28d73cd5792d1ff",
+          "members/Hetailang/plans/h200_comparison/manifest.json": "536b87caffca2fbfec6b88fe5763cc1dd053e9358ded344b5d6025a38724b109",
+          "members/Hetailang/plans/h200_comparison/tierA_qwen3-8b-awq_m8_auto.json": "7ac3e81253b361188b1e3a8fd2a685bd2c49f07b6dbdde031cf0e81770aff342"
+        }
+      },
+      "retest": {
+        "plan": "tierA_qwen3-8b-awq_m8_auto",
+        "created_utc": "2026-11-07T08:46:26.702761+00:00",
+        "source_sha256": {
+          "run_awq_m8_retest.py": "7674771b25dd3eebabb5b6246afd06fb813c3c0a3a5a871f568d9dfabade420c",
+          "run_h100_awq_m8.sh": "3f0a07ff906af60d29cd88fc661200c6b23205ac622a5b4a751471afcad03bcb"
+        },
+        "runtime_cache_root": "/tmp/csci5540-h100-runtime-0",
+        "rounds": [
+          {
+            "attempt": "20261107T084627Z_743abb",
+            "returncode": 0,
+            "state": "prepared",
+            "finished_utc": "2026-11-07T08:47:00.057786+00:00"
+          },
+          {
+            "attempt": "20261107T084736Z_30be8f",
+            "returncode": 0,
+            "state": "prepared",
+            "finished_utc": "2026-11-07T08:47:36.724745+00:00"
+          },
+          {
+            "attempt": "20261107T085507Z_1d9320",
+            "returncode": 1,
+            "state": "incomplete",
+            "finished_utc": "2026-11-07T08:59:48.089139+00:00"
+          },
+          {
+            "attempt": "20261107T085948Z_ddbd42",
+            "returncode": 1,
+            "state": "incomplete",
+            "finished_utc": "2026-11-07T09:33:44.377865+00:00"
+          },
+          {
+            "attempt": "20261107T093344Z_bfda0e",
+            "returncode": 0,
+            "state": "complete",
+            "finished_utc": "2026-11-07T09:40:07.111214+00:00"
+          }
+        ],
+        "retries": [
+          {
+            "services": [
+              "ar_m8_warmup"
+            ],
+            "from_attempt": "20261107T085507Z_1d9320",
+            "reason": "warmup_kv_budget_startup_failure",
+            "time_utc": "2026-11-07T08:59:48.091699+00:00"
+          },
+          {
+            "services": [
+              "ngram_gpu_k2_m8_warmup",
+              "suffix_k8_m8_warmup"
+            ],
+            "from_attempt": "20261107T085948Z_ddbd42",
+            "reason": "warmup_kv_budget_startup_failure",
+            "time_utc": "2026-11-07T09:33:44.382466+00:00"
+          }
+        ],
+        "state": "complete",
+        "updated_utc": "2026-11-07T09:40:07.111229+00:00"
+      }
+    }
+  ]
+}

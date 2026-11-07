@@ -1,0 +1,80 @@
+{
+  "commit": "4e0a4f7b95afd19e3d02a9236d1b9b80c0daf9c1",
+  "branch": "feat_zxl",
+  "plans": {
+    "calib_qwen3-32b": {
+      "source_path": "reports/h200/calib_qwen3-32b/plan.json",
+      "sha256": "29646b0972863aa83e3624a8801949911318a2b905d63f637bed0306e78a27af",
+      "cells": 21
+    },
+    "calib_qwen3-8b": {
+      "source_path": "reports/h200/calib_qwen3-8b/plan.json",
+      "sha256": "a0dfed69001bcf9deafd7b8899ce1dd9e7b03e7184dc6b96d6dab991b4a9b50a",
+      "cells": 32
+    },
+    "calib_qwen3-8b-awq": {
+      "source_path": "reports/h200/calib_qwen3-8b-awq/plan.json",
+      "sha256": "b5575095592a16d8a126c4d77c6b2199cdeba087f56d55c214270b9b3e5cce29",
+      "cells": 32
+    },
+    "tierA_qwen3-32b_full_auto": {
+      "source_path": "reports/h200/tierA_qwen3-32b_full_auto/plan.json",
+      "sha256": "8b91ac806e1ea571a834f20a673a0707c9e9bf96961ea6e10431dad76a2132a3",
+      "cells": 60
+    },
+    "tierA_qwen3-32b_full_fp8": {
+      "source_path": "reports/h200/tierA_qwen3-32b_full_fp8/plan.json",
+      "sha256": "049f73d5433cc4afbd9ff2b6f842fee27f39c785a57c177986c79657a1f649cd",
+      "cells": 25
+    },
+    "tierA_qwen3-32b_m80_auto": {
+      "source_path": "reports/h200/tierA_qwen3-32b_m80_auto/plan.json",
+      "sha256": "ddc87cde4d5caf84a432d136e1a3eb7b2b27b0e71f5cdeddf5d8d444d932efd5",
+      "cells": 20
+    },
+    "tierA_qwen3-8b-awq_full_auto": {
+      "source_path": "reports/h200/tierA_qwen3-8b-awq_full_auto/plan.json",
+      "sha256": "b6b6b9afd4e8f6cabca0674e20ad531d342f91ef3170f8ff4e0818180f5096e8",
+      "cells": 70
+    },
+    "tierA_qwen3-8b-awq_full_fp8": {
+      "source_path": "reports/h200/tierA_qwen3-8b-awq_full_fp8/plan.json",
+      "sha256": "5676332016a7cd55af478489cf321f60b345e45eda5f607597b48169aeade4f5",
+      "cells": 25
+    },
+    "tierA_qwen3-8b-awq_m22_auto": {
+      "source_path": "reports/h200/tierA_qwen3-8b-awq_m22_auto/plan.json",
+      "sha256": "3c4c65429ceecfb53709f0cbfafd74e7e7edff2f4994a1a1dd7a40691ff89439",
+      "cells": 24
+    },
+    "tierA_qwen3-8b-awq_m8_auto": {
+      "source_path": "reports/h200/tierA_qwen3-8b-awq_m8_auto/plan.json",
+      "sha256": "7ac3e81253b361188b1e3a8fd2a685bd2c49f07b6dbdde031cf0e81770aff342",
+      "cells": 12
+    },
+    "tierA_qwen3-8b_full_auto": {
+      "source_path": "reports/h200/tierA_qwen3-8b_full_auto/plan.json",
+      "sha256": "bbf0a328cb65bab3d631eb7b85ee07fb5e8866fcda2d0fda716dc3cad8064525",
+      "cells": 70
+    },
+    "tierA_qwen3-8b_full_fp8": {
+      "source_path": "reports/h200/tierA_qwen3-8b_full_fp8/plan.json",
+      "sha256": "8132addf29fcc1dcda0bcc4598d50a757833a570048e3a7b44a1037e871d16a9",
+      "cells": 30
+    },
+    "tierA_qwen3-8b_m22_auto": {
+      "source_path": "reports/h200/tierA_qwen3-8b_m22_auto/plan.json",
+      "sha256": "e25129cf28d3fb132aee86d29b8b25603077cbb3545af45a9374986b6ae17232",
+      "cells": 24
+    }
+  },
+  "exclusions": {
+    "tierA_qwen3-8b-awq_full_fp8": [
+      "DFlash: H200 reported FP16/FP8 FA3 dtype failure; omitted in committed reference."
+    ],
+    "tierA_qwen3-8b-awq_m8_auto": [
+      "EAGLE3, Draft, DFlash: H200 reported no memory for drafters at 8 GiB; omitted in committed reference."
+    ]
+  },
+  "h100_capacity_note": "32B m80 requests 80 GiB. If the visible H100 has less memory, record infeasible_memory_budget without changing its budget."
+}

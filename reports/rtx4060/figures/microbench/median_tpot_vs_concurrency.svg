@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="680" viewBox="0 0 1100 680">
+<rect width="100%" height="100%" fill="white"/>
+<text x="550.0" y="38.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" >Median TPOT vs concurrency</text>
+<path d="M 100 80 V 550 H 800" fill="none" stroke="#333" stroke-width="1.3"/>
+<path d="M 100 550.0 H 800" stroke="#dddddd" stroke-width="1"/>
+<text x="88.0" y="555.0" text-anchor="end" font-family="Arial,sans-serif" font-size="12" >0.02</text>
+<path d="M 100 456.0 H 800" stroke="#dddddd" stroke-width="1"/>
+<text x="88.0" y="461.0" text-anchor="end" font-family="Arial,sans-serif" font-size="12" >0.02</text>
+<path d="M 100 362.0 H 800" stroke="#dddddd" stroke-width="1"/>
+<text x="88.0" y="367.0" text-anchor="end" font-family="Arial,sans-serif" font-size="12" >0.03</text>
+<path d="M 100 268.0 H 800" stroke="#dddddd" stroke-width="1"/>
+<text x="88.0" y="273.0" text-anchor="end" font-family="Arial,sans-serif" font-size="12" >0.03</text>
+<path d="M 100 174.0 H 800" stroke="#dddddd" stroke-width="1"/>
+<text x="88.0" y="179.0" text-anchor="end" font-family="Arial,sans-serif" font-size="12" >0.04</text>
+<path d="M 100 80.0 H 800" stroke="#dddddd" stroke-width="1"/>
+<text x="88.0" y="85.0" text-anchor="end" font-family="Arial,sans-serif" font-size="12" >0.05</text>
+<path d="M 100.0 550 v 5" stroke="#333"/>
+<text x="100.0" y="574.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" >1</text>
+<path d="M 333.3 550 v 5" stroke="#333"/>
+<text x="333.3" y="574.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" >4</text>
+<path d="M 566.7 550 v 5" stroke="#333"/>
+<text x="566.7" y="574.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" >16</text>
+<path d="M 800.0 550 v 5" stroke="#333"/>
+<text x="800.0" y="574.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" >64</text>
+<polyline points="100.0,364.8 333.3,307.3 566.7,288.9" fill="none" stroke="#1769aa" stroke-width="2.5"/>
+<circle cx="100.0" cy="364.8" r="4" fill="#1769aa"/>
+<circle cx="333.3" cy="307.3" r="4" fill="#1769aa"/>
+<circle cx="566.7" cy="288.9" r="4" fill="#1769aa"/>
+<path d="M 824 80 h 24" stroke="#1769aa" stroke-width="3"/>
+<text x="857.0" y="85.0" text-anchor="start" font-family="Arial,sans-serif" font-size="12" >ar</text>
+<polyline points="100.0,388.5 333.3,367.3 566.7,356.6" fill="none" stroke="#d1495b" stroke-width="2.5"/>
+<circle cx="100.0" cy="388.5" r="4" fill="#d1495b"/>
+<circle cx="333.3" cy="367.3" r="4" fill="#d1495b"/>
+<circle cx="566.7" cy="356.6" r="4" fill="#d1495b"/>
+<path d="M 824 106 h 24" stroke="#d1495b" stroke-width="3"/>
+<text x="857.0" y="111.0" text-anchor="start" font-family="Arial,sans-serif" font-size="12" >ar (fp8 KV)</text>
+<polyline points="100.0,501.5 333.3,449.1 566.7,428.8" fill="none" stroke="#2a9d8f" stroke-width="2.5"/>
+<circle cx="100.0" cy="501.5" r="4" fill="#2a9d8f"/>
+<circle cx="333.3" cy="449.1" r="4" fill="#2a9d8f"/>
+<circle cx="566.7" cy="428.8" r="4" fill="#2a9d8f"/>
+<path d="M 824 132 h 24" stroke="#2a9d8f" stroke-width="3"/>
+<text x="857.0" y="137.0" text-anchor="start" font-family="Arial,sans-serif" font-size="12" >ngram_gpu k=2</text>
+<polyline points="100.0,449.2 333.3,410.5 566.7,347.0" fill="none" stroke="#f4a261" stroke-width="2.5"/>
+<circle cx="100.0" cy="449.2" r="4" fill="#f4a261"/>
+<circle cx="333.3" cy="410.5" r="4" fill="#f4a261"/>
+<circle cx="566.7" cy="347.0" r="4" fill="#f4a261"/>
+<path d="M 824 158 h 24" stroke="#f4a261" stroke-width="3"/>
+<text x="857.0" y="163.0" text-anchor="start" font-family="Arial,sans-serif" font-size="12" >ngram_gpu k=2 (fp8 KV)</text>
+<polyline points="100.0,508.7 333.3,468.5 566.7,399.7" fill="none" stroke="#6a4c93" stroke-width="2.5"/>
+<circle cx="100.0" cy="508.7" r="4" fill="#6a4c93"/>
+<circle cx="333.3" cy="468.5" r="4" fill="#6a4c93"/>
+<circle cx="566.7" cy="399.7" r="4" fill="#6a4c93"/>
+<path d="M 824 184 h 24" stroke="#6a4c93" stroke-width="3"/>
+<text x="857.0" y="189.0" text-anchor="start" font-family="Arial,sans-serif" font-size="12" >ngram_gpu k=4</text>
+<polyline points="100.0,488.1 333.3,421.2 566.7,119.2" fill="none" stroke="#577590" stroke-width="2.5"/>
+<circle cx="100.0" cy="488.1" r="4" fill="#577590"/>
+<circle cx="333.3" cy="421.2" r="4" fill="#577590"/>
+<circle cx="566.7" cy="119.2" r="4" fill="#577590"/>
+<path d="M 824 210 h 24" stroke="#577590" stroke-width="3"/>
+<text x="857.0" y="215.0" text-anchor="start" font-family="Arial,sans-serif" font-size="12" >ngram_gpu k=8</text>
+<polyline points="100.0,469.7 333.3,470.1 566.7,464.9 800.0,510.8" fill="none" stroke="#bc6c25" stroke-width="2.5"/>
+<circle cx="100.0" cy="469.7" r="4" fill="#bc6c25"/>
+<circle cx="333.3" cy="470.1" r="4" fill="#bc6c25"/>
+<circle cx="566.7" cy="464.9" r="4" fill="#bc6c25"/>
+<circle cx="800.0" cy="510.8" r="4" fill="#bc6c25"/>
+<path d="M 824 236 h 24" stroke="#bc6c25" stroke-width="3"/>
+<text x="857.0" y="241.0" text-anchor="start" font-family="Arial,sans-serif" font-size="12" >suffix k=16</text>
+<polyline points="100.0,439.6 333.3,455.5 566.7,457.4 800.0,460.5" fill="none" stroke="#386641" stroke-width="2.5"/>
+<circle cx="100.0" cy="439.6" r="4" fill="#386641"/>
+<circle cx="333.3" cy="455.5" r="4" fill="#386641"/>
+<circle cx="566.7" cy="457.4" r="4" fill="#386641"/>
+<circle cx="800.0" cy="460.5" r="4" fill="#386641"/>
+<path d="M 824 262 h 24" stroke="#386641" stroke-width="3"/>
+<text x="857.0" y="267.0" text-anchor="start" font-family="Arial,sans-serif" font-size="12" >suffix k=8</text>
+<polyline points="100.0,474.8 333.3,479.3 566.7,472.9" fill="none" stroke="#1769aa" stroke-width="2.5"/>
+<circle cx="100.0" cy="474.8" r="4" fill="#1769aa"/>
+<circle cx="333.3" cy="479.3" r="4" fill="#1769aa"/>
+<circle cx="566.7" cy="472.9" r="4" fill="#1769aa"/>
+<path d="M 824 288 h 24" stroke="#1769aa" stroke-width="3"/>
+<text x="857.0" y="293.0" text-anchor="start" font-family="Arial,sans-serif" font-size="12" >suffix k=8 (fp8 KV)</text>
+<text x="450.0" y="642.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" >Concurrency (log scale)</text>
+<text x="24.0" y="315.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" transform="rotate(-90 24 315.0)">TPOT p50 (seconds/token)</text>
+</svg>

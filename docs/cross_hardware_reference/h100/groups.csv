@@ -1,0 +1,14 @@
+plan,reference_cells,valid_cells,state,request_records,preemption_cells,empty_latency_window_cells,unstable_cells,median_h100_over_h200_tps
+calib_qwen3-32b,21,21,passed,12060,15,0,15,
+calib_qwen3-8b,32,32,passed,30480,0,0,9,
+calib_qwen3-8b-awq,32,32,passed,30480,0,0,11,
+tierA_qwen3-32b_full_auto,60,60,passed,11334,24,10,0,0.7857599870708492
+tierA_qwen3-32b_full_fp8,25,25,passed,5486,7,0,0,0.7968370078257494
+tierA_qwen3-32b_m80_auto,20,0,infeasible_memory_budget,0,0,0,0,
+tierA_qwen3-8b-awq_full_auto,70,70,passed,37524,0,1,0,0.967752923912828
+tierA_qwen3-8b-awq_full_fp8,25,25,passed,15267,0,0,0,0.9747039729922118
+tierA_qwen3-8b-awq_m22_auto,24,24,passed,8908,0,0,0,0.9448046222388622
+tierA_qwen3-8b-awq_m8_auto,12,12,passed,3049,6,0,0,0.93764275804908
+tierA_qwen3-8b_full_auto,70,70,passed,43721,0,0,0,0.9315659882592341
+tierA_qwen3-8b_full_fp8,30,30,passed,20876,0,0,0,0.8587048970644686
+tierA_qwen3-8b_m22_auto,24,24,passed,9073,7,0,0,0.8076232580269235

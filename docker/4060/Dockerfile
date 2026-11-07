@@ -30,7 +30,14 @@ RUN python -m pip install --no-cache-dir --upgrade pip uv setuptools wheel
 RUN uv pip install --python /opt/venv/bin/python --no-cache --index-url "${PIP_INDEX_URL}" \
       "torch==${TORCH_VERSION}" "vllm==${VLLM_VERSION}" \
       numpy aiohttp transformers huggingface_hub pyarrow
-RUN python -m pip install --no-cache-dir arctic-inference==0.3.0
+# arctic-inference is published as an sdist. Its isolated build environment would
+# download a second, multi-gigabyte CUDA-enabled torch even though vLLM already
+# installed the pinned runtime torch above. Install its pinned build requirements
+# into the runtime environment, then build against that existing torch.
+RUN uv pip install --python /opt/venv/bin/python --no-cache --index-url "${PIP_INDEX_URL}" \
+      "setuptools==80.10.2" "wheel==0.45.1" "ninja==1.13.2" "cmake==3.31.6" \
+      "nanobind==2.9.2" "grpcio-tools==1.84.0" \
+    && python -m pip install --no-cache-dir --no-build-isolation arctic-inference==0.3.0
 
 WORKDIR /workspace
 COPY bench /workspace/bench

@@ -6,12 +6,12 @@
   "bench_warmup_s": 10,
   "server_defaults": {
     "target": "qwen3-8b-awq",
-    "gpu_util": 0.85,
+    "gpu_util": 0.86,
     "max_model_len": 4096,
-    "max_num_seqs": 64,
+    "max_num_seqs": 8,
     "dtype": "auto",
     "kv_cache_dtype": "fp8",
-    "extra_args": ["--max-num-batched-tokens", "2048"]
+    "extra_args": ["--max-num-batched-tokens", "512", "--enforce-eager"]
   },
   "servers": [
     {"name": "ar_fp8_warmup", "method": "ar"},

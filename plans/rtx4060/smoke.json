@@ -1,22 +1,23 @@
 {
-  "purpose": "RTX 4060 feasibility only, not a performance result: verify AR, GPU n-gram, EAGLE-3 and Qwen3-0.6B draft can load Qwen3-8B-AWQ, serve requests and report KV capacity in the pinned container.",
+  "purpose": "RTX 4060 counterpart to the 4090D AWQ feasibility smoke: attempt AR and every speculative method at its first k on the physical 8 GiB card; use eager mode and a small batch to prioritize a completed result over peak performance.",
   "trace": "/data/traces/ic_pilot_n64",
   "max_tokens": 256,
   "limit": 16,
   "server_defaults": {
     "target": "qwen3-8b-awq",
-    "gpu_util": 0.85,
+    "gpu_util": 0.86,
     "max_model_len": 4096,
-    "max_num_seqs": 64,
+    "max_num_seqs": 8,
     "dtype": "auto",
     "kv_cache_dtype": "auto",
-    "extra_args": ["--max-num-batched-tokens", "2048"]
+    "extra_args": ["--max-num-batched-tokens", "512", "--enforce-eager"]
   },
   "servers": [
     {"name": "ar", "method": "ar", "rates": [0.25]},
     {"name": "ngram_gpu_k2", "method": "ngram_gpu", "k": 2, "rates": [0.25]},
     {"name": "suffix_k8", "method": "suffix", "k": 8, "rates": [0.25]},
     {"name": "eagle3_k2", "method": "eagle3", "k": 2, "rates": [0.25]},
-    {"name": "draft_k2", "method": "draft", "k": 2, "rates": [0.25]}
+    {"name": "draft_k2", "method": "draft", "k": 2, "rates": [0.25]},
+    {"name": "dflash_k8", "method": "dflash", "k": 8, "rates": [0.25]}
   ]
 }

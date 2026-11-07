@@ -1,0 +1,120 @@
+{
+ "purpose": "Tier A closed loop on one RTX 4090D: qwen3-8b-awq, memory full {'gpu_util': 0.9, 'max_model_len': 8192}, KV fp8. AR, then every SD method at its first k, at the same KV dtype; each measured server follows a start-only warm-up (*_warmup). B is truncated by KV in effect (check kv_usage_max / preemptions per cell).",
+ "trace": "traces/ic_main_n800",
+ "max_tokens": 1024,
+ "bench_s": 60,
+ "bench_warmup_s": 10,
+ "server_defaults": {
+  "target": "qwen3-8b-awq",
+  "gpu_util": 0.9,
+  "max_model_len": 8192
+ },
+ "servers": [
+  {
+   "name": "ar_full_fp8_warmup",
+   "method": "ar",
+   "kv_cache_dtype": "fp8"
+  },
+  {
+   "name": "ar_full_fp8",
+   "method": "ar",
+   "kv_cache_dtype": "fp8",
+   "concurrency": [
+    1,
+    4,
+    16,
+    64
+   ]
+  },
+  {
+   "name": "eagle3_k2_full_fp8_warmup",
+   "method": "eagle3",
+   "k": 2,
+   "kv_cache_dtype": "fp8"
+  },
+  {
+   "name": "eagle3_k2_full_fp8",
+   "method": "eagle3",
+   "k": 2,
+   "kv_cache_dtype": "fp8",
+   "concurrency": [
+    1,
+    4,
+    16,
+    64
+   ]
+  },
+  {
+   "name": "ngram_gpu_k2_full_fp8_warmup",
+   "method": "ngram_gpu",
+   "k": 2,
+   "kv_cache_dtype": "fp8"
+  },
+  {
+   "name": "ngram_gpu_k2_full_fp8",
+   "method": "ngram_gpu",
+   "k": 2,
+   "kv_cache_dtype": "fp8",
+   "concurrency": [
+    1,
+    4,
+    16,
+    64
+   ]
+  },
+  {
+   "name": "draft_k2_full_fp8_warmup",
+   "method": "draft",
+   "k": 2,
+   "kv_cache_dtype": "fp8"
+  },
+  {
+   "name": "draft_k2_full_fp8",
+   "method": "draft",
+   "k": 2,
+   "kv_cache_dtype": "fp8",
+   "concurrency": [
+    1,
+    4,
+    16,
+    64
+   ]
+  },
+  {
+   "name": "dflash_k8_full_fp8_warmup",
+   "method": "dflash",
+   "k": 8,
+   "kv_cache_dtype": "fp8"
+  },
+  {
+   "name": "dflash_k8_full_fp8",
+   "method": "dflash",
+   "k": 8,
+   "kv_cache_dtype": "fp8",
+   "concurrency": [
+    1,
+    4,
+    16,
+    64
+   ]
+  },
+  {
+   "name": "suffix_k8_full_fp8_warmup",
+   "method": "suffix",
+   "k": 8,
+   "kv_cache_dtype": "fp8"
+  },
+  {
+   "name": "suffix_k8_full_fp8",
+   "method": "suffix",
+   "k": 8,
+   "kv_cache_dtype": "fp8",
+   "concurrency": [
+    1,
+    4,
+    16,
+    64
+   ]
+  }
+ ]
+}

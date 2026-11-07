@@ -1,0 +1,24 @@
+{
+  "purpose": "RTX 4060 long-prompt AWQ stress comparison aligned to the RTX 2080 Ti 1.5K-token experiment. Uses a deterministic 32-request padded trace, 256-token output cap, and identical 0.25/0.5 req/s arrival rates; this is a serving/KV stress test, not task-quality evaluation.",
+  "trace": "/data/traces/ic_stress_1536_n32",
+  "max_tokens": 256,
+  "duration_s": 60,
+  "min_requests": 30,
+  "server_defaults": {
+    "target": "qwen3-8b-awq",
+    "gpu_util": 0.86,
+    "max_model_len": 2048,
+    "max_num_seqs": 8,
+    "dtype": "auto",
+    "kv_cache_dtype": "auto",
+    "extra_args": ["--max-num-batched-tokens", "512", "--enforce-eager"]
+  },
+  "servers": [
+    {"name": "ar_warmup", "method": "ar"},
+    {"name": "ar", "method": "ar", "rates": [0.25, 0.5]},
+    {"name": "ngram_gpu_k2_warmup", "method": "ngram_gpu", "k": 2},
+    {"name": "ngram_gpu_k2", "method": "ngram_gpu", "k": 2, "rates": [0.25, 0.5]},
+    {"name": "suffix_k8_warmup", "method": "suffix", "k": 8},
+    {"name": "suffix_k8", "method": "suffix", "k": 8, "rates": [0.25, 0.5]}
+  ]
+}

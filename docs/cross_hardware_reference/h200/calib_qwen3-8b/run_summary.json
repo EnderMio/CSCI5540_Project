@@ -1,0 +1,12 @@
+{
+ "servers": 4,
+ "ran": 4,
+ "passed": 4,
+ "complete": true,
+ "resumed": 0,
+ "unhealthy": [],
+ "failed_cells": [],
+ "skipped_at_deadline": [],
+ "skipped": [],
+ "blocked": null
+}

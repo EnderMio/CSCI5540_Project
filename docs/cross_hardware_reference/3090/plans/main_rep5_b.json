@@ -1,0 +1,202 @@
+{
+ "purpose": "Repetition 5: the same-memory (deployment) comparison redone with the cold-start confound removed. Every measured server is preceded by a throwaway start with identical settings (name *_warmup_*), so the measured start is warm (smoke-merged-v1: the first start at 0.45 reports 0.58 GiB less KV for AR, 0.64 GiB less for EAGLE-3). EAGLE-3 is run at k = 2 and 3 so it is compared at its better draft length; the drafter is added at 0.50; rates at 0.50 extend to 4.5. Qwen3-4B, greedy, runtime v2, merged code with the qwen3-4b target restored. Predictions in members/EnderMio/docs/MAIN_REP5_20261029.md, written before the run.",
+ "trace": "traces/ic_main_n800",
+ "max_tokens": 1024,
+ "duration_s": 90,
+ "min_requests": 30,
+ "server_defaults": {
+  "target": "qwen3-4b"
+ },
+ "servers": [
+  {
+   "name": "ar_u45_warmup_a5561",
+   "method": "ar",
+   "k": 3,
+   "gpu_util": 0.45,
+   "rates": [
+    2
+   ],
+   "max_model_len": 2048,
+   "trace": "traces/ic_main_n800_a5561"
+  },
+  {
+   "name": "ar_u45_a5561",
+   "method": "ar",
+   "k": 3,
+   "gpu_util": 0.45,
+   "rates": [
+    2,
+    2.5,
+    2.75,
+    3,
+    3.5
+   ],
+   "max_model_len": 2048,
+   "trace": "traces/ic_main_n800_a5561"
+  },
+  {
+   "name": "eagle3_k2_u45_warmup_a5561",
+   "method": "eagle3",
+   "k": 2,
+   "gpu_util": 0.45,
+   "rates": [
+    2
+   ],
+   "max_model_len": 2048,
+   "trace": "traces/ic_main_n800_a5561"
+  },
+  {
+   "name": "eagle3_k2_u45_a5561",
+   "method": "eagle3",
+   "k": 2,
+   "gpu_util": 0.45,
+   "rates": [
+    2,
+    2.5,
+    2.75,
+    3,
+    3.5
+   ],
+   "max_model_len": 2048,
+   "trace": "traces/ic_main_n800_a5561"
+  },
+  {
+   "name": "eagle3_k3_u45_warmup_a5561",
+   "method": "eagle3",
+   "k": 3,
+   "gpu_util": 0.45,
+   "rates": [
+    2
+   ],
+   "max_model_len": 2048,
+   "trace": "traces/ic_main_n800_a5561"
+  },
+  {
+   "name": "eagle3_k3_u45_a5561",
+   "method": "eagle3",
+   "k": 3,
+   "gpu_util": 0.45,
+   "rates": [
+    2,
+    2.5,
+    2.75,
+    3,
+    3.5
+   ],
+   "max_model_len": 2048,
+   "trace": "traces/ic_main_n800_a5561"
+  },
+  {
+   "name": "ar_u50_warmup_a5561",
+   "method": "ar",
+   "k": 3,
+   "gpu_util": 0.5,
+   "rates": [
+    2
+   ],
+   "max_model_len": 2048,
+   "trace": "traces/ic_main_n800_a5561"
+  },
+  {
+   "name": "ar_u50_a5561",
+   "method": "ar",
+   "k": 3,
+   "gpu_util": 0.5,
+   "rates": [
+    2,
+    2.5,
+    2.75,
+    3,
+    3.5,
+    4,
+    4.5
+   ],
+   "max_model_len": 2048,
+   "trace": "traces/ic_main_n800_a5561"
+  },
+  {
+   "name": "eagle3_k2_u50_warmup_a5561",
+   "method": "eagle3",
+   "k": 2,
+   "gpu_util": 0.5,
+   "rates": [
+    2
+   ],
+   "max_model_len": 2048,
+   "trace": "traces/ic_main_n800_a5561"
+  },
+  {
+   "name": "eagle3_k2_u50_a5561",
+   "method": "eagle3",
+   "k": 2,
+   "gpu_util": 0.5,
+   "rates": [
+    2,
+    2.5,
+    2.75,
+    3,
+    3.5,
+    4,
+    4.5
+   ],
+   "max_model_len": 2048,
+   "trace": "traces/ic_main_n800_a5561"
+  },
+  {
+   "name": "eagle3_k3_u50_warmup_a5561",
+   "method": "eagle3",
+   "k": 3,
+   "gpu_util": 0.5,
+   "rates": [
+    2
+   ],
+   "max_model_len": 2048,
+   "trace": "traces/ic_main_n800_a5561"
+  },
+  {
+   "name": "eagle3_k3_u50_a5561",
+   "method": "eagle3",
+   "k": 3,
+   "gpu_util": 0.5,
+   "rates": [
+    2,
+    2.5,
+    2.75,
+    3,
+    3.5,
+    4,
+    4.5
+   ],
+   "max_model_len": 2048,
+   "trace": "traces/ic_main_n800_a5561"
+  },
+  {
+   "name": "draft_k2_u50_warmup_a5561",
+   "method": "draft",
+   "k": 2,
+   "gpu_util": 0.5,
+   "rates": [
+    2
+   ],
+   "max_model_len": 2048,
+   "trace": "traces/ic_main_n800_a5561"
+  },
+  {
+   "name": "draft_k2_u50_a5561",
+   "method": "draft",
+   "k": 2,
+   "gpu_util": 0.5,
+   "rates": [
+    2,
+    2.5,
+    2.75,
+    3,
+    3.5,
+    4,
+    4.5
+   ],
+   "max_model_len": 2048,
+   "trace": "traces/ic_main_n800_a5561"
+  }
+ ]
+}

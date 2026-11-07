@@ -26,6 +26,7 @@ MODELS = {
     'Qwen/Qwen3-8B-AWQ': '4da05a8edb55c6046cce958586c33b61da07bb79',
     'Qwen/Qwen3-0.6B': 'c1899de289a04d12100db370d81485cdf75e47ca',
     'AngelSlim/Qwen3-8B_eagle3': '9629dfce7a4a10564dd48d3e5485c3976095653c',
+    'z-lab/Qwen3-8B-DFlash-b16': '9b41424b7109f9c5413454f481b09a82b85333f4',
 }
 DATASET = ('likaixin/InstructCoder', '6a778a720284d6520b56bd03d5c3070930d41071',
            {'valid.json': 7299209})

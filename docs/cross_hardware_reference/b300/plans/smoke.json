@@ -1,0 +1,254 @@
+{
+ "purpose": "Feasibility on B300 (not a measurement): every target x SD method starts and generates; FP8 KV, prefix caching, CPU offload and the 8 GiB emulation start. Check server.log for each failure.",
+ "trace": "traces/ic_pilot_n64",
+ "max_tokens": 256,
+ "limit": 16,
+ "server_defaults": {
+  "gpu_util": 0.9
+ },
+ "servers": [
+  {
+   "name": "qwen3-8b-awq_ar",
+   "target": "qwen3-8b-awq",
+   "method": "ar",
+   "rates": [
+    0.5
+   ]
+  },
+  {
+   "name": "qwen3-8b-awq_ngram_gpu_k2",
+   "target": "qwen3-8b-awq",
+   "method": "ngram_gpu",
+   "k": 2,
+   "rates": [
+    0.5
+   ]
+  },
+  {
+   "name": "qwen3-8b-awq_suffix_k8",
+   "target": "qwen3-8b-awq",
+   "method": "suffix",
+   "k": 8,
+   "rates": [
+    0.5
+   ]
+  },
+  {
+   "name": "qwen3-8b-awq_draft_k2",
+   "target": "qwen3-8b-awq",
+   "method": "draft",
+   "k": 2,
+   "rates": [
+    0.5
+   ]
+  },
+  {
+   "name": "qwen3-8b-awq_eagle3_k2",
+   "target": "qwen3-8b-awq",
+   "method": "eagle3",
+   "k": 2,
+   "rates": [
+    0.5
+   ]
+  },
+  {
+   "name": "qwen3-8b-awq_dflash_k8",
+   "target": "qwen3-8b-awq",
+   "method": "dflash",
+   "k": 8,
+   "rates": [
+    0.5
+   ]
+  },
+  {
+   "name": "qwen3-8b_ar",
+   "target": "qwen3-8b",
+   "method": "ar",
+   "rates": [
+    0.5
+   ]
+  },
+  {
+   "name": "qwen3-8b_ngram_gpu_k2",
+   "target": "qwen3-8b",
+   "method": "ngram_gpu",
+   "k": 2,
+   "rates": [
+    0.5
+   ]
+  },
+  {
+   "name": "qwen3-8b_suffix_k8",
+   "target": "qwen3-8b",
+   "method": "suffix",
+   "k": 8,
+   "rates": [
+    0.5
+   ]
+  },
+  {
+   "name": "qwen3-8b_draft_k2",
+   "target": "qwen3-8b",
+   "method": "draft",
+   "k": 2,
+   "rates": [
+    0.5
+   ]
+  },
+  {
+   "name": "qwen3-8b_eagle3_k2",
+   "target": "qwen3-8b",
+   "method": "eagle3",
+   "k": 2,
+   "rates": [
+    0.5
+   ]
+  },
+  {
+   "name": "qwen3-8b_dflash_k8",
+   "target": "qwen3-8b",
+   "method": "dflash",
+   "k": 8,
+   "rates": [
+    0.5
+   ]
+  },
+  {
+   "name": "qwen3-32b_ar",
+   "target": "qwen3-32b",
+   "method": "ar",
+   "rates": [
+    0.5
+   ]
+  },
+  {
+   "name": "qwen3-32b_ngram_gpu_k2",
+   "target": "qwen3-32b",
+   "method": "ngram_gpu",
+   "k": 2,
+   "rates": [
+    0.5
+   ]
+  },
+  {
+   "name": "qwen3-32b_suffix_k8",
+   "target": "qwen3-32b",
+   "method": "suffix",
+   "k": 8,
+   "rates": [
+    0.5
+   ]
+  },
+  {
+   "name": "qwen3-32b_draft_k2",
+   "target": "qwen3-32b",
+   "method": "draft",
+   "k": 2,
+   "rates": [
+    0.5
+   ]
+  },
+  {
+   "name": "qwen3-32b_eagle3_k2",
+   "target": "qwen3-32b",
+   "method": "eagle3",
+   "k": 2,
+   "rates": [
+    0.5
+   ]
+  },
+  {
+   "name": "qwen3-8b_ar_fp8",
+   "target": "qwen3-8b",
+   "method": "ar",
+   "kv_cache_dtype": "fp8",
+   "rates": [
+    0.5
+   ]
+  },
+  {
+   "name": "qwen3-8b_eagle3_k2_fp8",
+   "target": "qwen3-8b",
+   "method": "eagle3",
+   "k": 2,
+   "kv_cache_dtype": "fp8",
+   "rates": [
+    0.5
+   ]
+  },
+  {
+   "name": "qwen3-8b_ar_prefix",
+   "target": "qwen3-8b",
+   "method": "ar",
+   "prefix_caching": true,
+   "rates": [
+    0.5
+   ]
+  },
+  {
+   "name": "qwen3-8b_ar_offload",
+   "target": "qwen3-8b",
+   "method": "ar",
+   "prefix_caching": true,
+   "kv_offload_gib": 64,
+   "rates": [
+    0.5
+   ]
+  },
+  {
+   "name": "qwen3-8b_eagle3_k2_offload",
+   "target": "qwen3-8b",
+   "method": "eagle3",
+   "k": 2,
+   "prefix_caching": true,
+   "kv_offload_gib": 64,
+   "rates": [
+    0.5
+   ]
+  },
+  {
+   "name": "qwen3-8b-awq_ar_m8",
+   "target": "qwen3-8b-awq",
+   "method": "ar",
+   "k": 2,
+   "gpu_mem_gib": 8,
+   "max_model_len": 4096,
+   "rates": [
+    0.5
+   ]
+  },
+  {
+   "name": "qwen3-8b-awq_ngram_gpu_m8",
+   "target": "qwen3-8b-awq",
+   "method": "ngram_gpu",
+   "k": 2,
+   "gpu_mem_gib": 8,
+   "max_model_len": 4096,
+   "rates": [
+    0.5
+   ]
+  },
+  {
+   "name": "qwen3-8b-awq_eagle3_m8",
+   "target": "qwen3-8b-awq",
+   "method": "eagle3",
+   "k": 2,
+   "gpu_mem_gib": 8,
+   "max_model_len": 4096,
+   "rates": [
+    0.5
+   ]
+  },
+  {
+   "name": "qwen3-8b-awq_draft_m8",
+   "target": "qwen3-8b-awq",
+   "method": "draft",
+   "k": 2,
+   "gpu_mem_gib": 8,
+   "max_model_len": 4096,
+   "rates": [
+    0.5
+   ]
+  }
+ ]
+}

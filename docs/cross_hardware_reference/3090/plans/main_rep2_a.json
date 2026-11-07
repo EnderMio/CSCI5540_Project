@@ -1,0 +1,89 @@
+{
+ "purpose": "Main sweep, repetition 2: regime where KV binds (docs/MAIN_REP1_20261022.md). k=2 for every SD method. u50/u45 are deployment ceilings (12 / 10.8 GiB of a 24 GiB 3090); cap600 fixes 600 KV blocks (9,600 tokens) for every method at the 0.85 ceiling. max_model_len=2048 everywhere (trace requests are at most 1,824 tokens); ar_u85_L2048 repeats repetition 1's ar_u85 to check that change plus run-to-run noise.",
+ "trace": "traces/ic_main_n800",
+ "max_tokens": 1024,
+ "duration_s": 90,
+ "min_requests": 30,
+ "servers": [
+  {
+   "name": "ar_u50",
+   "method": "ar",
+   "k": 3,
+   "rates": [
+    0.5,
+    1,
+    1.5,
+    2,
+    2.5,
+    3,
+    3.5
+   ],
+   "gpu_util": 0.5,
+   "max_model_len": 2048
+  },
+  {
+   "name": "ar_u45",
+   "method": "ar",
+   "k": 3,
+   "rates": [
+    0.5,
+    1,
+    1.5,
+    2,
+    2.5,
+    3,
+    3.5
+   ],
+   "gpu_util": 0.45,
+   "max_model_len": 2048
+  },
+  {
+   "name": "draft_k2_u50",
+   "method": "draft",
+   "k": 2,
+   "rates": [
+    0.5,
+    1,
+    1.5,
+    2,
+    2.5,
+    3,
+    3.5
+   ],
+   "gpu_util": 0.5,
+   "max_model_len": 2048
+  },
+  {
+   "name": "draft_k2_u45",
+   "method": "draft",
+   "k": 2,
+   "rates": [
+    0.5,
+    1,
+    1.5,
+    2,
+    2.5,
+    3,
+    3.5
+   ],
+   "gpu_util": 0.45,
+   "max_model_len": 2048
+  },
+  {
+   "name": "ar_u85_L2048",
+   "method": "ar",
+   "k": 3,
+   "rates": [
+    1,
+    2,
+    2.5,
+    3,
+    3.5,
+    4,
+    5
+   ],
+   "gpu_util": 0.85,
+   "max_model_len": 2048
+  }
+ ]
+}

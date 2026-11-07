@@ -1,0 +1,20 @@
+{
+  "purpose": "Single-card AWQ light-load anchor for deriving a genuinely unsaturated RTX 4060 SLO baseline at the same 0.86/4096/eager serving configuration as the main calibration grid. The 0.05 req/s rate is intentionally lower than the prior grid's first point because the 4060 approaches its AR token capacity below 0.25 req/s.",
+  "trace": "/data/traces/ic_calib_n1000",
+  "max_tokens": 1024,
+  "duration_s": 600,
+  "min_requests": 30,
+  "server_defaults": {
+    "target": "qwen3-8b-awq",
+    "gpu_util": 0.86,
+    "max_model_len": 4096,
+    "max_num_seqs": 8,
+    "dtype": "auto",
+    "kv_cache_dtype": "auto",
+    "extra_args": ["--max-num-batched-tokens", "512", "--enforce-eager"]
+  },
+  "servers": [
+    {"name": "ar_warmup", "method": "ar"},
+    {"name": "ar", "method": "ar", "rates": [0.05]}
+  ]
+}

@@ -16,38 +16,50 @@ from pathlib import Path
 import metrics
 
 SETTINGS = ('tight', 'primary', 'loose')
-CELL_COLS = ['run', 'part', 'server', 'method', 'k', 'gpu_util', 'num_gpu_blocks', 'max_model_len', 'trace', 'kv_cache_tokens',
+CELL_COLS = ['run', 'part', 'server', 'method', 'k', 'server_config', 'target', 'gpu_util', 'dtype', 'kv_cache_dtype',
+             'max_model_len', 'max_num_seqs', 'num_gpu_blocks', 'trace', 'kv_cache_tokens',
              'rate_nominal', 'rate_realized', 'n_window'] + \
             [f'{m}_{s}' for s in SETTINGS for m in ('attainment', 'goodput_rps')] + \
             ['unstable', 'ttft_p50', 'ttft_p95', 'tpot_p50', 'tpot_p95', 'e2e_p50', 'e2e_p95', 'kv_usage_mean', 'kv_usage_max',
              'preemptions', 'queue_time_mean', 'sd_acceptance_rate', 'sd_mean_accept_len', 'output_tokens', 'errors', 'unfinished']
-MB_COLS = ['run', 'part', 'server', 'method', 'k', 'gpu_util', 'trace', 'concurrency', 'tokens_per_s', 'tpot_p50', 'step_ms',
-           'running_mean', 'kv_usage_max', 'preemptions', 'sd_mean_accept_len', 'n_requests_inside', 'errors']
+MB_COLS = ['run', 'part', 'server', 'method', 'k', 'server_config', 'target', 'gpu_util', 'dtype', 'kv_cache_dtype',
+           'max_model_len', 'max_num_seqs', 'trace', 'concurrency', 'kv_cache_tokens', 'tokens_per_s', 'tpot_p50', 'step_ms',
+           'tau_obs', 'running_mean', 'kv_usage_max', 'preemptions', 'sd_mean_accept_len', 'n_requests_inside', 'errors']
 
 
 def export(results, slos, out, warmup, cooldown):
-    name, cells, mb = results.parent.name, [], []
-    for part in sorted(p for p in results.iterdir() if (p / 'run_log.json').exists()):
+    direct = (results / 'run_log.json').exists()
+    name, cells, mb = (results.name if direct else results.parent.name), [], []
+    # Accept both the current direct plan output (plan.json/run_log.json at the
+    # directory root) and the older job layout containing nested run folders.
+    parts = [results] if direct else sorted(
+        p for p in results.iterdir() if (p / 'run_log.json').exists())
+    for part in parts:
         plan = json.load(open(part / 'plan.json'))
         log = {e['name']: e for e in json.load(open(part / 'run_log.json'))}
         for srv in plan['servers']:
             sdir = part / srv['name']
             if not sdir.is_dir():
                 continue  # skipped past the job deadline
-            base = dict(run=name, part=part.name, server=srv['name'], method=srv['method'], k=srv.get('k'),
-                        gpu_util=srv.get('gpu_util'), trace=srv.get('trace', plan.get('trace')))
+            cfg = {**plan.get('server_defaults', {}), **srv}
+            log_entry = log.get(srv['name']) or {}
+            capacity = (log_entry.get('capacity') or {}).get('kv_cache_tokens')
+            base = dict(run=name, part=part.name, server=srv['name'], method=cfg['method'], k=cfg.get('k'),
+                        server_config=json.dumps(cfg, sort_keys=True),
+                        target=cfg.get('target'), gpu_util=cfg.get('gpu_util'), dtype=cfg.get('dtype'),
+                        kv_cache_dtype=cfg.get('kv_cache_dtype'), max_model_len=cfg.get('max_model_len'),
+                        max_num_seqs=cfg.get('max_num_seqs'), trace=cfg.get('trace', plan.get('trace')),
+                        kv_cache_tokens=capacity.replace(',', '') if isinstance(capacity, str) else capacity)
             for c in sorted(sdir.glob('conc*'), key=lambda p: int(p.name[4:])):
                 if (c / 'summary.json').exists():
                     s = json.load(open(c / 'summary.json'))
                     mb.append(dict(base, **{k: s.get(k) for k in MB_COLS if k not in base}))
-            cap = ((log.get(srv['name']) or {}).get('capacity') or {}).get('kv_cache_tokens')
             for c in sorted(sdir.glob('rate*'), key=lambda p: float(p.name[4:])):
                 if not (c / 'requests.jsonl').exists():
                     continue
                 per = {st: metrics.summarize(c, *slos[st], warmup, cooldown) for st in SETTINGS}
                 s, w = per['primary'], per['primary']['window']
-                row = dict(base, num_gpu_blocks=srv.get('num_gpu_blocks'), max_model_len=srv.get('max_model_len'),
-                           kv_cache_tokens=cap.replace(',', '') if isinstance(cap, str) else cap, rate_nominal=float(c.name[4:]),
+                row = dict(base, num_gpu_blocks=cfg.get('num_gpu_blocks'), rate_nominal=float(c.name[4:]),
                            rate_realized=s['n_window'] / (w[1] - w[0]), n_window=s['n_window'])
                 for st in SETTINGS:
                     row[f'attainment_{st}'], row[f'goodput_rps_{st}'] = per[st]['slo_attainment'], per[st]['goodput_rps']

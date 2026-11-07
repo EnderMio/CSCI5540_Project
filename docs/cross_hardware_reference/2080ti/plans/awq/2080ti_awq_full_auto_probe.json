@@ -1,0 +1,32 @@
+{
+ "purpose": "RTX 2080 Ti Qwen3-8B-AWQ full-card auto-KV fixed-concurrency probe",
+ "trace": "traces/ic_main_n800",
+ "max_tokens": 1024,
+ "bench_s": 60,
+ "bench_warmup_s": 10,
+ "server_defaults": {
+  "target": "qwen3-8b-awq",
+  "dtype": "auto",
+  "kv_cache_dtype": "auto",
+  "gpu_util": 0.90,
+  "max_model_len": 8192,
+  "max_num_seqs": 256,
+  "extra_args": [
+   "--tokenizer",
+   "/home/keith/models/Qwen3-8B-tokenizer"
+  ]
+ },
+ "servers": [
+  {
+   "name": "ar_full",
+   "method": "ar",
+   "concurrency": [1, 4, 16, 64, 256]
+  },
+  {
+   "name": "ngram_gpu_k2_full",
+   "method": "ngram_gpu",
+   "k": 2,
+   "concurrency": [1, 4, 16, 64, 256]
+  }
+ ]
+}

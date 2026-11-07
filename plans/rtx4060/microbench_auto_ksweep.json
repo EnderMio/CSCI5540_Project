@@ -1,0 +1,24 @@
+{
+  "purpose": "RTX 4060 AWQ/auto-KV extension to the 4090D full-auto k sweep. The k2 n-gram and k8 suffix anchor cells are in microbench_auto.json; this plan adds GPU n-gram k4/k8 and SuffixDecoding k16, only after those methods passed 4060 smoke. Same trace, serving memory limits, concurrency points, and start-only warmups as the anchor plan.",
+  "trace": "/data/traces/ic_main_n800",
+  "max_tokens": 1024,
+  "bench_s": 60,
+  "bench_warmup_s": 10,
+  "server_defaults": {
+    "target": "qwen3-8b-awq",
+    "gpu_util": 0.86,
+    "max_model_len": 4096,
+    "max_num_seqs": 8,
+    "dtype": "auto",
+    "kv_cache_dtype": "auto",
+    "extra_args": ["--max-num-batched-tokens", "512", "--enforce-eager"]
+  },
+  "servers": [
+    {"name": "ngram_gpu_k4_auto_warmup", "method": "ngram_gpu", "k": 4},
+    {"name": "ngram_gpu_k4_auto", "method": "ngram_gpu", "k": 4, "concurrency": [1, 4, 16, 64]},
+    {"name": "ngram_gpu_k8_auto_warmup", "method": "ngram_gpu", "k": 8},
+    {"name": "ngram_gpu_k8_auto", "method": "ngram_gpu", "k": 8, "concurrency": [1, 4, 16, 64]},
+    {"name": "suffix_k16_auto_warmup", "method": "suffix", "k": 16},
+    {"name": "suffix_k16_auto", "method": "suffix", "k": 16, "concurrency": [1, 4, 16, 64]}
+  ]
+}

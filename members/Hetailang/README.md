@@ -14,6 +14,7 @@
 | 开放环路负载与 SLO | [calibration_capacity.csv](summaries/h100_overall_20261107/calibration_capacity.csv) |
 | CSV 字段、单位、筛选方式 | [表格说明](summaries/h100_overall_20261107/README.md) |
 | 全卡加速比图 | [PNG](summaries/h100_overall_20261107/full_card_speedup.png) / [PDF](summaries/h100_overall_20261107/full_card_speedup.pdf) |
+| 对应 H200 总结页的三页英文 PPT 与四张独立图 | [幻灯片与图像](slides/README.md) |
 | 原始作业环境、源码指纹、数据和模型来源 | [复现记录](provenance/runs.json) |
 | H200 参考计划及 SHA-256 | [manifest.json](plans/h200_comparison/manifest.json) |
 | 2026-11-07 远程配置核对 | [核对记录](summaries/h100_remote_audit_20261107.json) |

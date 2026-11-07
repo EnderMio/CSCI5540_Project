@@ -1,0 +1,29 @@
+{
+  "source_commit": "4eeecedb254323025439f129fd6284b73c0b0e56",
+  "sources": {
+    "members/Hetailang/summaries/h100_overall_20261107/cells.csv": "4e2c92ee04df37df8dc8f84ede2f90a8e4024f6d726e0a4865359b6edbc125b6",
+    "members/Hetailang/summaries/h100_overall_20261107/calibration_capacity.csv": "2efff3af857dba6d06955eb6bfa3a93cb83ed574413326680461395c3f663f4e"
+  },
+  "slides": 3,
+  "native_editable_charts": 4,
+  "native_editable_tables": 1,
+  "figure_rows": 52,
+  "source_cells": 445,
+  "valid_cells": 425,
+  "excluded_cells": 20,
+  "crossover_definition": "First downward crossing of measured tokens/s ratio=1, linear interpolation in log B. Not tau/c and not a hardware-only model.",
+  "goodput_definition": "Maximum observed primary-SLO goodput over tested rates. Unstable maxima are explicitly marked; sustainable tested rates are reported separately.",
+  "methods": {
+    "eagle3": 2,
+    "dflash": 8,
+    "ngram_gpu": 2,
+    "draft": 2
+  },
+  "limitations": [
+    "Single retained measurement per cell; no confidence interval.",
+    "32B high-B full-card results include KV-capacity and preemption effects.",
+    "No 32B DFlash checkpoint in reference matrix.",
+    "Suffix is not in the open-loop calibration and is omitted from fixed-k comparison figures.",
+    "Per-target, per-GPU SLO calibration means thresholds differ across targets and GPUs."
+  ]
+}

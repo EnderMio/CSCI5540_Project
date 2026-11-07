@@ -1,0 +1,59 @@
+{
+  "stage": "pinned inputs and deterministic workload traces",
+  "dataset": {
+    "repo": "likaixin/InstructCoder",
+    "revision": "6a778a720284d6520b56bd03d5c3070930d41071",
+    "file": "valid.json",
+    "bytes": 7299209,
+    "rows": 5708,
+    "sha256": "22e82c0fd4188083f287412d0f7f9f9f8f50919d04f9af9f4f3c439f6c55447b"
+  },
+  "tokenizer": {
+    "source_repo": "Qwen/Qwen3-8B-AWQ",
+    "revision": "4da05a8edb55c6046cce958586c33b61da07bb79",
+    "tokenizer_json_sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+    "tokenizer_config_sha256": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+    "cross_check_repo": "Qwen/Qwen3-0.6B",
+    "cross_check_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+    "cross_check_tokenizer_files_match": true
+  },
+  "trace_generation": {
+    "script": "bench/workload.py",
+    "python": "3.12",
+    "transformers": "5.22.1",
+    "tokenizers": "0.23.3",
+    "numpy": "2.4.0",
+    "container_image": "flashgpu-sim-dev:cuda12.8",
+    "container_image_id": "sha256:c342160e4e34599b9b90e67096d3d5ff379e567c3826fab71b8cb04bd939c7f2",
+    "seed": 5540,
+    "max_input_tokens": 4096,
+    "strata_bounds": [256, 1024],
+    "traces": [
+      {
+        "name": "ic_pilot_n64",
+        "part": "all",
+        "requests": 64,
+        "requests_jsonl_bytes": 48214,
+        "requests_jsonl_sha256": "640746c2a662ee0da83110adaa2bbcf65c0c6a0c470aeab8bc1864b1c7312fc0",
+        "meta_json_sha256": "6ef0a689abcc9f72dd51d14ed9594a6540f31cfae9e88eab8f90e6c6b28c1717"
+      },
+      {
+        "name": "ic_calib_n1000",
+        "part": "calib",
+        "requests": 1000,
+        "requests_jsonl_bytes": 757358,
+        "requests_jsonl_sha256": "26e330062191c27505351e02fbbb398f7d762022ded7e0d1a43d6b6c5305d960",
+        "meta_json_sha256": "935ce3f9325ca78eaa0f1d32a30c239dc74d11d33cd92473e401ec3c2990107e"
+      },
+      {
+        "name": "ic_main_n800",
+        "part": "main",
+        "requests": 800,
+        "requests_jsonl_bytes": 605665,
+        "requests_jsonl_sha256": "41847f98e01e540a6d2ff767a37419abc8673fe440e189ef413382d2e82d32bf",
+        "meta_json_sha256": "93b339750fd6cb55a5fa793e820fc11af68ca8541807197fdb982222ac53dd36"
+      }
+    ]
+  },
+  "experiment_results": "not yet measured; run smoke, calibration, and main plans on the physical RTX 4060"
+}

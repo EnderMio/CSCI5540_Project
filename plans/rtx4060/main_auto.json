@@ -1,21 +1,24 @@
 {
-  "purpose": "RTX 4060 first complete online speculative-decoding comparison: greedy Qwen3-8B-AWQ, auto KV dtype, same InstructCoder main trace and rates for AR, GPU n-gram, EAGLE-3 and draft-model SD. Replace the provisional rate grid with the calibration-selected grid before final runs.",
+  "purpose": "RTX 4060 first complete online comparison: greedy Qwen3-8B-AWQ, auto KV dtype, identical InstructCoder main trace and rates for AR, GPU n-gram k=2, and SuffixDecoding k=8. Each measured server follows a same-configuration start-only warm-up; replace the provisional rate grid with the calibration-selected grid before final runs.",
   "trace": "/data/traces/ic_main_n800",
-  "max_tokens": 512,
-  "duration_s": 90,
+  "max_tokens": 1024,
+  "duration_s": 60,
   "min_requests": 30,
   "server_defaults": {
     "target": "qwen3-8b-awq",
-    "gpu_util": 0.90,
+    "gpu_util": 0.85,
     "max_model_len": 4096,
-    "max_num_seqs": 32,
+    "max_num_seqs": 64,
     "dtype": "auto",
-    "kv_cache_dtype": "auto"
+    "kv_cache_dtype": "auto",
+    "extra_args": ["--max-num-batched-tokens", "2048"]
   },
   "servers": [
+    {"name": "ar_warmup", "method": "ar"},
     {"name": "ar", "method": "ar", "rates": [0.25, 0.5, 0.75, 1, 1.5, 2, 3, 4]},
+    {"name": "ngram_gpu_k2_warmup", "method": "ngram_gpu", "k": 2},
     {"name": "ngram_gpu_k2", "method": "ngram_gpu", "k": 2, "rates": [0.25, 0.5, 0.75, 1, 1.5, 2, 3, 4]},
-    {"name": "eagle3_k2", "method": "eagle3", "k": 2, "rates": [0.25, 0.5, 0.75, 1, 1.5, 2, 3, 4]},
-    {"name": "draft_k2", "method": "draft", "k": 2, "rates": [0.25, 0.5, 0.75, 1, 1.5, 2, 3, 4]}
+    {"name": "suffix_k8_warmup", "method": "suffix", "k": 8},
+    {"name": "suffix_k8", "method": "suffix", "k": 8, "rates": [0.25, 0.5, 0.75, 1, 1.5, 2, 3, 4]}
   ]
 }

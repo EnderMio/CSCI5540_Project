@@ -4,8 +4,13 @@ services:
       context: ../..
       dockerfile: docker/4060/Dockerfile
       args:
+        BASE_IMAGE: ${BASE_IMAGE:-nvidia/cuda:13.0.0-cudnn-runtime-ubuntu24.04}
         TORCH_VERSION: ${TORCH_VERSION:-2.13.0}
         VLLM_VERSION: ${VLLM_VERSION:-0.32.0}
+        PIP_INDEX_URL: ${PIP_INDEX_URL:-https://mirrors.aliyun.com/pypi/simple/}
+        http_proxy: ${BUILD_HTTP_PROXY:-}
+        https_proxy: ${BUILD_HTTPS_PROXY:-}
+        no_proxy: ${BUILD_NO_PROXY:-}
     image: csci5540-4060:${IMAGE_TAG:-vllm032}
     container_name: csci5540-4060
     init: true
@@ -26,7 +31,7 @@ services:
     volumes:
       - ../..:/workspace
       - ${MODEL_DIR:?Set MODEL_DIR to the staged model directory}:/models:ro
-      - ${DATA_DIR:?Set DATA_DIR to the staged dataset/trace directory}:/data:ro
+      - ${DATA_DIR:?Set DATA_DIR to the staged dataset/trace directory}:/data
       - hf-cache:/cache
       - ./results:/results
     ports:

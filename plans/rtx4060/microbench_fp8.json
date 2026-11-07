@@ -1,21 +1,24 @@
 {
   "purpose": "RTX 4060 fixed-concurrency execution-cost sweep with FP8 KV cache. Analyze separately from auto-KV results; this configuration is a factorial follow-up, not the baseline comparison.",
   "trace": "/data/traces/ic_main_n800",
-  "max_tokens": 512,
-  "bench_s": 30,
+  "max_tokens": 1024,
+  "bench_s": 60,
   "bench_warmup_s": 10,
   "server_defaults": {
     "target": "qwen3-8b-awq",
-    "gpu_util": 0.90,
+    "gpu_util": 0.85,
     "max_model_len": 4096,
-    "max_num_seqs": 32,
+    "max_num_seqs": 64,
     "dtype": "auto",
-    "kv_cache_dtype": "fp8"
+    "kv_cache_dtype": "fp8",
+    "extra_args": ["--max-num-batched-tokens", "2048"]
   },
   "servers": [
-    {"name": "ar_fp8", "method": "ar", "concurrency": [1, 2, 4, 8, 16]},
-    {"name": "ngram_gpu_k2_fp8", "method": "ngram_gpu", "k": 2, "concurrency": [1, 2, 4, 8, 16]},
-    {"name": "eagle3_k2_fp8", "method": "eagle3", "k": 2, "concurrency": [1, 2, 4, 8, 16]},
-    {"name": "draft_k2_fp8", "method": "draft", "k": 2, "concurrency": [1, 2, 4, 8, 16]}
+    {"name": "ar_fp8_warmup", "method": "ar"},
+    {"name": "ar_fp8", "method": "ar", "concurrency": [1, 4, 16, 64]},
+    {"name": "ngram_gpu_k2_fp8_warmup", "method": "ngram_gpu", "k": 2},
+    {"name": "ngram_gpu_k2_fp8", "method": "ngram_gpu", "k": 2, "concurrency": [1, 4, 16, 64]},
+    {"name": "suffix_k8_fp8_warmup", "method": "suffix", "k": 8},
+    {"name": "suffix_k8_fp8", "method": "suffix", "k": 8, "concurrency": [1, 4, 16, 64]}
   ]
 }

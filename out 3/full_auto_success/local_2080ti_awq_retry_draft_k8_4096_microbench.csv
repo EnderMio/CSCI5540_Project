@@ -1,0 +1,6 @@
+run,part,server,method,k,gpu_util,trace,concurrency,tokens_per_s,tpot_p50,step_ms,running_mean,kv_usage_max,preemptions,sd_mean_accept_len,n_requests_inside,errors
+local_2080ti_awq_retry_draft_k8_4096,local_2080ti_awq_retry_draft_k8_4096,draft_k8_full_retry4096,draft,8,,traces/ic_main_n800,1,16.02,0.056428,269.060836,0.979381,0.016476,0.0,4.45,1,0
+local_2080ti_awq_retry_draft_k8_4096,local_2080ti_awq_retry_draft_k8_4096,draft_k8_full_retry4096,draft,8,,traces/ic_main_n800,4,61.0,0.068147,275.046816,3.916667,0.049427,0.0,4.336705,4,0
+local_2080ti_awq_retry_draft_k8_4096,local_2080ti_awq_retry_draft_k8_4096,draft_k8_full_retry4096,draft,8,,traces/ic_main_n800,16,224.96,0.069771,282.460545,15.75,0.181232,0.0,4.059926,6,0
+local_2080ti_awq_retry_draft_k8_4096,local_2080ti_awq_retry_draft_k8_4096,draft_k8_full_retry4096,draft,8,,traces/ic_main_n800,64,434.34,0.125881,609.344894,63.25,0.635029,0.0,4.203413,1,0
+local_2080ti_awq_retry_draft_k8_4096,local_2080ti_awq_retry_draft_k8_4096,draft_k8_full_retry4096,draft,8,,traces/ic_main_n800,256,559.68,,1369.709244,181.760417,1.0,93.0,4.273062,0,0

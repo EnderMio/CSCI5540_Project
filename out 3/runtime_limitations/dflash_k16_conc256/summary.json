@@ -1,0 +1,20 @@
+{
+ "window": [
+  10.0,
+  60.0
+ ],
+ "tokens_per_s": 111.6,
+ "n_requests_inside": 0,
+ "errors": 116,
+ "request_steps": 5572,
+ "tau_obs": 1.0014357501794688,
+ "tpot_p50": null,
+ "tokens_per_chunk": null,
+ "running_mean": 62.0,
+ "kv_usage_max": 0.29955717634800727,
+ "preemptions": 0.0,
+ "sd_mean_accept_len": 1.0014521691777092,
+ "step_ms": 556.3531945441493,
+ "step_ms_from_tau": 556.3623162098385,
+ "concurrency": 256
+}

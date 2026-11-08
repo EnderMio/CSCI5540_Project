@@ -49,6 +49,10 @@ python bench/steptime.py "$RESULT_ROOT/microbench_fp8" --ref ar_fp8 \
 python bench/compare.py "$RESULT_ROOT/main_auto" --calib "$RESULT_ROOT/calib_lightload/calibration.json" \
   --setting primary --out "$REPORT_ROOT/main_auto_primary.md"
 
+# Replace the original one-shot AR/Suffix B=16/64 cells with the completed
+# three-restart saturation retests before drawing the per-card figures.
+RESULT_ROOT="$RESULT_ROOT" python bench/merge_4060_replicates.py
+
 python bench/plot_4060.py --microbench \
   "$REPORT_ROOT/microbench_auto_microbench.csv" \
   "$REPORT_ROOT/microbench_auto_ksweep_microbench.csv" \
@@ -67,8 +71,11 @@ python bench/write_4060_draft.py --results "$RESULT_ROOT" \
   --out docs/RTX4060_RESULTS.md
 python bench/finalize_4060_results.py --path docs/RTX4060_RESULTS.md
 python bench/build_cross_hardware_tables.py --root /workspace
+RESULT_ROOT="$RESULT_ROOT" python bench/merge_4060_replicates.py
 python bench/build_openloop_cross_hardware.py --root /workspace
 python bench/build_cross_hardware_regimes.py --root /workspace
+RESULT_ROOT="$RESULT_ROOT" python bench/merge_4060_replicates.py
+python scripts/generate_cross_hardware_figures.py
 
 {
   echo "Recorded at (UTC): $(date -u +%FT%TZ)"

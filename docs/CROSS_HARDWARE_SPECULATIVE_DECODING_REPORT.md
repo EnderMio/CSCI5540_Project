@@ -2,7 +2,7 @@
 
 ## TL;DR
 
-- **Speculative decoding gains depend on GPU and concurrency; no method or card wins every point.** At B=1, H100/H200 DFlash reaches about 2.4×, while the 3090's best EAGLE-3 gain is 1.87×. At B=64, 3090 EAGLE-3 falls below AR (0.80×), while H100/H200 Suffix stays near 1.3×. The 2080 Ti remains around 1.2×; the 4060 reaches 2.89×, but its B=64 result is capacity-stressed.
+- **Speculative decoding gains depend on GPU and concurrency; no method or card wins every point.** At B=1, H100/H200 DFlash reaches about 2.4×, while the 3090's best EAGLE-3 gain is 1.87×. At B=64, 3090 EAGLE-3 falls below AR (0.80×), while H100/H200 Suffix stays near 1.3×. The 2080 Ti remains around 1.2×; the RTX 4060's replicated Suffix gains are about 1.38× at both B=16 and B=64, with no preemptions in the retests.
 - **Absolute throughput and relative speedup tell different stories.** H100/H200 lead absolute AR throughput at every shared concurrency point. RTX 3090 scales ahead of RTX 2080 Ti as concurrency rises, even while its speculative-decoding gain declines. The 4060 has the lowest absolute throughput in this deployment set, despite high relative gains at larger batches.
 - **At B=256, results are available for four GPUs, not five.** H100/H200 deliver about 18.3–18.7K tokens/s with stable Suffix gains; the 4060 reaches 372 tokens/s at 1.35× AR with no preemptions; 2080 Ti is effectively break-even and has 51 preemptions. RTX 3090 has no B=256 measurement.
 - **Service-load evidence is narrower than the closed-loop comparison.** The matched low-load table covers 2080 Ti and 4060 only, with independently calibrated SLOs. It supports a workload-specific comparison, not a shared-SLA ranking across the five GPUs.
@@ -12,7 +12,20 @@
 
 ### 1. Speculative-decoding gains change with concurrency
 
-The relative gain curves show three distinct patterns: the 2080 Ti is modest and fairly steady, the 3090's EAGLE-3 gain erodes below AR at high concurrency, and H100/H200 move from DFlash at B=1 to EAGLE-3/Suffix as concurrency rises. The 4060 curve rises for a different measured reason: it selects a different best method at each point (GPU n-gram k4 at B=1/4, Suffix k8 at B=16, and Suffix k16 at B=64), while its AR throughput stops scaling from B=16 to B=64 (238.4 to 234.6 tokens/s). Over the same interval, its best SD throughput rises from 425.2 to 678.8 tokens/s, so the ratio increases from 1.78× to 2.89×. This is consistent with the 4060's tighter deployment bottleneck and the changing method mix; the measurements alone do not isolate a single hardware cause. The B=64 Suffix result is capacity-stressed at 98.1% KV use with seven preemptions, so the larger ratio should not be read as an unqualified efficiency win.
+The relative gain curves show three distinct patterns: the 2080 Ti is modest and fairly steady, the 3090's EAGLE-3 gain erodes below AR at high concurrency, and H100/H200 move from DFlash at B=1 to EAGLE-3/Suffix as concurrency rises. The RTX 4060's revised B=16/64 points come from three-run retests: AR averages 293.92 and 292.58 tokens/s, while the best mean Suffix results are 406.34 (k8) and 403.03 tokens/s (k8), respectively. The ratios are 1.38× at both points. This confirms an AR throughput plateau under the tested service configuration: the server was capped at `max_num_seqs=8`, and observed `running_mean` stayed near eight at both client concurrency levels. The plateau is a property of this configured deployment; it does not establish the RTX 4060's physical throughput ceiling. The previous 2.89× B=64 result (Suffix k16, seven preemptions) did not reproduce: the three retests averaged 388.69 tokens/s with no preemptions. Suffix k8 and k16 means are close at B=16 and overlap in observed ranges at B=64, so k8 is the highest measured mean, not a demonstrated statistically significant winner.
+
+#### RTX 4060 saturation retest (three independent restarts)
+
+| Method | B | Mean tokens/s | Run range | Mean step (ms) | Mean peak KV | Preemptions (each run) | Errors (each run) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| AR | 16 | 293.92 | 256.58–316.52 | 27.38 | 76.7% | 0 | 0 |
+| AR | 64 | 292.58 | 261.84–309.16 | 27.50 | 84.9% | 0 | 0 |
+| Suffix k8 | 16 | 406.34 | 402.80–413.38 | 32.43 | 74.2% | 0 | 0 |
+| Suffix k16 | 16 | 404.99 | 398.40–412.22 | 32.58 | 74.7% | 0 | 0 |
+| Suffix k8 | 64 | 403.03 | 396.28–409.72 | 32.17 | 77.3% | 0 | 0 |
+| Suffix k16 | 64 | 388.69 | 376.06–398.30 | 33.64 | 82.7% | 0 | 0 |
+
+All six cells used the same Qwen3-8B-AWQ image, trace, 60-second measurement window, `gpu_memory_utilization=0.86`, `max_model_len=4096`, and `max_num_seqs=8`. Each replicate restarted the server. The client concurrency value controls offered requests; the server limit of eight active sequences explains why `running_mean` remains near eight for both B=16 and B=64. B=1/4 points remain the original single measurements. The result supports a configured-service throughput plateau between B=16 and B=64, not a claim about the card's unconstrained hardware ceiling.
 
 By contrast, H100 AR throughput grows from 213.8 to 8,108.6 tokens/s between B=1 and B=64 (about 38×), while its best SD throughput grows from 510.2 to 10,845.9 (about 21×); H200 shows a similar pattern. The 3090 AR grows about 31× over that span while best EAGLE-3 grows about 13×, crossing below AR at B=64. Those faster-growing AR baselines explain the downward speedup ratios on these cards. The 2080 Ti's best EAGLE-3 stays within 1.16–1.26×, with a small dip at B=4/16 and recovery to 1.24× at B=64; it is not strictly decreasing.
 
@@ -28,7 +41,7 @@ AR throughput (tokens/s), B=1 / 4 / 16 / 64:
 
 | RTX 2080 Ti | RTX 3090 | H100 | H200 | RTX 4060 (auto KV) |
 | --- | --- | --- | --- | --- |
-| 84.8 / 264.5 / 592.5 / 817.4 | 83.5 / 318.3 / 1,036.8 / 2,560.7 | 213.8 / 827.3 / 2,993.2 / 8,108.6 | 223.4 / 869.5 / 3,187.1 / 8,591.7 | 34.2 / 122.6 / 238.4 / 234.6 |
+| 84.8 / 264.5 / 592.5 / 817.4 | 83.5 / 318.3 / 1,036.8 / 2,560.7 | 213.8 / 827.3 / 2,993.2 / 8,108.6 | 223.4 / 869.5 / 3,187.1 / 8,591.7 | 34.2 / 122.6 / 293.9 / 292.6 |
 
 ### 3. B=256 shows different capacity and method outcomes
 
@@ -70,7 +83,7 @@ This report compares measured Qwen3-8B-AWQ speculative decoding on RTX 2080 Ti, 
 
 | Hardware | Audited source | Measured scope and boundary |
 | --- | --- | --- |
-| RTX 4060 | Current `feat/cqh-4060` branch; Docker image `csci5540-4060:local4060`, ID `a8b8c6890998` | AWQ 8B auto/FP8 KV, B=1/4/16/64, B=256 auto-KV extension, 9-rate calibration and main scans, matched low-load and long-prompt studies. Raw `docker/4060/results/` is local and Git-ignored; plans, manifests, CSVs, figures, and reports are tracked. |
+| RTX 4060 | Current `feat/cqh-4060` branch; Docker image `csci5540-4060:local4060`, ID `a8b8c6890998` | AWQ 8B auto/FP8 KV, B=1/4/16/64, B=256 auto-KV extension, 9-rate calibration and main scans, matched low-load and long-prompt studies, plus three-restart AR/Suffix B=16/64 retests. Retest plans and individual/mean CSVs are tracked; raw `docker/4060/results/` remains local and Git-ignored. |
 | RTX 2080 Ti | Local folder `Qwen3-8B AWQ and FP16 results with full card v3`; copied audit snapshot in [`docs/cross_hardware_reference/2080ti/`](cross_hardware_reference/2080ti/). | AWQ full-card method scan B=1/4/16/64/256, low-load and 1.5K stress; separate FP16 AR-only baseline. The 1.5K raw trace/hash was not present in the archive. |
 | RTX 3090 | `origin/qwen3-4b-target` at `3574ad1`; snapshot in [`docs/cross_hardware_reference/3090/`](cross_hardware_reference/3090/). | Qwen3-8B-AWQ main repetitions 1–4 and a distinct Qwen3-4B repetition 5. Preserve repetitions and target size separately; do not pool Qwen3-4B with 8B. |
 | H100 | `origin/h100_zhw` at `9b15013`; [H100 result snapshot](cross_hardware_reference/h100/H100_RESULTS_20261107.md). | 445 source rows: 425 valid measurements and 20 capacity-excluded rows; AWQ 8B, BF16 8B/32B, auto/FP8 KV, full-card and memory ceilings, plus calibration. |
@@ -92,11 +105,11 @@ Each value is the fastest measured SD configuration at that card/concurrency div
 | RTX 3090 | 1.87× EAGLE-3 k3 | 1.70× EAGLE-3 k3 | 1.46× EAGLE-3 k3 | 0.80× EAGLE-3 k3 |
 | H100 | 2.39× DFlash k16 | 1.74× EAGLE-3 k4 | 1.44× EAGLE-3 k2 | 1.34× Suffix k16 |
 | H200 | 2.45× DFlash k16 | 1.74× EAGLE-3 k4 | 1.43× EAGLE-3 k2 | 1.32× Suffix k16 |
-| RTX 4060, auto KV | 1.54× GPU n-gram k4 | 1.49× GPU n-gram k4 | 1.78× Suffix k8 | 2.89× Suffix k16* |
+| RTX 4060, auto KV | 1.54× GPU n-gram k4 | 1.49× GPU n-gram k4 | 1.38× Suffix k8 | 1.38× Suffix k8 |
 
-`*` At B=64 the 4060 Suffix k16 cell had seven preemptions and 98.1% peak KV use. Treat its throughput as capacity-stressed. Full measurements are in [`awq8b_best_by_concurrency.csv`](../reports/cross_hardware/awq8b_best_by_concurrency.csv) and [`awq8b_microbench.csv`](../reports/cross_hardware/awq8b_microbench.csv). The 4060's cell-level curves are shown below.
+The 4060 B=16/64 AR and Suffix values are means of three independent restarts; per-cell means, ranges, and individual replicates are in [`replicated_saturation_means.csv`](../reports/rtx4060/replicated_saturation_means.csv) and [`replicated_saturation.csv`](../reports/rtx4060/replicated_saturation.csv). The older single-run B=64 Suffix k16 point is superseded because it did not reproduce. Full cross-card measurements are in [`awq8b_best_by_concurrency.csv`](../reports/cross_hardware/awq8b_best_by_concurrency.csv) and [`awq8b_microbench.csv`](../reports/cross_hardware/awq8b_microbench.csv). The 4060's cell-level curves are shown below.
 
-The absolute AR baselines reinforce that relative gains and absolute throughput answer different questions. Across B=1/4/16/64, the RTX 2080 Ti records 84.84/264.48/592.48/817.4 tokens/s and the RTX 3090 83.48/318.32/1036.84/2560.68. H100 records 213.84/827.28/2993.16/8108.64 and H200 223.38/869.52/3187.12/8591.68; the 4060 auto-KV baseline is 34.22/122.56/238.4/234.56. Thus H100/H200 lead absolute throughput at each common point, while 3090 scales more strongly than 2080 Ti as concurrency rises. The 3090's best EAGLE-3 ratio simultaneously falls from 1.87× at B=1 to 0.80× at B=64. These are same-model descriptive measurements; hardware, runtime, memory budgets, and serving limits differ by source branch.
+The absolute AR baselines reinforce that relative gains and absolute throughput answer different questions. Across B=1/4/16/64, the RTX 2080 Ti records 84.84/264.48/592.48/817.4 tokens/s and the RTX 3090 83.48/318.32/1036.84/2560.68. H100 records 213.84/827.28/2993.16/8108.64 and H200 223.38/869.52/3187.12/8591.68; the 4060 auto-KV baseline is 34.22/122.56/293.92/292.58, with B=16/64 as three-run means. Thus H100/H200 lead absolute throughput at each common point, while 3090 scales more strongly than 2080 Ti as concurrency rises. The 3090's best EAGLE-3 ratio simultaneously falls from 1.87× at B=1 to 0.80× at B=64. These are same-model descriptive measurements; hardware, runtime, memory budgets, and serving limits differ by source branch.
 
 The following per-card plot is a detailed view of the 4060 measurements; the cross-card ratios and AR baselines above and in the table are the main comparison.
 
@@ -117,7 +130,7 @@ The 2080 Ti's best B=256 EAGLE-3 row is not a clean stable win: it had 51 preemp
 
 ## KV representation and resource regime
 
-On the 4060, FP8 KV raised AR throughput from 34.2/122.6/238.4/234.6 to 36.4/139.7/277.5/281.3 tokens/s at B=1/4/16/64 and expanded the available cache. The SD response was method dependent: Suffix k8 reached 568.5 tokens/s at B=64 with FP8 versus 644.8 with auto KV; FP8 removed the three preemptions seen in the auto cell. At B=64 the auto Suffix k16 result was faster (678.8 tokens/s) but had seven preemptions. These are measured trade-offs, not a universal FP8 speedup.
+On the 4060, FP8 KV AR throughput was 36.4/139.7/277.5/281.3 tokens/s at B=1/4/16/64. The retested auto-KV AR means at B=16/64 are 293.9/292.6 tokens/s. For SD, the new auto-KV Suffix k8 mean was 403.0 tokens/s at B=64 with no preemptions; the earlier 644.8 single-run point with three preemptions was not reproduced. FP8 Suffix k8 measured 568.5 tokens/s at B=64 with no preemptions in its original run. Since the auto and FP8 points have different repeat counts, this is a descriptive comparison, not a controlled estimate of the KV-format effect.
 
 The other hardware results include more precision and capacity regimes. [`model_regime_microbench.csv`](../reports/cross_hardware/model_regime_microbench.csv) contains 993 normalized rows and keeps model, precision, KV mode, resource ceiling, and source file explicit. It includes the RTX 2080 Ti FP16 AR-only sweep, RTX 3090 Qwen3-4B repetition 5, H100/H200 BF16 8B and 32B, and memory-ceiling/FP8 plans. These regimes establish what each card could run and how capacity changed; their absolute throughput must not be mixed into the AWQ 8B ranking.
 

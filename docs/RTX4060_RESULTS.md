@@ -21,6 +21,9 @@
 | `awq_smoke_fp8` | 6/6 server entries complete; startup failures=3 | AWQ / FP8 KV feasibility；与 auto smoke 相同方法集合。 |
 | `microbench_auto` | 6/6 server entries complete; startup failures=0 | auto KV 闭环基准：AR、ngram2、suffix8 × 并发 1/4/16/64。 |
 | `microbench_auto_ksweep` | 6/6 server entries complete; startup failures=0 | auto KV k 扩展：ngram4/8、suffix16 × 并发 1/4/16/64。 |
+| `ar_saturation_repeat` | 6/6 cells complete; 3 restarts per concurrency | AR B=16/64 plateau retest under the original eight-sequence server cap. |
+| `sd_best_repeat` | 6/6 cells complete; 3 restarts per cell | Retests Suffix k8 B=16 and k16 B=64 against the revised AR baseline. |
+| `sd_competing_repeat` | 6/6 cells complete; 3 restarts per cell | Compares Suffix k8/k16 at B=16/64; all cells had zero errors and preemptions. |
 | `microbench_fp8` | 6/6 server entries complete; startup failures=0 | FP8 KV 闭环基准：AR、ngram2、suffix8 × 并发 1/4/16/64。 |
 | `microbench_auto_b256` | 12/12 server entries complete; startup failures=0 | auto KV 扩展：AR、ngram k=2/4/8、Suffix k=8/16 @ B=256。 |
 | `calib` | 6/6 server entries complete; startup failures=0 | 速率扫描：AR、ngram2、suffix8 × 9 个 arrival rates；用于确认饱和拐点。 |
@@ -37,16 +40,16 @@ Aggregate throughput and per-step metrics. The machine-readable CSVs preserve al
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | auto | ar | — | 1 | 34.22 | 28.55 | 29.22 | 1.00 | 13.9 | 0 | 0 |
 | auto | ar | — | 4 | 122.56 | 32.38 | 32.39 | 1.00 | 50.0 | 0 | 0 |
-| auto | ar | — | 16 | 238.40 | 33.60 | 33.51 | 1.00 | 88.8 | 0 | 0 |
-| auto | ar | — | 64 | 234.56 | — | 33.98 | 1.00 | 98.5 | 0 | 0 |
+| auto | ar | — | 16 | 293.92 | 27.49 | 27.38 | 1.00 | 76.7 | 0 | 0 |
+| auto | ar | — | 64 | 292.58 | — | 27.50 | 1.00 | 84.9 | 0 | 0 |
 | auto | ngram_gpu | 2 | 1 | 50.72 | 19.45 | 25.92 | 1.34 | 12.9 | 0 | 0 |
 | auto | ngram_gpu | 2 | 4 | 168.60 | 22.94 | 29.55 | 1.25 | 46.6 | 0 | 0 |
 | auto | ngram_gpu | 2 | 16 | 318.14 | 24.29 | 33.00 | 1.31 | 83.0 | 0 | 0 |
 | auto | ngram_gpu | 2 | 64 | 327.86 | — | 31.99 | 1.31 | 87.4 | 0 | 0 |
 | auto | suffix | 8 | 1 | 44.00 | 23.57 | 36.00 | 1.60 | 17.7 | 0 | 0 |
 | auto | suffix | 8 | 4 | 177.28 | 22.51 | 34.19 | 1.52 | 51.2 | 0 | 0 |
-| auto | suffix | 8 | 16 | 425.20 | 22.39 | 39.23 | 2.11 | 86.0 | 0 | 0 |
-| auto | suffix | 8 | 64 | 644.78 | 22.18 | 47.63 | 3.92 | 96.3 | 3 | 0 |
+| auto | suffix | 8 | 16 | 406.34 | 18.51 | 32.43 | 1.74 | 74.2 | 0 | 0 |
+| auto | suffix | 8 | 64 | 403.03 | — | 32.17 | — | 77.3 | 0 | 0 |
 | auto | ngram_gpu | 4 | 1 | 52.86 | 18.97 | 26.30 | 1.42 | 13.2 | 0 | 0 |
 | auto | ngram_gpu | 4 | 4 | 183.04 | 21.65 | 28.62 | 1.31 | 49.6 | 0 | 0 |
 | auto | ngram_gpu | 4 | 16 | 294.64 | 26.23 | 38.19 | 1.41 | 87.6 | 0 | 0 |
@@ -57,8 +60,8 @@ Aggregate throughput and per-step metrics. The machine-readable CSVs preserve al
 | auto | ngram_gpu | 8 | 64 | 187.66 | — | 58.08 | 1.37 | 90.7 | 0 | 0 |
 | auto | suffix | 16 | 1 | 48.62 | 21.57 | 32.80 | 1.61 | 18.0 | 0 | 0 |
 | auto | suffix | 16 | 4 | 176.70 | 21.54 | 34.07 | 1.53 | 54.1 | 0 | 0 |
-| auto | suffix | 16 | 16 | 421.86 | 21.89 | 38.03 | 2.03 | 97.8 | 0 | 0 |
-| auto | suffix | 16 | 64 | 678.78 | 18.83 | 49.60 | 4.33 | 98.1 | 7 | 0 |
+| auto | suffix | 16 | 16 | 404.99 | 18.70 | 32.58 | 1.76 | 74.7 | 0 | 0 |
+| auto | suffix | 16 | 64 | 388.69 | — | 33.64 | — | 82.7 | 0 | 0 |
 | fp8 | ar | — | 1 | 36.42 | 26.97 | 27.46 | 1.00 | 7.0 | 0 | 0 |
 | fp8 | ar | — | 4 | 139.72 | 28.38 | 28.56 | 1.00 | 26.6 | 0 | 0 |
 | fp8 | ar | — | 16 | 277.50 | 29.10 | 28.83 | 1.00 | 47.9 | 0 | 0 |
@@ -164,12 +167,14 @@ TTFT/TPOT SLO 由校准 trace 的 AR 低负载中位数确定：primary=(5×TTFT
 | --- | --- | --- | --- |
 | AR | 全部并发通过 | 全部并发通过 | B=256 吞吐 276.2 token/s；适合作为同卡基线。 |
 | GPU n-gram | k=2/4/8 通过 | k=2 通过 | auto KV 下 k=4 在 B=1/4 最快；k=2 在 B=16/64 更稳；B=256 k=2/4 分别为 334.3/289.4 token/s，k=8 降至 192.5 token/s。 |
-| Suffix | k=8/16 通过 | k=8 通过 | B=16 k=8 最佳；B=64 k=16 达 678.8 token/s、2.89× AR，但出现 7 次 KV 抢占。B=256 k=16 达 372.2 token/s、1.35× AR，零抢占。 |
+| Suffix | k=8/16 通过 | k=8 通过 | B=16/64 的 k=8、k=16 均完成三次复测且无抢占；最高均值为 k=8（406.3 / 403.0 token/s）。B=256 k=16 达 372.2 token/s、1.35× AR，零抢占。 |
 | EAGLE-3 k=2 | 未能启动 | 未能启动 | 需要的 KV cache 大于剩余显存；auto 估算需要 0.58 GiB，实际可用 0.02 GiB。FP8 需要 0.29 GiB，实际可用 0.02 GiB。 |
 | Qwen3-0.6B draft k=2 | 未能启动 | 未能启动 | vLLM 没有可分配的 KV cache block；启动日志记录原因。 |
 | DFlash k=8 | 未能启动 | 未能启动 | vLLM 没有可分配的 KV cache block；启动日志记录原因。 |
 
-主要结论：投机方法的收益随并发和实现而变化，不能只看 k 值或峰值 tokens/s。闭环 B=1/4 由 GPU n-gram k=4 领先；B=16 由 Suffix k=8 领先；B=64 Suffix k=16 吞吐最高但伴随 7 次 KV 抢占；B=256 Suffix k=16 取得最高吞吐，且本格未见抢占。FP8 KV 提高了 AR 的容量与吞吐，但并不保证每个 SD 方法都比 auto KV 快。
+主要结论：投机方法的收益随并发和实现而变化，不能只看 k 值或峰值 tokens/s。闭环 B=1/4 由 GPU n-gram k=4 领先；B=16/64 的最高复测均值均由 Suffix k=8 取得，分别为 406.34/403.03 token/s，且三次复测均无抢占。B=256 Suffix k=16 取得最高吞吐，且本格未见抢占。FP8 KV 提高了 AR 的容量与吞吐，但并不保证每个 SD 方法都比 auto KV 快。
+
+B=16/64 的 AR 与 Suffix 复测结果、范围及逐次观测见 [`replicated_saturation_means.csv`](../reports/rtx4060/replicated_saturation_means.csv) 和 [`replicated_saturation.csv`](../reports/rtx4060/replicated_saturation.csv)。各配置均使用 max_num_seqs=8，AR 的 running_mean 接近 8；因此 B=16 到 B=64 的 AR 平台是本服务配置下的现象，不代表显卡无服务端并发限制时的物理吞吐上限。旧的单次 Suffix B=64 高吞吐点未能复现，已从当前汇总和图表中替换。
 
 在独立校准的 primary SLO（TTFT 1.403 s、TPOT 37.1 ms）下，主实验 0.5 req/s 是本轮可持续速率网格中的最高点：AR、GPU n-gram k=2、Suffix k=8 的队列均稳定，达标率分别为 95.2%、100%、100%。1 req/s 三者均进入队列不稳定状态。0.5 req/s 的低负载 2080 Ti 对照中，4060 的 Suffix 队列虽稳定，但 SLO attainment 为 88.9%，所以“队列稳定”不等同于“达到 SLO”。
 
@@ -179,6 +184,7 @@ TTFT/TPOT SLO 由校准 trace 的 AR 低负载中位数确定：primary=(5×TTFT
 
 - [x] 校准、速度提升、主实验报告和机器可读 CSV 已生成到 `reports/rtx4060/`；B=256 的 step-time 使用实测值，没有拟合数据不足的八参数模型。
 - [x] 闭环吞吐、速度提升、TPOT、tokens/step、KV 使用率图已生成。
+- [x] AR 与 Suffix 的 B=16/64 复测逐次数据及均值范围已写入 `reports/rtx4060/replicated_saturation*.csv`，并已回填跨硬件 CSV、图表和报告。
 - [x] 校准、主实验、低负载对照和长提示压力曲线已生成。
 - [x] GPU、driver、Docker image ID 和 Torch/vLLM/Transformers 版本已写入 `reports/rtx4060/environment.txt`；模型 revision 和输入指纹见 `plans/rtx4060/input_manifest.json`。
 - [x] 所有计划 server/cell 均已核验；可运行方法的请求错误数为 0，EAGLE-3、draft 和 DFlash 的启动失败有日志证据。

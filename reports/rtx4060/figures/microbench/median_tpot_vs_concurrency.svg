@@ -22,60 +22,60 @@
 <text x="566.7" y="574.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" >16</text>
 <path d="M 800.0 550 v 5" stroke="#333"/>
 <text x="800.0" y="574.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" >64</text>
-<polyline points="100.0,364.8 333.3,307.3 566.7,288.9" fill="none" stroke="#1769aa" stroke-width="2.5"/>
-<circle cx="100.0" cy="364.8" r="4" fill="#1769aa"/>
-<circle cx="333.3" cy="307.3" r="4" fill="#1769aa"/>
-<circle cx="566.7" cy="288.9" r="4" fill="#1769aa"/>
+<polyline points="100.0,361.8 333.3,305.0 566.7,377.6" fill="none" stroke="#1769aa" stroke-width="2.5"/>
+<circle cx="100.0" cy="361.8" r="4" fill="#1769aa"/>
+<circle cx="333.3" cy="305.0" r="4" fill="#1769aa"/>
+<circle cx="566.7" cy="377.6" r="4" fill="#1769aa"/>
 <path d="M 824 80 h 24" stroke="#1769aa" stroke-width="3"/>
 <text x="857.0" y="85.0" text-anchor="start" font-family="Arial,sans-serif" font-size="12" >ar</text>
-<polyline points="100.0,388.5 333.3,367.3 566.7,356.6" fill="none" stroke="#d1495b" stroke-width="2.5"/>
-<circle cx="100.0" cy="388.5" r="4" fill="#d1495b"/>
-<circle cx="333.3" cy="367.3" r="4" fill="#d1495b"/>
-<circle cx="566.7" cy="356.6" r="4" fill="#d1495b"/>
+<polyline points="100.0,385.2 333.3,364.3 566.7,353.8" fill="none" stroke="#d1495b" stroke-width="2.5"/>
+<circle cx="100.0" cy="385.2" r="4" fill="#d1495b"/>
+<circle cx="333.3" cy="364.3" r="4" fill="#d1495b"/>
+<circle cx="566.7" cy="353.8" r="4" fill="#d1495b"/>
 <path d="M 824 106 h 24" stroke="#d1495b" stroke-width="3"/>
 <text x="857.0" y="111.0" text-anchor="start" font-family="Arial,sans-serif" font-size="12" >ar (fp8 KV)</text>
-<polyline points="100.0,501.5 333.3,449.1 566.7,428.8" fill="none" stroke="#2a9d8f" stroke-width="2.5"/>
-<circle cx="100.0" cy="501.5" r="4" fill="#2a9d8f"/>
-<circle cx="333.3" cy="449.1" r="4" fill="#2a9d8f"/>
-<circle cx="566.7" cy="428.8" r="4" fill="#2a9d8f"/>
+<polyline points="100.0,496.8 333.3,445.1 566.7,425.1" fill="none" stroke="#2a9d8f" stroke-width="2.5"/>
+<circle cx="100.0" cy="496.8" r="4" fill="#2a9d8f"/>
+<circle cx="333.3" cy="445.1" r="4" fill="#2a9d8f"/>
+<circle cx="566.7" cy="425.1" r="4" fill="#2a9d8f"/>
 <path d="M 824 132 h 24" stroke="#2a9d8f" stroke-width="3"/>
 <text x="857.0" y="137.0" text-anchor="start" font-family="Arial,sans-serif" font-size="12" >ngram_gpu k=2</text>
-<polyline points="100.0,449.2 333.3,410.5 566.7,347.0" fill="none" stroke="#f4a261" stroke-width="2.5"/>
-<circle cx="100.0" cy="449.2" r="4" fill="#f4a261"/>
-<circle cx="333.3" cy="410.5" r="4" fill="#f4a261"/>
-<circle cx="566.7" cy="347.0" r="4" fill="#f4a261"/>
+<polyline points="100.0,445.2 333.3,407.0 566.7,344.2" fill="none" stroke="#f4a261" stroke-width="2.5"/>
+<circle cx="100.0" cy="445.2" r="4" fill="#f4a261"/>
+<circle cx="333.3" cy="407.0" r="4" fill="#f4a261"/>
+<circle cx="566.7" cy="344.2" r="4" fill="#f4a261"/>
 <path d="M 824 158 h 24" stroke="#f4a261" stroke-width="3"/>
 <text x="857.0" y="163.0" text-anchor="start" font-family="Arial,sans-serif" font-size="12" >ngram_gpu k=2 (fp8 KV)</text>
-<polyline points="100.0,508.7 333.3,468.5 566.7,399.7" fill="none" stroke="#6a4c93" stroke-width="2.5"/>
-<circle cx="100.0" cy="508.7" r="4" fill="#6a4c93"/>
-<circle cx="333.3" cy="468.5" r="4" fill="#6a4c93"/>
-<circle cx="566.7" cy="399.7" r="4" fill="#6a4c93"/>
+<polyline points="100.0,503.9 333.3,464.3 566.7,396.3" fill="none" stroke="#6a4c93" stroke-width="2.5"/>
+<circle cx="100.0" cy="503.9" r="4" fill="#6a4c93"/>
+<circle cx="333.3" cy="464.3" r="4" fill="#6a4c93"/>
+<circle cx="566.7" cy="396.3" r="4" fill="#6a4c93"/>
 <path d="M 824 184 h 24" stroke="#6a4c93" stroke-width="3"/>
 <text x="857.0" y="189.0" text-anchor="start" font-family="Arial,sans-serif" font-size="12" >ngram_gpu k=4</text>
-<polyline points="100.0,488.1 333.3,421.2 566.7,119.2" fill="none" stroke="#577590" stroke-width="2.5"/>
-<circle cx="100.0" cy="488.1" r="4" fill="#577590"/>
-<circle cx="333.3" cy="421.2" r="4" fill="#577590"/>
+<polyline points="100.0,483.6 333.3,417.5 566.7,119.2" fill="none" stroke="#577590" stroke-width="2.5"/>
+<circle cx="100.0" cy="483.6" r="4" fill="#577590"/>
+<circle cx="333.3" cy="417.5" r="4" fill="#577590"/>
 <circle cx="566.7" cy="119.2" r="4" fill="#577590"/>
 <path d="M 824 210 h 24" stroke="#577590" stroke-width="3"/>
 <text x="857.0" y="215.0" text-anchor="start" font-family="Arial,sans-serif" font-size="12" >ngram_gpu k=8</text>
-<polyline points="100.0,469.7 333.3,470.1 566.7,464.9 800.0,510.8" fill="none" stroke="#bc6c25" stroke-width="2.5"/>
-<circle cx="100.0" cy="469.7" r="4" fill="#bc6c25"/>
-<circle cx="333.3" cy="470.1" r="4" fill="#bc6c25"/>
-<circle cx="566.7" cy="464.9" r="4" fill="#bc6c25"/>
-<circle cx="800.0" cy="510.8" r="4" fill="#bc6c25"/>
+<polyline points="100.0,465.4 333.3,465.9 566.7,508.0 800.0,506.1" fill="none" stroke="#bc6c25" stroke-width="2.5"/>
+<circle cx="100.0" cy="465.4" r="4" fill="#bc6c25"/>
+<circle cx="333.3" cy="465.9" r="4" fill="#bc6c25"/>
+<circle cx="566.7" cy="508.0" r="4" fill="#bc6c25"/>
+<circle cx="800.0" cy="506.1" r="4" fill="#bc6c25"/>
 <path d="M 824 236 h 24" stroke="#bc6c25" stroke-width="3"/>
 <text x="857.0" y="241.0" text-anchor="start" font-family="Arial,sans-serif" font-size="12" >suffix k=16</text>
-<polyline points="100.0,439.6 333.3,455.5 566.7,457.4 800.0,460.5" fill="none" stroke="#386641" stroke-width="2.5"/>
-<circle cx="100.0" cy="439.6" r="4" fill="#386641"/>
-<circle cx="333.3" cy="455.5" r="4" fill="#386641"/>
-<circle cx="566.7" cy="457.4" r="4" fill="#386641"/>
-<circle cx="800.0" cy="460.5" r="4" fill="#386641"/>
+<polyline points="100.0,435.8 333.3,451.5 566.7,510.8 800.0,456.4" fill="none" stroke="#386641" stroke-width="2.5"/>
+<circle cx="100.0" cy="435.8" r="4" fill="#386641"/>
+<circle cx="333.3" cy="451.5" r="4" fill="#386641"/>
+<circle cx="566.7" cy="510.8" r="4" fill="#386641"/>
+<circle cx="800.0" cy="456.4" r="4" fill="#386641"/>
 <path d="M 824 262 h 24" stroke="#386641" stroke-width="3"/>
 <text x="857.0" y="267.0" text-anchor="start" font-family="Arial,sans-serif" font-size="12" >suffix k=8</text>
-<polyline points="100.0,474.8 333.3,479.3 566.7,472.9" fill="none" stroke="#1769aa" stroke-width="2.5"/>
-<circle cx="100.0" cy="474.8" r="4" fill="#1769aa"/>
-<circle cx="333.3" cy="479.3" r="4" fill="#1769aa"/>
-<circle cx="566.7" cy="472.9" r="4" fill="#1769aa"/>
+<polyline points="100.0,470.5 333.3,475.0 566.7,468.6" fill="none" stroke="#1769aa" stroke-width="2.5"/>
+<circle cx="100.0" cy="470.5" r="4" fill="#1769aa"/>
+<circle cx="333.3" cy="475.0" r="4" fill="#1769aa"/>
+<circle cx="566.7" cy="468.6" r="4" fill="#1769aa"/>
 <path d="M 824 288 h 24" stroke="#1769aa" stroke-width="3"/>
 <text x="857.0" y="293.0" text-anchor="start" font-family="Arial,sans-serif" font-size="12" >suffix k=8 (fp8 KV)</text>
 <text x="450.0" y="642.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" >Concurrency (log scale)</text>

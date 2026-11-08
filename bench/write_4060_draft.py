@@ -1,5 +1,6 @@
 """Create/update the living RTX 4060 result summary, leaving unmeasured cells marked pending."""
 import argparse
+import csv
 import json
 from pathlib import Path
 
@@ -60,6 +61,9 @@ def main():
     descriptions = {
         'awq_smoke_all': 'AWQ / auto KV feasibility；AR、ngram2、suffix8 应有请求结果；学习型 draft 的启动失败单独记录。',
         'awq_smoke_fp8': 'AWQ / FP8 KV feasibility；与 auto smoke 相同方法集合。',
+        'ar_saturation_repeat': 'AR B=16/64 饱和平台复测；每个并发三次独立重启。',
+        'sd_best_repeat': 'Suffix k8 B=16、k16 B=64 与新 AR 基线配对复测；每格三次。',
+        'sd_competing_repeat': 'Suffix k8/k16 在 B=16/64 三次重复对比，用于验证最佳均值配置。',
         'microbench_auto': 'auto KV 闭环基准：AR、ngram2、suffix8 × 并发 1/4/16/64。',
         'microbench_auto_ksweep': 'auto KV k 扩展：ngram4/8、suffix16 × 并发 1/4/16/64。',
         'microbench_fp8': 'FP8 KV 闭环基准：AR、ngram2、suffix8 × 并发 1/4/16/64。',
@@ -88,6 +92,12 @@ def main():
               '| KV | Method | k | Concurrency | Tokens/s | TPOT p50 (ms) | Step (ms) | Tokens/step | KV max | Preemptions | Errors |',
               '| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |']
     micro_dirs = ['microbench_auto', 'microbench_auto_ksweep', 'microbench_fp8', 'microbench_auto_b256']
+    repeat_path = Path(__file__).resolve().parents[1] / 'reports/rtx4060/replicated_saturation_means.csv'
+    repeat_means = {}
+    if repeat_path.exists():
+        with repeat_path.open(newline='', encoding='utf-8-sig') as f_csv:
+            for row in csv.DictReader(f_csv):
+                repeat_means[(row['method'], str(row.get('k') or ''), int(row['concurrency']))] = row
     for run_name in micro_dirs:
         root = results / run_name
         if not (root / 'plan.json').exists():
@@ -105,6 +115,16 @@ def main():
                 kv = cfg.get('kv_cache_dtype', 'auto')
                 if summary.exists():
                     s = json.loads(summary.read_text())
+                    replicated = repeat_means.get((cfg['method'], str(cfg.get('k') or ''), int(concurrency))) \
+                        if run_name in ('microbench_auto', 'microbench_auto_ksweep') and kv == 'auto' else None
+                    if replicated:
+                        s = {**s, 'tokens_per_s': float(replicated['tokens_per_s']),
+                             'tpot_p50': float(replicated['tpot_p50']) if replicated.get('tpot_p50') else None,
+                             'step_ms': float(replicated['step_ms']),
+                             'tau_obs': float(replicated['tokens_per_chunk']) if replicated.get('tokens_per_chunk') else None,
+                             'kv_usage_max': float(replicated['kv_usage_max']),
+                             'preemptions': float(replicated['preemptions']),
+                             'errors': float(replicated['errors'])}
                     vals = [f(s.get('tokens_per_s')), f(s.get('tpot_p50'), 2, 1000), f(s.get('step_ms')),
                             f(s.get('tau_obs')), f(s.get('kv_usage_max'), 1, 100), f(s.get('preemptions'), 0),
                             str(s.get('errors', '—'))]
@@ -112,7 +132,8 @@ def main():
                     vals = [state] + ['—'] * 6
                 lines.append(f'| {kv} | {cfg["method"]} | {cfg.get("k", "—")} | {concurrency} | ' + ' | '.join(vals) + ' |')
 
-    lines += ['', '## 在线校准与主实验', '',
+    lines += ['', 'B=16/64 的 AR 与 Suffix 均值替换了原单次测量；逐次数据、最小/最大值和标准差见 `reports/rtx4060/replicated_saturation.csv` 与 `reports/rtx4060/replicated_saturation_means.csv`。该复测中服务端 `max_num_seqs=8`，且 AR `running_mean` 接近 8；吞吐平台描述的是这套服务配置，不是显卡不受服务端限制时的硬件上限。旧的 Suffix k16 B=64 高吞吐点未能复现。', '',
+              '## 在线校准与主实验', '',
               'TTFT/TPOT SLO 由校准 trace 的 AR 低负载中位数确定：primary=(5×TTFT p50, 1.5×TPOT p50)，并保留 tight=(3×,1.25×) 和 loose=(10×,2×) 敏感性结果。主实验使用独立 main trace。', '',
         '| Plan | Method | Rate (req/s) | Completed requests | SLO attainment primary | Goodput primary (req/s) | TTFT p50/p95 (s) | TPOT p50/p95 (ms) | Queue stable | KV max | Errors | Cell status |',
         '| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- | ---: | ---: | --- |']
@@ -159,7 +180,7 @@ def main():
               '| Method | Auto KV | FP8 KV | 观察 / 后续结论 |', '| --- | --- | --- | --- |',
               '| AR | 可运行；KV token 数见 smoke / server metadata | 可运行 | [待填：吞吐、延迟和在线 goodput 结论] |',
               '| GPU n-gram k2/k4/k8 | 可运行 | k2 可运行 | [待填：最佳 k 与负载区间] |',
-              '| Suffix k8/k16 | 可运行 | k8 可运行 | [待填：最佳 k 与负载区间] |',
+              '| Suffix k8/k16 | 可运行 | k8 可运行 | B=16/64 auto-KV 复测三次，k8 均值最高，所有复测零抢占；逐次数据见 replicated_saturation.csv。 |',
               '| EAGLE3 k2 | smoke 启动失败；无可用 KV cache | smoke 启动失败 | [待填：日志原因与 4060 显存限制] |',
               '| Qwen3-0.6B draft k2 | smoke 启动失败；无可用 KV cache | smoke 启动失败 | [待填：日志原因与 4060 显存限制] |',
               '| DFlash k8 | smoke 启动失败；无可用 KV cache | smoke 启动失败 | [待填：日志原因与 4060 显存限制] |',
@@ -167,6 +188,7 @@ def main():
               '- [ ] `reports/rtx4060/` 中生成 calibration、speedup、step-time、main comparison Markdown 和分条件 CSV。',
               '- [ ] 生成闭环吞吐、speedup、TPOT、tokens/step、KV 使用率曲线。',
               '- [ ] 生成校准 / 主实验的 goodput、SLO attainment、TTFT p95、TPOT p95 曲线。',
+              '- [ ] 复测均值、范围和逐次数据已写入 `reports/rtx4060/replicated_saturation*.csv`，跨硬件汇总应通过 `bench/merge_4060_replicates.py` 更新。',
               '- [ ] 写入 GPU、driver、Docker image ID、Torch/vLLM 版本、输入 revision 与 SHA-256。',
               '- [ ] 核对每个计划单元格：成功单元格有 summary/request/metrics 文件；不适配方法有启动失败日志。',
               '- [ ] 汇总主要发现、局限、可复现命令与详细 commit。', '',

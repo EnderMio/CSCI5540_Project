@@ -150,7 +150,7 @@ def main():
     rows.sort(key=lambda x: (x['hardware'], str(x['run']), x['method'], str(x['k']), str(x['concurrency'])))
     out.parent.mkdir(parents=True, exist_ok=True)
     with out.open('w', newline='', encoding='utf-8') as f:
-        w = csv.DictWriter(f, fieldnames=FIELDS)
+        w = csv.DictWriter(f, fieldnames=FIELDS, lineterminator='\n')
         w.writeheader()
         w.writerows(rows)
     summary_fields = ['hardware', 'resource_mode', 'kv_cache', 'concurrency',
@@ -180,7 +180,7 @@ def main():
         ))
     summary_path = out.with_name('awq8b_best_by_concurrency.csv')
     with summary_path.open('w', newline='', encoding='utf-8') as f:
-        w = csv.DictWriter(f, fieldnames=summary_fields)
+        w = csv.DictWriter(f, fieldnames=summary_fields, lineterminator='\n')
         w.writeheader()
         w.writerows(summary)
     print(f'Wrote {len(rows)} normalized rows to {out}')

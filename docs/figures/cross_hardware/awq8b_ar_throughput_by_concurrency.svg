@@ -45,11 +45,11 @@
 <circle cx="308.7" cy="271.2" r="5" fill="#8B62A9" stroke="#fff" stroke-width="1.5"/>
 <circle cx="529.3" cy="200.3" r="5" fill="#8B62A9" stroke="#fff" stroke-width="1.5"/>
 <circle cx="750.0" cy="146.1" r="5" fill="#8B62A9" stroke="#fff" stroke-width="1.5"/>
-<polyline points="88.0,447.9 308.7,378.2 529.3,341.9 750.0,342.8" fill="none" stroke="#C94C4C" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="88.0,447.9 308.7,378.2 529.3,330.4 750.0,330.7" fill="none" stroke="#C94C4C" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="88.0" cy="447.9" r="5" fill="#C94C4C" stroke="#fff" stroke-width="1.5"/>
 <circle cx="308.7" cy="378.2" r="5" fill="#C94C4C" stroke="#fff" stroke-width="1.5"/>
-<circle cx="529.3" cy="341.9" r="5" fill="#C94C4C" stroke="#fff" stroke-width="1.5"/>
-<circle cx="750.0" cy="342.8" r="5" fill="#C94C4C" stroke="#fff" stroke-width="1.5"/>
+<circle cx="529.3" cy="330.4" r="5" fill="#C94C4C" stroke="#fff" stroke-width="1.5"/>
+<circle cx="750.0" cy="330.7" r="5" fill="#C94C4C" stroke="#fff" stroke-width="1.5"/>
 <text class="small" x="790" y="102" font-weight="700">GPU</text>
 <line x1="790" y1="130" x2="820" y2="130" stroke="#2878B5" stroke-width="4"/>
 <circle cx="805" cy="130" r="4" fill="#2878B5"/>

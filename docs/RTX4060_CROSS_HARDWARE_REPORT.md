@@ -49,6 +49,8 @@ Each value is the fastest measured SD configuration at that card/concurrency div
 
 `*` At B=64 the 4060 Suffix k16 cell had seven preemptions and 98.1% peak KV use. Treat its throughput as capacity-stressed. Full measurements are in [`awq8b_best_by_concurrency.csv`](../reports/cross_hardware/awq8b_best_by_concurrency.csv) and [`awq8b_microbench.csv`](../reports/cross_hardware/awq8b_microbench.csv). The 4060's cell-level curves are shown below.
 
+The absolute AR baseline also shows why speedup ratios alone do not describe cross-card performance. For the common B=1/4/16/64 AWQ 8B cells, RTX 2080 Ti AR throughput was 84.84/264.48/592.48/817.4 tokens/s, while RTX 3090 reached 83.48/318.32/1036.84/2560.68 tokens/s. The two cards are nearly tied at B=1, but the 3090 pulls ahead as concurrency rises (about 3.5× at B=64). Meanwhile, the 3090's best measured EAGLE-3 speedup falls from 1.87× at B=1 to 0.80× at B=64, so its higher absolute throughput at high concurrency does not mean speculative decoding helps more there. This is a same-model descriptive comparison; hardware, runtime, and serving configuration differ by source branch.
+
 ![RTX 4060 closed-loop throughput by concurrency](../reports/rtx4060/figures/microbench/tokens_s_vs_concurrency.svg)
 
 ### B=256 saturation extension

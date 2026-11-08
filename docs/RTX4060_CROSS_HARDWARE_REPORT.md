@@ -2,13 +2,11 @@
 
 ## Executive summary
 
-The first RTX 4060 wave is complete. It covers every 4060 method that could reserve enough KV cache on the physical 8-GiB card, the same-card auto-KV/FP8-KV comparison, a nine-rate calibration and main service sweep, a matched low-load comparison with the local RTX 2080 Ti data, a 1.5K-token KV-pressure study, and the B=256 saturation point. All runnable 4060 cells completed without request errors. EAGLE-3, Qwen3-0.6B draft, and DFlash were attempted in auto and FP8 KV smoke runs; all six starts failed because the target weights and draft left too little KV cache.
+This report compares measured Qwen3-8B-AWQ speculative decoding on five GPUs: RTX 2080 Ti, RTX 3090, H100, H200, and RTX 4060. At common B=1/4/16/64 concurrency, the 2080 Ti shows modest but steady best-method gains (1.16–1.26×); the 3090 has the strongest low-concurrency EAGLE-3 gains (1.87× at B=1) but falls below its AR baseline at B=64 (0.80×); H100 and H200 are closely matched, with their best gain declining from about 2.4× at B=1 to about 1.3× at B=64. The 4060's best measured ratios range from 1.49× to 2.89×, though its B=64 point has seven preemptions and 98.1% KV use. The speedup table and the per-card AR baselines should be read together: ratios describe the speculative-decoding effect within each card, while absolute throughput describes each measured deployment.
 
-At matched closed-loop concurrency on the 4060, GPU n-gram k=4 leads at B=1 and B=4, Suffix k=8 at B=16, and Suffix k=16 at B=64. The B=64 Suffix result includes seven preemptions. At B=256, Suffix k=16 reaches 372.2 tokens/s, or 1.35× the 4060 AR result, with no preemptions. This is a useful within-card result; absolute throughput across cards still reflects the large differences in memory budget, GPU architecture, and serving configuration.
+The B=256 extension has measurements for the 2080 Ti, H100, H200, and 4060, but not the 3090. The 2080 Ti EAGLE-3 result is effectively break-even and capacity-stressed (51 preemptions); H100 and H200 Suffix reach 18.7K and 18.3K tokens/s (1.29× and 1.24× their AR baselines); the 4060 Suffix reaches 372 tokens/s (1.35×) with no preemptions. These are descriptive deployment results, not equal-memory hardware rankings.
 
-The comparison combines 4060 results with the local RTX 2080 Ti report and fetched RTX 3090, H100, and H200 branch snapshots. RTX 4090D and B300 appear in project plans but have no measured result tables in the fetched branches, so they are not presented as measured hardware.
-
-The 4060 experiment details and all cell-level results are in [RTX4060_RESULTS.md](RTX4060_RESULTS.md). This report uses only compatible result groups and keeps other model/precision regimes separate.
+The comparison combines the local RTX 2080 Ti report, fetched RTX 3090/H100/H200 branch snapshots, and the current RTX 4060 results. RTX 4090D and B300 appear in project plans but have no measured result tables in the fetched branches. The detailed 4060 experiment record remains in [RTX4060_RESULTS.md](RTX4060_RESULTS.md); this report gives the cross-card comparison priority and keeps other model/precision regimes separate.
 
 ## Scope and comparison rules
 
@@ -49,7 +47,9 @@ Each value is the fastest measured SD configuration at that card/concurrency div
 
 `*` At B=64 the 4060 Suffix k16 cell had seven preemptions and 98.1% peak KV use. Treat its throughput as capacity-stressed. Full measurements are in [`awq8b_best_by_concurrency.csv`](../reports/cross_hardware/awq8b_best_by_concurrency.csv) and [`awq8b_microbench.csv`](../reports/cross_hardware/awq8b_microbench.csv). The 4060's cell-level curves are shown below.
 
-The absolute AR baseline also shows why speedup ratios alone do not describe cross-card performance. For the common B=1/4/16/64 AWQ 8B cells, RTX 2080 Ti AR throughput was 84.84/264.48/592.48/817.4 tokens/s, while RTX 3090 reached 83.48/318.32/1036.84/2560.68 tokens/s. The two cards are nearly tied at B=1, but the 3090 pulls ahead as concurrency rises (about 3.5× at B=64). Meanwhile, the 3090's best measured EAGLE-3 speedup falls from 1.87× at B=1 to 0.80× at B=64, so its higher absolute throughput at high concurrency does not mean speculative decoding helps more there. This is a same-model descriptive comparison; hardware, runtime, and serving configuration differ by source branch.
+The absolute AR baselines reinforce that relative gains and absolute throughput answer different questions. Across B=1/4/16/64, the RTX 2080 Ti records 84.84/264.48/592.48/817.4 tokens/s and the RTX 3090 83.48/318.32/1036.84/2560.68. H100 records 213.84/827.28/2993.16/8108.64 and H200 223.38/869.52/3187.12/8591.68; the 4060 auto-KV baseline is 34.22/122.56/238.4/234.56. Thus H100/H200 lead absolute throughput at each common point, while 3090 scales more strongly than 2080 Ti as concurrency rises. The 3090's best EAGLE-3 ratio simultaneously falls from 1.87× at B=1 to 0.80× at B=64. These are same-model descriptive measurements; hardware, runtime, memory budgets, and serving limits differ by source branch.
+
+The following per-card plot is a detailed view of the 4060 measurements; the cross-card ratios and AR baselines above and in the table are the main comparison.
 
 ![RTX 4060 closed-loop throughput by concurrency](../reports/rtx4060/figures/microbench/tokens_s_vs_concurrency.svg)
 
@@ -112,12 +112,12 @@ This is workload-shape/configuration alignment, not an equal-capacity or byte-fo
 
 ## Interpretation and limits
 
-1. The 4060 completes a broad first wave for the methods its memory can host: closed-loop scaling and k sweeps, auto/FP8 KV, calibrated open-loop service, low-load comparison, long-context stress, and B=256.
-2. No one method wins all load points. GPU n-gram k4 is effective at small batches; Suffix gains more at larger batches, with KV preemption at B=64 auto KV. B=256 Suffix k16 is the best measured 4060 cell in this extension.
-3. Neural draft methods that work on other cards could not fit on the 4060 under the selected 4096-token target context: the smoke logs show too little KV cache after loading the target and draft. This is a real feasibility boundary, not an omitted successful timing result.
-4. H100/H200 and 3090 are substantially faster in absolute AWQ 8B throughput, but their much larger memory/bandwidth resources and serving limits differ. Method ratios against each card's AR baseline, cache use, preemptions, and fit feasibility are the more informative cross-card view.
-5. The common AWQ table is single-run per cell for several source snapshots; it does not supply uniform confidence intervals. The 3090 rows contain repeated runs but different schedules and a separate 4B repetition. The local 2080 Ti prompt-stress source is incomplete for exact trace matching.
-6. 4090D and B300 have no fetched measured cells. BF16/FP16 and 32B data remain separate regimes and do not constitute 4060 measurements. Task-quality scoring and exact-output agreement are not part of this first-wave report.
+1. No GPU or speculative method dominates every comparison dimension. H100/H200 lead measured absolute throughput at common AWQ 8B concurrency; 3090 has large low-load EAGLE-3 gains and strong throughput scaling; 2080 Ti has smaller, relatively consistent gains; and 4060 shows large ratios at higher concurrency under a much tighter memory budget.
+2. The best method changes with concurrency. EAGLE-3 is strongest for 3090 at B=1/4/16, while its B=64 throughput is below AR; H100/H200 shift from DFlash at B=1 to EAGLE-3 at B=4/16 and Suffix at B=64; 2080 Ti's best rows are EAGLE-3 k2; 4060 favors GPU n-gram at B=1/4 and Suffix at B=16/64. Capacity events qualify the 4060 B=64 result and the 2080 Ti B=256 result.
+3. At B=256, H100/H200 Suffix provide stable measured gains without preemptions, 4060 Suffix provides a 1.35× gain without preemptions, and the 2080 Ti EAGLE-3 result is effectively break-even with 51 preemptions. The 3090 has no B=256 result, so that point cannot be treated as a five-card comparison.
+4. The 4060 first wave also provides detailed auto/FP8 KV, calibrated open-loop, low-load, long-context, and method-fit evidence. Neural draft methods could not fit under its selected context and memory settings. These findings document that card's feasibility envelope; they do not imply a general ranking over the other GPUs.
+5. The common AWQ table is single-run per cell for several source snapshots; it does not supply uniform confidence intervals. The 3090 rows contain repeated runs with different schedules and a separate 4B repetition. The local 2080 Ti prompt-stress source is incomplete for exact trace matching. Hardware, runtime, memory ceilings, and server limits differ, so absolute performance is descriptive and within-card ratios are the cleaner method comparison.
+6. 4090D and B300 have no fetched measured cells. BF16/FP16 and 32B data remain separate model/precision regimes. Task-quality scoring and exact-output agreement are not part of this report.
 
 ## Reproducibility and data files
 

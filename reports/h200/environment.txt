@@ -1,0 +1,60 @@
+== session dsw-121316-5c97885889-s8fdr 2026-11-05T00:34:55 deadline 2026-11-06T00:34:55 (RUN_HOURS=24) code 3cb02b3
+index, name, driver_version, memory.used [MiB], memory.total [MiB], compute_cap, power.limit [W], power.max_limit [W], pcie.link.gen.max, pcie.link.width.max, clocks.max.sm [MHz], clocks.max.memory [MHz]
+0, NVIDIA H200, 570.133.20, 0 MiB, 143771 MiB, 9.0, 700.00 W, 700.00 W, 5, 16, 1980 MHz, 3201 MHz
+3.12.3 torch 2.13.0+cu130 cuda 13.0 vllm 0.32.0
+== session dsw-121316-5c97885889-s8fdr 2026-11-05T00:54:47 deadline 2026-11-06T00:54:37 (RUN_HOURS=24) code 3cb02b3
+index, name, driver_version, memory.used [MiB], memory.total [MiB], compute_cap, power.limit [W], power.max_limit [W], pcie.link.gen.max, pcie.link.width.max, clocks.max.sm [MHz], clocks.max.memory [MHz]
+0, NVIDIA H200, 570.133.20, 9035 MiB, 143771 MiB, 9.0, 700.00 W, 700.00 W, 5, 16, 1980 MHz, 3201 MHz
+3.12.3 torch 2.13.0+cu130 cuda 13.0 vllm 0.32.0
+== session dsw-121316-7f6775cbdd-lvb4v 2026-11-05T14:10:39 deadline 2026-11-06T14:10:39 (RUN_HOURS=24) code b1c213b
+index, name, driver_version, memory.used [MiB], memory.total [MiB], compute_cap, power.limit [W], power.max_limit [W], pcie.link.gen.max, pcie.link.width.max, clocks.max.sm [MHz], clocks.max.memory [MHz]
+0, NVIDIA H200, 570.133.20, 0 MiB, 143771 MiB, 9.0, 700.00 W, 700.00 W, 5, 16, 1980 MHz, 3201 MHz
+3.12.3 torch 2.13.0+cu130 cuda 13.0 vllm 0.32.0
+== session dsw-121316-7f8bc74664-ggv7g 2026-11-05T16:01:37 deadline 2026-11-06T16:01:37 (RUN_HOURS=24) code 334ba58
+index, name, driver_version, memory.used [MiB], memory.total [MiB], compute_cap, power.limit [W], power.max_limit [W], pcie.link.gen.max, pcie.link.width.max, clocks.max.sm [MHz], clocks.max.memory [MHz]
+0, NVIDIA H200, 570.133.20, 0 MiB, 143771 MiB, 9.0, 700.00 W, 700.00 W, 5, 16, 1980 MHz, 3201 MHz
+3.12.3 torch 2.13.0+cu130 cuda 13.0 vllm 0.32.0
+== session dsw-121316-7f8bc74664-ggv7g 2026-11-05T18:18:33 deadline 2026-11-06T18:18:33 (RUN_HOURS=24) code 334ba58
+index, name, driver_version, memory.used [MiB], memory.total [MiB], compute_cap, power.limit [W], power.max_limit [W], pcie.link.gen.max, pcie.link.width.max, clocks.max.sm [MHz], clocks.max.memory [MHz]
+0, NVIDIA H200, 570.133.20, 0 MiB, 143771 MiB, 9.0, 700.00 W, 700.00 W, 5, 16, 1980 MHz, 3201 MHz
+3.12.3 torch 2.13.0+cu130 cuda 13.0 vllm 0.32.0
+== session dsw-121316-598957d484-ww5zt 2026-11-05T19:19:41 deadline 2026-11-06T19:19:41 (RUN_HOURS=24) code 334ba58
+index, name, driver_version, memory.used [MiB], memory.total [MiB], compute_cap, power.limit [W], power.max_limit [W], pcie.link.gen.max, pcie.link.width.max, clocks.max.sm [MHz], clocks.max.memory [MHz]
+0, NVIDIA H200, 570.133.20, 0 MiB, 143771 MiB, 9.0, 700.00 W, 700.00 W, 5, 16, 1980 MHz, 3201 MHz
+3.12.3 torch 2.13.0+cu130 cuda 13.0 vllm 0.32.0
+== session dsw-121580-77f698b467-nk965 2026-11-05T20:15:48 deadline 2026-11-06T20:15:48 (RUN_HOURS=24) code 334ba58
+index, name, driver_version, memory.used [MiB], memory.total [MiB], compute_cap, power.limit [W], power.max_limit [W], pcie.link.gen.max, pcie.link.width.max, clocks.max.sm [MHz], clocks.max.memory [MHz]
+0, NVIDIA H200, 570.133.20, 0 MiB, 143771 MiB, 9.0, 700.00 W, 700.00 W, 5, 16, 1980 MHz, 3201 MHz
+3.12.3 torch 2.13.0+cu130 cuda 13.0 vllm 0.32.0
+== session dsw-121580-77f698b467-nk965 2026-11-05T22:18:01 deadline 2026-11-06T22:18:01 (RUN_HOURS=24) code 334ba58
+index, name, driver_version, memory.used [MiB], memory.total [MiB], compute_cap, power.limit [W], power.max_limit [W], pcie.link.gen.max, pcie.link.width.max, clocks.max.sm [MHz], clocks.max.memory [MHz]
+0, NVIDIA H200, 570.133.20, 0 MiB, 143771 MiB, 9.0, 700.00 W, 700.00 W, 5, 16, 1980 MHz, 3201 MHz
+3.12.3 torch 2.13.0+cu130 cuda 13.0 vllm 0.32.0
+== session dsw-121580-77f698b467-nk965 2026-11-05T23:14:20 deadline 2026-11-06T23:14:20 (RUN_HOURS=24) code 334ba58
+index, name, driver_version, memory.used [MiB], memory.total [MiB], compute_cap, power.limit [W], power.max_limit [W], pcie.link.gen.max, pcie.link.width.max, clocks.max.sm [MHz], clocks.max.memory [MHz]
+0, NVIDIA H200, 570.133.20, 0 MiB, 143771 MiB, 9.0, 700.00 W, 700.00 W, 5, 16, 1980 MHz, 3201 MHz
+3.12.3 torch 2.13.0+cu130 cuda 13.0 vllm 0.32.0
+== session dsw-121580-77f698b467-nk965 2026-11-05T23:22:07 deadline 2026-11-06T23:22:07 (RUN_HOURS=24) code 334ba58
+index, name, driver_version, memory.used [MiB], memory.total [MiB], compute_cap, power.limit [W], power.max_limit [W], pcie.link.gen.max, pcie.link.width.max, clocks.max.sm [MHz], clocks.max.memory [MHz]
+0, NVIDIA H200, 570.133.20, 0 MiB, 143771 MiB, 9.0, 700.00 W, 700.00 W, 5, 16, 1980 MHz, 3201 MHz
+3.12.3 torch 2.13.0+cu130 cuda 13.0 vllm 0.32.0
+== session dsw-121316-694fd64ddd-hppvq 2026-11-05T23:22:46 deadline 2026-11-06T23:22:46 (RUN_HOURS=24) code 334ba58
+index, name, driver_version, memory.used [MiB], memory.total [MiB], compute_cap, power.limit [W], power.max_limit [W], pcie.link.gen.max, pcie.link.width.max, clocks.max.sm [MHz], clocks.max.memory [MHz]
+0, NVIDIA H200, 570.133.20, 0 MiB, 143771 MiB, 9.0, 700.00 W, 700.00 W, 5, 16, 1980 MHz, 3201 MHz
+3.12.3 torch 2.13.0+cu130 cuda 13.0 vllm 0.32.0
+== session dsw-121580-75765dd8cc-cm7hh 2026-11-06T00:32:48 deadline 2026-11-07T00:32:48 (RUN_HOURS=24) code 334ba58
+index, name, driver_version, memory.used [MiB], memory.total [MiB], compute_cap, power.limit [W], power.max_limit [W], pcie.link.gen.max, pcie.link.width.max, clocks.max.sm [MHz], clocks.max.memory [MHz]
+0, NVIDIA H200, 570.133.20, 0 MiB, 143771 MiB, 9.0, 700.00 W, 700.00 W, 5, 16, 1980 MHz, 3201 MHz
+3.12.3 torch 2.13.0+cu130 cuda 13.0 vllm 0.32.0
+== session dsw-121316-74c949dfdd-lpbg8 2026-11-06T11:25:20 deadline 2026-11-07T11:25:20 (RUN_HOURS=24) code 334ba58
+index, name, driver_version, memory.used [MiB], memory.total [MiB], compute_cap, power.limit [W], power.max_limit [W], pcie.link.gen.max, pcie.link.width.max, clocks.max.sm [MHz], clocks.max.memory [MHz]
+0, NVIDIA H200, 570.133.20, 0 MiB, 143771 MiB, 9.0, 700.00 W, 700.00 W, 5, 16, 1980 MHz, 3201 MHz
+3.12.3 torch 2.13.0+cu130 cuda 13.0 vllm 0.32.0
+== session dsw-121580-8644f5bf9-skgph 2026-11-06T11:43:11 deadline 2026-11-07T11:43:11 (RUN_HOURS=24) code de20e79
+index, name, driver_version, memory.used [MiB], memory.total [MiB], compute_cap, power.limit [W], power.max_limit [W], pcie.link.gen.max, pcie.link.width.max, clocks.max.sm [MHz], clocks.max.memory [MHz]
+0, NVIDIA H200, 570.133.20, 0 MiB, 143771 MiB, 9.0, 700.00 W, 700.00 W, 5, 16, 1980 MHz, 3201 MHz
+3.12.3 torch 2.13.0+cu130 cuda 13.0 vllm 0.32.0
+== session dsw-121580-8644f5bf9-skgph 2026-11-06T12:34:28 deadline 2026-11-07T12:34:28 (RUN_HOURS=24) code 4898765
+index, name, driver_version, memory.used [MiB], memory.total [MiB], compute_cap, power.limit [W], power.max_limit [W], pcie.link.gen.max, pcie.link.width.max, clocks.max.sm [MHz], clocks.max.memory [MHz]
+0, NVIDIA H200, 570.133.20, 0 MiB, 143771 MiB, 9.0, 700.00 W, 700.00 W, 5, 16, 1980 MHz, 3201 MHz
+3.12.3 torch 2.13.0+cu130 cuda 13.0 vllm 0.32.0

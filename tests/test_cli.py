@@ -11,6 +11,7 @@ import unittest
 from pathlib import Path
 
 import synth
+import run_cells
 from synth import ROOT, metrics_samples, request_record, write_cell, write_summary
 
 BENCH = ROOT / 'bench'
@@ -120,6 +121,39 @@ class Speedup(unittest.TestCase):
 
 
 @unittest.skipIf(NO_NUMPY, 'needs numpy')
+class Steptime(unittest.TestCase):
+    def test_the_fit_and_the_crossover_table_are_written(self):
+        run_dir = closed_loop_run()
+        out_file = Path(tempfile.mkdtemp()) / 'steptime.md'
+        out = run('steptime.py', run_dir, '--ref', 'ar_full', '--card', 'small:0.25:0.1', '--out', out_file)
+        self.assertIn('| d (eagle3_k2_full) |', out)
+        self.assertIn('| d (eagle3_k4_full) |', out)
+        self.assertNotIn('_fp8', out)  # same server selection as speedup.py
+        self.assertIn('| measured card | small |', out)
+        js = json.loads(out_file.with_suffix('.json').read_text())
+        self.assertEqual(sorted(js['terms']['d']), ['eagle3_k2_full', 'eagle3_k4_full'])
+        self.assertEqual(sorted(js['crossover']), ['eagle3_k2_full@measured card', 'eagle3_k2_full@small',
+                                                   'eagle3_k4_full@measured card', 'eagle3_k4_full@small'])
+
+
+@unittest.skipIf(NO_NUMPY, 'needs numpy')
+class Score(unittest.TestCase):
+    def test_a_run_is_scored_against_the_dataset_through_its_trace(self):
+        tmp = Path(tempfile.mkdtemp())
+        data = tmp / 'gsm.jsonl'
+        data.write_text(''.join(json.dumps(dict(question=q, answer=f'#### {a}')) + '\n' for q, a in (('1+1?', 2), ('2+3?', 5))))
+        (tmp / 'trace').mkdir()
+        (tmp / 'trace' / 'requests.jsonl').write_text(
+            ''.join(json.dumps(dict(id=i, source_id=f'gsm8k-{i}')) + '\n' for i in range(2)))
+        for name, answers in (('ar_full', ('2', '5')), ('eagle3_k2_full_fp8', ('2', '6'))):
+            write_cell(tmp / 'run' / name / 'conc1',
+                       [request_record(i, 0.0, [(1.0, 2, 4)], text=f'#### {x}') for i, x in enumerate(answers)])
+        out = run('score.py', tmp / 'run', '--trace', tmp / 'trace', '--dataset', 'gsm8k', '--data', data)
+        self.assertIn('| ar_full | conc1 | 2 | 2 | 2 | 1.000 |', out)
+        self.assertIn('| eagle3_k2_full_fp8 | conc1 | 2 | 2 | 1 | 0.500 |', out)
+
+
+@unittest.skipIf(NO_NUMPY, 'needs numpy')
 class Agreement(unittest.TestCase):
     def test_closed_loop_runs_can_be_checked_at_all(self):
         run_dir = Path(tempfile.mkdtemp()) / 'run'
@@ -201,6 +235,41 @@ class RunCells(unittest.TestCase):
                                         servers=[dict(name='ar', method='ar', rates=[1])])))
         run('run_cells.py', '--plan', plan, '--models', '/models', '--out', tmp / 'out', '--deadline', '1')
         self.assertEqual(json.loads((tmp / 'out' / 'plan.json').read_text())['max_tokens'], 777)
+
+    def test_resume_keeps_the_finished_servers_and_runs_the_rest(self):
+        # an earlier session finished ar_full and its warm-up, had a failed cell on eagle3_k2_full and a server that
+        # did not start; only the first two are kept, and the deadline skips the rest instead of starting vLLM
+        tmp = Path(tempfile.mkdtemp())
+        plan = tmp / 'plan.json'
+        names = ['ar_full_warmup', 'ar_full', 'eagle3_k2_full', 'dflash_k8_full', 'draft_k2_full']
+        plan.write_text(json.dumps(dict(trace='traces/none', servers=[dict(name=n, method='ar', concurrency=[1]) for n in names])))
+        ok = dict(concurrency=1, returncode=0, validation=dict(ok=True))
+        (tmp / 'out').mkdir()
+        (tmp / 'out' / 'run_log.json').write_text(json.dumps([
+            dict(name='ar_full_warmup', healthy=True, cleanup_ok=True, capacity={}, cells=[],
+                 fingerprint=run_cells.fingerprint(json.loads(plan.read_text()),
+                     json.loads(plan.read_text())['servers'][0], '/models')),
+            dict(name='ar_full', healthy=True, cleanup_ok=True, capacity={'kv_cache_tokens': '88,080'}, cells=[ok],
+                 fingerprint=run_cells.fingerprint(json.loads(plan.read_text()),
+                     json.loads(plan.read_text())['servers'][1], '/models')),
+            dict(name='eagle3_k2_full', healthy=True, capacity={}, cells=[ok, dict(concurrency=4, returncode=1)]),
+            dict(name='dflash_k8_full', healthy=False, capacity={}, cells=[])]))
+        out = run('run_cells.py', '--plan', plan, '--models', '/models', '--out', tmp / 'out', '--deadline', '1', '--resume')
+        summary = json.loads(out.strip().splitlines()[-1])
+        self.assertEqual((summary['ran'], summary['resumed']), (2, 2))
+        self.assertEqual(summary['skipped_at_deadline'], ['eagle3_k2_full', 'dflash_k8_full', 'draft_k2_full'])
+        log = json.loads((tmp / 'out' / 'run_log.json').read_text())
+        self.assertEqual([e['name'] for e in log], names)
+        self.assertEqual(log[1]['capacity'], {'kv_cache_tokens': '88,080'})
+
+    def test_without_resume_an_earlier_log_is_replaced(self):
+        tmp = Path(tempfile.mkdtemp())
+        plan = tmp / 'plan.json'
+        plan.write_text(json.dumps(dict(trace='traces/none', servers=[dict(name='ar_full', method='ar', concurrency=[1])])))
+        (tmp / 'out').mkdir()
+        (tmp / 'out' / 'run_log.json').write_text(json.dumps([dict(name='ar_full', healthy=True, capacity={}, cells=[])]))
+        out = run('run_cells.py', '--plan', plan, '--models', '/models', '--out', tmp / 'out', '--deadline', '1')
+        self.assertEqual(json.loads(out.strip().splitlines()[-1])['skipped_at_deadline'], ['ar_full'])
 
 
 if __name__ == '__main__':

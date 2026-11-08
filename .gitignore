@@ -5,4 +5,12 @@ results/
 data/
 models/
 *.tar
+*.tar.gz
+*.log
+# scripts/run_h200.sh's env, models, data and caches (WORK)
+work/
 __pycache__/
+# temporary names network file systems give a file that is replaced while a process still has it open
+# (silly rename: .efc_* from Alibaba Cloud EFC for NAS/CPFS, .nfs* from NFS)
+.efc_*
+.nfs*

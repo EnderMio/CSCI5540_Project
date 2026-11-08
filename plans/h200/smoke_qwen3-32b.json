@@ -1,0 +1,130 @@
+{
+ "purpose": "Feasibility on one H200 (not a measurement): qwen3-32b with every SD method starts and generates on the full card, FP8 KV starts, and every method starts at 80 GiB. Check server.log for each failure, then regenerate the plans with --skip for methods that cannot start.",
+ "trace": "traces/ic_pilot_n64",
+ "max_tokens": 256,
+ "limit": 16,
+ "server_defaults": {
+  "gpu_util": 0.9,
+  "max_model_len": 8192
+ },
+ "stop_on_baseline_failure": true,
+ "servers": [
+  {
+   "name": "qwen3-32b_ar",
+   "target": "qwen3-32b",
+   "method": "ar",
+   "rates": [
+    2
+   ]
+  },
+  {
+   "name": "qwen3-32b_eagle3_k2",
+   "target": "qwen3-32b",
+   "method": "eagle3",
+   "k": 2,
+   "rates": [
+    2
+   ]
+  },
+  {
+   "name": "qwen3-32b_ngram_gpu_k2",
+   "target": "qwen3-32b",
+   "method": "ngram_gpu",
+   "k": 2,
+   "rates": [
+    2
+   ]
+  },
+  {
+   "name": "qwen3-32b_draft_k2",
+   "target": "qwen3-32b",
+   "method": "draft",
+   "k": 2,
+   "rates": [
+    2
+   ]
+  },
+  {
+   "name": "qwen3-32b_suffix_k8",
+   "target": "qwen3-32b",
+   "method": "suffix",
+   "k": 8,
+   "rates": [
+    2
+   ]
+  },
+  {
+   "name": "qwen3-32b_ar_fp8",
+   "target": "qwen3-32b",
+   "method": "ar",
+   "kv_cache_dtype": "fp8",
+   "rates": [
+    2
+   ]
+  },
+  {
+   "name": "qwen3-32b_eagle3_k2_fp8",
+   "target": "qwen3-32b",
+   "method": "eagle3",
+   "k": 2,
+   "kv_cache_dtype": "fp8",
+   "rates": [
+    2
+   ]
+  },
+  {
+   "name": "qwen3-32b_ar_m80",
+   "target": "qwen3-32b",
+   "method": "ar",
+   "gpu_mem_gib": 80,
+   "max_model_len": 8192,
+   "rates": [
+    2
+   ]
+  },
+  {
+   "name": "qwen3-32b_eagle3_k2_m80",
+   "target": "qwen3-32b",
+   "method": "eagle3",
+   "k": 2,
+   "gpu_mem_gib": 80,
+   "max_model_len": 8192,
+   "rates": [
+    2
+   ]
+  },
+  {
+   "name": "qwen3-32b_ngram_gpu_k2_m80",
+   "target": "qwen3-32b",
+   "method": "ngram_gpu",
+   "k": 2,
+   "gpu_mem_gib": 80,
+   "max_model_len": 8192,
+   "rates": [
+    2
+   ]
+  },
+  {
+   "name": "qwen3-32b_draft_k2_m80",
+   "target": "qwen3-32b",
+   "method": "draft",
+   "k": 2,
+   "gpu_mem_gib": 80,
+   "max_model_len": 8192,
+   "rates": [
+    2
+   ]
+  },
+  {
+   "name": "qwen3-32b_suffix_k8_m80",
+   "target": "qwen3-32b",
+   "method": "suffix",
+   "k": 8,
+   "gpu_mem_gib": 80,
+   "max_model_len": 8192,
+   "rates": [
+    2
+   ]
+  }
+ ]
+}

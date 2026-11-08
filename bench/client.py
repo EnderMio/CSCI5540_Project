@@ -87,6 +87,8 @@ async def main_async(a):
         reqs = [json.loads(l) for l in f]
     if a.limit:
         reqs = reqs[:a.limit]
+    if not reqs:
+        raise ValueError('trace contains no requests')
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     timeout = aiohttp.ClientTimeout(total=a.request_timeout)
@@ -106,7 +108,10 @@ async def main_async(a):
     (out / 'client.json').write_text(json.dumps(dict(vars(a), served_model=served, wall_start=wall0,
                                                      n_requests=len(reqs)), indent=1))
     n_err = sum(1 for r in recs if r['error'])
-    print(json.dumps(dict(n=len(recs), errors=n_err, last_finish=max(r['finished'] for r in recs))))
+    invalid = sum(1 for r in recs if r['error'] or not r['text'].strip()
+                  or r['finish_reason'] not in ('stop', 'length'))
+    print(json.dumps(dict(n=len(recs), errors=n_err, invalid=invalid, last_finish=max(r['finished'] for r in recs))))
+    return 1 if invalid else 0
 
 
 def main():
@@ -123,7 +128,7 @@ def main():
     ap.add_argument('--request-timeout', type=float, default=900.0)
     ap.add_argument('--scrape-interval', type=float, default=0.5)
     ap.add_argument('--out', required=True)
-    asyncio.run(main_async(ap.parse_args()))
+    raise SystemExit(asyncio.run(main_async(ap.parse_args())))
 
 
 if __name__ == '__main__':

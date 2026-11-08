@@ -95,11 +95,13 @@ and vLLM V1 preempts by recomputation, not swapping. So:
    | --- | --- |
    | Qwen3-8B-AWQ | full card, 8 GiB, 22 GiB |
    | Qwen3-8B | full card, 22 GiB, 80 GiB |
-   | Qwen3-32B | full card, 80 GiB, 141 GiB |
+   | Qwen3-32B | full card, 80 GiB, 126 GiB (the real H200's 0.90 × 140.4 GiB) |
 
    - Each plan: AR and every SD method × k, at BF16 and FP8 KV, B ∈ {1, 4, 16, 64, 256}.
    - About 24–28 servers and 4–5 hours per plan. Set `RUN_SECONDS` above its default of 9000 s, or split the plan.
-   - Summarize with `bench/speedup.py RUN_DIR --ref ar_<memory>` (and `--ref ar_<memory>_fp8` for the FP8 servers).
+   - Summarize with `bench/speedup.py RUN_DIR --ref ar_<memory>` (and `--ref ar_<memory>_fp8` for the FP8 servers);
+     `bench/steptime.py` with the same `--ref` fits the step-time model and gives B* per server, and with `--card`
+     for cards not run.
 5. **`plans/b300/calib_<target>.json`**: online load calibration on the calib half. The rate grid reaches 48 req/s, so the
    calib trace must hold rate × 60 s requests (`--n 3000` or more). Then fix SLOs and the online grid.
 6. **Online main sweep, prefix caching and offload** on multi-turn traces, after the multi-turn client exists.

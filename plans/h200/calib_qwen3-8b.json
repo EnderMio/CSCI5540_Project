@@ -1,0 +1,73 @@
+{
+ "purpose": "Load calibration on one H200, qwen3-8b, full card: AR light-load medians fix the SLOs, and each method's saturation places the online grid.",
+ "trace": "traces/ic_calib_n2400",
+ "max_tokens": 1024,
+ "duration_s": 60,
+ "min_requests": 30,
+ "server_defaults": {
+  "target": "qwen3-8b",
+  "gpu_util": 0.9,
+  "max_model_len": 8192
+ },
+ "servers": [
+  {
+   "name": "ar",
+   "method": "ar",
+   "rates": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    24,
+    32,
+    40
+   ]
+  },
+  {
+   "name": "eagle3_k2",
+   "method": "eagle3",
+   "k": 2,
+   "rates": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    24,
+    32,
+    40
+   ]
+  },
+  {
+   "name": "draft_k2",
+   "method": "draft",
+   "k": 2,
+   "rates": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    24,
+    32,
+    40
+   ]
+  },
+  {
+   "name": "dflash_k8",
+   "method": "dflash",
+   "k": 8,
+   "rates": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    24,
+    32,
+    40
+   ]
+  }
+ ]
+}

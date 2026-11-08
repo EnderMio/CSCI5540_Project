@@ -1,0 +1,11 @@
+run,part,server,method,k,gpu_util,trace,concurrency,tokens_per_s,tpot_p50,step_ms,running_mean,kv_usage_max,preemptions,sd_mean_accept_len,n_requests_inside,errors
+local_2080ti_awq_full_auto_probe,local_2080ti_awq_full_auto_probe,ar_full,ar,,,traces/ic_main_n800,1,84.84,0.01145,11.786893,1.0,0.010086,0.0,,9,0
+local_2080ti_awq_full_auto_probe,local_2080ti_awq_full_auto_probe,ar_full,ar,,,traces/ic_main_n800,4,264.48,0.014916,15.045246,3.979167,0.028999,0.0,,23,0
+local_2080ti_awq_full_auto_probe,local_2080ti_awq_full_auto_probe,ar_full,ar,,,traces/ic_main_n800,16,592.48,0.027079,26.831129,15.896907,0.095641,0.0,,40,0
+local_2080ti_awq_full_auto_probe,local_2080ti_awq_full_auto_probe,ar_full,ar,,,traces/ic_main_n800,64,817.4,0.079445,78.016679,63.770833,0.364373,0.0,,22,0
+local_2080ti_awq_full_auto_probe,local_2080ti_awq_full_auto_probe,ar_full,ar,,,traces/ic_main_n800,256,1301.54,,192.209553,250.168421,1.0,34.0,,0,0
+local_2080ti_awq_full_auto_probe,local_2080ti_awq_full_auto_probe,ngram_gpu_k2_full,ngram_gpu,2,,traces/ic_main_n800,1,88.2,0.010484,14.505367,1.0,0.012166,0.0,1.278621,9,0
+local_2080ti_awq_full_auto_probe,local_2080ti_awq_full_auto_probe,ngram_gpu_k2_full,ngram_gpu,2,,traces/ic_main_n800,4,235.7,0.016492,21.230222,3.989583,0.031233,0.0,1.248078,20,0
+local_2080ti_awq_full_auto_probe,local_2080ti_awq_full_auto_probe,ngram_gpu_k2_full,ngram_gpu,2,,traces/ic_main_n800,16,531.88,0.029697,38.679758,15.895833,0.099147,0.0,1.294039,36,0
+local_2080ti_awq_full_auto_probe,local_2080ti_awq_full_auto_probe,ngram_gpu_k2_full,ngram_gpu,2,,traces/ic_main_n800,64,788.16,0.082312,107.076917,63.697917,0.373525,0.0,1.326277,19,0
+local_2080ti_awq_full_auto_probe,local_2080ti_awq_full_auto_probe,ngram_gpu_k2_full,ngram_gpu,2,,traces/ic_main_n800,256,951.02,,342.270772,252.739583,0.962048,0.0,1.288596,0,0

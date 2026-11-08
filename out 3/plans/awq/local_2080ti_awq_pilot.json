@@ -1,0 +1,26 @@
+{
+  "purpose": "RTX 2080 Ti Qwen3-8B-AWQ pilot",
+  "trace": "traces/ic_pilot_n64",
+  "max_tokens": 128,
+  "limit": 64,
+  "server_defaults": {
+    "target": "qwen3-8b-awq",
+    "dtype": "auto",
+    "kv_cache_dtype": "auto",
+    "gpu_mem_gib": 18,
+    "max_model_len": 2048,
+    "max_num_seqs": 8,
+    "extra_args": [
+      "--enforce-eager",
+      "--tokenizer",
+      "/mnt/d/models/Qwen--Qwen3-8B-tokenizer"
+    ]
+  },
+  "servers": [
+    {
+      "name": "ar",
+      "method": "ar",
+      "rates": [0.25, 0.5, 1.0]
+    }
+  ]
+}

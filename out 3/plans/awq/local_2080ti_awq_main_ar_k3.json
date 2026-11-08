@@ -1,0 +1,31 @@
+{
+ "purpose": "RTX 2080 Ti AWQ main run: ar k=3",
+ "trace": "traces/ic_kvstress_1536",
+ "max_tokens": 256,
+ "duration_s": 90.0,
+ "min_requests": 16,
+ "server_defaults": {
+  "target": "qwen3-8b-awq",
+  "dtype": "auto",
+  "kv_cache_dtype": "auto",
+  "gpu_mem_gib": 18.0,
+  "max_model_len": 2048,
+  "max_num_seqs": 8,
+  "extra_args": [
+   "--enforce-eager",
+   "--tokenizer",
+   "/home/keith/models/Qwen3-8B-tokenizer"
+  ]
+ },
+ "servers": [
+  {
+   "name": "ar_k3",
+   "method": "ar",
+   "k": 3,
+   "rates": [
+    0.25,
+    0.5
+   ]
+  }
+ ]
+}

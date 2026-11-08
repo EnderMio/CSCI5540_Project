@@ -1,0 +1,26 @@
+{
+  "purpose": "RTX 2080 Ti 22 GiB AWQ smoke test",
+  "trace": "traces/ic_pilot_n64",
+  "max_tokens": 128,
+  "limit": 8,
+  "server_defaults": {
+    "target": "qwen3-8b-awq",
+    "dtype": "auto",
+    "kv_cache_dtype": "auto",
+    "gpu_mem_gib": 18,
+    "max_model_len": 2048,
+    "max_num_seqs": 16
+  },
+  "servers": [
+    {
+      "name": "ar",
+      "method": "ar",
+      "rates": [0.25],
+      "extra_args": [
+        "--enforce-eager",
+        "--tokenizer",
+        "/home/keith/models/Qwen--Qwen3-8B-tokenizer"
+      ]
+    }
+  ]
+}

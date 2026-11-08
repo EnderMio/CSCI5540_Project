@@ -12,7 +12,9 @@
 
 ### 1. Speculative-decoding gains change with concurrency
 
-The relative gain curves show three distinct patterns: the 2080 Ti is modest but steady, the 3090's EAGLE-3 gain erodes below AR at high concurrency, and H100/H200 move from DFlash at B=1 to EAGLE-3/Suffix as concurrency rises. The 4060's large B=64 ratio needs the KV-pressure caveat shown in the plot and detail table.
+The relative gain curves show three distinct patterns: the 2080 Ti is modest and fairly steady, the 3090's EAGLE-3 gain erodes below AR at high concurrency, and H100/H200 move from DFlash at B=1 to EAGLE-3/Suffix as concurrency rises. The 4060 curve rises for a different measured reason: it selects a different best method at each point (GPU n-gram k4 at B=1/4, Suffix k8 at B=16, and Suffix k16 at B=64), while its AR throughput stops scaling from B=16 to B=64 (238.4 to 234.6 tokens/s). Over the same interval, its best SD throughput rises from 425.2 to 678.8 tokens/s, so the ratio increases from 1.78× to 2.89×. This is consistent with the 4060's tighter deployment bottleneck and the changing method mix; the measurements alone do not isolate a single hardware cause. The B=64 Suffix result is capacity-stressed at 98.1% KV use with seven preemptions, so the larger ratio should not be read as an unqualified efficiency win.
+
+By contrast, H100 AR throughput grows from 213.8 to 8,108.6 tokens/s between B=1 and B=64 (about 38×), while its best SD throughput grows from 510.2 to 10,845.9 (about 21×); H200 shows a similar pattern. The 3090 AR grows about 31× over that span while best EAGLE-3 grows about 13×, crossing below AR at B=64. Those faster-growing AR baselines explain the downward speedup ratios on these cards. The 2080 Ti's best EAGLE-3 stays within 1.16–1.26×, with a small dip at B=4/16 and recovery to 1.24× at B=64; it is not strictly decreasing.
 
 ![Best measured SD speedup by GPU and concurrency](figures/cross_hardware/awq8b_speedup_by_concurrency.svg)
 

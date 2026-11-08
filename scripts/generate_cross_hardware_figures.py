@@ -102,6 +102,14 @@ def b256_chart(rows: list[dict[str, str]]) -> None:
     cards = [card for card in CARD_ORDER if any(r["hardware"] == card for r in data)]
     vals = {r["hardware"]: (float(r["ar_tokens_per_s"]), float(r["best_sd_tokens_per_s"]),
                             int(float(r["best_sd_preemptions"]))) for r in data}
+    # RTX 4060 B=256 is stored in its dedicated microbench CSV, outside the
+    # common-concurrency cross-hardware aggregate.
+    local_4060 = read_rows(ROOT / "reports" / "rtx4060" / "microbench_auto_b256_microbench.csv")
+    ar_4060 = next(r for r in local_4060 if r["method"] == "ar")
+    best_4060 = max((r for r in local_4060 if r["method"] != "ar"), key=lambda r: float(r["tokens_per_s"]))
+    vals["RTX 4060"] = (float(ar_4060["tokens_per_s"]), float(best_4060["tokens_per_s"]),
+                        int(float(best_4060["preemptions"])))
+    cards = [card for card in CARD_ORDER if card in vals]
     ymax = 25000
     sy = lambda v: bottom - (v / ymax) * (bottom - top)
     parts = svg_start("B=256: measured AR baseline and best SD throughput",

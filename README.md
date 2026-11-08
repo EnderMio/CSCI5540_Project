@@ -21,6 +21,7 @@ The H100 study covers Qwen3-8B-AWQ, Qwen3-8B BF16 and Qwen3-32B BF16: 425 valid 
 | --- | --- |
 | `docs/` | Shared by the group: the proposal, the working plan, group decisions |
 | `docs/DATA.md` | Where the datasets and tokenizer come from (pinned revisions, SHA256) and the command that rebuilds each `traces/` directory |
+| [`docs/RERUNS_20261108.md`](docs/RERUNS_20261108.md) | **Read before using any result.** The 8 Nov check of every card's results: SuffixDecoding after a server's first cell and DFlash on AWQ targets are not usable; what to rerun or correct per card; what can already go into the report |
 | `members/<github-account>/` | Each member's own experiments: `docs/` (one report per experiment), `plans/` (JSON plans, each fully specifying one job), `members/EnderMio/summaries/` (one small CSV per run). See `members/README.md` |
 | `members/EnderMio/summaries/` | Per-cell CSVs of the Qwen3-4B / RTX 3090 runs. **Start here for analysis and plots.** |
 | [`members/Hetailang/`](members/Hetailang/README.md) | H100 scripts, pinned H200 comparison plans, results, figures, environment records and reproduction instructions |

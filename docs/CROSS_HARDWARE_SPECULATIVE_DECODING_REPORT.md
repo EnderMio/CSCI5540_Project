@@ -1,14 +1,61 @@
-# Cross-hardware speculative decoding results
+# Cross-hardware speculative decoding: findings and evidence
 
-## Executive summary
+## TL;DR
 
-This report compares measured Qwen3-8B-AWQ speculative decoding on five GPUs: RTX 2080 Ti, RTX 3090, H100, H200, and RTX 4060. At common B=1/4/16/64 concurrency, the 2080 Ti shows modest but steady best-method gains (1.16–1.26×); the 3090 has the strongest low-concurrency EAGLE-3 gains (1.87× at B=1) but falls below its AR baseline at B=64 (0.80×); H100 and H200 are closely matched, with their best gain declining from about 2.4× at B=1 to about 1.3× at B=64. The 4060's best measured ratios range from 1.49× to 2.89×, though its B=64 point has seven preemptions and 98.1% KV use. The speedup table and the per-card AR baselines should be read together: ratios describe the speculative-decoding effect within each card, while absolute throughput describes each measured deployment.
+- **Speculative decoding gains depend on GPU and concurrency; no method or card wins every point.** At B=1, H100/H200 DFlash reaches about 2.4×, while the 3090's best EAGLE-3 gain is 1.87×. At B=64, 3090 EAGLE-3 falls below AR (0.80×), while H100/H200 Suffix stays near 1.3×. The 2080 Ti remains around 1.2×; the 4060 reaches 2.89×, but its B=64 result is capacity-stressed.
+- **Absolute throughput and relative speedup tell different stories.** H100/H200 lead absolute AR throughput at every shared concurrency point. RTX 3090 scales ahead of RTX 2080 Ti as concurrency rises, even while its speculative-decoding gain declines. The 4060 has the lowest absolute throughput in this deployment set, despite high relative gains at larger batches.
+- **At B=256, results are available for four GPUs, not five.** H100/H200 deliver about 18.3–18.7K tokens/s with stable Suffix gains; the 4060 reaches 372 tokens/s at 1.35× AR with no preemptions; 2080 Ti is effectively break-even and has 51 preemptions. RTX 3090 has no B=256 measurement.
+- **Service-load evidence is narrower than the closed-loop comparison.** The matched low-load table covers 2080 Ti and 4060 only, with independently calibrated SLOs. It supports a workload-specific comparison, not a shared-SLA ranking across the five GPUs.
+- **These are deployment comparisons, not equal-memory hardware benchmarks.** Card budgets, sequence limits, runtimes, and some attention backends differ. RTX 4090D and B300 are plans only in the fetched sources and have no measured results here.
 
-The B=256 extension has measurements for the 2080 Ti, H100, H200, and 4060, but not the 3090. The 2080 Ti EAGLE-3 result is effectively break-even and capacity-stressed (51 preemptions); H100 and H200 Suffix reach 18.7K and 18.3K tokens/s (1.29× and 1.24× their AR baselines); the 4060 Suffix reaches 372 tokens/s (1.35×) with no preemptions. These are descriptive deployment results, not equal-memory hardware rankings.
+## Findings and supporting evidence
 
-The comparison combines the local RTX 2080 Ti report, fetched RTX 3090/H100/H200 branch snapshots, and the current RTX 4060 results. RTX 4090D and B300 appear in project plans but have no measured result tables in the fetched branches. The detailed 4060 experiment record remains in [RTX4060_RESULTS.md](RTX4060_RESULTS.md); this report gives the cross-card comparison priority and keeps other model/precision regimes separate.
+### 1. Speculative-decoding gains change with concurrency
 
-## Scope and comparison rules
+The relative gain curves show three distinct patterns: the 2080 Ti is modest but steady, the 3090's EAGLE-3 gain erodes below AR at high concurrency, and H100/H200 move from DFlash at B=1 to EAGLE-3/Suffix as concurrency rises. The 4060's large B=64 ratio needs the KV-pressure caveat shown in the plot and detail table.
+
+![Best measured SD speedup by GPU and concurrency](figures/cross_hardware/awq8b_speedup_by_concurrency.svg)
+
+### 2. Absolute AR throughput favors H100/H200, while 3090 scales past 2080 Ti
+
+The logarithmic plot makes the deployment throughput gap visible without implying equal resource budgets. H100/H200 are close to one another; RTX 3090 and RTX 2080 Ti are nearly tied at B=1, then diverge with concurrency. RTX 4060's absolute baseline remains much lower in this physical 8-GiB deployment, even where its per-card SD ratio is high.
+
+![AR throughput across GPUs and concurrency](figures/cross_hardware/awq8b_ar_throughput_by_concurrency.svg)
+
+AR throughput (tokens/s), B=1 / 4 / 16 / 64:
+
+| RTX 2080 Ti | RTX 3090 | H100 | H200 | RTX 4060 (auto KV) |
+| --- | --- | --- | --- | --- |
+| 84.8 / 264.5 / 592.5 / 817.4 | 83.5 / 318.3 / 1,036.8 / 2,560.7 | 213.8 / 827.3 / 2,993.2 / 8,108.6 | 223.4 / 869.5 / 3,187.1 / 8,591.7 | 34.2 / 122.6 / 238.4 / 234.6 |
+
+### 3. B=256 shows different capacity and method outcomes
+
+The four measured cards span distinct throughput and stability outcomes. H100/H200 Suffix gains have no preemptions; 2080 Ti EAGLE-3 is effectively break-even with full KV and 51 preemptions; 4060 Suffix is 1.35× AR without preemptions. The 3090 point is absent, so do not infer its B=256 behavior from its B≤64 curve.
+
+![B=256 AR and best SD throughput across measured GPUs](figures/cross_hardware/b256_absolute_throughput.svg)
+
+The chart uses a square-root scale so the 4060 remains visible beside the much higher-throughput datacenter GPUs. Its numeric source table and the exact server limits are given in the B=256 supporting-data section below.
+
+### 4. Open-loop service evidence supports only a two-card comparison
+
+The currently matched low-load protocol covers RTX 2080 Ti and RTX 4060. At 0.25 req/s, Suffix k8 attains 87.0% / 100.0% under each card's own SLO; at 0.5 req/s, the respective attainment is 52.8% / 88.9%, with the 2080 Ti queue stable and the 4060 queue stable for this method. Because SLO thresholds are card-specific and the other three GPUs lack this exact matched sweep, these data do not establish a five-card service ranking.
+
+| Offered rate | Method | RTX 2080 Ti SLO attainment | RTX 4060 SLO attainment |
+| ---: | --- | ---: | ---: |
+| 0.25 req/s | AR | 0.0% | 78.3% |
+| 0.25 req/s | GPU n-gram k2 | 0.0% | 82.6% |
+| 0.25 req/s | Suffix k8 | 87.0% | 100.0% |
+| 0.50 req/s | AR | 0.0% | 27.8% |
+| 0.50 req/s | GPU n-gram k2 | 0.0% | 47.2% |
+| 0.50 req/s | Suffix k8 | 52.8% | 88.9% |
+
+![Matched low-load SLO attainment for RTX 2080 Ti and RTX 4060](figures/cross_hardware/lowload_slo_attainment_2080ti_4060.svg)
+
+## Scope and provenance
+
+This report compares measured Qwen3-8B-AWQ speculative decoding on RTX 2080 Ti, RTX 3090, H100, H200, and RTX 4060. The local 2080 Ti report, fetched 3090/H100/H200 branch snapshots, and current 4060 data are audited below. The detailed 4060 experiment record is in [RTX4060_RESULTS.md](RTX4060_RESULTS.md); here it is one card among the five compared systems.
+
+### Comparison rules
 
 - Primary shared target: Qwen3-8B-AWQ, InstructCoder `ic_main_n800`, greedy decoding. Input revision and file hashes are recorded in [`plans/rtx4060/input_manifest.json`](../plans/rtx4060/input_manifest.json).
 - Closed-loop comparisons report tokens/s and speedup against that card's own AR result. The common concurrency points are B=1/4/16/64. B=256 is reported separately because the 4060 and other cards use materially different `max_model_len`, `max_num_seqs`, and memory ceilings.
@@ -17,7 +64,7 @@ The comparison combines the local RTX 2080 Ti report, fetched RTX 3090/H100/H200
 - Peak KV use, preemptions, request errors, and capacity failures are retained beside throughput. A zero-error cell is not a quality evaluation.
 - FP8-KV comparisons are within-card and within-method. Attention backend differences are retained as a caveat where branch records show a backend change.
 
-## Source audit
+### Source audit
 
 | Hardware | Audited source | Measured scope and boundary |
 | --- | --- | --- |
@@ -123,7 +170,11 @@ This is workload-shape/configuration alignment, not an equal-capacity or byte-fo
 
 The 4060 used Docker image `csci5540-4060:local4060` (`a8b8c6890998`), PyTorch 2.13.0+cu130, vLLM 0.32.0, Transformers 5.19.0, Python 3.12, and driver 610.88. The GPU was an NVIDIA RTX 4060, compute capability 8.9, 8188 MiB. The full environment is in [`environment.txt`](../reports/rtx4060/environment.txt); the experiment plans and input hashes are in [`plans/rtx4060/`](../plans/rtx4060/).
 
-The report pipeline regenerates the 4060 summaries/plots and the cross-hardware CSVs:
+The report pipeline regenerates the 4060 summaries/plots and the cross-hardware CSVs. The four cross-card SVG figures in this report are regenerated from the normalized and audited source CSVs with:
+
+```bash
+python3 scripts/generate_cross_hardware_figures.py
+```
 
 First copy `docker/4060/.env.example` to `.env` and set the absolute model/data paths visible to Docker. See [`docker/4060/README.md`](../docker/4060/README.md).
 

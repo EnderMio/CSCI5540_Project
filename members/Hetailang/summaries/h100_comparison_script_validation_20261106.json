@@ -1,0 +1,23 @@
+{
+  "checked_utc": "2026-11-06T12:09:48.810454+00:00",
+  "reference_commit": "4e0a4f7b95afd19e3d02a9236d1b9b80c0daf9c1",
+  "reference_plans_byte_matched": 13,
+  "default_groups": 12,
+  "default_reference_cells": 375,
+  "expected_memory_budget_exclusion_cells": 20,
+  "automated_tests_passed": 19,
+  "gpu_benchmarks_launched": false,
+  "prepare_only_passed": true,
+  "resume_prepare_only_passed": true,
+  "prepared_run": "/data/260010071/CSCI5540_Project/results/h100/comparison_extra_ready_20261106",
+  "trace_sha256": {
+    "ic_calib_n2400": {
+      "meta.json": "e7fae3051bff8df0aac7cb6eadeb98e51031e9c2681e581e6408feb00c9fa989",
+      "requests.jsonl": "eafef5ca3ed5a225a1a364023f7bf1445ebc43d6673982efebebcd5afb54bd89"
+    },
+    "ic_main_n800": {
+      "meta.json": "606b25b7f28ba71067d52e8787c0f93868daf77c7ffb34b3d1656af68942fbff",
+      "requests.jsonl": "41847f98e01e540a6d2ff767a37419abc8673fe440e189ef413382d2e82d32bf"
+    }
+  }
+}

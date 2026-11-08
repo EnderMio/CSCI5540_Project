@@ -32,7 +32,10 @@ import lifecycle
 with lifecycle.shutdown_signals():
     proc = subprocess.Popen([sys.executable,'-c','import time; time.sleep(60)'],start_new_session=True)
     try:
-        pathlib.Path({str(ready)!r}).write_text(str(proc.pid))
+        ready_path = pathlib.Path({str(ready)!r})
+        ready_tmp = ready_path.with_suffix('.tmp')
+        ready_tmp.write_text(str(proc.pid))
+        ready_tmp.replace(ready_path)
         time.sleep(60)
     finally:
         lifecycle.stop_group(proc)

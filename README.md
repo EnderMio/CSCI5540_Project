@@ -4,6 +4,12 @@ CSCI5540 Group 5. A controlled measurement of when speculative decoding (SD) hel
 GPU memory budget, separating capacity effects (KV admission, preemption, queueing) from execution costs (drafting,
 verification). Reproduction and characterization; no new decoding algorithm.
 
+**H100 results (7 Nov 2026):** [Hetailang's experiment index](members/Hetailang/README.md),
+[results and H200 comparison](members/Hetailang/docs/H100_RESULTS_20261107.md), and
+[per-cell CSV](members/Hetailang/summaries/h100_overall_20261107/cells.csv).
+The H100 study covers Qwen3-8B-AWQ, Qwen3-8B BF16 and Qwen3-32B BF16: 425 valid measurements and
+20 explicitly excluded 80-GiB-budget cells. The original RTX 3090 study is described below.
+
 - Methods: autoregressive (AR), n-gram prompt lookup, EAGLE-3, Qwen3-0.6B draft model.
 - Target model: Qwen3-4B, non-thinking mode, served with vLLM 0.32 on one RTX 3090.
 - Workloads: InstructCoder now; SPEED-Bench planned. Poisson arrivals.
@@ -17,6 +23,7 @@ verification). Reproduction and characterization; no new decoding algorithm.
 | `docs/DATA.md` | Where the datasets and tokenizer come from (pinned revisions, SHA256) and the command that rebuilds each `traces/` directory |
 | `members/<github-account>/` | Each member's own experiments: `docs/` (one report per experiment), `plans/` (JSON plans, each fully specifying one job), `members/EnderMio/summaries/` (one small CSV per run). See `members/README.md` |
 | `members/EnderMio/summaries/` | Per-cell CSVs of the Qwen3-4B / RTX 3090 runs. **Start here for analysis and plots.** |
+| [`members/Hetailang/`](members/Hetailang/README.md) | H100 scripts, pinned H200 comparison plans, results, figures, environment records and reproduction instructions |
 | `docs/proposal.tex`, `docs/B300_PLAN.md`, `plans/b300/` | The current proposal; mihara-bot's B300 plan and its plans (Qwen3-8B / 32B, more SD methods and KV options) |
 | `tests/` | GPU-free tests of the pipeline (`python -m unittest discover -s tests -t tests`; see `tests/README.md`) |
 | `bench/` | The pipeline: workload sampling, vLLM server launch, replay client, metrics, comparison, microbenchmark |

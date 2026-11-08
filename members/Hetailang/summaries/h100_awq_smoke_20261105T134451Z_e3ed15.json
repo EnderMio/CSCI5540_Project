@@ -1,0 +1,194 @@
+{
+  "recorded_utc": "2026-11-05T14:04:23.029234+00:00",
+  "assessment": "PASS: six method families passed their basic AWQ/ordinary-KV smoke configurations; formal experiment is prepared for user submission to ACP.",
+  "total_valid_responses": 112,
+  "servers": [
+    {
+      "name": "ar_before",
+      "method": "ar",
+      "k": 3,
+      "passed": true,
+      "valid_responses": 16,
+      "gpu_memory_after_mib": [
+        0
+      ],
+      "capacity": {
+        "kv_cache_tokens": "459,168",
+        "max_concurrency": [
+          "8,192",
+          "56.05"
+        ],
+        "available_kv_gib": "63.06",
+        "model_weights_gib": "5.82"
+      },
+      "startup_seconds": 382.25410628318787,
+      "raw_server_directory": "results/h100/lifecycle_20261105T131300Z_ddca87/lifecycle/ar_before"
+    },
+    {
+      "name": "dflash_k8",
+      "method": "dflash",
+      "k": 8,
+      "passed": true,
+      "valid_responses": 16,
+      "gpu_memory_after_mib": [
+        0
+      ],
+      "capacity": {
+        "kv_cache_tokens": "381,360",
+        "max_concurrency": [
+          "8,192",
+          "46.55"
+        ],
+        "available_kv_gib": "59.65",
+        "model_weights_gib": "7.86"
+      },
+      "startup_seconds": 262.17683720588684,
+      "raw_server_directory": "results/h100/lifecycle_20261105T131300Z_ddca87/lifecycle/dflash_k8"
+    },
+    {
+      "name": "ar_after",
+      "method": "ar",
+      "k": 3,
+      "passed": true,
+      "valid_responses": 16,
+      "gpu_memory_after_mib": [
+        0
+      ],
+      "capacity": {
+        "kv_cache_tokens": "463,056",
+        "max_concurrency": [
+          "8,192",
+          "56.53"
+        ],
+        "available_kv_gib": "63.59",
+        "model_weights_gib": "5.82"
+      },
+      "startup_seconds": 168.13044333457947,
+      "raw_server_directory": "results/h100/lifecycle_20261105T131300Z_ddca87/lifecycle/ar_after"
+    },
+    {
+      "name": "eagle3_k2",
+      "method": "eagle3",
+      "k": 2,
+      "passed": true,
+      "valid_responses": 16,
+      "gpu_memory_after_mib": [
+        0
+      ],
+      "capacity": {
+        "kv_cache_tokens": "428,688",
+        "max_concurrency": [
+          "8,192",
+          "52.33"
+        ],
+        "available_kv_gib": "60.51",
+        "model_weights_gib": "6.57"
+      },
+      "startup_seconds": 256.1688389778137,
+      "raw_server_directory": "results/h100/awq_tierA_20261105T134451Z_e3ed15/smoke/eagle3_k2"
+    },
+    {
+      "name": "ngram_gpu_k2",
+      "method": "ngram_gpu",
+      "k": 2,
+      "passed": true,
+      "valid_responses": 16,
+      "gpu_memory_after_mib": [
+        0
+      ],
+      "capacity": {
+        "kv_cache_tokens": "456,576",
+        "max_concurrency": [
+          "8,192",
+          "55.73"
+        ],
+        "available_kv_gib": "62.7",
+        "model_weights_gib": "5.82"
+      },
+      "startup_seconds": 186.11025309562683,
+      "raw_server_directory": "results/h100/awq_tierA_20261105T134451Z_e3ed15/smoke/ngram_gpu_k2"
+    },
+    {
+      "name": "draft_k2",
+      "method": "draft",
+      "k": 2,
+      "passed": true,
+      "valid_responses": 16,
+      "gpu_memory_after_mib": [
+        0
+      ],
+      "capacity": {
+        "kv_cache_tokens": "252,144",
+        "max_concurrency": [
+          "8,192",
+          "30.78"
+        ],
+        "available_kv_gib": "61.56",
+        "model_weights_gib": "6.94"
+      },
+      "startup_seconds": 226.12191200256348,
+      "raw_server_directory": "results/h100/awq_tierA_20261105T134451Z_e3ed15/smoke/draft_k2"
+    },
+    {
+      "name": "suffix_k8",
+      "method": "suffix",
+      "k": 8,
+      "passed": true,
+      "valid_responses": 16,
+      "gpu_memory_after_mib": [
+        0
+      ],
+      "capacity": {
+        "kv_cache_tokens": "460,448",
+        "max_concurrency": [
+          "8,192",
+          "56.21"
+        ],
+        "available_kv_gib": "63.23",
+        "model_weights_gib": "5.82"
+      },
+      "startup_seconds": 208.10904741287231,
+      "raw_server_directory": "results/h100/awq_tierA_20261105T134451Z_e3ed15/smoke/suffix_k8"
+    }
+  ],
+  "formal_started": false,
+  "handoff": {
+    "time_utc": "2026-11-05T14:02:00.676966+00:00",
+    "reason": "User requested short tests only and will submit the formal run to ACP.",
+    "smoke": {
+      "servers": 4,
+      "ran": 4,
+      "passed": 4,
+      "complete": true,
+      "resumed": 0,
+      "unhealthy": [],
+      "failed_cells": [],
+      "skipped_at_deadline": [],
+      "skipped": [],
+      "blocked": null
+    },
+    "formal_stage_started": false,
+    "orchestrator_stopped": true,
+    "orchestrator_pid": 11633,
+    "gpu": "NVIDIA H100 80GB HBM3, GPU-e3b70358-80ba-8e3a-e76a-0d15c798b2f2, 0",
+    "compute_processes": "",
+    "port_8010_closed": true,
+    "original_status_note": "The old all-stages orchestrator records SystemExit 143 because it was intentionally stopped after successful smoke; this is not a smoke failure."
+  },
+  "formal_entrypoint": "members/Hetailang/run_h100_awq.sh",
+  "formal_validation": {
+    "guard_tests_passed": 8,
+    "bash_syntax_check": true,
+    "prepare_only_passed": true,
+    "prepare_resume_passed": true,
+    "formal_cells": 70,
+    "main_trace_requests": 800,
+    "prepared_directory": "results/h100/acp_prepare_20261105T1400"
+  },
+  "caveats": [
+    "Short checks used first k only: EAGLE3/ngram_gpu/draft k=2, DFlash/suffix k=8; remaining k values will be exercised by the formal job.",
+    "SuffixDecoding automatically uses vLLM Model Runner V1 and disables async scheduling in this runtime. Other methods use the runtime defaults. Preserve server logs when comparing execution cost.",
+    "These checks validate generation and cleanup, not answer quality or formal speedup.",
+    "The previous combined orchestrator was deliberately terminated after smoke at user request. Its interrupted outer status does not invalidate the four passed smoke services."
+  ]
+}

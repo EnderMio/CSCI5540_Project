@@ -1,0 +1,1590 @@
+{
+  "checked_utc": "2026-11-07T12:17:30.790767+00:00",
+  "remote": "https://github.com/EnderMio/CSCI5540_Project.git",
+  "remote_refs": [
+    "origin 8b508c546a165b9e2d8a73fe969d8e9ab693b514 2026-11-05 21:13:19 +0800 docs/DATA.md: pinned dataset and tokenizer sources, and the commands that rebuild every trace",
+    "origin/feat_zxl 4e0a4f7b95afd19e3d02a9236d1b9b80c0daf9c1 2026-11-06 15:46:55 +0800 add content for mid-pre",
+    "origin/main 8b508c546a165b9e2d8a73fe969d8e9ab693b514 2026-11-05 21:13:19 +0800 docs/DATA.md: pinned dataset and tokenizer sources, and the commands that rebuild every trace",
+    "origin/qwen3-4b-target 3574ad1f0f7bb3ab14aa0fe7d60ad0cbed10cd14 2026-10-29 21:28:02 +0800 Repetition 5 results: with warm starts, AR still sustains more than EAGLE-3 at the same memory, but at 0.50 the gap is almost gone"
+  ],
+  "reference_commit": "4e0a4f7b95afd19e3d02a9236d1b9b80c0daf9c1",
+  "remote_reference_unchanged": true,
+  "extra_report_plans": [],
+  "missing_report_plans": [],
+  "unexpected_missing_cells": [],
+  "expected_cells": 445,
+  "valid_cells": 425,
+  "capacity_excluded_cells": 20,
+  "groups": [
+    {
+      "plan": "calib_qwen3-32b",
+      "reference_cells": 21,
+      "valid_cells": 21,
+      "states": {
+        "passed": 21
+      },
+      "sha256": "29646b0972863aa83e3624a8801949911318a2b905d63f637bed0306e78a27af",
+      "generated_plan_matches_report": true,
+      "settings": [
+        {
+          "target": "qwen3-32b",
+          "gpu_util": 0.9,
+          "max_model_len": 8192,
+          "name": "ar",
+          "method": "ar",
+          "rates": [
+            1,
+            2,
+            4,
+            8,
+            12,
+            16,
+            24
+          ]
+        },
+        {
+          "target": "qwen3-32b",
+          "gpu_util": 0.9,
+          "max_model_len": 8192,
+          "name": "eagle3_k2",
+          "method": "eagle3",
+          "k": 2,
+          "rates": [
+            1,
+            2,
+            4,
+            8,
+            12,
+            16,
+            24
+          ]
+        },
+        {
+          "target": "qwen3-32b",
+          "gpu_util": 0.9,
+          "max_model_len": 8192,
+          "name": "draft_k2",
+          "method": "draft",
+          "k": 2,
+          "rates": [
+            1,
+            2,
+            4,
+            8,
+            12,
+            16,
+            24
+          ]
+        }
+      ]
+    },
+    {
+      "plan": "calib_qwen3-8b",
+      "reference_cells": 32,
+      "valid_cells": 32,
+      "states": {
+        "passed": 32
+      },
+      "sha256": "a0dfed69001bcf9deafd7b8899ce1dd9e7b03e7184dc6b96d6dab991b4a9b50a",
+      "generated_plan_matches_report": true,
+      "settings": [
+        {
+          "target": "qwen3-8b",
+          "gpu_util": 0.9,
+          "max_model_len": 8192,
+          "name": "ar",
+          "method": "ar",
+          "rates": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            24,
+            32,
+            40
+          ]
+        },
+        {
+          "target": "qwen3-8b",
+          "gpu_util": 0.9,
+          "max_model_len": 8192,
+          "name": "eagle3_k2",
+          "method": "eagle3",
+          "k": 2,
+          "rates": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            24,
+            32,
+            40
+          ]
+        },
+        {
+          "target": "qwen3-8b",
+          "gpu_util": 0.9,
+          "max_model_len": 8192,
+          "name": "draft_k2",
+          "method": "draft",
+          "k": 2,
+          "rates": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            24,
+            32,
+            40
+          ]
+        },
+        {
+          "target": "qwen3-8b",
+          "gpu_util": 0.9,
+          "max_model_len": 8192,
+          "name": "dflash_k8",
+          "method": "dflash",
+          "k": 8,
+          "rates": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            24,
+            32,
+            40
+          ]
+        }
+      ]
+    },
+    {
+      "plan": "calib_qwen3-8b-awq",
+      "reference_cells": 32,
+      "valid_cells": 32,
+      "states": {
+        "passed": 32
+      },
+      "sha256": "b5575095592a16d8a126c4d77c6b2199cdeba087f56d55c214270b9b3e5cce29",
+      "generated_plan_matches_report": true,
+      "settings": [
+        {
+          "target": "qwen3-8b-awq",
+          "gpu_util": 0.9,
+          "max_model_len": 8192,
+          "name": "ar",
+          "method": "ar",
+          "rates": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            24,
+            32,
+            40
+          ]
+        },
+        {
+          "target": "qwen3-8b-awq",
+          "gpu_util": 0.9,
+          "max_model_len": 8192,
+          "name": "eagle3_k2",
+          "method": "eagle3",
+          "k": 2,
+          "rates": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            24,
+            32,
+            40
+          ]
+        },
+        {
+          "target": "qwen3-8b-awq",
+          "gpu_util": 0.9,
+          "max_model_len": 8192,
+          "name": "draft_k2",
+          "method": "draft",
+          "k": 2,
+          "rates": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            24,
+            32,
+            40
+          ]
+        },
+        {
+          "target": "qwen3-8b-awq",
+          "gpu_util": 0.9,
+          "max_model_len": 8192,
+          "name": "dflash_k8",
+          "method": "dflash",
+          "k": 8,
+          "rates": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            24,
+            32,
+            40
+          ]
+        }
+      ]
+    },
+    {
+      "plan": "tierA_qwen3-32b_full_auto",
+      "reference_cells": 60,
+      "valid_cells": 60,
+      "states": {
+        "passed": 60
+      },
+      "sha256": "8b91ac806e1ea571a834f20a673a0707c9e9bf96961ea6e10431dad76a2132a3",
+      "generated_plan_matches_report": true,
+      "settings": [
+        {
+          "target": "qwen3-32b",
+          "gpu_util": 0.9,
+          "max_model_len": 8192,
+          "name": "ar_full",
+          "method": "ar",
+          "kv_cache_dtype": "auto",
+          "concurrency": [
+            1,
+            4,
+            16,
+            64,
+            256
+          ]
+        },
+        {
+          "target": "qwen3-32b",
+          "gpu_util": 0.9,
+          "max_model_len": 8192,
+          "name": "eagle3_k2_full",
+          "method": "eagle3",
+          "k": 2,
+          "kv_cache_dtype": "auto",
+          "concurrency": [
+            1,
+            4,
+            16,
+            64,
+            256
+          ]
+        },
+        {
+          "target": "qwen3-32b",
+          "gpu_util": 0.9,
+          "max_model_len": 8192,
+          "name": "ngram_gpu_k2_full",
+          "method": "ngram_gpu",
+          "k": 2,
+          "kv_cache_dtype": "auto",
+          "concurrency": [
+            1,
+            4,
+            16,
+            64,
+            256
+          ]
+        },
+        {
+          "target": "qwen3-32b",
+          "gpu_util": 0.9,
+          "max_model_len": 8192,
+          "name": "draft_k2_full",
+          "method": "draft",
+          "k": 2,
+          "kv_cache_dtype": "auto",
+          "concurrency": [
+            1,
+            4,
+            16,
+            64,
+            256
+          ]
+        },
+        {
+          "target": "qwen3-32b",
+          "gpu_util": 0.9,
+          "max_model_len": 8192,
+          "name": "suffix_k8_full",
+          "method": "suffix",
+          "k": 8,
+          "kv_cache_dtype": "auto",
+          "concurrency": [
+            1,
+            4,
+            16,
+            64,
+            256
+          ]
+        },
+        {
+          "target": "qwen3-32b",
+          "gpu_util": 0.9,
+          "max_model_len": 8192,
+          "name": "eagle3_k4_full",
+          "method": "eagle3",
+          "k": 4,
+          "kv_cache_dtype": "auto",
+          "concurrency": [
+            1,
+            4,
+            16,
+            64,
+            256
+          ]
+        },
+        {
+          "target": "qwen3-32b",
+          "gpu_util": 0.9,
+          "max_model_len": 8192,
+          "name": "ngram_gpu_k4_full",
+          "method": "ngram_gpu",
+          "k": 4,
+          "kv_cache_dtype": "auto",
+          "concurrency": [
+            1,
+            4,
+            16,
+            64,
+            256
+          ]
+        },
+        {
+          "target": "qwen3-32b",
+          "gpu_util": 0.9,
+          "max_model_len": 8192,
+          "name": "draft_k4_full",
+          "method": "draft",
+          "k": 4,
+          "kv_cache_dtype": "auto",
+          "concurrency": [
+            1,
+            4,
+            16,
+            64,
+            256
+          ]
+        },
+        {
+          "target": "qwen3-32b",
+          "gpu_util": 0.9,
+          "max_model_len": 8192,
+          "name": "suffix_k16_full",
+          "method": "suffix",
+          "k": 16,
+          "kv_cache_dtype": "auto",
+          "concurrency": [
+            1,
+            4,
+            16,
+            64,
+            256
+          ]
+        },
+        {
+          "target": "qwen3-32b",
+          "gpu_util": 0.9,
+          "max_model_len": 8192,
+          "name": "eagle3_k8_full",
+          "method": "eagle3",
+          "k": 8,
+          "kv_cache_dtype": "auto",
+          "concurrency": [
+            1,
+            4,
+            16,
+            64,
+            256
+          ]
+        },
+        {
+          "target": "qwen3-32b",
+          "gpu_util": 0.9,
+          "max_model_len": 8192,
+          "name": "ngram_gpu_k8_full",
+          "method": "ngram_gpu",
+          "k": 8,
+          "kv_cache_dtype": "auto",
+          "concurrency": [
+            1,
+            4,
+            16,
+            64,
+            256
+          ]
+        },
+        {
+          "target": "qwen3-32b",
+          "gpu_util": 0.9,
+          "max_model_len": 8192,
+          "name": "draft_k8_full",
+          "method": "draft",
+          "k": 8,
+          "kv_cache_dtype": "auto",
+          "concurrency": [
+            1,
+            4,
+            16,
+            64,
+            256
+          ]
+        }
+      ]
+    },
+    {
+      "plan": "tierA_qwen3-32b_full_fp8",
+      "reference_cells": 25,
+      "valid_cells": 25,
+      "states": {
+        "passed": 25
+      },
+      "sha256": "049f73d5433cc4afbd9ff2b6f842fee27f39c785a57c177986c79657a1f649cd",
+      "generated_plan_matches_report": true,
+      "settings": [
+        {
+          "target": "qwen3-32b",
+          "gpu_util": 0.9,
+          "max_model_len": 8192,
+          "name": "ar_full_fp8",
+          "method": "ar",
+          "kv_cache_dtype": "fp8",
+          "concurrency": [
+            1,
+            4,
+            16,
+            64,
+            256
+          ]
+        },
+        {
+          "target": "qwen3-32b",
+          "gpu_util": 0.9,
+          "max_model_len": 8192,
+          "name": "eagle3_k2_full_fp8",
+          "method": "eagle3",
+          "k": 2,
+          "kv_cache_dtype": "fp8",
+          "concurrency": [
+            1,
+            4,
+            16,
+            64,
+            256
+          ]
+        },
+        {
+          "target": "qwen3-32b",
+          "gpu_util": 0.9,
+          "max_model_len": 8192,
+          "name": "ngram_gpu_k2_full_fp8",
+          "method": "ngram_gpu",
+          "k": 2,
+          "kv_cache_dtype": "fp8",
+          "concurrency": [
+            1,
+            4,
+            16,
+            64,
+            256
+          ]
+        },
+        {
+          "target": "qwen3-32b",
+          "gpu_util": 0.9,
+          "max_model_len": 8192,
+          "name": "draft_k2_full_fp8",
+          "method": "draft",
+          "k": 2,
+          "kv_cache_dtype": "fp8",
+          "concurrency": [
+            1,
+            4,
+            16,
+            64,
+            256
+          ]
+        },
+        {
+          "target": "qwen3-32b",
+          "gpu_util": 0.9,
+          "max_model_len": 8192,
+          "name": "suffix_k8_full_fp8",
+          "method": "suffix",
+          "k": 8,
+          "kv_cache_dtype": "fp8",
+          "concurrency": [
+            1,
+            4,
+            16,
+            64,
+            256
+          ]
+        }
+      ]
+    },
+    {
+      "plan": "tierA_qwen3-32b_m80_auto",
+      "reference_cells": 20,
+      "valid_cells": 0,
+      "states": {
+        "infeasible_memory_budget": 20
+      },
+      "sha256": "ddc87cde4d5caf84a432d136e1a3eb7b2b27b0e71f5cdeddf5d8d444d932efd5",
+      "generated_plan_matches_report": true,
+      "settings": [
+        {
+          "target": "qwen3-32b",
+          "gpu_mem_gib": 80,
+          "max_model_len": 8192,
+          "name": "ar_m80",
+          "method": "ar",
+          "kv_cache_dtype": "auto",
+          "concurrency": [
+            1,
+            4,
+            16,
+            64
+          ]
+        },
+        {
+          "target": "qwen3-32b",
+          "gpu_mem_gib": 80,
+          "max_model_len": 8192,
+          "name": "eagle3_k2_m80",
+          "method": "eagle3",
+          "k": 2,
+          "kv_cache_dtype": "auto",
+          "concurrency": [
+            1,
+            4,
+            16,
+            64
+          ]
+        },
+        {
+          "target": "qwen3-32b",
+          "gpu_mem_gib": 80,
+          "max_model_len": 8192,
+          "name": "ngram_gpu_k2_m80",
+          "method": "ngram_gpu",
+          "k": 2,
+          "kv_cache_dtype": "auto",
+          "concurrency": [
+            1,
+            4,
+            16,
+            64
+          ]
+        },
+        {
+          "target": "qwen3-32b",
+          "gpu_mem_gib": 80,
+          "max_model_len": 8192,
+          "name": "draft_k2_m80",
+          "method": "draft",
+          "k": 2,
+          "kv_cache_dtype": "auto",
+          "concurrency": [
+            1,
+            4,
+            16,
+            64
+          ]
+        },
+        {
+          "target": "qwen3-32b",
+          "gpu_mem_gib": 80,
+          "max_model_len": 8192,
+          "name": "suffix_k8_m80",
+          "method": "suffix",
+          "k": 8,
+          "kv_cache_dtype": "auto",
+          "concurrency": [
+            1,
+            4,
+            16,
+            64
+          ]
+        }
+      ]
+    },
+    {
+      "plan": "tierA_qwen3-8b-awq_full_auto",
+      "reference_cells": 70,
+      "valid_cells": 70,
+      "states": {
+        "passed": 70
+      },
+      "sha256": "b6b6b9afd4e8f6cabca0674e20ad531d342f91ef3170f8ff4e0818180f5096e8",
+      "generated_plan_matches_report": true,
+      "settings": [
+        {
+          "target": "qwen3-8b-awq",
+          "gpu_util": 0.9,
+          "max_model_len": 8192,
+          "name": "ar_full",
+          "method": "ar",
+          "kv_cache_dtype": "auto",
+          "concurrency": [
+            1,
+            4,
+            16,
+            64,
+            256
+          ]
+        },
+        {
+          "target": "qwen3-8b-awq",
+          "gpu_util": 0.9,
+          "max_model_len": 8192,
+          "name": "eagle3_k2_full",
+          "method": "eagle3",
+          "k": 2,
+          "kv_cache_dtype": "auto",
+          "concurrency": [
+            1,
+            4,
+            16,
+            64,
+            256
+          ]
+        },
+        {
+          "target": "qwen3-8b-awq",
+          "gpu_util": 0.9,
+          "max_model_len": 8192,
+          "name": "ngram_gpu_k2_full",
+          "method": "ngram_gpu",
+          "k": 2,
+          "kv_cache_dtype": "auto",
+          "concurrency": [
+            1,
+            4,
+            16,
+            64,
+            256
+          ]
+        },
+        {
+          "target": "qwen3-8b-awq",
+          "gpu_util": 0.9,
+          "max_model_len": 8192,
+          "name": "draft_k2_full",
+          "method": "draft",
+          "k": 2,
+          "kv_cache_dtype": "auto",
+          "concurrency": [
+            1,
+            4,
+            16,
+            64,
+            256
+          ]
+        },
+        {
+          "target": "qwen3-8b-awq",
+          "gpu_util": 0.9,
+          "max_model_len": 8192,
+          "name": "dflash_k8_full",
+          "method": "dflash",
+          "k": 8,
+          "kv_cache_dtype": "auto",
+          "concurrency": [
+            1,
+            4,
+            16,
+            64,
+            256
+          ]
+        },
+        {
+          "target": "qwen3-8b-awq",
+          "gpu_util": 0.9,
+          "max_model_len": 8192,
+          "name": "suffix_k8_full",
+          "method": "suffix",
+          "k": 8,
+          "kv_cache_dtype": "auto",
+          "concurrency": [
+            1,
+            4,
+            16,
+            64,
+            256
+          ]
+        },
+        {
+          "target": "qwen3-8b-awq",
+          "gpu_util": 0.9,
+          "max_model_len": 8192,
+          "name": "eagle3_k4_full",
+          "method": "eagle3",
+          "k": 4,
+          "kv_cache_dtype": "auto",
+          "concurrency": [
+            1,
+            4,
+            16,
+            64,
+            256
+          ]
+        },
+        {
+          "target": "qwen3-8b-awq",
+          "gpu_util": 0.9,
+          "max_model_len": 8192,
+          "name": "ngram_gpu_k4_full",
+          "method": "ngram_gpu",
+          "k": 4,
+          "kv_cache_dtype": "auto",
+          "concurrency": [
+            1,
+            4,
+            16,
+            64,
+            256
+          ]
+        },
+        {
+          "target": "qwen3-8b-awq",
+          "gpu_util": 0.9,
+          "max_model_len": 8192,
+          "name": "draft_k4_full",
+          "method": "draft",
+          "k": 4,
+          "kv_cache_dtype": "auto",
+          "concurrency": [
+            1,
+            4,
+            16,
+            64,
+            256
+          ]
+        },
+        {
+          "target": "qwen3-8b-awq",
+          "gpu_util": 0.9,
+          "max_model_len": 8192,
+          "name": "dflash_k16_full",
+          "method": "dflash",
+          "k": 16,
+          "kv_cache_dtype": "auto",
+          "concurrency": [
+            1,
+            4,
+            16,
+            64,
+            256
+          ]
+        },
+        {
+          "target": "qwen3-8b-awq",
+          "gpu_util": 0.9,
+          "max_model_len": 8192,
+          "name": "suffix_k16_full",
+          "method": "suffix",
+          "k": 16,
+          "kv_cache_dtype": "auto",
+          "concurrency": [
+            1,
+            4,
+            16,
+            64,
+            256
+          ]
+        },
+        {
+          "target": "qwen3-8b-awq",
+          "gpu_util": 0.9,
+          "max_model_len": 8192,
+          "name": "eagle3_k8_full",
+          "method": "eagle3",
+          "k": 8,
+          "kv_cache_dtype": "auto",
+          "concurrency": [
+            1,
+            4,
+            16,
+            64,
+            256
+          ]
+        },
+        {
+          "target": "qwen3-8b-awq",
+          "gpu_util": 0.9,
+          "max_model_len": 8192,
+          "name": "ngram_gpu_k8_full",
+          "method": "ngram_gpu",
+          "k": 8,
+          "kv_cache_dtype": "auto",
+          "concurrency": [
+            1,
+            4,
+            16,
+            64,
+            256
+          ]
+        },
+        {
+          "target": "qwen3-8b-awq",
+          "gpu_util": 0.9,
+          "max_model_len": 8192,
+          "name": "draft_k8_full",
+          "method": "draft",
+          "k": 8,
+          "kv_cache_dtype": "auto",
+          "concurrency": [
+            1,
+            4,
+            16,
+            64,
+            256
+          ]
+        }
+      ]
+    },
+    {
+      "plan": "tierA_qwen3-8b-awq_full_fp8",
+      "reference_cells": 25,
+      "valid_cells": 25,
+      "states": {
+        "passed": 25
+      },
+      "sha256": "5676332016a7cd55af478489cf321f60b345e45eda5f607597b48169aeade4f5",
+      "generated_plan_matches_report": true,
+      "settings": [
+        {
+          "target": "qwen3-8b-awq",
+          "gpu_util": 0.9,
+          "max_model_len": 8192,
+          "extra_args": [
+            "--attention-backend",
+            "FLASHINFER"
+          ],
+          "name": "ar_full_fp8",
+          "method": "ar",
+          "kv_cache_dtype": "fp8",
+          "concurrency": [
+            1,
+            4,
+            16,
+            64,
+            256
+          ]
+        },
+        {
+          "target": "qwen3-8b-awq",
+          "gpu_util": 0.9,
+          "max_model_len": 8192,
+          "extra_args": [
+            "--attention-backend",
+            "FLASHINFER"
+          ],
+          "name": "eagle3_k2_full_fp8",
+          "method": "eagle3",
+          "k": 2,
+          "kv_cache_dtype": "fp8",
+          "concurrency": [
+            1,
+            4,
+            16,
+            64,
+            256
+          ]
+        },
+        {
+          "target": "qwen3-8b-awq",
+          "gpu_util": 0.9,
+          "max_model_len": 8192,
+          "extra_args": [
+            "--attention-backend",
+            "FLASHINFER"
+          ],
+          "name": "ngram_gpu_k2_full_fp8",
+          "method": "ngram_gpu",
+          "k": 2,
+          "kv_cache_dtype": "fp8",
+          "concurrency": [
+            1,
+            4,
+            16,
+            64,
+            256
+          ]
+        },
+        {
+          "target": "qwen3-8b-awq",
+          "gpu_util": 0.9,
+          "max_model_len": 8192,
+          "extra_args": [
+            "--attention-backend",
+            "FLASHINFER"
+          ],
+          "name": "draft_k2_full_fp8",
+          "method": "draft",
+          "k": 2,
+          "kv_cache_dtype": "fp8",
+          "concurrency": [
+            1,
+            4,
+            16,
+            64,
+            256
+          ]
+        },
+        {
+          "target": "qwen3-8b-awq",
+          "gpu_util": 0.9,
+          "max_model_len": 8192,
+          "extra_args": [
+            "--attention-backend",
+            "FLASHINFER"
+          ],
+          "name": "suffix_k8_full_fp8",
+          "method": "suffix",
+          "k": 8,
+          "kv_cache_dtype": "fp8",
+          "concurrency": [
+            1,
+            4,
+            16,
+            64,
+            256
+          ]
+        }
+      ]
+    },
+    {
+      "plan": "tierA_qwen3-8b-awq_m22_auto",
+      "reference_cells": 24,
+      "valid_cells": 24,
+      "states": {
+        "passed": 24
+      },
+      "sha256": "3c4c65429ceecfb53709f0cbfafd74e7e7edff2f4994a1a1dd7a40691ff89439",
+      "generated_plan_matches_report": true,
+      "settings": [
+        {
+          "target": "qwen3-8b-awq",
+          "gpu_mem_gib": 22,
+          "max_model_len": 8192,
+          "name": "ar_m22",
+          "method": "ar",
+          "kv_cache_dtype": "auto",
+          "concurrency": [
+            1,
+            4,
+            16,
+            64
+          ]
+        },
+        {
+          "target": "qwen3-8b-awq",
+          "gpu_mem_gib": 22,
+          "max_model_len": 8192,
+          "name": "eagle3_k2_m22",
+          "method": "eagle3",
+          "k": 2,
+          "kv_cache_dtype": "auto",
+          "concurrency": [
+            1,
+            4,
+            16,
+            64
+          ]
+        },
+        {
+          "target": "qwen3-8b-awq",
+          "gpu_mem_gib": 22,
+          "max_model_len": 8192,
+          "name": "ngram_gpu_k2_m22",
+          "method": "ngram_gpu",
+          "k": 2,
+          "kv_cache_dtype": "auto",
+          "concurrency": [
+            1,
+            4,
+            16,
+            64
+          ]
+        },
+        {
+          "target": "qwen3-8b-awq",
+          "gpu_mem_gib": 22,
+          "max_model_len": 8192,
+          "name": "draft_k2_m22",
+          "method": "draft",
+          "k": 2,
+          "kv_cache_dtype": "auto",
+          "concurrency": [
+            1,
+            4,
+            16,
+            64
+          ]
+        },
+        {
+          "target": "qwen3-8b-awq",
+          "gpu_mem_gib": 22,
+          "max_model_len": 8192,
+          "name": "dflash_k8_m22",
+          "method": "dflash",
+          "k": 8,
+          "kv_cache_dtype": "auto",
+          "concurrency": [
+            1,
+            4,
+            16,
+            64
+          ]
+        },
+        {
+          "target": "qwen3-8b-awq",
+          "gpu_mem_gib": 22,
+          "max_model_len": 8192,
+          "name": "suffix_k8_m22",
+          "method": "suffix",
+          "k": 8,
+          "kv_cache_dtype": "auto",
+          "concurrency": [
+            1,
+            4,
+            16,
+            64
+          ]
+        }
+      ]
+    },
+    {
+      "plan": "tierA_qwen3-8b-awq_m8_auto",
+      "reference_cells": 12,
+      "valid_cells": 12,
+      "states": {
+        "passed": 12
+      },
+      "sha256": "7ac3e81253b361188b1e3a8fd2a685bd2c49f07b6dbdde031cf0e81770aff342",
+      "generated_plan_matches_report": true,
+      "settings": [
+        {
+          "target": "qwen3-8b-awq",
+          "gpu_mem_gib": 8,
+          "max_model_len": 4096,
+          "max_num_seqs": 64,
+          "extra_args": [
+            "--max-num-batched-tokens",
+            "2048"
+          ],
+          "name": "ar_m8",
+          "method": "ar",
+          "kv_cache_dtype": "auto",
+          "concurrency": [
+            1,
+            4,
+            16,
+            64
+          ]
+        },
+        {
+          "target": "qwen3-8b-awq",
+          "gpu_mem_gib": 8,
+          "max_model_len": 4096,
+          "max_num_seqs": 64,
+          "extra_args": [
+            "--max-num-batched-tokens",
+            "2048"
+          ],
+          "name": "ngram_gpu_k2_m8",
+          "method": "ngram_gpu",
+          "k": 2,
+          "kv_cache_dtype": "auto",
+          "concurrency": [
+            1,
+            4,
+            16,
+            64
+          ]
+        },
+        {
+          "target": "qwen3-8b-awq",
+          "gpu_mem_gib": 8,
+          "max_model_len": 4096,
+          "max_num_seqs": 64,
+          "extra_args": [
+            "--max-num-batched-tokens",
+            "2048"
+          ],
+          "name": "suffix_k8_m8",
+          "method": "suffix",
+          "k": 8,
+          "kv_cache_dtype": "auto",
+          "concurrency": [
+            1,
+            4,
+            16,
+            64
+          ]
+        }
+      ]
+    },
+    {
+      "plan": "tierA_qwen3-8b_full_auto",
+      "reference_cells": 70,
+      "valid_cells": 70,
+      "states": {
+        "passed": 70
+      },
+      "sha256": "bbf0a328cb65bab3d631eb7b85ee07fb5e8866fcda2d0fda716dc3cad8064525",
+      "generated_plan_matches_report": true,
+      "settings": [
+        {
+          "target": "qwen3-8b",
+          "gpu_util": 0.9,
+          "max_model_len": 8192,
+          "name": "ar_full",
+          "method": "ar",
+          "kv_cache_dtype": "auto",
+          "concurrency": [
+            1,
+            4,
+            16,
+            64,
+            256
+          ]
+        },
+        {
+          "target": "qwen3-8b",
+          "gpu_util": 0.9,
+          "max_model_len": 8192,
+          "name": "eagle3_k2_full",
+          "method": "eagle3",
+          "k": 2,
+          "kv_cache_dtype": "auto",
+          "concurrency": [
+            1,
+            4,
+            16,
+            64,
+            256
+          ]
+        },
+        {
+          "target": "qwen3-8b",
+          "gpu_util": 0.9,
+          "max_model_len": 8192,
+          "name": "ngram_gpu_k2_full",
+          "method": "ngram_gpu",
+          "k": 2,
+          "kv_cache_dtype": "auto",
+          "concurrency": [
+            1,
+            4,
+            16,
+            64,
+            256
+          ]
+        },
+        {
+          "target": "qwen3-8b",
+          "gpu_util": 0.9,
+          "max_model_len": 8192,
+          "name": "draft_k2_full",
+          "method": "draft",
+          "k": 2,
+          "kv_cache_dtype": "auto",
+          "concurrency": [
+            1,
+            4,
+            16,
+            64,
+            256
+          ]
+        },
+        {
+          "target": "qwen3-8b",
+          "gpu_util": 0.9,
+          "max_model_len": 8192,
+          "name": "dflash_k8_full",
+          "method": "dflash",
+          "k": 8,
+          "kv_cache_dtype": "auto",
+          "concurrency": [
+            1,
+            4,
+            16,
+            64,
+            256
+          ]
+        },
+        {
+          "target": "qwen3-8b",
+          "gpu_util": 0.9,
+          "max_model_len": 8192,
+          "name": "suffix_k8_full",
+          "method": "suffix",
+          "k": 8,
+          "kv_cache_dtype": "auto",
+          "concurrency": [
+            1,
+            4,
+            16,
+            64,
+            256
+          ]
+        },
+        {
+          "target": "qwen3-8b",
+          "gpu_util": 0.9,
+          "max_model_len": 8192,
+          "name": "eagle3_k4_full",
+          "method": "eagle3",
+          "k": 4,
+          "kv_cache_dtype": "auto",
+          "concurrency": [
+            1,
+            4,
+            16,
+            64,
+            256
+          ]
+        },
+        {
+          "target": "qwen3-8b",
+          "gpu_util": 0.9,
+          "max_model_len": 8192,
+          "name": "ngram_gpu_k4_full",
+          "method": "ngram_gpu",
+          "k": 4,
+          "kv_cache_dtype": "auto",
+          "concurrency": [
+            1,
+            4,
+            16,
+            64,
+            256
+          ]
+        },
+        {
+          "target": "qwen3-8b",
+          "gpu_util": 0.9,
+          "max_model_len": 8192,
+          "name": "draft_k4_full",
+          "method": "draft",
+          "k": 4,
+          "kv_cache_dtype": "auto",
+          "concurrency": [
+            1,
+            4,
+            16,
+            64,
+            256
+          ]
+        },
+        {
+          "target": "qwen3-8b",
+          "gpu_util": 0.9,
+          "max_model_len": 8192,
+          "name": "dflash_k16_full",
+          "method": "dflash",
+          "k": 16,
+          "kv_cache_dtype": "auto",
+          "concurrency": [
+            1,
+            4,
+            16,
+            64,
+            256
+          ]
+        },
+        {
+          "target": "qwen3-8b",
+          "gpu_util": 0.9,
+          "max_model_len": 8192,
+          "name": "suffix_k16_full",
+          "method": "suffix",
+          "k": 16,
+          "kv_cache_dtype": "auto",
+          "concurrency": [
+            1,
+            4,
+            16,
+            64,
+            256
+          ]
+        },
+        {
+          "target": "qwen3-8b",
+          "gpu_util": 0.9,
+          "max_model_len": 8192,
+          "name": "eagle3_k8_full",
+          "method": "eagle3",
+          "k": 8,
+          "kv_cache_dtype": "auto",
+          "concurrency": [
+            1,
+            4,
+            16,
+            64,
+            256
+          ]
+        },
+        {
+          "target": "qwen3-8b",
+          "gpu_util": 0.9,
+          "max_model_len": 8192,
+          "name": "ngram_gpu_k8_full",
+          "method": "ngram_gpu",
+          "k": 8,
+          "kv_cache_dtype": "auto",
+          "concurrency": [
+            1,
+            4,
+            16,
+            64,
+            256
+          ]
+        },
+        {
+          "target": "qwen3-8b",
+          "gpu_util": 0.9,
+          "max_model_len": 8192,
+          "name": "draft_k8_full",
+          "method": "draft",
+          "k": 8,
+          "kv_cache_dtype": "auto",
+          "concurrency": [
+            1,
+            4,
+            16,
+            64,
+            256
+          ]
+        }
+      ]
+    },
+    {
+      "plan": "tierA_qwen3-8b_full_fp8",
+      "reference_cells": 30,
+      "valid_cells": 30,
+      "states": {
+        "passed": 30
+      },
+      "sha256": "8132addf29fcc1dcda0bcc4598d50a757833a570048e3a7b44a1037e871d16a9",
+      "generated_plan_matches_report": true,
+      "settings": [
+        {
+          "target": "qwen3-8b",
+          "gpu_util": 0.9,
+          "max_model_len": 8192,
+          "name": "ar_full_fp8",
+          "method": "ar",
+          "kv_cache_dtype": "fp8",
+          "concurrency": [
+            1,
+            4,
+            16,
+            64,
+            256
+          ]
+        },
+        {
+          "target": "qwen3-8b",
+          "gpu_util": 0.9,
+          "max_model_len": 8192,
+          "name": "eagle3_k2_full_fp8",
+          "method": "eagle3",
+          "k": 2,
+          "kv_cache_dtype": "fp8",
+          "concurrency": [
+            1,
+            4,
+            16,
+            64,
+            256
+          ]
+        },
+        {
+          "target": "qwen3-8b",
+          "gpu_util": 0.9,
+          "max_model_len": 8192,
+          "name": "ngram_gpu_k2_full_fp8",
+          "method": "ngram_gpu",
+          "k": 2,
+          "kv_cache_dtype": "fp8",
+          "concurrency": [
+            1,
+            4,
+            16,
+            64,
+            256
+          ]
+        },
+        {
+          "target": "qwen3-8b",
+          "gpu_util": 0.9,
+          "max_model_len": 8192,
+          "name": "draft_k2_full_fp8",
+          "method": "draft",
+          "k": 2,
+          "kv_cache_dtype": "fp8",
+          "concurrency": [
+            1,
+            4,
+            16,
+            64,
+            256
+          ]
+        },
+        {
+          "target": "qwen3-8b",
+          "gpu_util": 0.9,
+          "max_model_len": 8192,
+          "name": "dflash_k8_full_fp8",
+          "method": "dflash",
+          "k": 8,
+          "kv_cache_dtype": "fp8",
+          "concurrency": [
+            1,
+            4,
+            16,
+            64,
+            256
+          ]
+        },
+        {
+          "target": "qwen3-8b",
+          "gpu_util": 0.9,
+          "max_model_len": 8192,
+          "name": "suffix_k8_full_fp8",
+          "method": "suffix",
+          "k": 8,
+          "kv_cache_dtype": "fp8",
+          "concurrency": [
+            1,
+            4,
+            16,
+            64,
+            256
+          ]
+        }
+      ]
+    },
+    {
+      "plan": "tierA_qwen3-8b_m22_auto",
+      "reference_cells": 24,
+      "valid_cells": 24,
+      "states": {
+        "passed": 24
+      },
+      "sha256": "e25129cf28d3fb132aee86d29b8b25603077cbb3545af45a9374986b6ae17232",
+      "generated_plan_matches_report": true,
+      "settings": [
+        {
+          "target": "qwen3-8b",
+          "gpu_mem_gib": 22,
+          "max_model_len": 8192,
+          "name": "ar_m22",
+          "method": "ar",
+          "kv_cache_dtype": "auto",
+          "concurrency": [
+            1,
+            4,
+            16,
+            64
+          ]
+        },
+        {
+          "target": "qwen3-8b",
+          "gpu_mem_gib": 22,
+          "max_model_len": 8192,
+          "name": "eagle3_k2_m22",
+          "method": "eagle3",
+          "k": 2,
+          "kv_cache_dtype": "auto",
+          "concurrency": [
+            1,
+            4,
+            16,
+            64
+          ]
+        },
+        {
+          "target": "qwen3-8b",
+          "gpu_mem_gib": 22,
+          "max_model_len": 8192,
+          "name": "ngram_gpu_k2_m22",
+          "method": "ngram_gpu",
+          "k": 2,
+          "kv_cache_dtype": "auto",
+          "concurrency": [
+            1,
+            4,
+            16,
+            64
+          ]
+        },
+        {
+          "target": "qwen3-8b",
+          "gpu_mem_gib": 22,
+          "max_model_len": 8192,
+          "name": "draft_k2_m22",
+          "method": "draft",
+          "k": 2,
+          "kv_cache_dtype": "auto",
+          "concurrency": [
+            1,
+            4,
+            16,
+            64
+          ]
+        },
+        {
+          "target": "qwen3-8b",
+          "gpu_mem_gib": 22,
+          "max_model_len": 8192,
+          "name": "dflash_k8_m22",
+          "method": "dflash",
+          "k": 8,
+          "kv_cache_dtype": "auto",
+          "concurrency": [
+            1,
+            4,
+            16,
+            64
+          ]
+        },
+        {
+          "target": "qwen3-8b",
+          "gpu_mem_gib": 22,
+          "max_model_len": 8192,
+          "name": "suffix_k8_m22",
+          "method": "suffix",
+          "k": 8,
+          "kv_cache_dtype": "auto",
+          "concurrency": [
+            1,
+            4,
+            16,
+            64
+          ]
+        }
+      ]
+    }
+  ],
+  "validation": "Fetched origin; remote report plans and cells match pinned reference; exact H100 matrix; effective run plans, retained run logs and per-cell summaries validated."
+}

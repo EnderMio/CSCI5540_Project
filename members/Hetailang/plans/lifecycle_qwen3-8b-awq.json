@@ -1,0 +1,23 @@
+{
+  "purpose": "H100 feasibility and process cleanup: AR -> DFlash(k=8) -> AR. Each service must generate 16 valid responses and release GPU memory before the next start. Not a performance measurement.",
+  "reference_commit": "334ba582883240dd49591356dab7de79c233e675",
+  "trace": "traces/h100/ic_pilot_n64",
+  "max_tokens": 256,
+  "limit": 16,
+  "stop_on_baseline_failure": true,
+  "server_defaults": {
+    "target": "qwen3-8b-awq",
+    "gpu_util": 0.9,
+    "max_model_len": 8192,
+    "max_num_seqs": 256,
+    "dtype": "auto",
+    "kv_cache_dtype": "auto",
+    "prefix_caching": false,
+    "startup_timeout": 1800
+  },
+  "servers": [
+    {"name": "ar_before", "method": "ar", "rates": [2]},
+    {"name": "dflash_k8", "method": "dflash", "k": 8, "rates": [2]},
+    {"name": "ar_after", "method": "ar", "rates": [2]}
+  ]
+}

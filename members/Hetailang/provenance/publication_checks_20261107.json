@@ -1,0 +1,32 @@
+{
+  "checked_utc": "2026-11-07T12:27:11.615539+00:00",
+  "shared_tests": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m unittest discover -s tests -t tests",
+    "tests": 167,
+    "passed": true,
+    "note": "Run with local HTTP sockets and test process-group access; no GPU experiments. Test readiness marker is published by atomic rename."
+  },
+  "member_tests": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m unittest discover -s members/Hetailang/tests",
+    "tests": 39,
+    "passed": true
+  },
+  "reanalysis": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 .venv/bin/python members/Hetailang/summarize_h100_results.py --out /tmp/h100_publication_reanalysis_20261107",
+    "published_csvs_byte_identical": true,
+    "statistics_equal_except_created_utc": true,
+    "expected_cells": 445,
+    "valid_cells": 425,
+    "capacity_excluded_cells": 20
+  },
+  "csv_sha256": {
+    "best_per_plan.csv": "88372363bf0a717bf652d53bab4abd37a6496560863578199886224749714248",
+    "calibration_capacity.csv": "2efff3af857dba6d06955eb6bfa3a93cb83ed574413326680461395c3f663f4e",
+    "cells.csv": "4e2c92ee04df37df8dc8f84ede2f90a8e4024f6d726e0a4865359b6edbc125b6",
+    "fp8_pairs.csv": "ab7dc079e267e8a4a2323832a2475aa61536e15b9267250101722cc3ead6a647",
+    "groups.csv": "c8d848b7492a8523a80d30e76fa3ef9b8ef46852e4f92d2d46257e87b398f343"
+  },
+  "documentation_file_links_checked": 49,
+  "bash_entrypoints_syntax_checked": 3,
+  "measured_source_hashes_match": true
+}

@@ -14,3 +14,10 @@ __pycache__/
 # (silly rename: .efc_* from Alibaba Cloud EFC for NAS/CPFS, .nfs* from NFS)
 .efc_*
 .nfs*
+# Project-local Python runtime, virtual environment and package cache
+/.python-runtime/
+/.venv/
+/.uv-cache/
+
+# H100 model weights, datasets and download metadata
+/work/h100/

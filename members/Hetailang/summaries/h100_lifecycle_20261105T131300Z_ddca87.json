@@ -1,0 +1,358 @@
+{
+  "schema_version": 1,
+  "run_id": "lifecycle_20261105T131300Z_ddca87",
+  "recorded_utc": "2026-11-05T13:29:40.863947+00:00",
+  "assessment": "PASS: AR -> DFlash(k=8) -> AR; 48 valid responses; GPU memory released after every service.",
+  "experiment_type": "lifecycle_smoke",
+  "formal_performance_measurement": false,
+  "raw_result_directory": "results/h100/lifecycle_20261105T131300Z_ddca87",
+  "source_snapshot_directory": "results/h100/lifecycle_20261105T131300Z_ddca87/source",
+  "overall": {
+    "servers": 3,
+    "ran": 3,
+    "passed": 3,
+    "complete": true,
+    "resumed": 0,
+    "unhealthy": [],
+    "failed_cells": [],
+    "skipped_at_deadline": [],
+    "skipped": [],
+    "blocked": null
+  },
+  "plan": {
+    "purpose": "H100 feasibility and process cleanup: AR -> DFlash(k=8) -> AR. Each service must generate 16 valid responses and release GPU memory before the next start. Not a performance measurement.",
+    "reference_commit": "334ba582883240dd49591356dab7de79c233e675",
+    "trace": "/data/260010071/CSCI5540_Project/results/h100/lifecycle_20261105T131300Z_ddca87/trace",
+    "max_tokens": 256,
+    "limit": 16,
+    "stop_on_baseline_failure": true,
+    "server_defaults": {
+      "target": "qwen3-8b-awq",
+      "gpu_util": 0.9,
+      "max_model_len": 8192,
+      "max_num_seqs": 256,
+      "dtype": "auto",
+      "kv_cache_dtype": "auto",
+      "prefix_caching": false,
+      "startup_timeout": 1800
+    },
+    "servers": [
+      {
+        "name": "ar_before",
+        "method": "ar",
+        "rates": [
+          2
+        ]
+      },
+      {
+        "name": "dflash_k8",
+        "method": "dflash",
+        "k": 8,
+        "rates": [
+          2
+        ]
+      },
+      {
+        "name": "ar_after",
+        "method": "ar",
+        "rates": [
+          2
+        ]
+      }
+    ]
+  },
+  "environment": {
+    "time_utc": "2026-11-05T13:13:15.375906+00:00",
+    "python": "3.11.15 (main, Apr  7 2026, 20:48:58) [Clang 22.1.1 ]",
+    "executable": "/data/260010071/CSCI5540_Project/.venv/bin/python",
+    "torch_cuda": "13.0",
+    "idle_memory_mib": [
+      0
+    ],
+    "gpu": "NVIDIA H100 80GB HBM3, GPU-e3b70358-80ba-8e3a-e76a-0d15c798b2f2, 580.95.05, 81559, 700.00, 9.0",
+    "packages": {
+      "torch": "2.13.0",
+      "vllm": "0.32.0",
+      "transformers": "5.19.0",
+      "flashinfer-python": "0.7.0.post1",
+      "arctic-inference": "0.3.0",
+      "numpy": "2.3.5",
+      "aiohttp": "3.14.5"
+    },
+    "code_commit": "1f91527e69eb95b79473268787b81646cbe64101",
+    "worktree_status": " M .gitignore\n M bench/client.py\n M bench/run_cells.py\n M bench/server.py\n M bench/workload.py\n M tests/fake_server.py\n M tests/test_cli.py\n M tests/test_fake_server.py\n?? bench/lifecycle.py\n?? members/Hetailang/\n?? proxy_bashrc.sh\n?? tests/test_lifecycle.py\n?? tests/test_progress.py\n",
+    "reference_commit": "334ba582883240dd49591356dab7de79c233e675",
+    "code_sha256": {
+      "bench/agreement.py": "61b4462e92ecda19f3bfaaf9eb4913bcba176ae6d6fa76f4289d5f5977e96974",
+      "bench/calibrate.py": "8e48f1fc4a67af492e6645abb174d1373de4edb0abea0e7620bf7e71bcaa4030",
+      "bench/client.py": "b9858ac7b9c025fc9d3202a70dddae55951d25d9ac32838b5734a1c2fec0db66",
+      "bench/compare.py": "3bc06dc20d799bb9309574bd9c986652daedefc10476b9b3f98a6658059c907f",
+      "bench/criterion.py": "fe76bf1a4982c06cf552e2a92e4c567cd18897954edfe64ed2e29831a7b1a6e1",
+      "bench/export_summaries.py": "2e55ca74c4bc607c1b6d2f7e8557374c8c0e423348d7b8595cf887d2b639b259",
+      "bench/lifecycle.py": "06235519af0704891e6d890243f1c721c45ba6d30a83655a2221a68f0a3ea3a4",
+      "bench/metrics.py": "f99883ab59d217694f375a4b4eb660d06f61dec65f72b55ef9a3b26670578a0f",
+      "bench/microbench.py": "bc248ab95bb3e37d5bdea535a7c4294374a41dc251037b3c2bf0861a8850cb85",
+      "bench/reschedule.py": "db8631bcb8268d5b5732be126f77bf1d526716498f6aa1b37aeb2bfd5256e96a",
+      "bench/run_cells.py": "1eb7379e2ef2441d925e0b8bb29012210043d6347ecb761fbb30e1d63d6d98dd",
+      "bench/server.py": "f9c2f6ab8b0a8f55d6c0aa46b706bbce47fda4731cce8c36f4ac750008046612",
+      "bench/speedup.py": "047ce28d84bae2cd2affda442f303ed5162103060b8fcf1aaadfdcbbf53b4330",
+      "bench/workload.py": "71d9dc9b2f274e6eb0521d5fb845ca73fff83a826c0d5dc8417e262d3379dd31",
+      "members/Hetailang/run_lifecycle_smoke.py": "04c57fed41f34787df9618d526535d15d3c97a1b9c5f944ca8ca3189cc624c5a",
+      "members/Hetailang/plans/lifecycle_qwen3-8b-awq.json": "030c6b1cbfa8a12203523bbb5f1d1964fa16d418fab7f156b0bf768e0b472830"
+    },
+    "runtime_environment": {
+      "HF_HOME": "/data/260010071/huggingface",
+      "HF_HUB_OFFLINE": "1",
+      "CUDA_VISIBLE_DEVICES": "0",
+      "VLLM_CACHE_ROOT": "/tmp/csci5540-h100-runtime-0/vllm",
+      "FLASHINFER_WORKSPACE_BASE": "/tmp/csci5540-h100-runtime-0/flashinfer",
+      "CUDA_CACHE_PATH": "/tmp/csci5540-h100-runtime-0/cuda"
+    },
+    "fp16_bf16_cuda_checks": true
+  },
+  "trace": {
+    "dataset": "instructcoder",
+    "data": "/data/260010071/huggingface/hub/datasets--likaixin--InstructCoder/blobs/0b6ae99a057831f016258df3f564f826f5996302",
+    "data_sha256": "22e82c0fd4188083f287412d0f7f9f9f8f50919d04f9af9f4f3c439f6c55447b",
+    "tokenizer": "/data/260010071/CSCI5540_Project/work/h100/models/Qwen--Qwen3-8B-AWQ",
+    "n": 64,
+    "seed": 5540,
+    "part": "all",
+    "min_input_tokens": 0,
+    "max_input_tokens": 4096,
+    "strata_bounds": [
+      256,
+      1024
+    ],
+    "skipped_placeholders": 0,
+    "skipped_too_long": 0,
+    "skipped_too_short": 0,
+    "input_tokens": {
+      "p10": 87.2,
+      "p50": 136.5,
+      "p90": 194.7,
+      "max": 313
+    },
+    "strata_counts": [
+      61,
+      3,
+      0
+    ],
+    "arrival": "poisson, unit rate; replay scales t_unit by 1/rate"
+  },
+  "model_revisions": "AngelSlim/Qwen3-32B_eagle3 74789e1a6a4b705a71d040315d911b58fb2a80ef\nAngelSlim/Qwen3-8B_eagle3 9629dfce7a4a10564dd48d3e5485c3976095653c\nQwen/Qwen3-0.6B c1899de289a04d12100db370d81485cdf75e47ca\nQwen/Qwen3-32B 9216db5781bf21249d130ec9da846c4624c16137\nQwen/Qwen3-8B b968826d9c46dd6066d109eabc6255188de91218\nQwen/Qwen3-8B-AWQ 4da05a8edb55c6046cce958586c33b61da07bb79\nlikaixin/InstructCoder 6a778a720284d6520b56bd03d5c3070930d41071\nz-lab/Qwen3-8B-DFlash-b16 9b41424b7109f9c5413454f481b09a82b85333f4\n",
+  "stages": [
+    {
+      "name": "ar_before",
+      "method": "ar",
+      "k": 3,
+      "passed": true,
+      "requests": 16,
+      "valid_responses": 16,
+      "errors": 0,
+      "finish_reasons": {
+        "length": 12,
+        "stop": 4
+      },
+      "startup_seconds": 382.254,
+      "client_seconds": 10.0,
+      "gpu_memory_before_mib": [
+        0
+      ],
+      "gpu_memory_serving_mib": [
+        72153
+      ],
+      "gpu_memory_after_mib": [
+        0
+      ],
+      "capacity": {
+        "kv_cache_tokens": "459,168",
+        "max_concurrency": [
+          "8,192",
+          "56.05"
+        ],
+        "available_kv_gib": "63.06",
+        "model_weights_gib": "5.82"
+      },
+      "cleanup_ok": true,
+      "server_returncode": 0,
+      "error_lines_before_shutdown": 0,
+      "engine_dead_error_after_shutdown": true,
+      "semaphore_cleanup_warning": true,
+      "request_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "output_tokens": 3949
+    },
+    {
+      "name": "dflash_k8",
+      "method": "dflash",
+      "k": 8,
+      "passed": true,
+      "requests": 16,
+      "valid_responses": 16,
+      "errors": 0,
+      "finish_reasons": {
+        "length": 12,
+        "stop": 4
+      },
+      "startup_seconds": 262.177,
+      "client_seconds": 9.2,
+      "gpu_memory_before_mib": [
+        0
+      ],
+      "gpu_memory_serving_mib": [
+        71831
+      ],
+      "gpu_memory_after_mib": [
+        0
+      ],
+      "capacity": {
+        "kv_cache_tokens": "381,360",
+        "max_concurrency": [
+          "8,192",
+          "46.55"
+        ],
+        "available_kv_gib": "59.65",
+        "model_weights_gib": "7.86"
+      },
+      "cleanup_ok": true,
+      "server_returncode": 0,
+      "error_lines_before_shutdown": 0,
+      "engine_dead_error_after_shutdown": true,
+      "semaphore_cleanup_warning": true,
+      "request_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "output_tokens": 3949
+    },
+    {
+      "name": "ar_after",
+      "method": "ar",
+      "k": 3,
+      "passed": true,
+      "requests": 16,
+      "valid_responses": 16,
+      "errors": 0,
+      "finish_reasons": {
+        "length": 12,
+        "stop": 4
+      },
+      "startup_seconds": 168.13,
+      "client_seconds": 10.0,
+      "gpu_memory_before_mib": [
+        0
+      ],
+      "gpu_memory_serving_mib": [
+        72699
+      ],
+      "gpu_memory_after_mib": [
+        0
+      ],
+      "capacity": {
+        "kv_cache_tokens": "463,056",
+        "max_concurrency": [
+          "8,192",
+          "56.53"
+        ],
+        "available_kv_gib": "63.59",
+        "model_weights_gib": "5.82"
+      },
+      "cleanup_ok": true,
+      "server_returncode": 0,
+      "error_lines_before_shutdown": 0,
+      "engine_dead_error_after_shutdown": true,
+      "semaphore_cleanup_warning": true,
+      "request_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "output_tokens": 3949
+    }
+  ],
+  "dflash_activity": {
+    "active": true,
+    "samples": 16,
+    "sample_window_seconds": [
+      0.0142,
+      7.6282
+    ],
+    "counter_deltas": {
+      "spec_decode_num_drafts_total": 1494.0,
+      "spec_decode_num_draft_tokens_total": 11952.0,
+      "spec_decode_num_accepted_tokens_total": 2212.0,
+      "request_success_total": 15.0
+    },
+    "coverage": "Periodic metrics stop before the last request finishes (15 of 16 completions observed). Counters establish speculative decoding activity; they are not complete-run performance statistics."
+  },
+  "postflight": {
+    "time_utc": "2026-11-05T13:28:44.211100+00:00",
+    "gpu": "NVIDIA H100 80GB HBM3, GPU-e3b70358-80ba-8e3a-e76a-0d15c798b2f2, 0, 0",
+    "compute_processes": "",
+    "checked_process_groups": [
+      5340,
+      5595,
+      5600,
+      7453,
+      8523
+    ],
+    "remaining_test_processes": [],
+    "port_8010_closed": true
+  },
+  "validation": {
+    "unit_tests_passed": 167,
+    "unit_test_command": "PYTHONDONTWRITEBYTECODE=1 NO_PROXY=127.0.0.1,localhost no_proxy=127.0.0.1,localhost .venv/bin/python -m unittest discover -s tests -t tests",
+    "source_hashes_match": true
+  },
+  "notes": [
+    "The same first 16 requests from a seeded 64-request InstructCoder trace were replayed at 2 requests/second for every service; max output 256 tokens, temperature 0.",
+    "Cold initialization and compilation are included; the short smoke has no separate performance warmup. Do not infer speedup or serving capacity from its request durations.",
+    "Automatic KV allocation differed between the two AR starts. A controlled performance study must account for initialization/cache state and the memory allocation policy.",
+    "vLLM emitted EngineDeadError and semaphore cleanup warnings after intentional shutdown. There were no ERROR log lines before shutdown; all responses completed, server exit codes were zero, and the independent postflight found no remaining test processes or GPU allocations.",
+    "Valid response means successful transport with nonempty output and stop/length finish; this smoke does not grade answer correctness."
+  ]
+}

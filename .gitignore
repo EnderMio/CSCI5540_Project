@@ -22,3 +22,4 @@ __pycache__/
 
 # H100 model weights, datasets and download metadata
 /work/h100/
+.DS_Store

@@ -1,7 +1,7 @@
 # RTX 4060 first-wave experiment
 
 The complete first-wave results and cross-hardware comparison are in [`docs/RTX4060_RESULTS.md`](../../docs/RTX4060_RESULTS.md)
-and [`docs/RTX4060_CROSS_HARDWARE_REPORT.md`](../../docs/RTX4060_CROSS_HARDWARE_REPORT.md). The measured Docker
+and [`docs/CROSS_HARDWARE_SPECULATIVE_DECODING_REPORT.md`](../../docs/CROSS_HARDWARE_SPECULATIVE_DECODING_REPORT.md). The measured Docker
 image digest and runtime versions are recorded in `reports/rtx4060/environment.txt`.
 
 This pins the container's intended stack to the project's reported runtime versions: vLLM 0.32.0, PyTorch 2.13.0,

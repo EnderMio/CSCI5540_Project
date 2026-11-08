@@ -1,0 +1,50 @@
+{
+ "ar": {
+  "passed": true,
+  "healthy": true,
+  "skipped": null,
+  "capacity": {
+   "kv_cache_tokens": "252,848",
+   "max_concurrency": [
+    "8,192",
+    "30.87"
+   ],
+   "available_kv_gib": "61.73",
+   "model_weights_gib": "61.03"
+  },
+  "failure": null,
+  "cells": {}
+ },
+ "eagle3_k2": {
+  "passed": true,
+  "healthy": true,
+  "skipped": null,
+  "capacity": {
+   "kv_cache_tokens": "236,192",
+   "max_concurrency": [
+    "8,192",
+    "28.83"
+   ],
+   "available_kv_gib": "58.23",
+   "model_weights_gib": "62.4"
+  },
+  "failure": null,
+  "cells": {}
+ },
+ "draft_k2": {
+  "passed": true,
+  "healthy": true,
+  "skipped": null,
+  "capacity": {
+   "kv_cache_tokens": "169,584",
+   "max_concurrency": [
+    "8,192",
+    "20.70"
+   ],
+   "available_kv_gib": "59.52",
+   "model_weights_gib": "62.15"
+  },
+  "failure": null,
+  "cells": {}
+ }
+}

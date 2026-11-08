@@ -4,6 +4,7 @@ runs/
 results/
 data/
 models/
+/docker/4060/.env
 *.tar
 *.tar.gz
 *.log

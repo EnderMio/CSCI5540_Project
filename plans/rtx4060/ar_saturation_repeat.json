@@ -1,0 +1,21 @@
+{
+  "purpose": "Independent RTX 4060 AR replication at concurrency 16 and 64 to determine whether the observed throughput plateau is repeatable.",
+  "trace": "/data/traces/ic_main_n800",
+  "max_tokens": 1024,
+  "bench_s": 60,
+  "bench_warmup_s": 10,
+  "server_defaults": {
+    "target": "qwen3-8b-awq",
+    "gpu_util": 0.86,
+    "max_model_len": 4096,
+    "max_num_seqs": 8,
+    "dtype": "auto",
+    "kv_cache_dtype": "auto",
+    "extra_args": ["--max-num-batched-tokens", "512", "--enforce-eager"]
+  },
+  "servers": [
+    {"name": "ar_repeat_1", "method": "ar", "concurrency": [16, 64]},
+    {"name": "ar_repeat_2", "method": "ar", "concurrency": [64, 16]},
+    {"name": "ar_repeat_3", "method": "ar", "concurrency": [16, 64]}
+  ]
+}

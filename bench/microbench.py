@@ -73,11 +73,25 @@ def summarize(run, w0, w1):
             prev = n
     per = [metrics.per_request(r) for r in recs]
     inside = [p for p, r in zip(per, recs) if p['ok'] and r['sent'] >= w0 and r['finished'] <= w1 and p['tpot']]
+    # At very high offered concurrency the measurement window can close before any request drains. Preserve the
+    # strict in-window TPOT above, and separately expose full-response latency for successful requests that emitted
+    # at least one token during the window. These response-latency stats include queueing and drain beyond the window.
+    active_in_window = [p for p, r in zip(per, recs) if p['ok'] and p.get('tpot') is not None and
+                        any(w0 <= c[0] <= w1 for c in r['chunks'])]
+    q_active = lambda key, pct: float(np.percentile([p[key] for p in active_in_window if p.get(key) is not None], pct)) \
+        if any(p.get(key) is not None for p in active_in_window) else None
     s = dict(window=[w0, w1], tokens_per_s=tokens / (w1 - w0), n_requests_inside=len(inside),
              errors=sum(1 for r in recs if r['error']), request_steps=steps,
              tau_obs=tokens / steps if steps else None,
              tpot_p50=float(np.median([p['tpot'] for p in inside])) if inside else None,
              tokens_per_chunk=float(np.median([p['tokens_per_chunk'] for p in inside if p['tokens_per_chunk']])) if inside else None)
+    s.update(n_responses_active_in_window=len(active_in_window),
+             ttft_p50_responses_active_in_window=q_active('ttft', 50),
+             ttft_p95_responses_active_in_window=q_active('ttft', 95),
+             tpot_p50_responses_active_in_window=q_active('tpot', 50),
+             tpot_p95_responses_active_in_window=q_active('tpot', 95),
+             e2e_p50_responses_active_in_window=q_active('e2e', 50),
+             e2e_p95_responses_active_in_window=q_active('e2e', 95))
     mpath = Path(run) / 'metrics.jsonl'
     if mpath.exists():
         m = metrics.scalar_series(mpath)

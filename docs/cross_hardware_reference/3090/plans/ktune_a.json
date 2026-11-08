@@ -1,0 +1,39 @@
+{
+ "purpose": "Draft-length tuning on the calib half with an equal budget per method (proposal section 4): k in {1,2,5} at 1 and 3 req/s; k=3 comes from calib-v1. Same 0.85 memory ceiling.",
+ "trace": "traces/ic_calib_n600",
+ "max_tokens": 1024,
+ "duration_s": 90,
+ "min_requests": 30,
+ "servers": [
+  {
+   "name": "eagle3_k1",
+   "method": "eagle3",
+   "k": 1,
+   "gpu_util": 0.85,
+   "rates": [
+    1,
+    3
+   ]
+  },
+  {
+   "name": "eagle3_k2",
+   "method": "eagle3",
+   "k": 2,
+   "gpu_util": 0.85,
+   "rates": [
+    1,
+    3
+   ]
+  },
+  {
+   "name": "eagle3_k5",
+   "method": "eagle3",
+   "k": 5,
+   "gpu_util": 0.85,
+   "rates": [
+    1,
+    3
+   ]
+  }
+ ]
+}

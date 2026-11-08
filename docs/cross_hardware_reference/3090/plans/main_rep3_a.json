@@ -1,0 +1,139 @@
+{
+ "purpose": "Repetition 3 on a second trace (seed 5541: new prompt sample from the main half and new Poisson arrivals) for the cells the repetition-2 findings rest on (docs/MAIN_REP2_20261022.md), with rates added near the knees; then the execution-cost microbenchmark (bench/microbench.py, closed loop, B = 1..64 at the 0.85 ceiling, main trace); then AR at the 0.55 ceiling, between where KV binds (0.50) and where it does not (0.60). Servers past the job deadline are skipped.",
+ "trace": "traces/ic_main_n800_s5541",
+ "max_tokens": 1024,
+ "duration_s": 90,
+ "min_requests": 30,
+ "bench_s": 60,
+ "bench_warmup_s": 10,
+ "servers": [
+  {
+   "name": "ar_u50",
+   "method": "ar",
+   "k": 3,
+   "rates": [
+    1,
+    1.5,
+    1.75,
+    2,
+    2.25,
+    2.5,
+    2.75,
+    3,
+    3.5
+   ],
+   "gpu_util": 0.5,
+   "max_model_len": 2048
+  },
+  {
+   "name": "ar_u45",
+   "method": "ar",
+   "k": 3,
+   "rates": [
+    1,
+    1.5,
+    1.75,
+    2,
+    2.25,
+    2.5,
+    2.75,
+    3,
+    3.5
+   ],
+   "gpu_util": 0.45,
+   "max_model_len": 2048
+  },
+  {
+   "name": "ar_cap600",
+   "method": "ar",
+   "k": 3,
+   "rates": [
+    1,
+    1.5,
+    1.75,
+    2,
+    2.25,
+    2.5,
+    2.75,
+    3,
+    3.5
+   ],
+   "gpu_util": 0.85,
+   "max_model_len": 2048,
+   "num_gpu_blocks": 600
+  },
+  {
+   "name": "draft_k2_cap600",
+   "method": "draft",
+   "k": 2,
+   "rates": [
+    1,
+    1.5,
+    1.75,
+    2,
+    2.25,
+    2.5,
+    2.75,
+    3,
+    3.5
+   ],
+   "gpu_util": 0.85,
+   "max_model_len": 2048,
+   "num_gpu_blocks": 600
+  },
+  {
+   "name": "mb_ar_u85",
+   "method": "ar",
+   "k": 3,
+   "concurrency": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32,
+    48,
+    64
+   ],
+   "trace": "traces/ic_main_n800",
+   "gpu_util": 0.85,
+   "max_model_len": 2048
+  },
+  {
+   "name": "mb_eagle3_k2_u85",
+   "method": "eagle3",
+   "k": 2,
+   "concurrency": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32,
+    48,
+    64
+   ],
+   "trace": "traces/ic_main_n800",
+   "gpu_util": 0.85,
+   "max_model_len": 2048
+  },
+  {
+   "name": "ar_u55",
+   "method": "ar",
+   "k": 3,
+   "rates": [
+    1,
+    1.5,
+    1.75,
+    2,
+    2.25,
+    2.5,
+    2.75,
+    3,
+    3.5
+   ],
+   "gpu_util": 0.55,
+   "max_model_len": 2048
+  }
+ ]
+}

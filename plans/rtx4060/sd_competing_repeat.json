@@ -1,0 +1,24 @@
+{
+  "purpose": "Three independent RTX 4060 replications of the competing Suffix configurations at B=16 and B=64, to verify the best method after the AR saturation retest.",
+  "trace": "/data/traces/ic_main_n800",
+  "max_tokens": 1024,
+  "bench_s": 60,
+  "bench_warmup_s": 10,
+  "server_defaults": {
+    "target": "qwen3-8b-awq",
+    "gpu_util": 0.86,
+    "max_model_len": 4096,
+    "max_num_seqs": 8,
+    "dtype": "auto",
+    "kv_cache_dtype": "auto",
+    "extra_args": ["--max-num-batched-tokens", "512", "--enforce-eager"]
+  },
+  "servers": [
+    {"name": "suffix_k16_b16_repeat_1", "method": "suffix", "k": 16, "concurrency": [16]},
+    {"name": "suffix_k8_b64_repeat_1", "method": "suffix", "k": 8, "concurrency": [64]},
+    {"name": "suffix_k8_b64_repeat_2", "method": "suffix", "k": 8, "concurrency": [64]},
+    {"name": "suffix_k16_b16_repeat_2", "method": "suffix", "k": 16, "concurrency": [16]},
+    {"name": "suffix_k16_b16_repeat_3", "method": "suffix", "k": 16, "concurrency": [16]},
+    {"name": "suffix_k8_b64_repeat_3", "method": "suffix", "k": 8, "concurrency": [64]}
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "purpose": "RTX 4060 open-loop main comparison: greedy Qwen3-8B-AWQ, auto KV dtype, identical InstructCoder main trace and arrival rates for AR, GPU n-gram k=2, and SuffixDecoding k=8. The grid spans the unsaturated baseline through and beyond the calibration-indicated knee; each measured server follows a same-configuration start-only warm-up.",
+  "trace": "/data/traces/ic_main_n800",
+  "max_tokens": 1024,
+  "duration_s": 60,
+  "min_requests": 30,
+  "server_defaults": {
+    "target": "qwen3-8b-awq",
+    "gpu_util": 0.86,
+    "max_model_len": 4096,
+    "max_num_seqs": 8,
+    "dtype": "auto",
+    "kv_cache_dtype": "auto",
+    "extra_args": ["--max-num-batched-tokens", "512", "--enforce-eager"]
+  },
+  "servers": [
+    {"name": "ar_warmup", "method": "ar"},
+    {"name": "ar", "method": "ar", "rates": [0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.5, 1]},
+    {"name": "ngram_gpu_k2_warmup", "method": "ngram_gpu", "k": 2},
+    {"name": "ngram_gpu_k2", "method": "ngram_gpu", "k": 2, "rates": [0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.5, 1]},
+    {"name": "suffix_k8_warmup", "method": "suffix", "k": 8},
+    {"name": "suffix_k8", "method": "suffix", "k": 8, "rates": [0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.5, 1]}
+  ]
+}

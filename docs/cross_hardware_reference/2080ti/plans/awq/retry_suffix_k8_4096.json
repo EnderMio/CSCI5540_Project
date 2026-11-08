@@ -1,0 +1,36 @@
+{
+ "purpose": "Retry Suffix k8 with expanded compile batch range",
+ "trace": "traces/ic_main_n800",
+ "max_tokens": 1024,
+ "bench_s": 60,
+ "bench_warmup_s": 10,
+ "server_defaults": {
+  "target": "qwen3-8b-awq",
+  "dtype": "auto",
+  "kv_cache_dtype": "auto",
+  "gpu_util": 0.9,
+  "max_model_len": 8192,
+  "max_num_seqs": 256,
+  "startup_timeout": 1800,
+  "extra_args": [
+   "--tokenizer",
+   "/home/keith/models/Qwen3-8B-tokenizer",
+   "--max-num-batched-tokens",
+   "4096"
+  ]
+ },
+ "servers": [
+  {
+   "name": "suffix_k8_full_retry4096",
+   "method": "suffix",
+   "k": 8,
+   "concurrency": [
+    1,
+    4,
+    16,
+    64,
+    256
+   ]
+  }
+ ]
+}

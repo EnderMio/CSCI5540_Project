@@ -1,0 +1,1156 @@
+{
+  "git_revisions": {
+    "origin/qwen3-4b-target": "3574ad1f0f7bb3ab14aa0fe7d60ad0cbed10cd14",
+    "origin/h100_zhw": "9b150132486ecc464cbf0d05fc14a713f4db7cb7",
+    "origin/feat_zxl": "4e0a4f7b95afd19e3d02a9236d1b9b80c0daf9c1"
+  },
+  "local_rtx2080ti_source": "/mnt/c/Users/Administrator/Desktop/Qwen3-8B AWQ and FP16 results with full card v3/out",
+  "files": [
+    {
+      "source": "origin/qwen3-4b-target:members/EnderMio/summaries/fi-check-v1_cells.csv",
+      "path": "3090/summaries/fi-check-v1_cells.csv",
+      "bytes": 1414,
+      "sha256": "a55214bb3f93023d3eb49b318a27ef491c710600732a205785e149ad4eda81dd"
+    },
+    {
+      "source": "origin/qwen3-4b-target:members/EnderMio/summaries/fi-check-v1_microbench.csv",
+      "path": "3090/summaries/fi-check-v1_microbench.csv",
+      "bytes": 1674,
+      "sha256": "96c0c90a2b249a2b67932497a030a5b4f2c94436d519add6bae69a9a5b840eb5"
+    },
+    {
+      "source": "origin/qwen3-4b-target:members/EnderMio/summaries/ktune-v1_cells.csv",
+      "path": "3090/summaries/ktune-v1_cells.csv",
+      "bytes": 4769,
+      "sha256": "1dbe3b0b1d9495ae3d79d1977cfdc1ff894a6f61a1984f650fccf40d7865f5ef"
+    },
+    {
+      "source": "origin/qwen3-4b-target:members/EnderMio/summaries/main-rep1_cells.csv",
+      "path": "3090/summaries/main-rep1_cells.csv",
+      "bytes": 19339,
+      "sha256": "58bac349705ca7f6b238559095afd4692348eb7e389cc3f0aa2f98d945fa328b"
+    },
+    {
+      "source": "origin/qwen3-4b-target:members/EnderMio/summaries/main-rep2_cells.csv",
+      "path": "3090/summaries/main-rep2_cells.csv",
+      "bytes": 17598,
+      "sha256": "f80004e39316d51766737c4073214de6ba24505f65b25613c2cd365ba69da76a"
+    },
+    {
+      "source": "origin/qwen3-4b-target:members/EnderMio/summaries/main-rep3b_cells.csv",
+      "path": "3090/summaries/main-rep3b_cells.csv",
+      "bytes": 20656,
+      "sha256": "e9e48bb70639caef4ba3b9f2ecb73991e9f215347c76fb65c7451d8c07909c5d"
+    },
+    {
+      "source": "origin/qwen3-4b-target:members/EnderMio/summaries/main-rep3b_microbench.csv",
+      "path": "3090/summaries/main-rep3b_microbench.csv",
+      "bytes": 5391,
+      "sha256": "2df411e63699db6e91fa12363023f23b7445f49e8d4e51eddf20c2ca6e3f3e01"
+    },
+    {
+      "source": "origin/qwen3-4b-target:members/EnderMio/summaries/main-rep4-r_cells.csv",
+      "path": "3090/summaries/main-rep4-r_cells.csv",
+      "bytes": 28067,
+      "sha256": "bc647db1789071e546b0dc292e4d48a12d03389b132ea9243aab2305854d4a28"
+    },
+    {
+      "source": "origin/qwen3-4b-target:members/EnderMio/summaries/main-rep5_cells.csv",
+      "path": "3090/summaries/main-rep5_cells.csv",
+      "bytes": 26575,
+      "sha256": "a4a6055465370205fb0123111276461fa7a3680c21878a3d5ab2bc28a8fdcf75"
+    },
+    {
+      "source": "origin/qwen3-4b-target:members/EnderMio/summaries/slos.json",
+      "path": "3090/summaries/slos.json",
+      "bytes": 262,
+      "sha256": "7d69f529db59db4cc9191ab4e511a52627f69ae3d56c35df2145914977e728f0"
+    },
+    {
+      "source": "origin/qwen3-4b-target:members/EnderMio/docs/CALIB_20261022.md",
+      "path": "3090/docs/CALIB_20261022.md",
+      "bytes": 6663,
+      "sha256": "24f346be261bdf8e29c94b335bbeff44dc974852cf82a430178f39e4883a2ff8"
+    },
+    {
+      "source": "origin/qwen3-4b-target:members/EnderMio/docs/CRITERION_20261027.md",
+      "path": "3090/docs/CRITERION_20261027.md",
+      "bytes": 4827,
+      "sha256": "392f4fc237a3a31956d99ed1c600bb58b14ea4ee19fc0c2a6f4f17aed5de564b"
+    },
+    {
+      "source": "origin/qwen3-4b-target:members/EnderMio/docs/MAIN_REP1_20261022.md",
+      "path": "3090/docs/MAIN_REP1_20261022.md",
+      "bytes": 12621,
+      "sha256": "a9bd02a2e8bba8d7815cec4b97fbcebf4b0a4768d490cf33380388a42be7a79f"
+    },
+    {
+      "source": "origin/qwen3-4b-target:members/EnderMio/docs/MAIN_REP2_20261022.md",
+      "path": "3090/docs/MAIN_REP2_20261022.md",
+      "bytes": 16489,
+      "sha256": "38825dd8512e09233c631becca194f38a6cd5fe8e4e0e95cf5bd08ee3ff2a067"
+    },
+    {
+      "source": "origin/qwen3-4b-target:members/EnderMio/docs/MAIN_REP3_20261022.md",
+      "path": "3090/docs/MAIN_REP3_20261022.md",
+      "bytes": 12567,
+      "sha256": "9cc4cc8308a8aecde1a9c282f28502c3f117b786a4b9dbf64dbfc758d170294d"
+    },
+    {
+      "source": "origin/qwen3-4b-target:members/EnderMio/docs/MAIN_REP4_20261023.md",
+      "path": "3090/docs/MAIN_REP4_20261023.md",
+      "bytes": 9098,
+      "sha256": "8610831884223b09b352d633c06f27f5a3c100dc5d3ccce7d1dc467d3b1f3849"
+    },
+    {
+      "source": "origin/qwen3-4b-target:members/EnderMio/docs/MAIN_REP5_20261029.md",
+      "path": "3090/docs/MAIN_REP5_20261029.md",
+      "bytes": 3325,
+      "sha256": "34f9cebb93067cf8e96b4d753a3bfd64c090d5ddafd789f32aebf9545f50465f"
+    },
+    {
+      "source": "origin/qwen3-4b-target:members/EnderMio/docs/PILOT_20261022.md",
+      "path": "3090/docs/PILOT_20261022.md",
+      "bytes": 3638,
+      "sha256": "b9cb9356ef18886775fbe3e2b3d2064211a0885e0d4d6ba7ac87744bd0ae3d33"
+    },
+    {
+      "source": "origin/qwen3-4b-target:members/EnderMio/docs/RUNTIME_V2_20261022.md",
+      "path": "3090/docs/RUNTIME_V2_20261022.md",
+      "bytes": 5581,
+      "sha256": "f88567ef8ba4f6dd3b951b8ee07cb803b0150a1b0097b02f65a71699cdda6885"
+    },
+    {
+      "source": "origin/qwen3-4b-target:members/EnderMio/docs/SMOKE_MERGED_20261029.md",
+      "path": "3090/docs/SMOKE_MERGED_20261029.md",
+      "bytes": 1649,
+      "sha256": "8aaaa7d6bfe33aad06180e07e735479c2fd4864e339d89f661a39e61270846f6"
+    },
+    {
+      "source": "origin/qwen3-4b-target:members/EnderMio/plans/3090/smoke8b.json",
+      "path": "3090/plans/3090/smoke8b.json",
+      "bytes": 1905,
+      "sha256": "35a7de608fff2a44aa26a721245a83f8d70ba938b943e366b9143d81cf7732b2"
+    },
+    {
+      "source": "origin/qwen3-4b-target:members/EnderMio/plans/3090/tierA_qwen3-8b-awq_full_auto.json",
+      "path": "3090/plans/3090/tierA_qwen3-8b-awq_full_auto.json",
+      "bytes": 4129,
+      "sha256": "25e97c2e605d73b4bd9bb713d9f0f3d8a63466bdbd42612c366e23bc3562dbb2"
+    },
+    {
+      "source": "origin/qwen3-4b-target:members/EnderMio/plans/3090/tierA_qwen3-8b-awq_full_fp8.json",
+      "path": "3090/plans/3090/tierA_qwen3-8b-awq_full_fp8.json",
+      "bytes": 4200,
+      "sha256": "fb12a56ca71c9816f4acd08e7609d36cce3d13b2ab197ca20d4154dea342cf9d"
+    },
+    {
+      "source": "origin/qwen3-4b-target:members/EnderMio/plans/3090/tierA_qwen3-8b_full_auto.json",
+      "path": "3090/plans/3090/tierA_qwen3-8b_full_auto.json",
+      "bytes": 4121,
+      "sha256": "c3b5b2db43691eec95d5ad18cbcfbfc5586e6d78b0826bca82fc7d883865cf46"
+    },
+    {
+      "source": "origin/qwen3-4b-target:members/EnderMio/plans/3090/tierA_qwen3-8b_full_fp8.json",
+      "path": "3090/plans/3090/tierA_qwen3-8b_full_fp8.json",
+      "bytes": 4192,
+      "sha256": "1aba0efd22599f231abd128fffd2f6508496493e2c69da706ad02583dca79c64"
+    },
+    {
+      "source": "origin/qwen3-4b-target:members/EnderMio/plans/calib_v1.json",
+      "path": "3090/plans/calib_v1.json",
+      "bytes": 748,
+      "sha256": "c88e59903d56998e367597491d0dffb0e45c88b0f931ba7ede3d09337fcbb2f5"
+    },
+    {
+      "source": "origin/qwen3-4b-target:members/EnderMio/plans/fi_check_a.json",
+      "path": "3090/plans/fi_check_a.json",
+      "bytes": 1381,
+      "sha256": "b73ca0a024dd1594c410cefa16b34baa4491583c140e783e0fda617071f384a7"
+    },
+    {
+      "source": "origin/qwen3-4b-target:members/EnderMio/plans/fi_check_b.json",
+      "path": "3090/plans/fi_check_b.json",
+      "bytes": 1414,
+      "sha256": "3b237fe351c53f3ebec823e6baeb6c134226da21a49e8be426ec8f26edf0a922"
+    },
+    {
+      "source": "origin/qwen3-4b-target:members/EnderMio/plans/ktune_a.json",
+      "path": "3090/plans/ktune_a.json",
+      "bytes": 663,
+      "sha256": "001241d5256368b766fb80bfe226a2c662eb2dd8ad0ced36e4ab0438bd92ee01"
+    },
+    {
+      "source": "origin/qwen3-4b-target:members/EnderMio/plans/ktune_b.json",
+      "path": "3090/plans/ktune_b.json",
+      "bytes": 1011,
+      "sha256": "70070c08bc540ebba8f0b19250ba3dc69f8b10047e707914501e7663ebf7ab2a"
+    },
+    {
+      "source": "origin/qwen3-4b-target:members/EnderMio/plans/main_rep1_a.json",
+      "path": "3090/plans/main_rep1_a.json",
+      "bytes": 1460,
+      "sha256": "072680ecca28b55ac0de4a69da4ed716a3da97252895b30d0a99556f5279089b"
+    },
+    {
+      "source": "origin/qwen3-4b-target:members/EnderMio/plans/main_rep1_b.json",
+      "path": "3090/plans/main_rep1_b.json",
+      "bytes": 1310,
+      "sha256": "ae2203eb735f14109a2abdb3a61c3339bcf20adcdc032ca45da69bd31e61738c"
+    },
+    {
+      "source": "origin/qwen3-4b-target:members/EnderMio/plans/main_rep2_a.json",
+      "path": "3090/plans/main_rep2_a.json",
+      "bytes": 1465,
+      "sha256": "a8c9a711c274fb9bd0004854f476a4108bdf865464c5c4c085f9ccc370630614"
+    },
+    {
+      "source": "origin/qwen3-4b-target:members/EnderMio/plans/main_rep2_b.json",
+      "path": "3090/plans/main_rep2_b.json",
+      "bytes": 1575,
+      "sha256": "af0b9dafe9abe4a63e95539ab7294a0540a6215d620929a42812762619db7976"
+    },
+    {
+      "source": "origin/qwen3-4b-target:members/EnderMio/plans/main_rep3_a.json",
+      "path": "3090/plans/main_rep3_a.json",
+      "bytes": 2191,
+      "sha256": "a9199eebb357afa749929ac47c6a8141e6f33d42d520fd1b17a334e13f194401"
+    },
+    {
+      "source": "origin/qwen3-4b-target:members/EnderMio/plans/main_rep3_b.json",
+      "path": "3090/plans/main_rep3_b.json",
+      "bytes": 2254,
+      "sha256": "b614f055632f1ce378297f9054f04d15b5455d6165331fb8d623c53e1f3ade7d"
+    },
+    {
+      "source": "origin/qwen3-4b-target:members/EnderMio/plans/main_rep4_a.json",
+      "path": "3090/plans/main_rep4_a.json",
+      "bytes": 3375,
+      "sha256": "42ad65c0098a90fb19f3caa5c50863d0d9afc007119d2241877e359d4758d03b"
+    },
+    {
+      "source": "origin/qwen3-4b-target:members/EnderMio/plans/main_rep4_b.json",
+      "path": "3090/plans/main_rep4_b.json",
+      "bytes": 2904,
+      "sha256": "772542937252e79f6674683e56a290824fdb3a3d9af5b0b983daa7924155165b"
+    },
+    {
+      "source": "origin/qwen3-4b-target:members/EnderMio/plans/main_rep5_a.json",
+      "path": "3090/plans/main_rep5_a.json",
+      "bytes": 3765,
+      "sha256": "f26e9d953055778b12f332161cd60ff86ecf859d36800b10133a4b1b7273ebee"
+    },
+    {
+      "source": "origin/qwen3-4b-target:members/EnderMio/plans/main_rep5_b.json",
+      "path": "3090/plans/main_rep5_b.json",
+      "bytes": 3765,
+      "sha256": "f3d14f0c4689d78d6fa9401a43ee34a04751db5ffb755f0ebcf5f51d3f61b5d1"
+    },
+    {
+      "source": "origin/qwen3-4b-target:members/EnderMio/plans/microbench_a.json",
+      "path": "3090/plans/microbench_a.json",
+      "bytes": 1068,
+      "sha256": "f954dd714e0cf5a139b2fbfd10afff9acec40b2694ca0dec3de5554695744cf8"
+    },
+    {
+      "source": "origin/qwen3-4b-target:members/EnderMio/plans/microbench_b.json",
+      "path": "3090/plans/microbench_b.json",
+      "bytes": 1081,
+      "sha256": "01712517f7717ca837b5972bd0a439589b40dd8cc0096377f414722e965cffe8"
+    },
+    {
+      "source": "origin/qwen3-4b-target:members/EnderMio/plans/pilot_feasibility.json",
+      "path": "3090/plans/pilot_feasibility.json",
+      "bytes": 675,
+      "sha256": "3005dc9d467442a3c6903313339866fae4dae8fdd90239e91ead5ba4318370f5"
+    },
+    {
+      "source": "origin/qwen3-4b-target:members/EnderMio/plans/smoke_merged_v1.json",
+      "path": "3090/plans/smoke_merged_v1.json",
+      "bytes": 1699,
+      "sha256": "a893c1b9843b6c0120d5cfbd0b426cd66cca26ad22902c5ae683d8d2716d75d9"
+    },
+    {
+      "source": "origin/h100_zhw:members/Hetailang/summaries/h100_overall_20261107/cells.csv",
+      "path": "h100/cells.csv",
+      "bytes": 219040,
+      "sha256": "4e2c92ee04df37df8dc8f84ede2f90a8e4024f6d726e0a4865359b6edbc125b6"
+    },
+    {
+      "source": "origin/h100_zhw:members/Hetailang/summaries/h100_overall_20261107/statistics.json",
+      "path": "h100/statistics.json",
+      "bytes": 65299,
+      "sha256": "af6ba0c8ffd2ff116a4669012c5748946929215bbd09618d1f5311c02b6149dc"
+    },
+    {
+      "source": "origin/h100_zhw:members/Hetailang/summaries/h100_overall_20261107/README.md",
+      "path": "h100/README.md",
+      "bytes": 4396,
+      "sha256": "d8fa7920e18eca7e38165415b1d2a2f446297b61750c9dddad441a63204cf947"
+    },
+    {
+      "source": "origin/h100_zhw:members/Hetailang/summaries/h100_overall_20261107/best_per_plan.csv",
+      "path": "h100/best_per_plan.csv",
+      "bytes": 5682,
+      "sha256": "88372363bf0a717bf652d53bab4abd37a6496560863578199886224749714248"
+    },
+    {
+      "source": "origin/h100_zhw:members/Hetailang/summaries/h100_overall_20261107/calibration_capacity.csv",
+      "path": "h100/calibration_capacity.csv",
+      "bytes": 2349,
+      "sha256": "2efff3af857dba6d06955eb6bfa3a93cb83ed574413326680461395c3f663f4e"
+    },
+    {
+      "source": "origin/h100_zhw:members/Hetailang/summaries/h100_overall_20261107/fp8_pairs.csv",
+      "path": "h100/fp8_pairs.csv",
+      "bytes": 7515,
+      "sha256": "ab7dc079e267e8a4a2323832a2475aa61536e15b9267250101722cc3ead6a647"
+    },
+    {
+      "source": "origin/h100_zhw:members/Hetailang/summaries/h100_overall_20261107/groups.csv",
+      "path": "h100/groups.csv",
+      "bytes": 976,
+      "sha256": "c8d848b7492a8523a80d30e76fa3ef9b8ef46852e4f92d2d46257e87b398f343"
+    },
+    {
+      "source": "origin/h100_zhw:members/Hetailang/provenance/runs.json",
+      "path": "h100/runs.json",
+      "bytes": 32242,
+      "sha256": "5ccc7661b90f661521b6bc4f4af4263b2bf87aee75f089919094c8494df2b65c"
+    },
+    {
+      "source": "origin/h100_zhw:members/Hetailang/slides/h100_summary_20261107/data_provenance.json",
+      "path": "h100/data_provenance.json",
+      "bytes": 1368,
+      "sha256": "fb672cd92acb34c110189636633b17cd6df3b21aa8d23b443c0acc27aa9941f6"
+    },
+    {
+      "source": "origin/h100_zhw:members/Hetailang/slides/h100_summary_20261107/figures/figures_data.csv",
+      "path": "h100/figures_data.csv",
+      "bytes": 5016,
+      "sha256": "6462f629ac3bc4d4b6893a923953fe42f8f87b91c122a02916cb188cbe0c59e7"
+    },
+    {
+      "source": "origin/h100_zhw:members/Hetailang/slides/h100_summary_20261107/figures/crossover.csv",
+      "path": "h100/crossover.csv",
+      "bytes": 590,
+      "sha256": "27b43f0dee6903f5b4442e9668a258fd33154d5d9a91a1832c13d993f05267f9"
+    },
+    {
+      "source": "origin/h100_zhw:members/Hetailang/docs/H100_RESULTS_20261107.md",
+      "path": "h100/H100_RESULTS_20261107.md",
+      "bytes": 8436,
+      "sha256": "4d81d48096dc6db77cb6ffa1c2182d51c0074ae85e3030b9631958414cedac61"
+    },
+    {
+      "source": "origin/h100_zhw:members/Hetailang/H100_COMPARISON.md",
+      "path": "h100/H100_COMPARISON.md",
+      "bytes": 12289,
+      "sha256": "7dac56c5e18e9baf09ffdf6e9da8603c708e983cd63e426067181c0aa20d7b08"
+    },
+    {
+      "source": "origin/feat_zxl:reports/h200/calib_qwen3-32b/calibration.json",
+      "path": "h200/calib_qwen3-32b/calibration.json",
+      "bytes": 55144,
+      "sha256": "72893ebb749580eec6f16dceb073e78b46e3a2dc62bf25a1e1559bc0f050179b"
+    },
+    {
+      "source": "origin/feat_zxl:reports/h200/calib_qwen3-32b/calibration.md",
+      "path": "h200/calib_qwen3-32b/calibration.md",
+      "bytes": 2578,
+      "sha256": "2d2f519e3d7c77e967f36f7676b329a4ebbcafe7a22ba5709ea9a9edc5ec0ead"
+    },
+    {
+      "source": "origin/feat_zxl:reports/h200/calib_qwen3-32b/cells.json",
+      "path": "h200/calib_qwen3-32b/cells.json",
+      "bytes": 839,
+      "sha256": "1d013e0d4ff7dce5fb435cbef2bac15ca4603ea3aa63e2e4680067ac67b761cd"
+    },
+    {
+      "source": "origin/feat_zxl:reports/h200/calib_qwen3-32b/plan.json",
+      "path": "h200/calib_qwen3-32b/plan.json",
+      "bytes": 752,
+      "sha256": "29646b0972863aa83e3624a8801949911318a2b905d63f637bed0306e78a27af"
+    },
+    {
+      "source": "origin/feat_zxl:reports/h200/calib_qwen3-32b/run_summary.json",
+      "path": "h200/calib_qwen3-32b/run_summary.json",
+      "bytes": 177,
+      "sha256": "842ac34cdda37cde0ca7592f32af63b100fd7d5656422760f2ca0d3fd1737337"
+    },
+    {
+      "source": "origin/feat_zxl:reports/h200/calib_qwen3-8b-awq/calibration.json",
+      "path": "h200/calib_qwen3-8b-awq/calibration.json",
+      "bytes": 83701,
+      "sha256": "11f6c46e685462e86e3fc959a440d0ca1e66fa00ac818a863325f6ac8fe281f2"
+    },
+    {
+      "source": "origin/feat_zxl:reports/h200/calib_qwen3-8b-awq/calibration.md",
+      "path": "h200/calib_qwen3-8b-awq/calibration.md",
+      "bytes": 3646,
+      "sha256": "d7f4334c5c14606aec84d0ce63a378a821596d06ae1a1698a1c0a0ad50c3cb6d"
+    },
+    {
+      "source": "origin/feat_zxl:reports/h200/calib_qwen3-8b-awq/cells.json",
+      "path": "h200/calib_qwen3-8b-awq/cells.json",
+      "bytes": 1124,
+      "sha256": "cd337821b0ded16b1b0273e070f67bd451b08bda5008d75e440be795253eca8f"
+    },
+    {
+      "source": "origin/feat_zxl:reports/h200/calib_qwen3-8b-awq/plan.json",
+      "path": "h200/calib_qwen3-8b-awq/plan.json",
+      "bytes": 927,
+      "sha256": "b5575095592a16d8a126c4d77c6b2199cdeba087f56d55c214270b9b3e5cce29"
+    },
+    {
+      "source": "origin/feat_zxl:reports/h200/calib_qwen3-8b-awq/run_summary.json",
+      "path": "h200/calib_qwen3-8b-awq/run_summary.json",
+      "bytes": 177,
+      "sha256": "5395c793705fd50fe2d8d442dc2d722e36d22750eafd0c0cf08209824ad12646"
+    },
+    {
+      "source": "origin/feat_zxl:reports/h200/calib_qwen3-8b/calibration.json",
+      "path": "h200/calib_qwen3-8b/calibration.json",
+      "bytes": 84395,
+      "sha256": "4adc37ffe1e7e1a66b02c1799f5388062039e1245573780151c409b57fe869b7"
+    },
+    {
+      "source": "origin/feat_zxl:reports/h200/calib_qwen3-8b/calibration.md",
+      "path": "h200/calib_qwen3-8b/calibration.md",
+      "bytes": 3631,
+      "sha256": "ae7b312db7dbf81ca1afe84aba1ab638f8c26bbc44456e97cc17a1e9e7632292"
+    },
+    {
+      "source": "origin/feat_zxl:reports/h200/calib_qwen3-8b/cells.json",
+      "path": "h200/calib_qwen3-8b/cells.json",
+      "bytes": 1125,
+      "sha256": "fa73612309a024fdc025b2275f461eb67eefb2f1f773e2cfa3deea58d00dae87"
+    },
+    {
+      "source": "origin/feat_zxl:reports/h200/calib_qwen3-8b/plan.json",
+      "path": "h200/calib_qwen3-8b/plan.json",
+      "bytes": 919,
+      "sha256": "a0dfed69001bcf9deafd7b8899ce1dd9e7b03e7184dc6b96d6dab991b4a9b50a"
+    },
+    {
+      "source": "origin/feat_zxl:reports/h200/calib_qwen3-8b/run_summary.json",
+      "path": "h200/calib_qwen3-8b/run_summary.json",
+      "bytes": 177,
+      "sha256": "a0dc2457765221905ac241530dcbe26d0bd5597a44f925317047d6af098cdb72"
+    },
+    {
+      "source": "origin/feat_zxl:reports/h200/tierA_qwen3-32b_full_auto/cells.json",
+      "path": "h200/tierA_qwen3-32b_full_auto/cells.json",
+      "bytes": 38349,
+      "sha256": "af8d4591bdcb1798eacf7e5a99c04411ac533badc2c34585a6e7338002bb2eca"
+    },
+    {
+      "source": "origin/feat_zxl:reports/h200/tierA_qwen3-32b_full_auto/plan.json",
+      "path": "h200/tierA_qwen3-32b_full_auto/plan.json",
+      "bytes": 3782,
+      "sha256": "8b91ac806e1ea571a834f20a673a0707c9e9bf96961ea6e10431dad76a2132a3"
+    },
+    {
+      "source": "origin/feat_zxl:reports/h200/tierA_qwen3-32b_full_auto/run_summary.json",
+      "path": "h200/tierA_qwen3-32b_full_auto/run_summary.json",
+      "bytes": 180,
+      "sha256": "451a489734dd6438c2adff2a5491f828ec4f4f1ebe03836e83878ebcaddb7ba6"
+    },
+    {
+      "source": "origin/feat_zxl:reports/h200/tierA_qwen3-32b_full_auto/speedup.md",
+      "path": "h200/tierA_qwen3-32b_full_auto/speedup.md",
+      "bytes": 4239,
+      "sha256": "db0e070003498b87b0f7f8f8db159753ba920ee9d5f63eaf13d1c839e73179bb"
+    },
+    {
+      "source": "origin/feat_zxl:reports/h200/tierA_qwen3-32b_full_auto/steptime.json",
+      "path": "h200/tierA_qwen3-32b_full_auto/steptime.json",
+      "bytes": 1103,
+      "sha256": "e6b8e335244f3e52fd8e24b62055b62b4bd12e98862372d9c9a1877cb21659f8"
+    },
+    {
+      "source": "origin/feat_zxl:reports/h200/tierA_qwen3-32b_full_auto/steptime.md",
+      "path": "h200/tierA_qwen3-32b_full_auto/steptime.md",
+      "bytes": 6540,
+      "sha256": "7223515f011f8361d76483405ca9274a32289ec72e46a151e1239b106eca9015"
+    },
+    {
+      "source": "origin/feat_zxl:reports/h200/tierA_qwen3-32b_full_fp8/cells.json",
+      "path": "h200/tierA_qwen3-32b_full_fp8/cells.json",
+      "bytes": 15919,
+      "sha256": "dac7ef64abc52521daedb155ac09d426a49672554c788c9a1f9400ed6b37b389"
+    },
+    {
+      "source": "origin/feat_zxl:reports/h200/tierA_qwen3-32b_full_fp8/plan.json",
+      "path": "h200/tierA_qwen3-32b_full_fp8/plan.json",
+      "bytes": 1876,
+      "sha256": "049f73d5433cc4afbd9ff2b6f842fee27f39c785a57c177986c79657a1f649cd"
+    },
+    {
+      "source": "origin/feat_zxl:reports/h200/tierA_qwen3-32b_full_fp8/run_summary.json",
+      "path": "h200/tierA_qwen3-32b_full_fp8/run_summary.json",
+      "bytes": 180,
+      "sha256": "5c624e2ff7173847e79931fb81be5fb0be19a5f2e3d4a9abf0034cb68dae2c26"
+    },
+    {
+      "source": "origin/feat_zxl:reports/h200/tierA_qwen3-32b_full_fp8/speedup.md",
+      "path": "h200/tierA_qwen3-32b_full_fp8/speedup.md",
+      "bytes": 2504,
+      "sha256": "a68770ae75bef1ff1613d64e16a7dfcb67f74b391d16f447ada3e2d9774600d0"
+    },
+    {
+      "source": "origin/feat_zxl:reports/h200/tierA_qwen3-32b_full_fp8/steptime.json",
+      "path": "h200/tierA_qwen3-32b_full_fp8/steptime.json",
+      "bytes": 541,
+      "sha256": "171e139882dab75a911407111493120999025c87b61be8cc679413bcf072a788"
+    },
+    {
+      "source": "origin/feat_zxl:reports/h200/tierA_qwen3-32b_full_fp8/steptime.md",
+      "path": "h200/tierA_qwen3-32b_full_fp8/steptime.md",
+      "bytes": 3268,
+      "sha256": "d33fada3c346a43f75f1d8be222725e0fa6841f61c80419c7038244406bb8691"
+    },
+    {
+      "source": "origin/feat_zxl:reports/h200/tierA_qwen3-32b_m80_auto/cells.json",
+      "path": "h200/tierA_qwen3-32b_m80_auto/cells.json",
+      "bytes": 13226,
+      "sha256": "eae53e7c5b4effa399e8994771104a6233a12aa9eedc50564434062092567517"
+    },
+    {
+      "source": "origin/feat_zxl:reports/h200/tierA_qwen3-32b_m80_auto/plan.json",
+      "path": "h200/tierA_qwen3-32b_m80_auto/plan.json",
+      "bytes": 1795,
+      "sha256": "ddc87cde4d5caf84a432d136e1a3eb7b2b27b0e71f5cdeddf5d8d444d932efd5"
+    },
+    {
+      "source": "origin/feat_zxl:reports/h200/tierA_qwen3-32b_m80_auto/run_summary.json",
+      "path": "h200/tierA_qwen3-32b_m80_auto/run_summary.json",
+      "bytes": 180,
+      "sha256": "5c624e2ff7173847e79931fb81be5fb0be19a5f2e3d4a9abf0034cb68dae2c26"
+    },
+    {
+      "source": "origin/feat_zxl:reports/h200/tierA_qwen3-32b_m80_auto/speedup.md",
+      "path": "h200/tierA_qwen3-32b_m80_auto/speedup.md",
+      "bytes": 2116,
+      "sha256": "86570b879b2b6923dd8acc5d53ecbcdc7569ba53f68fe36b3f253a3c339df7d9"
+    },
+    {
+      "source": "origin/feat_zxl:reports/h200/tierA_qwen3-32b_m80_auto/steptime.json",
+      "path": "h200/tierA_qwen3-32b_m80_auto/steptime.json",
+      "bytes": 507,
+      "sha256": "93de0334a2bb4d0c73524ba9d72c862d51b0f7f35afec7cadc623d0ab3ac6669"
+    },
+    {
+      "source": "origin/feat_zxl:reports/h200/tierA_qwen3-32b_m80_auto/steptime.md",
+      "path": "h200/tierA_qwen3-32b_m80_auto/steptime.md",
+      "bytes": 2723,
+      "sha256": "0389564a038d5d7e985f693f60ea3c1ea24455a9f90fc15b8b088cbff6feabb6"
+    },
+    {
+      "source": "origin/feat_zxl:reports/h200/tierA_qwen3-8b-awq_full_auto/cells.json",
+      "path": "h200/tierA_qwen3-8b-awq_full_auto/cells.json",
+      "bytes": 45022,
+      "sha256": "ce7765483ff8874de52960770899dbe484dcd9fca9456d7bd6ff8b345afaaae5"
+    },
+    {
+      "source": "origin/feat_zxl:reports/h200/tierA_qwen3-8b-awq_full_auto/plan.json",
+      "path": "h200/tierA_qwen3-8b-awq_full_auto/plan.json",
+      "bytes": 4334,
+      "sha256": "b6b6b9afd4e8f6cabca0674e20ad531d342f91ef3170f8ff4e0818180f5096e8"
+    },
+    {
+      "source": "origin/feat_zxl:reports/h200/tierA_qwen3-8b-awq_full_auto/run_summary.json",
+      "path": "h200/tierA_qwen3-8b-awq_full_auto/run_summary.json",
+      "bytes": 180,
+      "sha256": "83af30637128994e0005e25813569d45dc0c8461f15c4268748423cda160354b"
+    },
+    {
+      "source": "origin/feat_zxl:reports/h200/tierA_qwen3-8b-awq_full_auto/speedup.md",
+      "path": "h200/tierA_qwen3-8b-awq_full_auto/speedup.md",
+      "bytes": 4859,
+      "sha256": "d47e0c8136634cd8d218da5869c6d55e9c2f40341e91255641f676d019697ea7"
+    },
+    {
+      "source": "origin/feat_zxl:reports/h200/tierA_qwen3-8b-awq_full_auto/steptime.json",
+      "path": "h200/tierA_qwen3-8b-awq_full_auto/steptime.json",
+      "bytes": 1341,
+      "sha256": "c3ee637e73a28ebd3c9dd67573e758b1229203253e86ab6a883f914e176c1d50"
+    },
+    {
+      "source": "origin/feat_zxl:reports/h200/tierA_qwen3-8b-awq_full_auto/steptime.md",
+      "path": "h200/tierA_qwen3-8b-awq_full_auto/steptime.md",
+      "bytes": 7383,
+      "sha256": "13bcf5cff47168257287b88a412f7c1c3802c039e14d8172b8fb7a633e83a544"
+    },
+    {
+      "source": "origin/feat_zxl:reports/h200/tierA_qwen3-8b-awq_full_fp8/cells.json",
+      "path": "h200/tierA_qwen3-8b-awq_full_fp8/cells.json",
+      "bytes": 16064,
+      "sha256": "bc629c10d9b3aa088a2d193c6ee9c547c61caca053987b50256c4f510a24896d"
+    },
+    {
+      "source": "origin/feat_zxl:reports/h200/tierA_qwen3-8b-awq_full_fp8/plan.json",
+      "path": "h200/tierA_qwen3-8b-awq_full_fp8/plan.json",
+      "bytes": 1947,
+      "sha256": "5676332016a7cd55af478489cf321f60b345e45eda5f607597b48169aeade4f5"
+    },
+    {
+      "source": "origin/feat_zxl:reports/h200/tierA_qwen3-8b-awq_full_fp8/run_summary.json",
+      "path": "h200/tierA_qwen3-8b-awq_full_fp8/run_summary.json",
+      "bytes": 180,
+      "sha256": "199398b14ad70ef71547b18dee5bb355ae453055b0d33518c350bea86cbca184"
+    },
+    {
+      "source": "origin/feat_zxl:reports/h200/tierA_qwen3-8b-awq_full_fp8/speedup.md",
+      "path": "h200/tierA_qwen3-8b-awq_full_fp8/speedup.md",
+      "bytes": 2503,
+      "sha256": "9e2e898fa99d39f7d569c8c7afde05c7cda8ff832a206cccac0f83545e5b41b5"
+    },
+    {
+      "source": "origin/feat_zxl:reports/h200/tierA_qwen3-8b-awq_full_fp8/steptime.json",
+      "path": "h200/tierA_qwen3-8b-awq_full_fp8/steptime.json",
+      "bytes": 549,
+      "sha256": "f24243cfa4ed3169482e88da6cfb12dcbf6d6d2201a7a0f92b015e93b2b7911f"
+    },
+    {
+      "source": "origin/feat_zxl:reports/h200/tierA_qwen3-8b-awq_full_fp8/steptime.md",
+      "path": "h200/tierA_qwen3-8b-awq_full_fp8/steptime.md",
+      "bytes": 3208,
+      "sha256": "a86c39f86b3dad858d437e2f080e6e86a98c9919e8310d8fac6d1195e4cee273"
+    },
+    {
+      "source": "origin/feat_zxl:reports/h200/tierA_qwen3-8b-awq_m22_auto/cells.json",
+      "path": "h200/tierA_qwen3-8b-awq_m22_auto/cells.json",
+      "bytes": 15976,
+      "sha256": "cba469f160463c3a6090fc523a9cde6951dd8126aa4afabf1996a7ca2f9ba825"
+    },
+    {
+      "source": "origin/feat_zxl:reports/h200/tierA_qwen3-8b-awq_m22_auto/plan.json",
+      "path": "h200/tierA_qwen3-8b-awq_m22_auto/plan.json",
+      "bytes": 2061,
+      "sha256": "3c4c65429ceecfb53709f0cbfafd74e7e7edff2f4994a1a1dd7a40691ff89439"
+    },
+    {
+      "source": "origin/feat_zxl:reports/h200/tierA_qwen3-8b-awq_m22_auto/run_summary.json",
+      "path": "h200/tierA_qwen3-8b-awq_m22_auto/run_summary.json",
+      "bytes": 180,
+      "sha256": "545bfabd0b4eaf7c902dd16fde12f4c5b056cc699607fe83749972b99402315f"
+    },
+    {
+      "source": "origin/feat_zxl:reports/h200/tierA_qwen3-8b-awq_m22_auto/speedup.md",
+      "path": "h200/tierA_qwen3-8b-awq_m22_auto/speedup.md",
+      "bytes": 2415,
+      "sha256": "d229c5925077d9d9b96600c53a6acde9d086dd5cb3d6cd325f274e92c688c804"
+    },
+    {
+      "source": "origin/feat_zxl:reports/h200/tierA_qwen3-8b-awq_m22_auto/steptime.json",
+      "path": "h200/tierA_qwen3-8b-awq_m22_auto/steptime.json",
+      "bytes": 619,
+      "sha256": "6ca56f18b3fd0db3e3e494aed4badfe889954748c09a1c5e5777efcd4a734538"
+    },
+    {
+      "source": "origin/feat_zxl:reports/h200/tierA_qwen3-8b-awq_m22_auto/steptime.md",
+      "path": "h200/tierA_qwen3-8b-awq_m22_auto/steptime.md",
+      "bytes": 3073,
+      "sha256": "4e8271125eb9e47124daffbd071229993f6f9f79f62d2a24fb33f76a2347a472"
+    },
+    {
+      "source": "origin/feat_zxl:reports/h200/tierA_qwen3-8b-awq_m8_auto/cells.json",
+      "path": "h200/tierA_qwen3-8b-awq_m8_auto/cells.json",
+      "bytes": 7894,
+      "sha256": "b5ec6419009348161efdfbaf464ff690ede0cdaf3dfd05fa02587342ed3fe4f6"
+    },
+    {
+      "source": "origin/feat_zxl:reports/h200/tierA_qwen3-8b-awq_m8_auto/plan.json",
+      "path": "h200/tierA_qwen3-8b-awq_m8_auto/plan.json",
+      "bytes": 1434,
+      "sha256": "7ac3e81253b361188b1e3a8fd2a685bd2c49f07b6dbdde031cf0e81770aff342"
+    },
+    {
+      "source": "origin/feat_zxl:reports/h200/tierA_qwen3-8b-awq_m8_auto/run_summary.json",
+      "path": "h200/tierA_qwen3-8b-awq_m8_auto/run_summary.json",
+      "bytes": 177,
+      "sha256": "ed32276f5a0f129f1f2dd2b976974ee138f6ffa351c536a1517907705ad34225"
+    },
+    {
+      "source": "origin/feat_zxl:reports/h200/tierA_qwen3-8b-awq_m8_auto/speedup.md",
+      "path": "h200/tierA_qwen3-8b-awq_m8_auto/speedup.md",
+      "bytes": 1543,
+      "sha256": "722fb1f563eee837638164bd663afdab1605c437d1fbc7d47f4c6359253aa4c1"
+    },
+    {
+      "source": "origin/feat_zxl:reports/h200/tierA_qwen3-8b-awq_m8_auto/steptime.json",
+      "path": "h200/tierA_qwen3-8b-awq_m8_auto/steptime.json",
+      "bytes": 347,
+      "sha256": "7edff39d0e6269cf48881017b9067050326135727ddca165feaec387ec48327f"
+    },
+    {
+      "source": "origin/feat_zxl:reports/h200/tierA_qwen3-8b-awq_m8_auto/steptime.md",
+      "path": "h200/tierA_qwen3-8b-awq_m8_auto/steptime.md",
+      "bytes": 1885,
+      "sha256": "543eb615c3aa2e400c7389322756a644221712139e596819e8653e2eed7aa451"
+    },
+    {
+      "source": "origin/feat_zxl:reports/h200/tierA_qwen3-8b_full_auto/cells.json",
+      "path": "h200/tierA_qwen3-8b_full_auto/cells.json",
+      "bytes": 44969,
+      "sha256": "3d0ecf716c6e5da9308ddd4da5bd9070c33069f520f0712e0222171d24f40d34"
+    },
+    {
+      "source": "origin/feat_zxl:reports/h200/tierA_qwen3-8b_full_auto/plan.json",
+      "path": "h200/tierA_qwen3-8b_full_auto/plan.json",
+      "bytes": 4326,
+      "sha256": "bbf0a328cb65bab3d631eb7b85ee07fb5e8866fcda2d0fda716dc3cad8064525"
+    },
+    {
+      "source": "origin/feat_zxl:reports/h200/tierA_qwen3-8b_full_auto/run_summary.json",
+      "path": "h200/tierA_qwen3-8b_full_auto/run_summary.json",
+      "bytes": 181,
+      "sha256": "dbdea3f456434bd438c60b267d2dfb707e1fd026534f820e2fa147522e525f18"
+    },
+    {
+      "source": "origin/feat_zxl:reports/h200/tierA_qwen3-8b_full_auto/speedup.md",
+      "path": "h200/tierA_qwen3-8b_full_auto/speedup.md",
+      "bytes": 4864,
+      "sha256": "40d7c1caef9ba3dafe669024f136248d202f19c711507b1859ca1d2658b9a37d"
+    },
+    {
+      "source": "origin/feat_zxl:reports/h200/tierA_qwen3-8b_full_auto/steptime.json",
+      "path": "h200/tierA_qwen3-8b_full_auto/steptime.json",
+      "bytes": 1374,
+      "sha256": "6c09390db742131c7cfb529eca600b7ca9b29c048d081e1b9266a62d075aa137"
+    },
+    {
+      "source": "origin/feat_zxl:reports/h200/tierA_qwen3-8b_full_auto/steptime.md",
+      "path": "h200/tierA_qwen3-8b_full_auto/steptime.md",
+      "bytes": 7355,
+      "sha256": "de615e5d57ce4e4191663cf07ca43603b5758c159ddb07023f04761603549357"
+    },
+    {
+      "source": "origin/feat_zxl:reports/h200/tierA_qwen3-8b_full_fp8/cells.json",
+      "path": "h200/tierA_qwen3-8b_full_fp8/cells.json",
+      "bytes": 19265,
+      "sha256": "d173823c66ddb2972764d27ec420f1983794f69ecdc3df753421caa19724d19d"
+    },
+    {
+      "source": "origin/feat_zxl:reports/h200/tierA_qwen3-8b_full_fp8/plan.json",
+      "path": "h200/tierA_qwen3-8b_full_fp8/plan.json",
+      "bytes": 2151,
+      "sha256": "8132addf29fcc1dcda0bcc4598d50a757833a570048e3a7b44a1037e871d16a9"
+    },
+    {
+      "source": "origin/feat_zxl:reports/h200/tierA_qwen3-8b_full_fp8/run_summary.json",
+      "path": "h200/tierA_qwen3-8b_full_fp8/run_summary.json",
+      "bytes": 180,
+      "sha256": "76d6caf60e2e9caa16b23bf2f79df0a55e02e294e37ae39fa20dde5b4940e697"
+    },
+    {
+      "source": "origin/feat_zxl:reports/h200/tierA_qwen3-8b_full_fp8/speedup.md",
+      "path": "h200/tierA_qwen3-8b_full_fp8/speedup.md",
+      "bytes": 2868,
+      "sha256": "c5692b086a6f82c958e421fa13ecb58103352d737a59da965f422d436255a5d4"
+    },
+    {
+      "source": "origin/feat_zxl:reports/h200/tierA_qwen3-8b_full_fp8/steptime.json",
+      "path": "h200/tierA_qwen3-8b_full_fp8/steptime.json",
+      "bytes": 666,
+      "sha256": "219c843e8611e89c153a380a3b3342b0e7c98db99782928771f85902b2be323b"
+    },
+    {
+      "source": "origin/feat_zxl:reports/h200/tierA_qwen3-8b_full_fp8/steptime.md",
+      "path": "h200/tierA_qwen3-8b_full_fp8/steptime.md",
+      "bytes": 3703,
+      "sha256": "23a50374fc849ff9d1f3a3c03eca4ed0ebc3fa0c1956d29322b39e893d21bd91"
+    },
+    {
+      "source": "origin/feat_zxl:reports/h200/tierA_qwen3-8b_m22_auto/cells.json",
+      "path": "h200/tierA_qwen3-8b_m22_auto/cells.json",
+      "bytes": 15865,
+      "sha256": "056378d65a2e2d259db3af1ccc906f7d5f230484ede57529166ed8ccaa2a09c0"
+    },
+    {
+      "source": "origin/feat_zxl:reports/h200/tierA_qwen3-8b_m22_auto/plan.json",
+      "path": "h200/tierA_qwen3-8b_m22_auto/plan.json",
+      "bytes": 2053,
+      "sha256": "e25129cf28d3fb132aee86d29b8b25603077cbb3545af45a9374986b6ae17232"
+    },
+    {
+      "source": "origin/feat_zxl:reports/h200/tierA_qwen3-8b_m22_auto/run_summary.json",
+      "path": "h200/tierA_qwen3-8b_m22_auto/run_summary.json",
+      "bytes": 180,
+      "sha256": "545bfabd0b4eaf7c902dd16fde12f4c5b056cc699607fe83749972b99402315f"
+    },
+    {
+      "source": "origin/feat_zxl:reports/h200/tierA_qwen3-8b_m22_auto/speedup.md",
+      "path": "h200/tierA_qwen3-8b_m22_auto/speedup.md",
+      "bytes": 2427,
+      "sha256": "19824abe55ec4ba3031e775bae16a02bca66ac2458635b4b67bc16da5b11c698"
+    },
+    {
+      "source": "origin/feat_zxl:reports/h200/tierA_qwen3-8b_m22_auto/steptime.json",
+      "path": "h200/tierA_qwen3-8b_m22_auto/steptime.json",
+      "bytes": 600,
+      "sha256": "67669643cfa8093e976daa313e60e23dd57cd01239c9e9f1a953f334f13571e6"
+    },
+    {
+      "source": "origin/feat_zxl:reports/h200/tierA_qwen3-8b_m22_auto/steptime.md",
+      "path": "h200/tierA_qwen3-8b_m22_auto/steptime.md",
+      "bytes": 3063,
+      "sha256": "ff096766c1c075685512612f56d113a35f0dc03c5705cfa348c0930928c0c836"
+    },
+    {
+      "source": "origin/feat_zxl:plans/4090d/calib_qwen3-8b-awq.json",
+      "path": "4090d/plans/calib_qwen3-8b-awq.json",
+      "bytes": 740,
+      "sha256": "857ef3d9190e9befa2b0be958b0bd132b3325ac76cf227209daea9202be44712"
+    },
+    {
+      "source": "origin/feat_zxl:plans/4090d/smoke_qwen3-8b-awq.json",
+      "path": "4090d/plans/smoke_qwen3-8b-awq.json",
+      "bytes": 2628,
+      "sha256": "9a73785235b396a25aa94f7d804291b855abf9c4c46f9978c7713c467312b6a8"
+    },
+    {
+      "source": "origin/feat_zxl:plans/4090d/smoke_qwen3-8b.json",
+      "path": "4090d/plans/smoke_qwen3-8b.json",
+      "bytes": 1287,
+      "sha256": "a0008e39e57039509c500ce4274a403a7d41623a66ae88c25458e0c0b4a4c554"
+    },
+    {
+      "source": "origin/feat_zxl:plans/4090d/tierA_qwen3-8b-awq_full_auto.json",
+      "path": "4090d/plans/tierA_qwen3-8b-awq_full_auto.json",
+      "bytes": 4214,
+      "sha256": "c7d559dcf97e9e2dbaa942515f5062c5f1c4ad067681bccf5834e91646943784"
+    },
+    {
+      "source": "origin/feat_zxl:plans/4090d/tierA_qwen3-8b-awq_full_fp8.json",
+      "path": "4090d/plans/tierA_qwen3-8b-awq_full_fp8.json",
+      "bytes": 2111,
+      "sha256": "9c45d7304bf45fcaeebbb83b70dea5bac30a0d570afa3ae504bc9ac00e80bac5"
+    },
+    {
+      "source": "origin/feat_zxl:plans/4090d/tierA_qwen3-8b-awq_m8_auto.json",
+      "path": "4090d/plans/tierA_qwen3-8b-awq_m8_auto.json",
+      "bytes": 2052,
+      "sha256": "f2a35e858a7089531c6b848c10b4bd21a90c496292a29937b883027096de7136"
+    },
+    {
+      "source": "origin/feat_zxl:plans/4090d/tierA_qwen3-8b_full_auto.json",
+      "path": "4090d/plans/tierA_qwen3-8b_full_auto.json",
+      "bytes": 4206,
+      "sha256": "e19b1bf04ea9a802bba48c230af42c32b6cbe59bb9ccdf0682d1f2b6b36fa40e"
+    },
+    {
+      "source": "origin/feat_zxl:plans/4090d/tierA_qwen3-8b_full_fp8.json",
+      "path": "4090d/plans/tierA_qwen3-8b_full_fp8.json",
+      "bytes": 2103,
+      "sha256": "753256120cf5d1eece3bdcd6cac29d4071416867895d149413a95edff66e8e3c"
+    },
+    {
+      "source": "origin/feat_zxl:plans/b300/calib_qwen3-32b.json",
+      "path": "b300/plans/calib_qwen3-32b.json",
+      "bytes": 802,
+      "sha256": "626f7829ed736860538d2f951882128457821894912ca66eb791b77936234025"
+    },
+    {
+      "source": "origin/feat_zxl:plans/b300/calib_qwen3-8b-awq.json",
+      "path": "b300/plans/calib_qwen3-8b-awq.json",
+      "bytes": 961,
+      "sha256": "29fd959c860adccc2ae67ae77e74a1cb752ec165738dbb11cbc4b5bc57c6bf10"
+    },
+    {
+      "source": "origin/feat_zxl:plans/b300/calib_qwen3-8b.json",
+      "path": "b300/plans/calib_qwen3-8b.json",
+      "bytes": 953,
+      "sha256": "a16c86ab2048a38ac236c1d6baf861fdaf46ebcd6003b8fa32d0bd51efc33b6b"
+    },
+    {
+      "source": "origin/feat_zxl:plans/b300/smoke.json",
+      "path": "b300/plans/smoke.json",
+      "bytes": 4036,
+      "sha256": "f39b3a1b2478af4dc0573384251d2fc0d1fa6c2c483b4b817a07f829343cb2d9"
+    },
+    {
+      "source": "origin/feat_zxl:plans/b300/tierA_qwen3-32b_full.json",
+      "path": "b300/plans/tierA_qwen3-32b_full.json",
+      "bytes": 4379,
+      "sha256": "012e72f3350eaf2ed489e8e0b98cd47bb07062e29692bd014f30b5c820392c0d"
+    },
+    {
+      "source": "origin/feat_zxl:plans/b300/tierA_qwen3-32b_m126.json",
+      "path": "b300/plans/tierA_qwen3-32b_m126.json",
+      "bytes": 4385,
+      "sha256": "5eff9777fdc91cec447c3ab3c0d72deaffc57110cf9b5c36619a9f9b1f67be76"
+    },
+    {
+      "source": "origin/feat_zxl:plans/b300/tierA_qwen3-32b_m80.json",
+      "path": "b300/plans/tierA_qwen3-32b_m80.json",
+      "bytes": 4358,
+      "sha256": "f786c7361c0651289e1121971934913ef6d4554feb32b7c0d6fe49bcb226def1"
+    },
+    {
+      "source": "origin/feat_zxl:plans/b300/tierA_qwen3-8b-awq_full.json",
+      "path": "b300/plans/tierA_qwen3-8b-awq_full.json",
+      "bytes": 5051,
+      "sha256": "6d97652c8f5860b5a5c34f0b271cb958c959065e33c8517d83bdcb4bf049a11a"
+    },
+    {
+      "source": "origin/feat_zxl:plans/b300/tierA_qwen3-8b-awq_m22.json",
+      "path": "b300/plans/tierA_qwen3-8b-awq_m22.json",
+      "bytes": 5026,
+      "sha256": "ebd7fb7065b0efa4633b06ca095e0b2c1f6e9c3a68d379da3b01cf73e0efadc6"
+    },
+    {
+      "source": "origin/feat_zxl:plans/b300/tierA_qwen3-8b-awq_m8.json",
+      "path": "b300/plans/tierA_qwen3-8b-awq_m8.json",
+      "bytes": 5018,
+      "sha256": "845bd1f8f09667807d3d93b0fcfc921f711ffb3e381ceb1988e2ea59940262c7"
+    },
+    {
+      "source": "origin/feat_zxl:plans/b300/tierA_qwen3-8b_full.json",
+      "path": "b300/plans/tierA_qwen3-8b_full.json",
+      "bytes": 5043,
+      "sha256": "652e50d39b0d458b04cc6b5e474e551cdfba5f5cf00a9a80e989429a09ef1b73"
+    },
+    {
+      "source": "origin/feat_zxl:plans/b300/tierA_qwen3-8b_m22.json",
+      "path": "b300/plans/tierA_qwen3-8b_m22.json",
+      "bytes": 5018,
+      "sha256": "2242880e06248a9acb64bd47773e187ca86ecf427a7446f72978a42815fed0b1"
+    },
+    {
+      "source": "origin/feat_zxl:plans/b300/tierA_qwen3-8b_m80.json",
+      "path": "b300/plans/tierA_qwen3-8b_m80.json",
+      "bytes": 5018,
+      "sha256": "3689bad309627feb4ba8dbe66d29afed605fe306fe93685d0373ca07377e8193"
+    },
+    {
+      "source": "origin/feat_zxl:docs/H200_PLAN.md",
+      "path": "project_docs/H200_PLAN.md",
+      "bytes": 13590,
+      "sha256": "232958019771d863e5a22989b14b3ed1bc2406ac0654c0549efb82fbb488f098"
+    },
+    {
+      "source": "origin/feat_zxl:docs/4090D_PLAN.md",
+      "path": "project_docs/4090D_PLAN.md",
+      "bytes": 9259,
+      "sha256": "1410c9824ba651a0ef20bd0ad9e02e3d6b815ca18c72992a3b193cbc3cd0ba96"
+    },
+    {
+      "source": "origin/feat_zxl:docs/B300_PLAN.md",
+      "path": "project_docs/B300_PLAN.md",
+      "bytes": 8944,
+      "sha256": "d70a1612b9c6e0633e7a842b74e002168da1dcc24174acac789b9f20b7e032c9"
+    },
+    {
+      "source": "origin/feat_zxl:docs/PLAN.md",
+      "path": "project_docs/PLAN.md",
+      "bytes": 4744,
+      "sha256": "31a3f768520cfa48a4db209244da5db7a2d4ac234eb10d409d854b31dde25e81"
+    },
+    {
+      "source": "/mnt/c/Users/Administrator/Desktop/Qwen3-8B AWQ and FP16 results with full card v3/out/REPORT_SICHENG_LENG_2080TI.md",
+      "path": "2080ti/REPORT_SICHENG_LENG_2080TI.md",
+      "bytes": 16324,
+      "sha256": "34f2029e810332255af04e7ba56448eea27b12add8acf0a794d5b013b58b31b7"
+    },
+    {
+      "source": "/mnt/c/Users/Administrator/Desktop/Qwen3-8B AWQ and FP16 results with full card v3/out/SUBMISSION_MANIFEST.md",
+      "path": "2080ti/SUBMISSION_MANIFEST.md",
+      "bytes": 2487,
+      "sha256": "14b9b7b9c12410bfbcaed67afb6b6c07cd68745cfdad6148ffe7228e9ab073e7"
+    },
+    {
+      "source": "/mnt/c/Users/Administrator/Desktop/Qwen3-8B AWQ and FP16 results with full card v3/out/calibration_2080ti_qwen3-8b-awq.json",
+      "path": "2080ti/calibration_2080ti_qwen3-8b-awq.json",
+      "bytes": 11050,
+      "sha256": "88bd90ed3073eb84c3a00ee09de1e9027bfb5cf838e56aea8934cc9fd085cc63"
+    },
+    {
+      "source": "/mnt/c/Users/Administrator/Desktop/Qwen3-8B AWQ and FP16 results with full card v3/out/environment.txt",
+      "path": "2080ti/environment.txt",
+      "bytes": 513,
+      "sha256": "fe32b611302bf186d68f3e3deee2393caaed054b385b4597f65d1e029e61e776"
+    },
+    {
+      "source": "/mnt/c/Users/Administrator/Desktop/Qwen3-8B AWQ and FP16 results with full card v3/out/environment_nvidia_smi.txt",
+      "path": "2080ti/environment_nvidia_smi.txt",
+      "bytes": 1689,
+      "sha256": "b3dbb55612e5634069a72e52850963988a8de85380255d3720be2d208868ab82"
+    },
+    {
+      "source": "/mnt/c/Users/Administrator/Desktop/Qwen3-8B AWQ and FP16 results with full card v3/out/environment_versions.txt",
+      "path": "2080ti/environment_versions.txt",
+      "bytes": 92,
+      "sha256": "054b7580f79942bed7e532813ed8a3e0c37e236dc5746eb17401a0af85514bc1"
+    },
+    {
+      "source": "/mnt/c/Users/Administrator/Desktop/Qwen3-8B AWQ and FP16 results with full card v3/out/fair_lowload_combined.csv",
+      "path": "2080ti/fair_lowload_combined.csv",
+      "bytes": 3014,
+      "sha256": "e035fb15237f5ced02c5455541bc937168c8b7c3691cf9441e26c5be12b64605"
+    },
+    {
+      "source": "/mnt/c/Users/Administrator/Desktop/Qwen3-8B AWQ and FP16 results with full card v3/out/fp16_ar_concurrency_summary.csv",
+      "path": "2080ti/fp16_ar_concurrency_summary.csv",
+      "bytes": 1593,
+      "sha256": "8d6ace3ac05a9b967e0b894b540f63f5cf1206cf589e37f1cdeaca4af520e3c8"
+    },
+    {
+      "source": "/mnt/c/Users/Administrator/Desktop/Qwen3-8B AWQ and FP16 results with full card v3/out/full_auto_success/full_auto_success_microbench_combined.csv",
+      "path": "2080ti/full_auto_success/full_auto_success_microbench_combined.csv",
+      "bytes": 12703,
+      "sha256": "53d83c79135c23edf9625ab90a3268b8c6ecb96f4ac9e669e6ca33b8b1df7de8"
+    },
+    {
+      "source": "/mnt/c/Users/Administrator/Desktop/Qwen3-8B AWQ and FP16 results with full card v3/out/full_auto_success/slos.json",
+      "path": "2080ti/full_auto_success/slos.json",
+      "bytes": 263,
+      "sha256": "e16eb91cf0140360b72dce7fce2f7bab0ef246244f5c6a5a182fc7b90de1f708"
+    },
+    {
+      "source": "/mnt/c/Users/Administrator/Desktop/Qwen3-8B AWQ and FP16 results with full card v3/out/kvstress_1536_combined.csv",
+      "path": "2080ti/kvstress_1536_combined.csv",
+      "bytes": 2196,
+      "sha256": "380d0536d6281ab7fa89fd674a9a045cb368f06a8842b23b845d06fa1f54673b"
+    },
+    {
+      "source": "/mnt/c/Users/Administrator/Desktop/Qwen3-8B AWQ and FP16 results with full card v3/out/plans/awq/2080ti_awq_full_auto_k_scan.json",
+      "path": "2080ti/plans/awq/2080ti_awq_full_auto_k_scan.json",
+      "bytes": 820,
+      "sha256": "b3cfe9ca6dca98f0353791d4a51b3babd717c5ab32f8de506f5294e82af0f80b"
+    },
+    {
+      "source": "/mnt/c/Users/Administrator/Desktop/Qwen3-8B AWQ and FP16 results with full card v3/out/plans/awq/2080ti_awq_full_auto_overnight.json",
+      "path": "2080ti/plans/awq/2080ti_awq_full_auto_overnight.json",
+      "bytes": 1593,
+      "sha256": "4f1ced242798a8438233cbfe284de0509d4651b6943f10ad7f3a1b2c82e86948"
+    },
+    {
+      "source": "/mnt/c/Users/Administrator/Desktop/Qwen3-8B AWQ and FP16 results with full card v3/out/plans/awq/2080ti_awq_full_auto_probe.json",
+      "path": "2080ti/plans/awq/2080ti_awq_full_auto_probe.json",
+      "bytes": 651,
+      "sha256": "f720fcf6a36c62687b6d033fe621d6792daa0f493c5cc541ae7cac8dcecb1017"
+    },
+    {
+      "source": "/mnt/c/Users/Administrator/Desktop/Qwen3-8B AWQ and FP16 results with full card v3/out/plans/awq/actual_full_auto_overnight_plan.json",
+      "path": "2080ti/plans/awq/actual_full_auto_overnight_plan.json",
+      "bytes": 2083,
+      "sha256": "3d1dd2855c65c6d84df68f272005dad83ca7838b708e79c7f530f23fea16da65"
+    },
+    {
+      "source": "/mnt/c/Users/Administrator/Desktop/Qwen3-8B AWQ and FP16 results with full card v3/out/plans/awq/actual_full_auto_probe_plan.json",
+      "path": "2080ti/plans/awq/actual_full_auto_probe_plan.json",
+      "bytes": 699,
+      "sha256": "415d3105c4ebea82023b934831e376055c9340ddf332618ee92934881c1a8b3a"
+    },
+    {
+      "source": "/mnt/c/Users/Administrator/Desktop/Qwen3-8B AWQ and FP16 results with full card v3/out/plans/awq/local_2080ti_awq_main_ar.json",
+      "path": "2080ti/plans/awq/local_2080ti_awq_main_ar.json",
+      "bytes": 556,
+      "sha256": "1862ef0eec3da8ec535f2a64e9dc9e20b83677a5dff1a83c7d11105dd8613b11"
+    },
+    {
+      "source": "/mnt/c/Users/Administrator/Desktop/Qwen3-8B AWQ and FP16 results with full card v3/out/plans/awq/local_2080ti_awq_main_ar_k3.json",
+      "path": "2080ti/plans/awq/local_2080ti_awq_main_ar_k3.json",
+      "bytes": 538,
+      "sha256": "1bb324eadfb3ba541c0732c963a2c7afcfea535ac40f63d1ee6753d646095086"
+    },
+    {
+      "source": "/mnt/c/Users/Administrator/Desktop/Qwen3-8B AWQ and FP16 results with full card v3/out/plans/awq/local_2080ti_awq_main_dflash_k8.json",
+      "path": "2080ti/plans/awq/local_2080ti_awq_main_dflash_k8.json",
+      "bytes": 581,
+      "sha256": "0b1c7a994256a974fc988d091542916c19faa50b1269c4956f0e9152e48dedba"
+    },
+    {
+      "source": "/mnt/c/Users/Administrator/Desktop/Qwen3-8B AWQ and FP16 results with full card v3/out/plans/awq/local_2080ti_awq_main_draft_k2.json",
+      "path": "2080ti/plans/awq/local_2080ti_awq_main_draft_k2.json",
+      "bytes": 558,
+      "sha256": "da604acf8f797e3b7c47a0df174757d643783f871559c3288bc956665c5cdab2"
+    },
+    {
+      "source": "/mnt/c/Users/Administrator/Desktop/Qwen3-8B AWQ and FP16 results with full card v3/out/plans/awq/local_2080ti_awq_main_eagle3_k2.json",
+      "path": "2080ti/plans/awq/local_2080ti_awq_main_eagle3_k2.json",
+      "bytes": 581,
+      "sha256": "a670367dfb69e8a526fcb8ce04cdc04cbc0bfcbe525e6021f96e1324a2a3bf5a"
+    },
+    {
+      "source": "/mnt/c/Users/Administrator/Desktop/Qwen3-8B AWQ and FP16 results with full card v3/out/plans/awq/local_2080ti_awq_main_ngram_gpu_k2.json",
+      "path": "2080ti/plans/awq/local_2080ti_awq_main_ngram_gpu_k2.json",
+      "bytes": 559,
+      "sha256": "6191f05f93a034d7969d4dbcbfaa89b97cc89b23840101fa8d6ec6bedb7e8b39"
+    },
+    {
+      "source": "/mnt/c/Users/Administrator/Desktop/Qwen3-8B AWQ and FP16 results with full card v3/out/plans/awq/local_2080ti_awq_main_overnight.json",
+      "path": "2080ti/plans/awq/local_2080ti_awq_main_overnight.json",
+      "bytes": 567,
+      "sha256": "93f7b9d842f4a0bbcba8d4accce80eb806706ddce413cbc30787cece801a4520"
+    },
+    {
+      "source": "/mnt/c/Users/Administrator/Desktop/Qwen3-8B AWQ and FP16 results with full card v3/out/plans/awq/local_2080ti_awq_main_suffix_k8.json",
+      "path": "2080ti/plans/awq/local_2080ti_awq_main_suffix_k8.json",
+      "bytes": 550,
+      "sha256": "e8f4c422255b18bf9c2c97d9027d03c0bdff83b92d3b9afec4e7b5908d32f8bd"
+    },
+    {
+      "source": "/mnt/c/Users/Administrator/Desktop/Qwen3-8B AWQ and FP16 results with full card v3/out/plans/awq/local_2080ti_awq_pilot.json",
+      "path": "2080ti/plans/awq/local_2080ti_awq_pilot.json",
+      "bytes": 527,
+      "sha256": "c0c568feb653230d2a38e73e5dc80e0c9b555b3674259557d90872ab8b88187a"
+    },
+    {
+      "source": "/mnt/c/Users/Administrator/Desktop/Qwen3-8B AWQ and FP16 results with full card v3/out/plans/awq/local_2080ti_awq_smoke.json",
+      "path": "2080ti/plans/awq/local_2080ti_awq_smoke.json",
+      "bytes": 561,
+      "sha256": "4e47964cd42351edcf35f44493aeb25c67e0df38ef2aa2dcb89061cb5ae9d068"
+    },
+    {
+      "source": "/mnt/c/Users/Administrator/Desktop/Qwen3-8B AWQ and FP16 results with full card v3/out/plans/awq/retry_draft_k2.json",
+      "path": "2080ti/plans/awq/retry_draft_k2.json",
+      "bytes": 594,
+      "sha256": "d4d065067369769f8d276a525924c20f34c3db4aa521a4e32eb01a45b934ebc9"
+    },
+    {
+      "source": "/mnt/c/Users/Administrator/Desktop/Qwen3-8B AWQ and FP16 results with full card v3/out/plans/awq/retry_draft_k8.json",
+      "path": "2080ti/plans/awq/retry_draft_k8.json",
+      "bytes": 594,
+      "sha256": "4280d3e42152e3a48c873a48d9e71f7b4888076937b675dabfa995251ee68dfb"
+    },
+    {
+      "source": "/mnt/c/Users/Administrator/Desktop/Qwen3-8B AWQ and FP16 results with full card v3/out/plans/awq/retry_draft_k8_4096.json",
+      "path": "2080ti/plans/awq/retry_draft_k8_4096.json",
+      "bytes": 639,
+      "sha256": "2f6e75c9f6b5b10693f2525dbec37953f4a5060bbcf2586523f40aee218f0618"
+    },
+    {
+      "source": "/mnt/c/Users/Administrator/Desktop/Qwen3-8B AWQ and FP16 results with full card v3/out/plans/awq/retry_suffix_k8_4096.json",
+      "path": "2080ti/plans/awq/retry_suffix_k8_4096.json",
+      "bytes": 642,
+      "sha256": "b4ec98633a39d37f9cdc578715adccf685cc184497add0e004343fc2c2c8eb7f"
+    },
+    {
+      "source": "/mnt/c/Users/Administrator/Desktop/Qwen3-8B AWQ and FP16 results with full card v3/out/plans/calibration/README.md",
+      "path": "2080ti/plans/calibration/README.md",
+      "bytes": 585,
+      "sha256": "4d07ecaf63103e7a4938e1d25ba6cbe755cdb340094f012ce0ee8551b1ad377d"
+    },
+    {
+      "source": "/mnt/c/Users/Administrator/Desktop/Qwen3-8B AWQ and FP16 results with full card v3/out/plans/calibration/actual_calibration_plan.json",
+      "path": "2080ti/plans/calibration/actual_calibration_plan.json",
+      "bytes": 537,
+      "sha256": "88a5f3548c4bee829d551fb84dfdb51969015d1406b17e9e2f5e6b01c65292ca"
+    },
+    {
+      "source": "/mnt/c/Users/Administrator/Desktop/Qwen3-8B AWQ and FP16 results with full card v3/out/plans/calibration/calibration_2080ti_qwen3-8b-awq.json",
+      "path": "2080ti/plans/calibration/calibration_2080ti_qwen3-8b-awq.json",
+      "bytes": 11050,
+      "sha256": "88bd90ed3073eb84c3a00ee09de1e9027bfb5cf838e56aea8934cc9fd085cc63"
+    },
+    {
+      "source": "/mnt/c/Users/Administrator/Desktop/Qwen3-8B AWQ and FP16 results with full card v3/out/plans/calibration/local_2080ti_calib_ar.json",
+      "path": "2080ti/plans/calibration/local_2080ti_calib_ar.json",
+      "bytes": 561,
+      "sha256": "16f0f95deeb7617b3cfad766b284d35c87704499d1968be797c9ddbfbbebb60c"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+Recorded at (UTC): 2026-11-07T22:29:44Z
+
+Runtime package versions:
+torch 2.13.0+cu130 CUDA 13.0
+vLLM 0.32.0
+Transformers 5.19.0
+
+GPU and driver:
+name, compute_cap, driver_version, memory.total [MiB]
+NVIDIA GeForce RTX 4060, 8.9, 610.88, 8188 MiB
+
+Docker image reference: csci5540-4060:local4060
+Docker image ID: sha256:a8b8c68909986a2de87a9796012c158387bdc9664725aa58c855449f635eb8f0

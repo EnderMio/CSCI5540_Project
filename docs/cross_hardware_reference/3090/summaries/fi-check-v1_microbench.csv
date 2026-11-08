@@ -1,0 +1,13 @@
+run,part,server,method,k,gpu_util,trace,concurrency,tokens_per_s,tpot_p50,step_ms,running_mean,kv_usage_max,preemptions,sd_mean_accept_len,n_requests_inside,errors
+fi-check-v1,run_0,ar_u85_fi,ar,3,0.85,traces/ic_main_n800,1,83.58,0.011851,11.838642,0.989474,0.010748,0.0,,9,0
+fi-check-v1,run_0,ar_u85_fi,ar,3,0.85,traces/ic_main_n800,8,604.5,0.013113,13.147011,7.947368,0.058121,0.0,,51,0
+fi-check-v1,run_0,ar_u85_fi,ar,3,0.85,traces/ic_main_n800,32,1737.44,0.018316,18.277074,31.755319,0.215366,0.0,,137,0
+fi-check-v1,run_0,ar_u85_torch,ar,3,0.85,traces/ic_main_n800,1,82.34,0.012037,12.144766,1.0,0.013051,0.0,,9,0
+fi-check-v1,run_0,ar_u85_torch,ar,3,0.85,traces/ic_main_n800,8,596.98,0.013295,13.259723,7.915789,0.05958,0.0,,50,0
+fi-check-v1,run_0,ar_u85_torch,ar,3,0.85,traces/ic_main_n800,32,1733.32,0.018354,18.345067,31.797872,0.216002,0.0,,135,0
+fi-check-v1,run_1,eagle3_k2_u85_fi,eagle3,2,0.85,traces/ic_main_n800,1,149.12,0.006549,13.756973,1.0,0.015006,0.0,2.05144,15,0
+fi-check-v1,run_1,eagle3_k2_u85_fi,eagle3,2,0.85,traces/ic_main_n800,8,930.28,0.008433,17.334523,7.831579,0.066069,0.0,2.059094,88,0
+fi-check-v1,run_1,eagle3_k2_u85_fi,eagle3,2,0.85,traces/ic_main_n800,32,1785.24,0.017543,36.854759,31.821053,0.251512,0.0,2.067643,143,0
+fi-check-v1,run_1,eagle3_k2_u85_torch,eagle3,2,0.85,traces/ic_main_n800,1,147.54,0.006693,13.484179,0.968421,0.013909,0.0,2.054329,15,0
+fi-check-v1,run_1,eagle3_k2_u85_torch,eagle3,2,0.85,traces/ic_main_n800,8,917.56,0.00855,17.597857,7.851064,0.061328,0.0,2.056675,84,0
+fi-check-v1,run_1,eagle3_k2_u85_torch,eagle3,2,0.85,traces/ic_main_n800,32,1763.6,0.017657,36.825617,31.757895,0.232034,0.0,2.045024,145,0

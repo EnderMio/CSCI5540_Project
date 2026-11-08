@@ -1,0 +1,38 @@
+{
+ "terms": {
+  "a": 3.4452415246856267,
+  "b": 0.03387409760888254,
+  "c": 0.028597929460440586,
+  "d": {
+   "dflash_k16_full": 3.2277066356693638,
+   "dflash_k8_full": 2.5701775998507954,
+   "draft_k2_full": 12.848941827722447,
+   "draft_k4_full": 27.9835035703166,
+   "draft_k8_full": 57.70954733026527,
+   "eagle3_k2_full": 1.0918721246882583,
+   "eagle3_k4_full": 1.7233636671089232,
+   "eagle3_k8_full": 3.071820037162794,
+   "ngram_gpu_k2_full": -0.20391283450900488,
+   "ngram_gpu_k4_full": -0.42913423288338154,
+   "ngram_gpu_k8_full": -0.7964948035521413,
+   "suffix_k16_full": -4.515323929596035,
+   "suffix_k8_full": 5.90676480319004
+  }
+ },
+ "rmse": 3.4761765225611603,
+ "crossover": {
+  "dflash_k16_full@measured card": "never",
+  "dflash_k8_full@measured card": "never",
+  "draft_k2_full@measured card": "never",
+  "draft_k4_full@measured card": "never",
+  "draft_k8_full@measured card": "never",
+  "eagle3_k2_full@measured card": "always",
+  "eagle3_k4_full@measured card": 55.09339661554825,
+  "eagle3_k8_full@measured card": 8.04792016065435,
+  "ngram_gpu_k2_full@measured card": 33.33439760368716,
+  "ngram_gpu_k4_full@measured card": 19.574262629772623,
+  "ngram_gpu_k8_full@measured card": 11.58233817717564,
+  "suffix_k16_full@measured card": 47.84132476171762,
+  "suffix_k8_full@measured card": 16.623524452062913
+ }
+}

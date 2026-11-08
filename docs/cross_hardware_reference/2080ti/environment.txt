@@ -1,0 +1,2 @@
+command: members/Sicheng/scripts/run_2080ti_awq_next.py --method ar --k 3 --models ~/models --tokenizer /mnt/d/models/Qwen--Qwen3-8B-tokenizer --trace traces/ic_main_n800 --calibration runs/local_2080ti_calib_ar/calibration.json --rates 0.1,0.25,0.5 --gpu-mem-gib 18 --max-model-len 2048 --max-num-seqs 4 --max-tokens 1024 --duration-s 90 --min-requests 30 --out /mnt/d/CSCI5540/CSCI5540_Project-main/runs/local_2080ti_awq_fair_lowload_ar --enforce-eager
+python: 3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]

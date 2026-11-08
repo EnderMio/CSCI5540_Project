@@ -1,0 +1,22 @@
+{
+ "terms": {
+  "a": 27.516054484744647,
+  "b": 0.07388700025974937,
+  "c": 0.0017780122228046313,
+  "d": {
+   "ngram_gpu_k2_auto": 0.9142059805310174,
+   "ngram_gpu_k4_auto": 3.507180961062035,
+   "ngram_gpu_k8_auto": 15.399639422124077,
+   "suffix_k16_auto": 3.5425683442481555,
+   "suffix_k8_auto": 4.271092672124075
+  }
+ },
+ "rmse": 5.583224460602462,
+ "crossover": {
+  "ngram_gpu_k2_auto@measured card": "always",
+  "ngram_gpu_k4_auto@measured card": "always",
+  "ngram_gpu_k8_auto@measured card": "never",
+  "suffix_k16_auto@measured card": "always",
+  "suffix_k8_auto@measured card": "always"
+ }
+}

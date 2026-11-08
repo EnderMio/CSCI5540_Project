@@ -1,0 +1,42 @@
+services:
+  bench:
+    build:
+      context: ../..
+      dockerfile: docker/4060/Dockerfile
+      args:
+        BASE_IMAGE: ${BASE_IMAGE:-nvidia/cuda:13.0.0-cudnn-runtime-ubuntu24.04}
+        TORCH_VERSION: ${TORCH_VERSION:-2.13.0}
+        VLLM_VERSION: ${VLLM_VERSION:-0.32.0}
+        PIP_INDEX_URL: ${PIP_INDEX_URL:-https://mirrors.aliyun.com/pypi/simple/}
+        http_proxy: ${BUILD_HTTP_PROXY:-}
+        https_proxy: ${BUILD_HTTPS_PROXY:-}
+        no_proxy: ${BUILD_NO_PROXY:-}
+    image: csci5540-4060:${IMAGE_TAG:-vllm032}
+    container_name: csci5540-4060
+    init: true
+    gpus: all
+    ipc: host
+    shm_size: 8gb
+    working_dir: /workspace
+    environment:
+      HF_HOME: /cache/huggingface
+      VLLM_CACHE_ROOT: /cache/vllm
+      TRITON_CACHE_DIR: /cache/triton
+      TORCHINDUCTOR_CACHE_DIR: /cache/inductor
+      VLLM_NO_USAGE_STATS: "1"
+      DO_NOT_TRACK: "1"
+      TOKENIZERS_PARALLELISM: "false"
+      HF_HUB_OFFLINE: ${HF_HUB_OFFLINE:-0}
+      TRANSFORMERS_OFFLINE: ${TRANSFORMERS_OFFLINE:-0}
+    volumes:
+      - ../..:/workspace
+      - ${MODEL_DIR:?Set MODEL_DIR to the staged model directory}:/models:ro
+      - ${DATA_DIR:?Set DATA_DIR to the staged dataset/trace directory}:/data
+      - hf-cache:/cache
+      - ./results:/results
+    ports:
+      - "8000:8000"
+    command: ["bash", "-lc", "python -c 'import torch,vllm; print(\"torch\",torch.__version__,\"cuda\",torch.version.cuda,\"available\",torch.cuda.is_available(),\"vllm\",vllm.__version__); print(torch.cuda.get_device_name(0))' && sleep infinity"]
+
+volumes:
+  hf-cache:

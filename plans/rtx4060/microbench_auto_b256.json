@@ -1,0 +1,30 @@
+{
+  "purpose": "RTX 4060 AWQ/auto-KV high-concurrency extension. Measures the same runnable method/k sweep as the anchor plans at B=256, adding the shared saturation point present in the RTX 2080 Ti full-card scan. Same 60-second window and eager 4060 serving configuration; long drain times are expected because the 8 GiB card admits far fewer sequences.",
+  "trace": "/data/traces/ic_main_n800",
+  "max_tokens": 1024,
+  "bench_s": 60,
+  "bench_warmup_s": 10,
+  "server_defaults": {
+    "target": "qwen3-8b-awq",
+    "gpu_util": 0.86,
+    "max_model_len": 4096,
+    "max_num_seqs": 8,
+    "dtype": "auto",
+    "kv_cache_dtype": "auto",
+    "extra_args": ["--max-num-batched-tokens", "512", "--enforce-eager"]
+  },
+  "servers": [
+    {"name": "ar_auto_b256_warmup", "method": "ar"},
+    {"name": "ar_auto_b256", "method": "ar", "concurrency": [256]},
+    {"name": "ngram_gpu_k2_auto_b256_warmup", "method": "ngram_gpu", "k": 2},
+    {"name": "ngram_gpu_k2_auto_b256", "method": "ngram_gpu", "k": 2, "concurrency": [256]},
+    {"name": "ngram_gpu_k4_auto_b256_warmup", "method": "ngram_gpu", "k": 4},
+    {"name": "ngram_gpu_k4_auto_b256", "method": "ngram_gpu", "k": 4, "concurrency": [256]},
+    {"name": "ngram_gpu_k8_auto_b256_warmup", "method": "ngram_gpu", "k": 8},
+    {"name": "ngram_gpu_k8_auto_b256", "method": "ngram_gpu", "k": 8, "concurrency": [256]},
+    {"name": "suffix_k8_auto_b256_warmup", "method": "suffix", "k": 8},
+    {"name": "suffix_k8_auto_b256", "method": "suffix", "k": 8, "concurrency": [256]},
+    {"name": "suffix_k16_auto_b256_warmup", "method": "suffix", "k": 16},
+    {"name": "suffix_k16_auto_b256", "method": "suffix", "k": 16, "concurrency": [256]}
+  ]
+}

@@ -1,0 +1,20 @@
+{
+ "terms": {
+  "a": 10.178806695488495,
+  "b": 0.19483816314374713,
+  "c": 0.04242026539091707,
+  "d": {
+   "draft_k2_full_fp8": 15.329354561802084,
+   "eagle3_k2_full_fp8": 9.886872882667737,
+   "ngram_gpu_k2_full_fp8": 6.559416901215445,
+   "suffix_k8_full_fp8": 3.211774075489372
+  }
+ },
+ "rmse": 7.574185314292392,
+ "crossover": {
+  "draft_k2_full_fp8@measured card": "never",
+  "eagle3_k2_full_fp8@measured card": "always",
+  "ngram_gpu_k2_full_fp8@measured card": "never",
+  "suffix_k8_full_fp8@measured card": 29.542140942290168
+ }
+}

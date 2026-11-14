@@ -1,0 +1,38 @@
+{
+  "target": {
+    "served_model_name": "qwen3-8b-awq",
+    "model_directory": "/home/keith/models/Qwen--Qwen3-8B-AWQ",
+    "tokenizer_directory": "/mnt/d/models/Qwen--Qwen3-8B-tokenizer"
+  },
+  "eagle3_k2": {
+    "checkpoint_directory": "/home/keith/models/AngelSlim--Qwen3-8B_eagle3",
+    "spec_config": {
+      "method": "eagle3",
+      "model": "/home/keith/models/AngelSlim--Qwen3-8B_eagle3",
+      "num_speculative_tokens": 2
+    }
+  },
+  "draft_k2": {
+    "checkpoint_directory": "/home/keith/models/Qwen--Qwen3-0.6B",
+    "spec_config": {
+      "method": "draft_model",
+      "model": "/home/keith/models/Qwen--Qwen3-0.6B",
+      "num_speculative_tokens": 2
+    }
+  },
+  "suffix_k8": {
+    "checkpoint_directory": null,
+    "spec_config": {
+      "method": "suffix",
+      "num_speculative_tokens": 8
+    }
+  },
+  "suffix_k8_nocache": {
+    "checkpoint_directory": null,
+    "spec_config": {
+      "method": "suffix",
+      "num_speculative_tokens": 8,
+      "suffix_decoding_max_cached_requests": 0
+    }
+  }
+}

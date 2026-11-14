@@ -1,0 +1,30 @@
+{
+ "dataset": "instructcoder",
+ "data": "data/instructcoder/valid.json",
+ "data_sha256": "22e82c0fd4188083f287412d0f7f9f9f8f50919d04f9af9f4f3c439f6c55447b",
+ "tokenizer": "models/Qwen3-4B",
+ "n": 800,
+ "seed": 5540,
+ "part": "main",
+ "min_input_tokens": 0,
+ "max_input_tokens": 4096,
+ "strata_bounds": [
+  256,
+  1024
+ ],
+ "skipped_placeholders": 0,
+ "skipped_too_long": 0,
+ "skipped_too_short": 0,
+ "input_tokens": {
+  "p10": 80.9,
+  "p50": 128.0,
+  "p90": 216.10000000000002,
+  "max": 508
+ },
+ "strata_counts": [
+  758,
+  42,
+  0
+ ],
+ "arrival": "poisson, unit rate; replay scales t_unit by 1/rate"
+}

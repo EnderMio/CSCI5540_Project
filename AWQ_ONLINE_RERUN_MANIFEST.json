@@ -1,0 +1,14 @@
+{
+  "run": "/mnt/d/CSCI5540/CSCI5540_Project-main/runs/test_launch",
+  "calibration": "/mnt/d/CSCI5540/CSCI5540_Project-main/runs/local_2080ti_calib_ar_compile4096/calibration.json",
+  "csv": [
+    "/mnt/d/CSCI5540/CSCI5540_Project-main/members/Sicheng/out/online_summaries/test_launch_cells.csv"
+  ],
+  "figures": [
+    "online_goodput_rps.png",
+    "online_kv_usage_max.png",
+    "online_slo_attainment.png",
+    "online_ttft_p50.png"
+  ],
+  "failures": []
+}

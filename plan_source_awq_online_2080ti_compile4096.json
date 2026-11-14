@@ -1,0 +1,58 @@
+{
+  "purpose": "RTX 2080 Ti AWQ online-load rerun under group protocol",
+  "trace": "traces/ic_main_n800",
+  "max_tokens": 1024,
+  "duration_s": 90,
+  "min_requests": 30,
+  "server_defaults": {
+    "target": "qwen3-8b-awq",
+    "dtype": "auto",
+    "kv_cache_dtype": "auto",
+    "gpu_mem_gib": 18,
+    "max_model_len": 2048,
+    "max_num_seqs": 8,
+    "startup_timeout": 1800,
+    "extra_args": [
+      "--tokenizer",
+      "/mnt/d/models/Qwen--Qwen3-8B-tokenizer",
+      "--max-num-batched-tokens",
+      "4096"
+    ]
+  },
+  "servers": [
+    {"name": "warmup_ar", "method": "ar", "rates": []},
+    {"name": "ar", "method": "ar", "rates": [0.25, 0.5, 0.75, 1.0, 1.5, 2.0]},
+    {"name": "warmup_ngram_gpu_k2", "method": "ngram_gpu", "k": 2, "rates": []},
+    {"name": "ngram_gpu_k2", "method": "ngram_gpu", "k": 2, "rates": [0.25, 0.5, 0.75, 1.0, 1.5, 2.0]},
+    {"name": "warmup_eagle3_k2", "method": "eagle3", "k": 2, "draft_model": "AngelSlim--Qwen3-8B_eagle3", "rates": []},
+    {"name": "eagle3_k2", "method": "eagle3", "k": 2, "draft_model": "AngelSlim--Qwen3-8B_eagle3", "rates": [0.25, 0.5, 0.75, 1.0, 1.5, 2.0]},
+    {"name": "warmup_draft_k2", "method": "draft", "k": 2, "draft_model": "Qwen--Qwen3-0.6B", "rates": []},
+    {"name": "draft_k2", "method": "draft", "k": 2, "draft_model": "Qwen--Qwen3-0.6B", "rates": [0.25, 0.5, 0.75, 1.0, 1.5, 2.0]},
+
+    {"name": "warmup_suffix_k8_r025", "method": "suffix", "k": 8, "rates": []},
+    {"name": "suffix_k8_r025", "method": "suffix", "k": 8, "rates": [0.25]},
+    {"name": "warmup_suffix_k8_r05", "method": "suffix", "k": 8, "rates": []},
+    {"name": "suffix_k8_r05", "method": "suffix", "k": 8, "rates": [0.5]},
+    {"name": "warmup_suffix_k8_r075", "method": "suffix", "k": 8, "rates": []},
+    {"name": "suffix_k8_r075", "method": "suffix", "k": 8, "rates": [0.75]},
+    {"name": "warmup_suffix_k8_r1", "method": "suffix", "k": 8, "rates": []},
+    {"name": "suffix_k8_r1", "method": "suffix", "k": 8, "rates": [1.0]},
+    {"name": "warmup_suffix_k8_r15", "method": "suffix", "k": 8, "rates": []},
+    {"name": "suffix_k8_r15", "method": "suffix", "k": 8, "rates": [1.5]},
+    {"name": "warmup_suffix_k8_r2", "method": "suffix", "k": 8, "rates": []},
+    {"name": "suffix_k8_r2", "method": "suffix", "k": 8, "rates": [2.0]},
+
+    {"name": "warmup_suffix_k8_nocache_r025", "method": "suffix", "k": 8, "spec_extra": {"suffix_decoding_max_cached_requests": 0}, "rates": []},
+    {"name": "suffix_k8_nocache_r025", "method": "suffix", "k": 8, "spec_extra": {"suffix_decoding_max_cached_requests": 0}, "rates": [0.25]},
+    {"name": "warmup_suffix_k8_nocache_r05", "method": "suffix", "k": 8, "spec_extra": {"suffix_decoding_max_cached_requests": 0}, "rates": []},
+    {"name": "suffix_k8_nocache_r05", "method": "suffix", "k": 8, "spec_extra": {"suffix_decoding_max_cached_requests": 0}, "rates": [0.5]},
+    {"name": "warmup_suffix_k8_nocache_r075", "method": "suffix", "k": 8, "spec_extra": {"suffix_decoding_max_cached_requests": 0}, "rates": []},
+    {"name": "suffix_k8_nocache_r075", "method": "suffix", "k": 8, "spec_extra": {"suffix_decoding_max_cached_requests": 0}, "rates": [0.75]},
+    {"name": "warmup_suffix_k8_nocache_r1", "method": "suffix", "k": 8, "spec_extra": {"suffix_decoding_max_cached_requests": 0}, "rates": []},
+    {"name": "suffix_k8_nocache_r1", "method": "suffix", "k": 8, "spec_extra": {"suffix_decoding_max_cached_requests": 0}, "rates": [1.0]},
+    {"name": "warmup_suffix_k8_nocache_r15", "method": "suffix", "k": 8, "spec_extra": {"suffix_decoding_max_cached_requests": 0}, "rates": []},
+    {"name": "suffix_k8_nocache_r15", "method": "suffix", "k": 8, "spec_extra": {"suffix_decoding_max_cached_requests": 0}, "rates": [1.5]},
+    {"name": "warmup_suffix_k8_nocache_r2", "method": "suffix", "k": 8, "spec_extra": {"suffix_decoding_max_cached_requests": 0}, "rates": []},
+    {"name": "suffix_k8_nocache_r2", "method": "suffix", "k": 8, "spec_extra": {"suffix_decoding_max_cached_requests": 0}, "rates": [2.0]}
+  ]
+}

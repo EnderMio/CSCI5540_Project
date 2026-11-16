@@ -1,0 +1,316 @@
+{
+  "audited_on": "2026-11-16",
+  "timezone": "Asia/Shanghai",
+  "scope": "All six fetched remote branch tips and retained H100 local request logs; uncommitted remote-host data not claimed audited.",
+  "all_proposal_experiments_completed": false,
+  "working_branch": "h100_zhw",
+  "working_head": "9b150132486ecc464cbf0d05fc14a713f4db7cb7",
+  "remote_sync": "fetch origin --prune completed; current h100_zhw upstream fast-forward check returned Already up to date.",
+  "branches": [
+    {
+      "ref": "origin/2080ti_lsc_v2",
+      "sha": "ea98b865c8117e8661daad3b9fae1777e63df430",
+      "commits_not_in_main": 1
+    },
+    {
+      "ref": "origin/feat/cqh-4060",
+      "sha": "ad5aa669065292b5c27da4f8185c495825793750",
+      "commits_not_in_main": 0
+    },
+    {
+      "ref": "origin/feat_zxl",
+      "sha": "4e0a4f7b95afd19e3d02a9236d1b9b80c0daf9c1",
+      "commits_not_in_main": 0
+    },
+    {
+      "ref": "origin/h100_zhw",
+      "sha": "9b150132486ecc464cbf0d05fc14a713f4db7cb7",
+      "commits_not_in_main": 0
+    },
+    {
+      "ref": "origin/main",
+      "sha": "a779a450dbb95a951f5d09bb47ad016101b37ae0",
+      "commits_not_in_main": 0
+    },
+    {
+      "ref": "origin/qwen3-4b-target",
+      "sha": "3574ad1f0f7bb3ab14aa0fe7d60ad0cbed10cd14",
+      "commits_not_in_main": 0
+    }
+  ],
+  "proposal_unchanged_blob": "3b846cad628214718ec9fa84f514a273cba1337a",
+  "requirements": [
+    {
+      "requirement": "reproducible_serving_harness",
+      "status": "partial",
+      "evidence": "vLLM harness and retained measurements exist; full SD x KV x workload coverage is absent."
+    },
+    {
+      "requirement": "fixed_sd_methods_and_k",
+      "status": "partial",
+      "evidence": "Measured fixed-k grids exist with feasibility exclusions and flagged Suffix/AWQ-DFlash results."
+    },
+    {
+      "requirement": "dynamic_sd_policy",
+      "status": "missing_measured_results",
+      "evidence": "Oracle selection across fixed cells is not an executed dynamic policy."
+    },
+    {
+      "requirement": "prefix_cache_on_off_cross_sd",
+      "status": "smoke_only",
+      "evidence": "3090 AR prefix-cache startup smoke exists; formal SD matrix absent."
+    },
+    {
+      "requirement": "cpu_offload_cross_sd",
+      "status": "planned_only",
+      "evidence": "Launcher and B300 smoke plans exist; no measured performance matrix found."
+    },
+    {
+      "requirement": "fp8_int8_kv",
+      "status": "partial",
+      "evidence": "FP8 measured on selected methods/cards; no INT8 KV measurements found."
+    },
+    {
+      "requirement": "offline_online_for_each_configuration",
+      "status": "partial",
+      "evidence": "Closed-loop grids and selected online scans exist; H100/H200 online results are calibration grids."
+    },
+    {
+      "requirement": "sglang_cross_check",
+      "status": "missing_measured_results",
+      "evidence": "No SGLang cross-check found in tracked sources."
+    },
+    {
+      "requirement": "tier_b_lossy_kv",
+      "status": "missing_measured_results",
+      "evidence": "KIVI/SnapKV/StreamingLLM 2x/4x/8x compression, quality and divergence grid absent."
+    },
+    {
+      "requirement": "compressed_kv_self_drafting",
+      "status": "missing_measured_results",
+      "evidence": "No implementation/results found."
+    },
+    {
+      "requirement": "tier_c_offloaded_long_context",
+      "status": "stretch_missing",
+      "evidence": "No per-step host-KV streaming study; native prefix-cache offload is a different mechanism."
+    },
+    {
+      "requirement": "six_proposed_gpus",
+      "status": "partial",
+      "evidence": "H100/H200/4060/2080Ti measured, 3090 added; 5060/3070Ti absent."
+    },
+    {
+      "requirement": "target_models_and_dtypes",
+      "status": "partial",
+      "evidence": "H100/H200 3 targets; 2080Ti FP16 AR only; Hopper 8B BF16 differs from proposal FP16."
+    },
+    {
+      "requirement": "proposed_workload_suite",
+      "status": "missing_measured_results",
+      "evidence": "Tracked performance plans use InstructCoder; named proposal workload suite is not measured."
+    },
+    {
+      "requirement": "length_output_temperature_grid",
+      "status": "partial",
+      "evidence": "Short prompts plus selected 1.5K stress, mainly output cap 1024 and temperature 0; full 1K/8K/32K x 256/2K x 0/0.7 absent."
+    },
+    {
+      "requirement": "three_repeats_per_cell",
+      "status": "partial",
+      "evidence": "3090 repeated workloads and 4060 selected 6 cells x 3; H100/H200 and most 2080Ti cells single-run."
+    },
+    {
+      "requirement": "fixed_proposal_slo",
+      "status": "protocol_deviation",
+      "evidence": "Most reported SLOs are calibrated per hardware/target, not common TTFT<=2s and p90 TPOT<=100ms."
+    },
+    {
+      "requirement": "accuracy_agreement_first_divergence",
+      "status": "partial",
+      "evidence": "3090 AR-self and SD agreement analysis exists, but full quality and lossy-KV divergence study absent."
+    },
+    {
+      "requirement": "capacity_control_and_cross_gpu_model",
+      "status": "partial",
+      "evidence": "Budget controls and some fits exist; Hopper equal-target-KV controls and held-out GPU prediction validation absent."
+    }
+  ],
+  "h100": {
+    "planned_cells": 445,
+    "valid_execution_measurements": 425,
+    "excluded_memory_budget_cells": 20,
+    "closed_loop_measurements": 340,
+    "calibration_rate_measurements": 85,
+    "suffix_measurements": 57,
+    "suffix_noninitial_concurrency_cells_needing_review": 45,
+    "awq_dflash_cells_needing_diagnosis": 22,
+    "original_measurement_valid_not_overwritten": true,
+    "raw_output_cap_audit": {
+      "cells_scanned": 425,
+      "missing": [],
+      "scope": "All retained requests including warmup and drain; descriptive per-cell counts, not a uniformly weighted benchmark statistic.",
+      "by_target": {
+        "qwen3-32b": {
+          "requests": 28880,
+          "at_output_cap": 766,
+          "fraction": 0.02652354570637119
+        },
+        "qwen3-8b": {
+          "requests": 104150,
+          "at_output_cap": 4222,
+          "fraction": 0.04053768602976476
+        },
+        "qwen3-8b-awq": {
+          "requests": 95228,
+          "at_output_cap": 4839,
+          "fraction": 0.050814886377956066
+        }
+      }
+    }
+  },
+  "2080ti_new_rerun": {
+    "commit": "ea98b865c8117e8661daad3b9fae1777e63df430",
+    "not_in_main_commits": 1,
+    "added_files": 44,
+    "server_entries": 32,
+    "formal_servers": 16,
+    "rate_cells": 36,
+    "errors": 0,
+    "unfinished": 0,
+    "rates": [
+      0.25,
+      0.5,
+      0.75,
+      1,
+      1.5,
+      2
+    ],
+    "suffix_controls": "Fresh server per rate, normal suffix cache and cache size 0; matched compiled calibration."
+  },
+  "review_corrections": {
+    "rtx4060": "Existing Suffix B16/B64 repeated plans and B256 extension already isolate each B on a distinct server; the blanket cross-cell-contamination claim in RERUNS is broader than these plans support. Cache-off pairing and raw uniqueness audit remain absent.",
+    "rtx3090": "Cross-hardware report still uses 4B microbenchmark as AWQ 8B and misses B256; main has the correct 8B Tier A report/CSVs."
+  },
+  "source_files": [
+    {
+      "ref": "origin/main",
+      "commit": "a779a450dbb95a951f5d09bb47ad016101b37ae0",
+      "path": "docs/proposal.tex",
+      "git_blob": "3b846cad628214718ec9fa84f514a273cba1337a",
+      "sha256": "add8c75475cbf5524e0f709159c9cc709963def3f3aa63df287e9fc422b3efc2"
+    },
+    {
+      "ref": "origin/main",
+      "commit": "a779a450dbb95a951f5d09bb47ad016101b37ae0",
+      "path": "docs/PLAN.md",
+      "git_blob": "20a2f31615ef453d4bb1fbefa4da148f7818bfc7",
+      "sha256": "c6dc7132dd0ec00fa144081ffc88fdd04eb091ef9fc83f13e0ed99b1c909bd03"
+    },
+    {
+      "ref": "origin/main",
+      "commit": "a779a450dbb95a951f5d09bb47ad016101b37ae0",
+      "path": "docs/RERUNS_20261108.md",
+      "git_blob": "89359b6ed69949ceefb26734f83684ff3553b0cd",
+      "sha256": "2fab41d2b6e036f748581ce4b4421dc317ddfaed3f3eb6d30f856d92f2a406b8"
+    },
+    {
+      "ref": "origin/main",
+      "commit": "a779a450dbb95a951f5d09bb47ad016101b37ae0",
+      "path": "docs/B300_PLAN.md",
+      "git_blob": "d034a9dac22c2fcaba88119932ab8ba307b3ab30",
+      "sha256": "d70a1612b9c6e0633e7a842b74e002168da1dcc24174acac789b9f20b7e032c9"
+    },
+    {
+      "ref": "origin/main",
+      "commit": "a779a450dbb95a951f5d09bb47ad016101b37ae0",
+      "path": "docs/CROSS_HARDWARE_SPECULATIVE_DECODING_REPORT.md",
+      "git_blob": "3a698019b0aeb541ef2a017ddd82cfc017cd2935",
+      "sha256": "b57d42f9052672f20467980e5bc95898a01415608fdc6a9409e593f8a5a83e0d"
+    },
+    {
+      "ref": "origin/main",
+      "commit": "a779a450dbb95a951f5d09bb47ad016101b37ae0",
+      "path": "members/EnderMio/docs/TIER_A_3090_20261030.md",
+      "git_blob": "19ef4d34bb6040909f6806b8d11795b339215a2e",
+      "sha256": "f03ef7f57102d4ff733b52de03ebabea908abc4dad346603e9bc4bd6f1f05699"
+    },
+    {
+      "ref": "origin/main",
+      "commit": "a779a450dbb95a951f5d09bb47ad016101b37ae0",
+      "path": "reports/rtx4060/replicated_saturation.csv",
+      "git_blob": "873045c11acc6c4de614614578ba41d5792a2900",
+      "sha256": "3519ba973f40d978b7ad9a38af1c4de86c233d5c4756ba70395d9996bee763ff"
+    },
+    {
+      "ref": "origin/main",
+      "commit": "a779a450dbb95a951f5d09bb47ad016101b37ae0",
+      "path": "plans/rtx4060/sd_best_repeat.json",
+      "git_blob": "0e594e8fb2f659daf27702656e2869ba23694e9a",
+      "sha256": "40835e36253f260b8f2423fbf5ae8bb350f958e4415409e2ff6767c098b9dd26"
+    },
+    {
+      "ref": "origin/main",
+      "commit": "a779a450dbb95a951f5d09bb47ad016101b37ae0",
+      "path": "plans/rtx4060/sd_competing_repeat.json",
+      "git_blob": "835e7cda3619d9b167685b15ad8d012561a0c22c",
+      "sha256": "25f131361aa7877eb6f0278b21f136fc05e16c135a7bbfaf36c091598602f176"
+    },
+    {
+      "ref": "origin/main",
+      "commit": "a779a450dbb95a951f5d09bb47ad016101b37ae0",
+      "path": "plans/rtx4060/microbench_auto_b256.json",
+      "git_blob": "d401c05c16701a912c2dbbef78516f3193016ce2",
+      "sha256": "79f77c9a0e1f5ad38bf54b279e29c8b64a2bdf3268554ae60afa8d4db802ca6c"
+    },
+    {
+      "ref": "origin/2080ti_lsc_v2",
+      "commit": "ea98b865c8117e8661daad3b9fae1777e63df430",
+      "path": "REPORT_SICHENG_LENG_2080TI.md",
+      "git_blob": "bb2e9d1ee3c9de50a525dc38c16817c7994e6a43",
+      "sha256": "59fd0bd4fde206124611dfac760a3c29d45793f75697514f715e7c1785164ced"
+    },
+    {
+      "ref": "origin/2080ti_lsc_v2",
+      "commit": "ea98b865c8117e8661daad3b9fae1777e63df430",
+      "path": "SUBMISSION_MANIFEST.md",
+      "git_blob": "9cb79915d63f9308972da1e5538947d07efc042b",
+      "sha256": "9f16159ba16175a8dff4fb32f27e26010de0e8c81c74189dd903e08e29d752a0"
+    },
+    {
+      "ref": "origin/2080ti_lsc_v2",
+      "commit": "ea98b865c8117e8661daad3b9fae1777e63df430",
+      "path": "plan_awq_online_2080ti_compile4096.json",
+      "git_blob": "8987735b235f6c0db1e104bf69aec357482590b0",
+      "sha256": "866da750079cb6e9cacc449064a60421bcad13c0de435f4380c9b85f036ea286"
+    },
+    {
+      "ref": "origin/2080ti_lsc_v2",
+      "commit": "ea98b865c8117e8661daad3b9fae1777e63df430",
+      "path": "awq_online_2080ti_compile4096_cells.csv",
+      "git_blob": "113092d9c6fa891516ecbd7b910ca36af72dc91e",
+      "sha256": "e69213a0ac22a258835b69e1330350e65956d32d1bb92a5b335b80f233665fcc"
+    },
+    {
+      "ref": "origin/2080ti_lsc_v2",
+      "commit": "ea98b865c8117e8661daad3b9fae1777e63df430",
+      "path": "awq_online_run_log.json",
+      "git_blob": "d4455e9e9a331b191408d9aa96e2353c0d731fda",
+      "sha256": "c3187e83f0a6ae53f1178da7a550c5a39c9c4ab3ef8ae05fa05619a9b128304a"
+    },
+    {
+      "ref": "origin/2080ti_lsc_v2",
+      "commit": "ea98b865c8117e8661daad3b9fae1777e63df430",
+      "path": "calibration_2080ti_qwen3-8b-awq_compile4096.json",
+      "git_blob": "00365f4131d9f6d005a52cacb7f86d32e0cf25c0",
+      "sha256": "51f99db407b570145bf3c7471cab96d0832a8683e5a3cb1d0dd8cc9ad19bd13d"
+    },
+    {
+      "ref": "origin/h100_zhw",
+      "commit": "9b150132486ecc464cbf0d05fc14a713f4db7cb7",
+      "path": "members/Hetailang/summaries/h100_overall_20261107/cells.csv",
+      "git_blob": "9b9e4f8b879ed438aef36347da2bf5aa4efc86de",
+      "sha256": "4e2c92ee04df37df8dc8f84ede2f90a8e4024f6d726e0a4865359b6edbc125b6"
+    }
+  ]
+}

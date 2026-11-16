@@ -1,7 +1,9 @@
 """Closed-loop fixed-concurrency benchmark: execution cost per decode step at a held batch size.
 
 B workers each send one request at a time, back to back, taking trace requests i, i + B, ... so about B requests are
-always running. Measured over [warmup, duration]: output tokens per second (from the cumulative token counts streamed
+always running. By default the trace cycles; --no-repeat instead shares one sequential request iterator across workers.
+Exhausting that iterator before duration ends saves the records but fails the cell because actual B would fall.
+Measured over [warmup, duration]: output tokens per second (from the cumulative token counts streamed
 with every chunk), per-request TPOT, committed tokens per engine step (`tau_obs`, counted from the streamed chunks) and
 SD acceptance from /metrics. Sweeping B at each method separates execution cost
 (drafting, verification of k + 1 tokens per request, runtime overhead) from the capacity and queueing effects of the
@@ -24,12 +26,22 @@ import client
 import metrics
 
 
-async def worker(session, a, reqs, i, t0, t_end, served, out):
+async def worker(session, a, reqs, i, t0, t_end, served, out, unique_requests=None):
     j = i
     while time.monotonic() < t_end:
-        r = dict(reqs[j % len(reqs)], t_unit=time.monotonic() - t0)  # client.one_request sends at t0 + t_unit / rate
+        if getattr(a, 'no_repeat', False):
+            # next() has no await, so workers share a unique sequential stream.
+            # Static worker slices could exhaust while other slices still hold unused requests.
+            try:
+                request = next(unique_requests)
+            except StopIteration:
+                return True  # Dropping a worker changes B; retain outputs but fail the cell.
+        else:
+            request = reqs[j % len(reqs)]
+        r = dict(request, t_unit=time.monotonic() - t0)  # client.one_request sends at t0 + t_unit / rate
         out.append(await client.one_request(session, a, r, t0, served))
         j += a.concurrency
+    return False
 
 
 async def main_async(a):
@@ -46,16 +58,24 @@ async def main_async(a):
         t0 = time.monotonic()
         scraper = asyncio.create_task(client.scrape(session, a, t0, stop, out / 'metrics.jsonl'))
         recs = []
-        await asyncio.gather(*(worker(session, a, reqs, i, t0, t0 + a.duration, served, recs) for i in range(a.concurrency)))
+        unique_requests = iter(reqs) if a.no_repeat else None
+        exhausted = await asyncio.gather(*(worker(session, a, reqs, i, t0, t0 + a.duration,
+                                                  served, recs, unique_requests)
+                                           for i in range(a.concurrency)))
         stop.set()
         await scraper
     with open(out / 'requests.jsonl', 'w') as f:
         for rec in recs:
             f.write(json.dumps(rec) + '\n')
     s = summarize(out, a.warmup, a.duration)
+    s.update(trace_cycle=not a.no_repeat, trace_requests=len(reqs),
+             trace_assignment='shared_sequential' if a.no_repeat else 'worker_stride',
+             unique_request_ids=len({r['id'] for r in recs}), trace_exhausted_workers=sum(exhausted))
     (out / 'summary.json').write_text(json.dumps(dict(s, concurrency=a.concurrency), indent=1))
     print(json.dumps(dict(concurrency=a.concurrency, n=len(recs), errors=sum(1 for r in recs if r['error']),
                           tokens_per_s=round(s['tokens_per_s'], 1))))
+    if any(exhausted):
+        raise SystemExit('Trace exhausted before the measurement ended; increase the unique trace size.')
 
 
 def summarize(run, w0, w1):
@@ -114,6 +134,8 @@ def main():
     ap.add_argument('--top-k', type=int, default=None)
     ap.add_argument('--seed', type=int, default=None)
     ap.add_argument('--request-timeout', type=float, default=900.0)
+    ap.add_argument('--no-repeat', action='store_true',
+                    help='share one unique request stream; fail if it is exhausted before duration')
     ap.add_argument('--scrape-interval', type=float, default=0.5)
     ap.add_argument('--out', required=True)
     asyncio.run(main_async(ap.parse_args()))

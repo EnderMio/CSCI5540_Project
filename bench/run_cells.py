@@ -11,6 +11,7 @@ Plan file (JSON):
 Server keys (see bench/server.py): method, k, target, dtype, kv_cache_dtype, prefix_caching, kv_offload_gib, gpu_util |
 gpu_mem_gib | num_gpu_blocks | kv_tokens, block_size, draft_model, spec_extra, extra_args, env, sampling, max_model_len,
 max_num_seqs, trace, rates (open loop), concurrency (closed loop). server_defaults apply to every server unless overridden.
+Plan-level trace_cycle defaults to true; false enables microbench --no-repeat for closed-loop cells and fails on exhaustion.
 
 Usage:
   python bench/run_cells.py --plan plans/b300/smoke.json --models /path/models --out runs/smoke
@@ -364,6 +365,8 @@ def run_plan(a):
                         cmd = [sys.executable, str(here / 'microbench.py'), '--trace', cfg.get('trace', plan['trace']), '--concurrency', str(conc),
                                '--duration', str(plan.get('bench_s', 60)), '--warmup', str(plan.get('bench_warmup_s', 10)),
                                '--url', f'http://127.0.0.1:{a.port}', '--max-tokens', str(plan.get('max_tokens', 512)), '--out', str(cdir)] + sampling
+                        if not plan.get('trace_cycle', True):
+                            cmd += ['--no-repeat']
                         t = time.time()
                         bench_s, warmup_s = plan.get('bench_s', 60), plan.get('bench_warmup_s', 10)
                         # microbench measures [warmup, duration], then lets the requests in flight finish

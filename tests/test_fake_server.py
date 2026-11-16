@@ -176,6 +176,21 @@ class ClientAgainstFakeServer(ServerMixin, unittest.TestCase):
         self.assertAlmostEqual(s['step_ms'], 20.0, delta=6.0)  # 20 ms of sleep plus HTTP overhead
         self.assertEqual(s['concurrency'], 2)
 
+    def test_unique_trace_exhaustion_fails_without_replaying_and_keeps_records(self):
+        port = self.server('--step-s', 0.001)
+        out = Path(tempfile.mkdtemp()) / 'cell'
+        r = subprocess.run([sys.executable, str(BENCH / 'microbench.py'), '--trace', str(self.trace(n=5)),
+                            '--url', f'http://127.0.0.1:{port}', '--max-tokens', '2', '--concurrency', '2',
+                            '--duration', '4', '--warmup', '0', '--no-repeat', '--out', str(out)],
+                           capture_output=True, text=True)
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn('Trace exhausted', r.stderr)
+        records = [json.loads(l) for l in (out / 'requests.jsonl').read_text().splitlines()]
+        self.assertEqual(sorted(x['id'] for x in records), list(range(5)))
+        summary = json.loads((out / 'summary.json').read_text())
+        self.assertFalse(summary['trace_cycle'])
+        self.assertGreater(summary['trace_exhausted_workers'], 0)
+
     def test_a_server_that_drafts_every_other_step_is_measured_from_the_stream(self):
         port = self.server('--step-s', 0.02, '--tokens-per-step', 3, '--draft-every', 2)
         out, _ = self.bench('microbench.py', port, '--concurrency', 2, '--duration', 4, '--warmup', 1)

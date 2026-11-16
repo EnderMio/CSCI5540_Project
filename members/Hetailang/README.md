@@ -1,6 +1,8 @@
 # Hetailang 的 H100 实验
 
-在一张 NVIDIA H100 80GB HBM3 上复现 H200 已提交的投机解码实验，工作分支为 `h100_zhw`。截至 2026-11-07，13 组、445 个参考配置中，**425 点有效，20 点因物理显存不足而排除**。没有其他待补测的 H200 正式参考配置。
+在一张 NVIDIA H100 80GB HBM3 上复现 H200 已提交的投机解码实验，工作分支为 `h100_zhw`。截至 2026-11-07，13 组、445 个参考配置中，**425 点通过运行检查，20 点因物理显存不足而排除**。11 月后续审计要求复核其中的 Suffix 缓存效应和 AWQ+DFlash 异常；运行完成不等于这些结论已经验证，也不等于 proposal 的全部实验已经完成。
+
+**2026-11-16 已完成 27 次受控补测。** DFlash 的四格对照显示接受长度随 FP16/BF16 设置明显变化；无重复请求、每格独立启动的 Suffix 在 B64/B256 的三轮复测均未超过 AR。最新结论、复现材料和范围限制见 [补测报告](docs/H100_REVIEW_RETESTS_20261116.md)。
 
 ## 查询结果
 
@@ -15,11 +17,14 @@
 | CSV 字段、单位、筛选方式 | [表格说明](summaries/h100_overall_20261107/README.md) |
 | 全卡加速比图 | [PNG](summaries/h100_overall_20261107/full_card_speedup.png) / [PDF](summaries/h100_overall_20261107/full_card_speedup.pdf) |
 | 对应 H200 总结页的三页英文 PPT 与四张独立图 | [幻灯片与图像](slides/README.md) |
+| 2026-11-16 全部分支与 proposal 完成情况、需补测清单 | [实验覆盖核对](docs/PROPOSAL_AUDIT_20261116.md) |
+| 2026-11-16 本机 H100 接受率诊断与 Suffix 缓存对照 | [受控补测](docs/H100_REVIEW_RETESTS_20261116.md) |
 | 原始作业环境、源码指纹、数据和模型来源 | [复现记录](provenance/runs.json) |
+| 11 月 16 日实际 plan、环境、源码快照与完整性校验 | [补测复现包](provenance/review_retests_20261116/README.md) |
 | H200 参考计划及 SHA-256 | [manifest.json](plans/h200_comparison/manifest.json) |
 | 2026-11-07 远程配置核对 | [核对记录](summaries/h100_remote_audit_20261107.json) |
 
-请以 `h100_overall_20261107` 为当前整套实验的汇总入口。较早的 `tierA_..._analysis` 只覆盖 AWQ 全卡，`awq_m8_retest_..._analysis` 是补测分析，不能将这些目录的行数再加到整体表上。
+`h100_overall_20261107` 保存 11 月 7 日的完整参考矩阵；使用其中的结论时，请同时查看后续审计和受控补测。新旧协议的测量不能直接合并为重复实验。较早的 `tierA_..._analysis` 只覆盖 AWQ 全卡，`awq_m8_retest_..._analysis` 是补测分析，不能将这些目录的行数再加到整体表上。
 
 ## 环境与下载
 
@@ -63,7 +68,7 @@ bash members/Hetailang/run_h100_comparison.sh --group all \
 | `results/h100/comparison_extra_ready_20261106/` | 343 个有效点，以及保留的初次失败/容量排除记录 |
 | `results/h100/awq_m8_retest_ready_20261107/` | AWQ 8 GiB 补测的 12 个有效点，替代 comparison 中该组失败记录 |
 
-原始请求文本、逐请求日志、运行器快照、模型、数据、虚拟环境和编译缓存没有上传到 Git。合作者可直接下载仓库中的 CSV/JSON/图表进行二次分析；需要逐请求重算或检查原始输出时，请向 Hetailang 获取上述作业目录。历史 CSV/JSON 中的绝对路径是原始主机定位信息，在其他机器上不会自动存在。
+上述历史作业的原始请求文本、逐请求日志、运行器快照、模型、数据、虚拟环境和编译缓存没有上传到 Git。11 月 16 日补测另提供了源码复现包。合作者可直接下载仓库中的 CSV/JSON/图表进行二次分析；需要逐请求重算或检查原始输出时，请向 Hetailang 获取对应作业目录。历史 CSV/JSON 中的绝对路径是原始主机定位信息，在其他机器上不会自动存在。
 
 在拥有这三个作业目录的完整 checkout 中，先导出固定 H200 参考报告，再重算到一个新目录：
 
@@ -78,11 +83,11 @@ PYTHONDONTWRITEBYTECODE=1 .venv/bin/python members/Hetailang/summarize_h100_resu
 
 该脚本按上表的历史作业目录合并，并校验参考矩阵、实际计划、trace、保留的运行日志和逐点汇总。它不是任意新作业的通用导入器。加 `--plot` 需要所选 Python 另有 `matplotlib`；当前实验 `.venv` 未包含它。已有图表可直接使用。完整统计不等于再次逐行审计全部请求，之前的原始请求审计记录另存于各分析目录。
 
-实验发生在 `8b508c5` 基础上的未提交工作区。每次作业冻结了实际源码，不能仅用这个基础 commit 代表实验代码；[复现记录](provenance/runs.json) 提供实际文件 SHA-256 与仓库路径对应关系。
+11 月 5–7 日实验发生在 `8b508c5` 基础上的未提交工作区。每次作业冻结了实际源码，不能仅用这个基础 commit 代表实验代码；[复现记录](provenance/runs.json) 提供实际文件 SHA-256 与仓库路径对应关系。11 月 16 日作业的基础 commit 和冻结源码另见补测复现包。
 
 ## 发布检查
 
-发布前通过 167 项共享代码测试和 39 项 H100 工具测试；重新统计得到的 5 份 CSV 与发布快照逐字节一致。检查记录见 [publication_checks_20261107.json](provenance/publication_checks_20261107.json)。测试不运行 GPU 实验，其中共享测试需要允许本机 HTTP 端口和测试子进程。
+11 月 7 日发布前通过 167 项共享代码测试和 39 项 H100 工具测试；重新统计得到的 5 份 CSV 与发布快照逐字节一致。历史检查记录见 [publication_checks_20261107.json](provenance/publication_checks_20261107.json)，11 月 16 日补测检查见补测报告。测试不运行 GPU 实验，其中共享测试需要允许本机 HTTP 端口和测试子进程。
 
 ```bash
 PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m unittest discover -s tests -t tests

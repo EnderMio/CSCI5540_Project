@@ -1,0 +1,249 @@
+{
+  "server_defaults": {
+    "target": "qwen3-8b-awq",
+    "gpu_util": 0.86,
+    "max_model_len": 4096,
+    "max_num_seqs": 8,
+    "dtype": "auto",
+    "kv_cache_dtype": "fp8",
+    "prefix_caching": false,
+    "extra_args": [
+      "--max-num-batched-tokens",
+      "512",
+      "--enforce-eager"
+    ]
+  },
+  "sampling": {
+    "temperature": 0.0
+  },
+  "max_tokens": 1024,
+  "purpose": "Provisional load grid; choose final rates from actual 5060 saturation.",
+  "trace": "traces/rtx5060/calib",
+  "duration_s": 60,
+  "min_requests": 30,
+  "servers": [
+    {
+      "name": "ar_rate0.05",
+      "method": "ar",
+      "rates": [
+        0.05
+      ]
+    },
+    {
+      "name": "ngram_gpu_k2_rate0.05",
+      "method": "ngram_gpu",
+      "k": 2,
+      "rates": [
+        0.05
+      ]
+    },
+    {
+      "name": "suffix_k8_cache_off_rate0.05",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 0
+      },
+      "rates": [
+        0.05
+      ]
+    },
+    {
+      "name": "suffix_k8_cache_on_rate0.05",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 10000
+      },
+      "rates": [
+        0.05
+      ]
+    },
+    {
+      "name": "ar_rate0.2",
+      "method": "ar",
+      "rates": [
+        0.2
+      ]
+    },
+    {
+      "name": "ngram_gpu_k2_rate0.2",
+      "method": "ngram_gpu",
+      "k": 2,
+      "rates": [
+        0.2
+      ]
+    },
+    {
+      "name": "suffix_k8_cache_off_rate0.2",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 0
+      },
+      "rates": [
+        0.2
+      ]
+    },
+    {
+      "name": "suffix_k8_cache_on_rate0.2",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 10000
+      },
+      "rates": [
+        0.2
+      ]
+    },
+    {
+      "name": "ar_rate0.3",
+      "method": "ar",
+      "rates": [
+        0.3
+      ]
+    },
+    {
+      "name": "ngram_gpu_k2_rate0.3",
+      "method": "ngram_gpu",
+      "k": 2,
+      "rates": [
+        0.3
+      ]
+    },
+    {
+      "name": "suffix_k8_cache_off_rate0.3",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 0
+      },
+      "rates": [
+        0.3
+      ]
+    },
+    {
+      "name": "suffix_k8_cache_on_rate0.3",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 10000
+      },
+      "rates": [
+        0.3
+      ]
+    },
+    {
+      "name": "ar_rate0.4",
+      "method": "ar",
+      "rates": [
+        0.4
+      ]
+    },
+    {
+      "name": "ngram_gpu_k2_rate0.4",
+      "method": "ngram_gpu",
+      "k": 2,
+      "rates": [
+        0.4
+      ]
+    },
+    {
+      "name": "suffix_k8_cache_off_rate0.4",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 0
+      },
+      "rates": [
+        0.4
+      ]
+    },
+    {
+      "name": "suffix_k8_cache_on_rate0.4",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 10000
+      },
+      "rates": [
+        0.4
+      ]
+    },
+    {
+      "name": "ar_rate0.6",
+      "method": "ar",
+      "rates": [
+        0.6
+      ]
+    },
+    {
+      "name": "ngram_gpu_k2_rate0.6",
+      "method": "ngram_gpu",
+      "k": 2,
+      "rates": [
+        0.6
+      ]
+    },
+    {
+      "name": "suffix_k8_cache_off_rate0.6",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 0
+      },
+      "rates": [
+        0.6
+      ]
+    },
+    {
+      "name": "suffix_k8_cache_on_rate0.6",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 10000
+      },
+      "rates": [
+        0.6
+      ]
+    },
+    {
+      "name": "ar_rate0.8",
+      "method": "ar",
+      "rates": [
+        0.8
+      ]
+    },
+    {
+      "name": "ngram_gpu_k2_rate0.8",
+      "method": "ngram_gpu",
+      "k": 2,
+      "rates": [
+        0.8
+      ]
+    },
+    {
+      "name": "suffix_k8_cache_off_rate0.8",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 0
+      },
+      "rates": [
+        0.8
+      ]
+    },
+    {
+      "name": "suffix_k8_cache_on_rate0.8",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 10000
+      },
+      "rates": [
+        0.8
+      ]
+    }
+  ],
+  "stop_on_baseline_failure": true
+}

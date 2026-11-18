@@ -364,6 +364,8 @@ def run_plan(a):
                         cmd = [sys.executable, str(here / 'microbench.py'), '--trace', cfg.get('trace', plan['trace']), '--concurrency', str(conc),
                                '--duration', str(plan.get('bench_s', 60)), '--warmup', str(plan.get('bench_warmup_s', 10)),
                                '--url', f'http://127.0.0.1:{a.port}', '--max-tokens', str(plan.get('max_tokens', 512)), '--out', str(cdir)] + sampling
+                        if not cfg.get('trace_cycle', plan.get('trace_cycle', True)):
+                            cmd.append('--no-repeat')
                         t = time.time()
                         bench_s, warmup_s = plan.get('bench_s', 60), plan.get('bench_warmup_s', 10)
                         # microbench measures [warmup, duration], then lets the requests in flight finish

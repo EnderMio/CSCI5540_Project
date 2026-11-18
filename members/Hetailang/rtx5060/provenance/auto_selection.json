@@ -1,0 +1,104 @@
+{
+  "eligible": [
+    [
+      "ar",
+      "auto",
+      "{}"
+    ],
+    [
+      "ar",
+      "fp8",
+      "{}"
+    ],
+    [
+      "ngram_gpu",
+      "auto",
+      "{}"
+    ],
+    [
+      "suffix",
+      "auto",
+      "{\"suffix_decoding_max_cached_requests\": 0}"
+    ],
+    [
+      "suffix",
+      "auto",
+      "{\"suffix_decoding_max_cached_requests\": 10000}"
+    ]
+  ],
+  "excluded": [
+    {
+      "name": "draft_k2_auto",
+      "reason": "smoke failed or incomplete; see original run_log.json and server.log",
+      "failure": {
+        "kind": "kv_budget_exhausted",
+        "detail": "(EngineCore pid=1456) ERROR 11-16 14:57:54 [core.py:1510] ValueError: No available memory for the cache blocks. Try increasing `gpu_memory_utilization` when initializing the engine (this flag also controls CPU memory reservation on the CPU backend, despite its name). See https://docs.vllm.ai/en/latest/configuration/conserving_memory/ for more details."
+      }
+    },
+    {
+      "name": "eagle3_k2_auto",
+      "reason": "smoke failed or incomplete; see original run_log.json and server.log",
+      "failure": {
+        "kind": "startup_failed",
+        "detail": "(EngineCore pid=1756) ERROR 11-16 14:58:37 [core.py:1510] ValueError: To serve at least one request with the model's max seq len (4096), (0.58 GiB KV cache is needed, which is larger than the available KV cache memory (0.23 GiB). Based on the available memory, the estimated maximum model length is 1616. Try increasing `gpu_memory_utilization` (which also controls CPU memory on the CPU backend) or decreasing `max_model_len` when initializing the engine. See https://docs.vllm.ai/en/latest/configuration/conserving_memory/ for more details."
+      }
+    },
+    {
+      "name": "dflash_k8_auto",
+      "reason": "smoke failed or incomplete; see original run_log.json and server.log",
+      "failure": {
+        "kind": "kv_budget_exhausted",
+        "detail": "(EngineCore pid=2059) ERROR 11-16 14:59:23 [core.py:1510] ValueError: No available memory for the cache blocks. Try increasing `gpu_memory_utilization` when initializing the engine (this flag also controls CPU memory reservation on the CPU backend, despite its name). See https://docs.vllm.ai/en/latest/configuration/conserving_memory/ for more details."
+      }
+    },
+    {
+      "name": "ngram_gpu_k2_fp8",
+      "reason": "smoke failed or incomplete; see original run_log.json and server.log",
+      "failure": {
+        "kind": "startup_failed",
+        "detail": "(EngineCore pid=2586) ERROR 11-16 15:00:59 [core.py:1510] subprocess.CalledProcessError: Command '['ninja', '-v', '-C', '/cache/flashinfer/.cache/flashinfer/0.7.0.post1/120f/cached_ops/xqa_input_f16_kv_cache_e4m3_output_f16_page_size_16_head_dim_128_head_group_ratio_4_use_sliding_window_False_use_spec_dec_True_spec_q_seq_len_2', '-f', '/cache/flashinfer/.cache/flashinfer/0.7.0.post1/120f/cached_ops/xqa_input_f16_kv_cache_e4m3_output_f16_page_size_16_head_dim_128_head_group_ratio_4_use_sliding_window_False_use_spec_dec_True_spec_q_seq_len_2/build.ninja']' returned non-zero exit status 127."
+      }
+    },
+    {
+      "name": "suffix_k8_cache_off_fp8",
+      "reason": "smoke failed or incomplete; see original run_log.json and server.log",
+      "failure": {
+        "kind": "startup_failed",
+        "detail": "(EngineCore pid=2855) ERROR 11-16 15:01:36 [core.py:1510] subprocess.CalledProcessError: Command '['ninja', '-v', '-C', '/cache/flashinfer/.cache/flashinfer/0.7.0.post1/120f/cached_ops/xqa_input_f16_kv_cache_e4m3_output_f16_page_size_16_head_dim_128_head_group_ratio_4_use_sliding_window_False_use_spec_dec_True_spec_q_seq_len_9', '-f', '/cache/flashinfer/.cache/flashinfer/0.7.0.post1/120f/cached_ops/xqa_input_f16_kv_cache_e4m3_output_f16_page_size_16_head_dim_128_head_group_ratio_4_use_sliding_window_False_use_spec_dec_True_spec_q_seq_len_9/build.ninja']' returned non-zero exit status 127."
+      }
+    },
+    {
+      "name": "suffix_k8_cache_on_fp8",
+      "reason": "smoke failed or incomplete; see original run_log.json and server.log",
+      "failure": {
+        "kind": "startup_failed",
+        "detail": "(EngineCore pid=3124) ERROR 11-16 15:02:08 [core.py:1510] subprocess.CalledProcessError: Command '['ninja', '-v', '-C', '/cache/flashinfer/.cache/flashinfer/0.7.0.post1/120f/cached_ops/xqa_input_f16_kv_cache_e4m3_output_f16_page_size_16_head_dim_128_head_group_ratio_4_use_sliding_window_False_use_spec_dec_True_spec_q_seq_len_9', '-f', '/cache/flashinfer/.cache/flashinfer/0.7.0.post1/120f/cached_ops/xqa_input_f16_kv_cache_e4m3_output_f16_page_size_16_head_dim_128_head_group_ratio_4_use_sliding_window_False_use_spec_dec_True_spec_q_seq_len_9/build.ninja']' returned non-zero exit status 127."
+      }
+    },
+    {
+      "name": "draft_k2_fp8",
+      "reason": "smoke failed or incomplete; see original run_log.json and server.log",
+      "failure": {
+        "kind": "kv_budget_exhausted",
+        "detail": "(EngineCore pid=3393) ERROR 11-16 15:02:46 [core.py:1510] ValueError: No available memory for the cache blocks. Try increasing `gpu_memory_utilization` when initializing the engine (this flag also controls CPU memory reservation on the CPU backend, despite its name). See https://docs.vllm.ai/en/latest/configuration/conserving_memory/ for more details."
+      }
+    },
+    {
+      "name": "eagle3_k2_fp8",
+      "reason": "smoke failed or incomplete; see original run_log.json and server.log",
+      "failure": {
+        "kind": "startup_failed",
+        "detail": "(EngineCore pid=3649) ERROR 11-16 15:03:26 [core.py:1510] ValueError: To serve at least one request with the model's max seq len (4096), (0.29 GiB KV cache is needed, which is larger than the available KV cache memory (0.23 GiB). Based on the available memory, the estimated maximum model length is 3264. Try increasing `gpu_memory_utilization` (which also controls CPU memory on the CPU backend) or decreasing `max_model_len` when initializing the engine. See https://docs.vllm.ai/en/latest/configuration/conserving_memory/ for more details."
+      }
+    },
+    {
+      "name": "dflash_k8_fp8",
+      "reason": "smoke failed or incomplete; see original run_log.json and server.log",
+      "failure": {
+        "kind": "kv_budget_exhausted",
+        "detail": "(EngineCore pid=3905) ERROR 11-16 15:04:02 [core.py:1510] ValueError: No available memory for the cache blocks. Try increasing `gpu_memory_utilization` when initializing the engine (this flag also controls CPU memory reservation on the CPU backend, despite its name). See https://docs.vllm.ai/en/latest/configuration/conserving_memory/ for more details."
+      }
+    }
+  ],
+  "note": "Smoke checks the smallest k only. Larger-k failures remain recorded as outcomes."
+}

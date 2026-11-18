@@ -1,0 +1,24 @@
+{
+  "checked_on": "2026-11-18",
+  "shared_tests": {
+    "command": "python -m unittest discover -s tests -t tests",
+    "environment": "Linux experiment container; GPU-free tests",
+    "passed": 267,
+    "failed": 0
+  },
+  "raw_request_audit": {
+    "measured_cells": 443,
+    "requests": 32553,
+    "issues": []
+  },
+  "recomputed_online_cells": 144,
+  "recomputed_offline_cells": 255,
+  "recomputed_calibration_cells": 44,
+  "numeric_comparison": {
+    "relative_tolerance": 1e-09,
+    "absolute_tolerance": 1e-10
+  },
+  "deterministic_export_files": 27,
+  "source_hash_mapping_verified": true,
+  "relative_links_checked": 31
+}

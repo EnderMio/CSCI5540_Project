@@ -1,0 +1,51 @@
+{
+  "checked_at": "2026-11-17T01:46:36.020417+00:00",
+  "os": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "python": "3.12.3",
+  "runtime_checked": true,
+  "gpu": {
+    "returncode": 0,
+    "output": "name, memory.total [MiB], memory.free [MiB], driver_version, compute_cap, power.limit [W]\nNVIDIA GeForce RTX 5060, 8151 MiB, 7895 MiB, 595.95, 12.0, 145.00 W"
+  },
+  "docker": {
+    "available": false
+  },
+  "packages": {
+    "torch": "2.13.0",
+    "vllm": "0.32.0",
+    "arctic-inference": "0.3.0",
+    "numpy": "2.3.5",
+    "aiohttp": "3.14.5",
+    "transformers": "5.19.0",
+    "flashinfer-python": "0.7.0.post1",
+    "flashinfer-cubin": "0.7.0.post1",
+    "flashinfer-jit-cache": "0.7.0.post1+cu130"
+  },
+  "cuda": {
+    "version": "13.0",
+    "available": true,
+    "architectures": [
+      "sm_75",
+      "sm_80",
+      "sm_86",
+      "sm_90",
+      "sm_100",
+      "sm_120"
+    ],
+    "name": "NVIDIA GeForce RTX 5060",
+    "capability": [
+      12,
+      0
+    ],
+    "vllm_rms_norm_passed": true,
+    "flashinfer_rms_norm_passed": true,
+    "small_kernel_passed": true
+  },
+  "native_imports": [
+    "vllm._custom_ops",
+    "flashinfer",
+    "arctic_inference.suffix_decoding"
+  ],
+  "errors": [],
+  "status": "runtime_precheck_passed_smoke_still_required"
+}

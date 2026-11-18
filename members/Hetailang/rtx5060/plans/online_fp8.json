@@ -1,0 +1,766 @@
+{
+  "server_defaults": {
+    "target": "qwen3-8b-awq",
+    "gpu_util": 0.86,
+    "max_model_len": 4096,
+    "max_num_seqs": 8,
+    "dtype": "auto",
+    "kv_cache_dtype": "fp8",
+    "prefix_caching": false,
+    "extra_args": [
+      "--max-num-batched-tokens",
+      "512",
+      "--enforce-eager"
+    ]
+  },
+  "sampling": {
+    "temperature": 0.0
+  },
+  "max_tokens": 1024,
+  "purpose": "Reviewed 5060 rates bracket measured SLO transitions: AR degrades at 0.4, all variants degrade by 0.8 req/s. Added 0.3/0.6 to resolve the transition. Same rates for FP8 allow paired KV comparison; SLOs fixed from original AR light load.",
+  "trace": "traces/rtx5060/main_r1",
+  "duration_s": 120,
+  "min_requests": 30,
+  "servers": [
+    {
+      "name": "ar_rate0.05_r1",
+      "method": "ar",
+      "rates": [
+        0.05
+      ],
+      "trace": "traces/rtx5060/main_r1"
+    },
+    {
+      "name": "ngram_gpu_k2_rate0.05_r1",
+      "method": "ngram_gpu",
+      "k": 2,
+      "rates": [
+        0.05
+      ],
+      "trace": "traces/rtx5060/main_r1"
+    },
+    {
+      "name": "suffix_k8_cache_off_rate0.05_r1",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 0
+      },
+      "rates": [
+        0.05
+      ],
+      "trace": "traces/rtx5060/main_r1"
+    },
+    {
+      "name": "suffix_k8_cache_on_rate0.05_r1",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 10000
+      },
+      "rates": [
+        0.05
+      ],
+      "trace": "traces/rtx5060/main_r1"
+    },
+    {
+      "name": "ar_rate0.2_r1",
+      "method": "ar",
+      "rates": [
+        0.2
+      ],
+      "trace": "traces/rtx5060/main_r1"
+    },
+    {
+      "name": "ngram_gpu_k2_rate0.2_r1",
+      "method": "ngram_gpu",
+      "k": 2,
+      "rates": [
+        0.2
+      ],
+      "trace": "traces/rtx5060/main_r1"
+    },
+    {
+      "name": "suffix_k8_cache_off_rate0.2_r1",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 0
+      },
+      "rates": [
+        0.2
+      ],
+      "trace": "traces/rtx5060/main_r1"
+    },
+    {
+      "name": "suffix_k8_cache_on_rate0.2_r1",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 10000
+      },
+      "rates": [
+        0.2
+      ],
+      "trace": "traces/rtx5060/main_r1"
+    },
+    {
+      "name": "ar_rate0.3_r1",
+      "method": "ar",
+      "rates": [
+        0.3
+      ],
+      "trace": "traces/rtx5060/main_r1"
+    },
+    {
+      "name": "ngram_gpu_k2_rate0.3_r1",
+      "method": "ngram_gpu",
+      "k": 2,
+      "rates": [
+        0.3
+      ],
+      "trace": "traces/rtx5060/main_r1"
+    },
+    {
+      "name": "suffix_k8_cache_off_rate0.3_r1",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 0
+      },
+      "rates": [
+        0.3
+      ],
+      "trace": "traces/rtx5060/main_r1"
+    },
+    {
+      "name": "suffix_k8_cache_on_rate0.3_r1",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 10000
+      },
+      "rates": [
+        0.3
+      ],
+      "trace": "traces/rtx5060/main_r1"
+    },
+    {
+      "name": "ar_rate0.4_r1",
+      "method": "ar",
+      "rates": [
+        0.4
+      ],
+      "trace": "traces/rtx5060/main_r1"
+    },
+    {
+      "name": "ngram_gpu_k2_rate0.4_r1",
+      "method": "ngram_gpu",
+      "k": 2,
+      "rates": [
+        0.4
+      ],
+      "trace": "traces/rtx5060/main_r1"
+    },
+    {
+      "name": "suffix_k8_cache_off_rate0.4_r1",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 0
+      },
+      "rates": [
+        0.4
+      ],
+      "trace": "traces/rtx5060/main_r1"
+    },
+    {
+      "name": "suffix_k8_cache_on_rate0.4_r1",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 10000
+      },
+      "rates": [
+        0.4
+      ],
+      "trace": "traces/rtx5060/main_r1"
+    },
+    {
+      "name": "ar_rate0.6_r1",
+      "method": "ar",
+      "rates": [
+        0.6
+      ],
+      "trace": "traces/rtx5060/main_r1"
+    },
+    {
+      "name": "ngram_gpu_k2_rate0.6_r1",
+      "method": "ngram_gpu",
+      "k": 2,
+      "rates": [
+        0.6
+      ],
+      "trace": "traces/rtx5060/main_r1"
+    },
+    {
+      "name": "suffix_k8_cache_off_rate0.6_r1",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 0
+      },
+      "rates": [
+        0.6
+      ],
+      "trace": "traces/rtx5060/main_r1"
+    },
+    {
+      "name": "suffix_k8_cache_on_rate0.6_r1",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 10000
+      },
+      "rates": [
+        0.6
+      ],
+      "trace": "traces/rtx5060/main_r1"
+    },
+    {
+      "name": "ar_rate0.8_r1",
+      "method": "ar",
+      "rates": [
+        0.8
+      ],
+      "trace": "traces/rtx5060/main_r1"
+    },
+    {
+      "name": "ngram_gpu_k2_rate0.8_r1",
+      "method": "ngram_gpu",
+      "k": 2,
+      "rates": [
+        0.8
+      ],
+      "trace": "traces/rtx5060/main_r1"
+    },
+    {
+      "name": "suffix_k8_cache_off_rate0.8_r1",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 0
+      },
+      "rates": [
+        0.8
+      ],
+      "trace": "traces/rtx5060/main_r1"
+    },
+    {
+      "name": "suffix_k8_cache_on_rate0.8_r1",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 10000
+      },
+      "rates": [
+        0.8
+      ],
+      "trace": "traces/rtx5060/main_r1"
+    },
+    {
+      "name": "ar_rate0.05_r2",
+      "method": "ar",
+      "rates": [
+        0.05
+      ],
+      "trace": "traces/rtx5060/main_r2"
+    },
+    {
+      "name": "ngram_gpu_k2_rate0.05_r2",
+      "method": "ngram_gpu",
+      "k": 2,
+      "rates": [
+        0.05
+      ],
+      "trace": "traces/rtx5060/main_r2"
+    },
+    {
+      "name": "suffix_k8_cache_off_rate0.05_r2",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 0
+      },
+      "rates": [
+        0.05
+      ],
+      "trace": "traces/rtx5060/main_r2"
+    },
+    {
+      "name": "suffix_k8_cache_on_rate0.05_r2",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 10000
+      },
+      "rates": [
+        0.05
+      ],
+      "trace": "traces/rtx5060/main_r2"
+    },
+    {
+      "name": "ar_rate0.2_r2",
+      "method": "ar",
+      "rates": [
+        0.2
+      ],
+      "trace": "traces/rtx5060/main_r2"
+    },
+    {
+      "name": "ngram_gpu_k2_rate0.2_r2",
+      "method": "ngram_gpu",
+      "k": 2,
+      "rates": [
+        0.2
+      ],
+      "trace": "traces/rtx5060/main_r2"
+    },
+    {
+      "name": "suffix_k8_cache_off_rate0.2_r2",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 0
+      },
+      "rates": [
+        0.2
+      ],
+      "trace": "traces/rtx5060/main_r2"
+    },
+    {
+      "name": "suffix_k8_cache_on_rate0.2_r2",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 10000
+      },
+      "rates": [
+        0.2
+      ],
+      "trace": "traces/rtx5060/main_r2"
+    },
+    {
+      "name": "ar_rate0.3_r2",
+      "method": "ar",
+      "rates": [
+        0.3
+      ],
+      "trace": "traces/rtx5060/main_r2"
+    },
+    {
+      "name": "ngram_gpu_k2_rate0.3_r2",
+      "method": "ngram_gpu",
+      "k": 2,
+      "rates": [
+        0.3
+      ],
+      "trace": "traces/rtx5060/main_r2"
+    },
+    {
+      "name": "suffix_k8_cache_off_rate0.3_r2",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 0
+      },
+      "rates": [
+        0.3
+      ],
+      "trace": "traces/rtx5060/main_r2"
+    },
+    {
+      "name": "suffix_k8_cache_on_rate0.3_r2",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 10000
+      },
+      "rates": [
+        0.3
+      ],
+      "trace": "traces/rtx5060/main_r2"
+    },
+    {
+      "name": "ar_rate0.4_r2",
+      "method": "ar",
+      "rates": [
+        0.4
+      ],
+      "trace": "traces/rtx5060/main_r2"
+    },
+    {
+      "name": "ngram_gpu_k2_rate0.4_r2",
+      "method": "ngram_gpu",
+      "k": 2,
+      "rates": [
+        0.4
+      ],
+      "trace": "traces/rtx5060/main_r2"
+    },
+    {
+      "name": "suffix_k8_cache_off_rate0.4_r2",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 0
+      },
+      "rates": [
+        0.4
+      ],
+      "trace": "traces/rtx5060/main_r2"
+    },
+    {
+      "name": "suffix_k8_cache_on_rate0.4_r2",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 10000
+      },
+      "rates": [
+        0.4
+      ],
+      "trace": "traces/rtx5060/main_r2"
+    },
+    {
+      "name": "ar_rate0.6_r2",
+      "method": "ar",
+      "rates": [
+        0.6
+      ],
+      "trace": "traces/rtx5060/main_r2"
+    },
+    {
+      "name": "ngram_gpu_k2_rate0.6_r2",
+      "method": "ngram_gpu",
+      "k": 2,
+      "rates": [
+        0.6
+      ],
+      "trace": "traces/rtx5060/main_r2"
+    },
+    {
+      "name": "suffix_k8_cache_off_rate0.6_r2",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 0
+      },
+      "rates": [
+        0.6
+      ],
+      "trace": "traces/rtx5060/main_r2"
+    },
+    {
+      "name": "suffix_k8_cache_on_rate0.6_r2",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 10000
+      },
+      "rates": [
+        0.6
+      ],
+      "trace": "traces/rtx5060/main_r2"
+    },
+    {
+      "name": "ar_rate0.8_r2",
+      "method": "ar",
+      "rates": [
+        0.8
+      ],
+      "trace": "traces/rtx5060/main_r2"
+    },
+    {
+      "name": "ngram_gpu_k2_rate0.8_r2",
+      "method": "ngram_gpu",
+      "k": 2,
+      "rates": [
+        0.8
+      ],
+      "trace": "traces/rtx5060/main_r2"
+    },
+    {
+      "name": "suffix_k8_cache_off_rate0.8_r2",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 0
+      },
+      "rates": [
+        0.8
+      ],
+      "trace": "traces/rtx5060/main_r2"
+    },
+    {
+      "name": "suffix_k8_cache_on_rate0.8_r2",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 10000
+      },
+      "rates": [
+        0.8
+      ],
+      "trace": "traces/rtx5060/main_r2"
+    },
+    {
+      "name": "ar_rate0.05_r3",
+      "method": "ar",
+      "rates": [
+        0.05
+      ],
+      "trace": "traces/rtx5060/main_r3"
+    },
+    {
+      "name": "ngram_gpu_k2_rate0.05_r3",
+      "method": "ngram_gpu",
+      "k": 2,
+      "rates": [
+        0.05
+      ],
+      "trace": "traces/rtx5060/main_r3"
+    },
+    {
+      "name": "suffix_k8_cache_off_rate0.05_r3",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 0
+      },
+      "rates": [
+        0.05
+      ],
+      "trace": "traces/rtx5060/main_r3"
+    },
+    {
+      "name": "suffix_k8_cache_on_rate0.05_r3",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 10000
+      },
+      "rates": [
+        0.05
+      ],
+      "trace": "traces/rtx5060/main_r3"
+    },
+    {
+      "name": "ar_rate0.2_r3",
+      "method": "ar",
+      "rates": [
+        0.2
+      ],
+      "trace": "traces/rtx5060/main_r3"
+    },
+    {
+      "name": "ngram_gpu_k2_rate0.2_r3",
+      "method": "ngram_gpu",
+      "k": 2,
+      "rates": [
+        0.2
+      ],
+      "trace": "traces/rtx5060/main_r3"
+    },
+    {
+      "name": "suffix_k8_cache_off_rate0.2_r3",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 0
+      },
+      "rates": [
+        0.2
+      ],
+      "trace": "traces/rtx5060/main_r3"
+    },
+    {
+      "name": "suffix_k8_cache_on_rate0.2_r3",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 10000
+      },
+      "rates": [
+        0.2
+      ],
+      "trace": "traces/rtx5060/main_r3"
+    },
+    {
+      "name": "ar_rate0.3_r3",
+      "method": "ar",
+      "rates": [
+        0.3
+      ],
+      "trace": "traces/rtx5060/main_r3"
+    },
+    {
+      "name": "ngram_gpu_k2_rate0.3_r3",
+      "method": "ngram_gpu",
+      "k": 2,
+      "rates": [
+        0.3
+      ],
+      "trace": "traces/rtx5060/main_r3"
+    },
+    {
+      "name": "suffix_k8_cache_off_rate0.3_r3",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 0
+      },
+      "rates": [
+        0.3
+      ],
+      "trace": "traces/rtx5060/main_r3"
+    },
+    {
+      "name": "suffix_k8_cache_on_rate0.3_r3",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 10000
+      },
+      "rates": [
+        0.3
+      ],
+      "trace": "traces/rtx5060/main_r3"
+    },
+    {
+      "name": "ar_rate0.4_r3",
+      "method": "ar",
+      "rates": [
+        0.4
+      ],
+      "trace": "traces/rtx5060/main_r3"
+    },
+    {
+      "name": "ngram_gpu_k2_rate0.4_r3",
+      "method": "ngram_gpu",
+      "k": 2,
+      "rates": [
+        0.4
+      ],
+      "trace": "traces/rtx5060/main_r3"
+    },
+    {
+      "name": "suffix_k8_cache_off_rate0.4_r3",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 0
+      },
+      "rates": [
+        0.4
+      ],
+      "trace": "traces/rtx5060/main_r3"
+    },
+    {
+      "name": "suffix_k8_cache_on_rate0.4_r3",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 10000
+      },
+      "rates": [
+        0.4
+      ],
+      "trace": "traces/rtx5060/main_r3"
+    },
+    {
+      "name": "ar_rate0.6_r3",
+      "method": "ar",
+      "rates": [
+        0.6
+      ],
+      "trace": "traces/rtx5060/main_r3"
+    },
+    {
+      "name": "ngram_gpu_k2_rate0.6_r3",
+      "method": "ngram_gpu",
+      "k": 2,
+      "rates": [
+        0.6
+      ],
+      "trace": "traces/rtx5060/main_r3"
+    },
+    {
+      "name": "suffix_k8_cache_off_rate0.6_r3",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 0
+      },
+      "rates": [
+        0.6
+      ],
+      "trace": "traces/rtx5060/main_r3"
+    },
+    {
+      "name": "suffix_k8_cache_on_rate0.6_r3",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 10000
+      },
+      "rates": [
+        0.6
+      ],
+      "trace": "traces/rtx5060/main_r3"
+    },
+    {
+      "name": "ar_rate0.8_r3",
+      "method": "ar",
+      "rates": [
+        0.8
+      ],
+      "trace": "traces/rtx5060/main_r3"
+    },
+    {
+      "name": "ngram_gpu_k2_rate0.8_r3",
+      "method": "ngram_gpu",
+      "k": 2,
+      "rates": [
+        0.8
+      ],
+      "trace": "traces/rtx5060/main_r3"
+    },
+    {
+      "name": "suffix_k8_cache_off_rate0.8_r3",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 0
+      },
+      "rates": [
+        0.8
+      ],
+      "trace": "traces/rtx5060/main_r3"
+    },
+    {
+      "name": "suffix_k8_cache_on_rate0.8_r3",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 10000
+      },
+      "rates": [
+        0.8
+      ],
+      "trace": "traces/rtx5060/main_r3"
+    }
+  ],
+  "stop_on_baseline_failure": true,
+  "calibration_review": "members/Hetailang/rtx5060/calibration_review.json"
+}

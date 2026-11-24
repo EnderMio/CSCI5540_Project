@@ -27,7 +27,8 @@ The H100 study covers Qwen3-8B-AWQ, Qwen3-8B BF16 and Qwen3-32B BF16: 425 valid 
 | [`members/Hetailang/`](members/Hetailang/README.md) | H100 scripts, pinned H200 comparison plans, results, figures, environment records and reproduction instructions |
 | `docs/proposal.tex`, `docs/B300_PLAN.md`, `plans/b300/` | The current proposal; mihara-bot's B300 plan and its plans (Qwen3-8B / 32B, more SD methods and KV options) |
 | `tests/` | GPU-free tests of the pipeline (`python -m unittest discover -s tests -t tests`; see `tests/README.md`) |
-
+| `docker/5060/`, `docs/RTX5060_SETUP.md`, `plans/rtx5060/`, `scripts/*rtx5060*` | Hetailang's RTX 5060 setup, plans and campaign scripts |
+| `out 3/`, and `REPORT_SICHENG_LENG_2080TI.md` / `.pdf` with its CSV, JSON and PNG files at the top level | s2316829's RTX 2080 Ti runs and report (uploaded through the web page, kept where they were uploaded; the report's `SUBMISSION_MANIFEST.md` lists its files) |
 | `bench/` | The pipeline: workload sampling, vLLM server launch, replay client, metrics, comparison, microbenchmark |
 | `scripts/node_job.sh` | What runs on the GPU node |
 

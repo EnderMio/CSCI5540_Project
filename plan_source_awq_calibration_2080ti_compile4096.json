@@ -1,0 +1,29 @@
+{
+  "purpose": "Provisional Qwen3-8B-AWQ AR calibration on RTX 2080 Ti",
+  "trace": "traces/ic_calib_n1000",
+  "max_tokens": 1024,
+  "duration_s": 60,
+  "min_requests": 30,
+  "server_defaults": {
+    "startup_timeout": 1800,
+    "target": "qwen3-8b-awq",
+    "dtype": "auto",
+    "kv_cache_dtype": "auto",
+    "gpu_mem_gib": 18,
+    "max_model_len": 2048,
+    "max_num_seqs": 8,
+    "extra_args": [
+      "--tokenizer",
+      "/mnt/d/models/Qwen--Qwen3-8B-tokenizer",
+      "--max-num-batched-tokens",
+      "4096"
+    ]
+  },
+  "servers": [
+    {
+      "name": "ar",
+      "method": "ar",
+      "rates": [0.25, 0.5, 1.0, 2.0]
+    }
+  ]
+}

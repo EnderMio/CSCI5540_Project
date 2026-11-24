@@ -11,6 +11,7 @@ Plan file (JSON):
 Server keys (see bench/server.py): method, k, target, dtype, kv_cache_dtype, prefix_caching, kv_offload_gib, gpu_util |
 gpu_mem_gib | num_gpu_blocks | kv_tokens, block_size, draft_model, spec_extra, extra_args, env, sampling, max_model_len,
 max_num_seqs, trace, rates (open loop), concurrency (closed loop). server_defaults apply to every server unless overridden.
+trace_cycle (plan level, or per server) defaults to true; false enables microbench --no-repeat for closed-loop cells and fails on exhaustion.
 
 Usage:
   python bench/run_cells.py --plan plans/b300/smoke.json --models /path/models --out runs/smoke

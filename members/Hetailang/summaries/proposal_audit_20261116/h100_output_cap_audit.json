@@ -1,0 +1,22 @@
+{
+  "cells_scanned": 425,
+  "missing": [],
+  "scope": "All retained requests including warmup and drain; descriptive per-cell counts, not a uniformly weighted benchmark statistic.",
+  "by_target": {
+    "qwen3-32b": {
+      "requests": 28880,
+      "at_output_cap": 766,
+      "fraction": 0.02652354570637119
+    },
+    "qwen3-8b": {
+      "requests": 104150,
+      "at_output_cap": 4222,
+      "fraction": 0.04053768602976476
+    },
+    "qwen3-8b-awq": {
+      "requests": 95228,
+      "at_output_cap": 4839,
+      "fraction": 0.050814886377956066
+    }
+  }
+}

@@ -1,0 +1,4761 @@
+[
+  {
+    "run": "review_diagnostic_20261116_v2",
+    "local_directory": "/data/260010071/CSCI5540_Project/results/h100/review_diagnostic_20261116_v2",
+    "plan": {
+      "purpose": "H100 controlled review retest; fresh server per cell, unique requests.",
+      "trace": "/data/260010071/CSCI5540_Project/results/h100/review_diagnostic_20261116_v2/trace",
+      "trace_cycle": false,
+      "max_tokens": 1024,
+      "bench_s": 60,
+      "bench_warmup_s": 10,
+      "stop_on_baseline_failure": true,
+      "server_defaults": {
+        "gpu_util": 0.9,
+        "max_model_len": 8192,
+        "max_num_seqs": 256,
+        "dtype": "auto",
+        "kv_cache_dtype": "auto",
+        "prefix_caching": false,
+        "startup_timeout": 1800
+      },
+      "servers": [
+        {
+          "name": "awq_dflash_compiled_r1",
+          "target": "qwen3-8b-awq",
+          "method": "dflash",
+          "k": 8,
+          "concurrency": [
+            16
+          ]
+        },
+        {
+          "name": "awq_dflash_eager_r1",
+          "target": "qwen3-8b-awq",
+          "method": "dflash",
+          "k": 8,
+          "extra_args": [
+            "--enforce-eager"
+          ],
+          "concurrency": [
+            16
+          ]
+        },
+        {
+          "name": "bf16_dflash_compiled_r1",
+          "target": "qwen3-8b",
+          "method": "dflash",
+          "k": 8,
+          "concurrency": [
+            16
+          ]
+        },
+        {
+          "name": "awq_ar_compiled_r1",
+          "target": "qwen3-8b-awq",
+          "method": "ar",
+          "concurrency": [
+            16
+          ]
+        },
+        {
+          "name": "bf16_ar_compiled_r1",
+          "target": "qwen3-8b",
+          "method": "ar",
+          "concurrency": [
+            16
+          ]
+        }
+      ]
+    },
+    "identity": {
+      "plans": [
+        "tierA_qwen3-8b_full_auto",
+        "tierA_qwen3-8b-awq_full_auto"
+      ],
+      "models": "/data/260010071/CSCI5540_Project/work/h100/models",
+      "data": "/data/260010071/huggingface/hub/datasets--likaixin--InstructCoder/blobs/0b6ae99a057831f016258df3f564f826f5996302",
+      "data_sha256": "22e82c0fd4188083f287412d0f7f9f9f8f50919d04f9af9f4f3c439f6c55447b",
+      "model_files": {
+        "Qwen/Qwen3-8B": {
+          "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+          "config_sha256": "f7c4eadfbbf522470667b797a3c89be2524832d2d599797248dc304fff447c30",
+          "shards": {
+            "model-00001-of-00005.safetensors": 3996250744,
+            "model-00002-of-00005.safetensors": 3993160032,
+            "model-00003-of-00005.safetensors": 3959604768,
+            "model-00004-of-00005.safetensors": 3187841392,
+            "model-00005-of-00005.safetensors": 1244659840
+          },
+          "index_sha256": "f9fdbcb91c23971c13ec5d5f2573d2349e8f61f2f049371ec699281748fdb1bc"
+        },
+        "Qwen/Qwen3-8B-AWQ": {
+          "revision": "4da05a8edb55c6046cce958586c33b61da07bb79",
+          "config_sha256": "7457674d8044143cd4159e47deecf28fd6698a9826569094b60d7bead8f351ee",
+          "shards": {
+            "model-00001-of-00002.safetensors": 4853922024,
+            "model-00002-of-00002.safetensors": 1244659840
+          },
+          "index_sha256": "ad18bc45a440aea0a3298ddfd41d01c48eb9afbd94345f6176c4290e1b524175"
+        },
+        "z-lab/Qwen3-8B-DFlash-b16": {
+          "revision": "9b41424b7109f9c5413454f481b09a82b85333f4",
+          "config_sha256": "9834d608c9ca53d5548b415471ae9e8ebc9aab6cedfc2a7af95b6bd097373102",
+          "shards": {
+            "model.safetensors": 2097259104
+          }
+        }
+      },
+      "source_sha256": {
+        "bench/agreement.py": "61b4462e92ecda19f3bfaaf9eb4913bcba176ae6d6fa76f4289d5f5977e96974",
+        "bench/calibrate.py": "8e48f1fc4a67af492e6645abb174d1373de4edb0abea0e7620bf7e71bcaa4030",
+        "bench/client.py": "b9858ac7b9c025fc9d3202a70dddae55951d25d9ac32838b5734a1c2fec0db66",
+        "bench/compare.py": "3bc06dc20d799bb9309574bd9c986652daedefc10476b9b3f98a6658059c907f",
+        "bench/criterion.py": "fe76bf1a4982c06cf552e2a92e4c567cd18897954edfe64ed2e29831a7b1a6e1",
+        "bench/export_summaries.py": "2e55ca74c4bc607c1b6d2f7e8557374c8c0e423348d7b8595cf887d2b639b259",
+        "bench/lifecycle.py": "06235519af0704891e6d890243f1c721c45ba6d30a83655a2221a68f0a3ea3a4",
+        "bench/metrics.py": "f99883ab59d217694f375a4b4eb660d06f61dec65f72b55ef9a3b26670578a0f",
+        "bench/microbench.py": "6764830e9251a4221f4b9e25d343c0c6dfb26e1312d6ee1cc9aac2c60ed2d1bc",
+        "bench/reschedule.py": "db8631bcb8268d5b5732be126f77bf1d526716498f6aa1b37aeb2bfd5256e96a",
+        "bench/run_cells.py": "def12ed90bc62cbc8844e002c2d62f6339eccaff01cddbd3b358892849d592a0",
+        "bench/server.py": "f9c2f6ab8b0a8f55d6c0aa46b706bbce47fda4731cce8c36f4ac750008046612",
+        "bench/speedup.py": "047ce28d84bae2cd2affda442f303ed5162103060b8fcf1aaadfdcbbf53b4330",
+        "bench/workload.py": "71d9dc9b2f274e6eb0521d5fb845ca73fff83a826c0d5dc8417e262d3379dd31",
+        "members/Hetailang/run_comparison_experiments.py": "139aaf9f251bc33c0a5140c122d7491fdf93a432ac60cbb307611fe63c99fd3e",
+        "members/Hetailang/run_awq_experiments.py": "c026886d1c79aa4415c0a64c8c9fedcf88717a47e7107bbc3204241499bf0dcd",
+        "members/Hetailang/run_lifecycle_smoke.py": "04c57fed41f34787df9618d526535d15d3c97a1b9c5f944ca8ca3189cc624c5a",
+        "members/Hetailang/download_assets.py": "7e0578eb514f8dbb5cc4ab683f479867580e660ce326527bd28d73cd5792d1ff",
+        "members/Hetailang/plans/h200_comparison/manifest.json": "536b87caffca2fbfec6b88fe5763cc1dd053e9358ded344b5d6025a38724b109",
+        "members/Hetailang/plans/h200_comparison/tierA_qwen3-8b_full_auto.json": "bbf0a328cb65bab3d631eb7b85ee07fb5e8866fcda2d0fda716dc3cad8064525",
+        "members/Hetailang/plans/h200_comparison/tierA_qwen3-8b-awq_full_auto.json": "b6b6b9afd4e8f6cabca0674e20ad531d342f91ef3170f8ff4e0818180f5096e8"
+      },
+      "plan": {
+        "purpose": "H100 controlled review retest; fresh server per cell, unique requests.",
+        "trace": "/data/260010071/CSCI5540_Project/results/h100/review_diagnostic_20261116_v2/trace",
+        "trace_cycle": false,
+        "max_tokens": 1024,
+        "bench_s": 60,
+        "bench_warmup_s": 10,
+        "stop_on_baseline_failure": true,
+        "server_defaults": {
+          "gpu_util": 0.9,
+          "max_model_len": 8192,
+          "max_num_seqs": 256,
+          "dtype": "auto",
+          "kv_cache_dtype": "auto",
+          "prefix_caching": false,
+          "startup_timeout": 1800
+        },
+        "servers": [
+          {
+            "name": "awq_dflash_compiled_r1",
+            "target": "qwen3-8b-awq",
+            "method": "dflash",
+            "k": 8,
+            "concurrency": [
+              16
+            ]
+          },
+          {
+            "name": "awq_dflash_eager_r1",
+            "target": "qwen3-8b-awq",
+            "method": "dflash",
+            "k": 8,
+            "extra_args": [
+              "--enforce-eager"
+            ],
+            "concurrency": [
+              16
+            ]
+          },
+          {
+            "name": "bf16_dflash_compiled_r1",
+            "target": "qwen3-8b",
+            "method": "dflash",
+            "k": 8,
+            "concurrency": [
+              16
+            ]
+          },
+          {
+            "name": "awq_ar_compiled_r1",
+            "target": "qwen3-8b-awq",
+            "method": "ar",
+            "concurrency": [
+              16
+            ]
+          },
+          {
+            "name": "bf16_ar_compiled_r1",
+            "target": "qwen3-8b",
+            "method": "ar",
+            "concurrency": [
+              16
+            ]
+          }
+        ]
+      },
+      "review_runner_sha256": "2b6962e0a3ef8d941b77c5e198137ca845a762b4deaaa00d7bb67102ec90d703"
+    },
+    "environment": {
+      "time_utc": "2026-11-16T03:20:50.462129+00:00",
+      "python": "3.11.15 (main, Apr  7 2026, 20:48:58) [Clang 22.1.1 ]",
+      "executable": "/data/260010071/CSCI5540_Project/.venv/bin/python",
+      "torch_cuda": "13.0",
+      "idle_memory_mib": [
+        0
+      ],
+      "gpu": "NVIDIA H100 80GB HBM3, GPU-8da8abfd-5f6d-c926-6a6f-39c6a1ddd8bb, 580.95.05, 81559, 700.00, 9.0",
+      "packages": {
+        "torch": "2.13.0",
+        "vllm": "0.32.0",
+        "transformers": "5.19.0",
+        "flashinfer-python": "0.7.0.post1",
+        "arctic-inference": "0.3.0",
+        "numpy": "2.3.5",
+        "aiohttp": "3.14.5"
+      },
+      "code_commit": "9b150132486ecc464cbf0d05fc14a713f4db7cb7",
+      "worktree_status": " M bench/microbench.py\n M bench/run_cells.py\n M members/Hetailang/README.md\n?? members/Hetailang/docs/PROPOSAL_AUDIT_20261116.md\n?? members/Hetailang/run_review_retests.py\n?? members/Hetailang/summaries/proposal_audit_20261116/\n?? members/Hetailang/tests/test_review_retests.py\n?? proxy_bashrc.sh\n",
+      "reference_commit": "334ba582883240dd49591356dab7de79c233e675",
+      "code_sha256": {
+        "bench/agreement.py": "61b4462e92ecda19f3bfaaf9eb4913bcba176ae6d6fa76f4289d5f5977e96974",
+        "bench/calibrate.py": "8e48f1fc4a67af492e6645abb174d1373de4edb0abea0e7620bf7e71bcaa4030",
+        "bench/client.py": "b9858ac7b9c025fc9d3202a70dddae55951d25d9ac32838b5734a1c2fec0db66",
+        "bench/compare.py": "3bc06dc20d799bb9309574bd9c986652daedefc10476b9b3f98a6658059c907f",
+        "bench/criterion.py": "fe76bf1a4982c06cf552e2a92e4c567cd18897954edfe64ed2e29831a7b1a6e1",
+        "bench/export_summaries.py": "2e55ca74c4bc607c1b6d2f7e8557374c8c0e423348d7b8595cf887d2b639b259",
+        "bench/lifecycle.py": "06235519af0704891e6d890243f1c721c45ba6d30a83655a2221a68f0a3ea3a4",
+        "bench/metrics.py": "f99883ab59d217694f375a4b4eb660d06f61dec65f72b55ef9a3b26670578a0f",
+        "bench/microbench.py": "6764830e9251a4221f4b9e25d343c0c6dfb26e1312d6ee1cc9aac2c60ed2d1bc",
+        "bench/reschedule.py": "db8631bcb8268d5b5732be126f77bf1d526716498f6aa1b37aeb2bfd5256e96a",
+        "bench/run_cells.py": "def12ed90bc62cbc8844e002c2d62f6339eccaff01cddbd3b358892849d592a0",
+        "bench/server.py": "f9c2f6ab8b0a8f55d6c0aa46b706bbce47fda4731cce8c36f4ac750008046612",
+        "bench/speedup.py": "047ce28d84bae2cd2affda442f303ed5162103060b8fcf1aaadfdcbbf53b4330",
+        "bench/workload.py": "71d9dc9b2f274e6eb0521d5fb845ca73fff83a826c0d5dc8417e262d3379dd31",
+        "members/Hetailang/run_lifecycle_smoke.py": "04c57fed41f34787df9618d526535d15d3c97a1b9c5f944ca8ca3189cc624c5a",
+        "members/Hetailang/plans/lifecycle_qwen3-8b-awq.json": "030c6b1cbfa8a12203523bbb5f1d1964fa16d418fab7f156b0bf768e0b472830"
+      },
+      "runtime_environment": {
+        "HF_HOME": "/data/260010071/huggingface",
+        "HF_HUB_OFFLINE": "1",
+        "CUDA_VISIBLE_DEVICES": "0",
+        "VLLM_CACHE_ROOT": "/data/260010071/CSCI5540_Project/work/h100/review_runtime_cache/vllm",
+        "FLASHINFER_WORKSPACE_BASE": "/data/260010071/CSCI5540_Project/work/h100/review_runtime_cache/flashinfer",
+        "CUDA_CACHE_PATH": "/data/260010071/CSCI5540_Project/work/h100/review_runtime_cache/cuda"
+      },
+      "fp16_bf16_cuda_checks": true
+    },
+    "command": [
+      "/data/260010071/CSCI5540_Project/.venv/bin/python",
+      "/data/260010071/CSCI5540_Project/results/h100/review_diagnostic_20261116_v2/source/bench/run_cells.py",
+      "--plan",
+      "/data/260010071/CSCI5540_Project/results/h100/review_diagnostic_20261116_v2/plan.json",
+      "--models",
+      "/data/260010071/CSCI5540_Project/work/h100/models",
+      "--out",
+      "/data/260010071/CSCI5540_Project/results/h100/review_diagnostic_20261116_v2/runs",
+      "--port",
+      "8010",
+      "--strict",
+      "--fail-fast",
+      "--heartbeat",
+      "20"
+    ],
+    "trace": {
+      "dataset": "instructcoder",
+      "data": "/data/260010071/huggingface/hub/datasets--likaixin--InstructCoder/blobs/0b6ae99a057831f016258df3f564f826f5996302",
+      "data_sha256": "22e82c0fd4188083f287412d0f7f9f9f8f50919d04f9af9f4f3c439f6c55447b",
+      "tokenizer": "/data/260010071/CSCI5540_Project/work/h100/models/Qwen--Qwen3-8B-AWQ",
+      "n": 2800,
+      "seed": 5540,
+      "part": "main",
+      "min_input_tokens": 0,
+      "max_input_tokens": 4096,
+      "strata_bounds": [
+        256,
+        1024
+      ],
+      "skipped_placeholders": 0,
+      "skipped_too_long": 0,
+      "skipped_too_short": 0,
+      "input_tokens": {
+        "p10": 78.0,
+        "p50": 125.0,
+        "p90": 217.0,
+        "max": 508
+      },
+      "strata_counts": [
+        2658,
+        142,
+        0
+      ],
+      "arrival": "poisson, unit rate; replay scales t_unit by 1/rate",
+      "sampled_before_dedup": 2800,
+      "removed_duplicate_prompts": 0,
+      "requests_sha256": "310e018f00939f7b238dbf7646f49d4a24d0ff2cd23e6b2c479430735e72f345",
+      "replay": "worker stride without cycling; exhaustion invalidates cell"
+    },
+    "model_revisions": "AngelSlim/Qwen3-32B_eagle3 74789e1a6a4b705a71d040315d911b58fb2a80ef\nAngelSlim/Qwen3-8B_eagle3 9629dfce7a4a10564dd48d3e5485c3976095653c\nQwen/Qwen3-0.6B c1899de289a04d12100db370d81485cdf75e47ca\nQwen/Qwen3-32B 9216db5781bf21249d130ec9da846c4624c16137\nQwen/Qwen3-8B b968826d9c46dd6066d109eabc6255188de91218\nQwen/Qwen3-8B-AWQ 4da05a8edb55c6046cce958586c33b61da07bb79\nlikaixin/InstructCoder 6a778a720284d6520b56bd03d5c3070930d41071\nz-lab/Qwen3-8B-DFlash-b16 9b41424b7109f9c5413454f481b09a82b85333f4\n",
+    "source_sha256": {
+      "source/bench/agreement.py": "61b4462e92ecda19f3bfaaf9eb4913bcba176ae6d6fa76f4289d5f5977e96974",
+      "source/bench/calibrate.py": "8e48f1fc4a67af492e6645abb174d1373de4edb0abea0e7620bf7e71bcaa4030",
+      "source/bench/client.py": "b9858ac7b9c025fc9d3202a70dddae55951d25d9ac32838b5734a1c2fec0db66",
+      "source/bench/compare.py": "3bc06dc20d799bb9309574bd9c986652daedefc10476b9b3f98a6658059c907f",
+      "source/bench/criterion.py": "fe76bf1a4982c06cf552e2a92e4c567cd18897954edfe64ed2e29831a7b1a6e1",
+      "source/bench/export_summaries.py": "2e55ca74c4bc607c1b6d2f7e8557374c8c0e423348d7b8595cf887d2b639b259",
+      "source/bench/lifecycle.py": "06235519af0704891e6d890243f1c721c45ba6d30a83655a2221a68f0a3ea3a4",
+      "source/bench/metrics.py": "f99883ab59d217694f375a4b4eb660d06f61dec65f72b55ef9a3b26670578a0f",
+      "source/bench/microbench.py": "6764830e9251a4221f4b9e25d343c0c6dfb26e1312d6ee1cc9aac2c60ed2d1bc",
+      "source/bench/reschedule.py": "db8631bcb8268d5b5732be126f77bf1d526716498f6aa1b37aeb2bfd5256e96a",
+      "source/bench/run_cells.py": "def12ed90bc62cbc8844e002c2d62f6339eccaff01cddbd3b358892849d592a0",
+      "source/bench/server.py": "f9c2f6ab8b0a8f55d6c0aa46b706bbce47fda4731cce8c36f4ac750008046612",
+      "source/bench/speedup.py": "047ce28d84bae2cd2affda442f303ed5162103060b8fcf1aaadfdcbbf53b4330",
+      "source/bench/workload.py": "71d9dc9b2f274e6eb0521d5fb845ca73fff83a826c0d5dc8417e262d3379dd31",
+      "source/run_review_retests.py": "2b6962e0a3ef8d941b77c5e198137ca845a762b4deaaa00d7bb67102ec90d703"
+    },
+    "run_summary": {
+      "servers": 5,
+      "ran": 5,
+      "passed": 5,
+      "complete": true,
+      "resumed": 0,
+      "unhealthy": [],
+      "failed_cells": [],
+      "skipped_at_deadline": [],
+      "skipped": [],
+      "blocked": null
+    },
+    "run_log": [
+      {
+        "name": "awq_dflash_compiled_r1",
+        "fingerprint": "8cbd837db164fbf1ba7b176b588f5fe222cf8c058b0db0c767bb8416f7a8ddc5",
+        "healthy": true,
+        "capacity": {
+          "kv_cache_tokens": "381,360",
+          "max_concurrency": [
+            "8,192",
+            "46.55"
+          ],
+          "available_kv_gib": "59.65",
+          "model_weights_gib": "7.86"
+        },
+        "cells": [
+          {
+            "concurrency": 16,
+            "returncode": 0,
+            "seconds": 63.8,
+            "stdout": "{\"concurrency\": 16, \"n\": 216, \"errors\": 0, \"tokens_per_s\": 1861.9}\n",
+            "stderr": "",
+            "validation": {
+              "ok": true,
+              "n": 216,
+              "invalid": 0,
+              "expected": null
+            }
+          }
+        ],
+        "gpu_mem_before": [
+          0
+        ],
+        "cleanup_ok": true,
+        "failure": null,
+        "gpu_mem_serving": [
+          71831
+        ],
+        "gpu_total_gib": null,
+        "memory": {
+          "gpu_util": 0.9,
+          "num_gpu_blocks": null
+        },
+        "server_returncode": 0,
+        "gpu_mem_after": [
+          0
+        ]
+      },
+      {
+        "name": "awq_dflash_eager_r1",
+        "fingerprint": "c35d9d03dca9fc0f4ccca199eaf957dda794f728842cd8358ece0a2ad6e22f22",
+        "healthy": true,
+        "capacity": {
+          "kv_cache_tokens": "394,896",
+          "max_concurrency": [
+            "8,192",
+            "48.21"
+          ],
+          "available_kv_gib": "61.76",
+          "model_weights_gib": "7.86"
+        },
+        "cells": [
+          {
+            "concurrency": 16,
+            "returncode": 0,
+            "seconds": 70.5,
+            "stdout": "{\"concurrency\": 16, \"n\": 124, \"errors\": 0, \"tokens_per_s\": 975.3}\n",
+            "stderr": "",
+            "validation": {
+              "ok": true,
+              "n": 124,
+              "invalid": 0,
+              "expected": null
+            }
+          }
+        ],
+        "gpu_mem_before": [
+          0
+        ],
+        "cleanup_ok": true,
+        "failure": null,
+        "gpu_mem_serving": [
+          74367
+        ],
+        "gpu_total_gib": null,
+        "memory": {
+          "gpu_util": 0.9,
+          "num_gpu_blocks": null
+        },
+        "server_returncode": 0,
+        "gpu_mem_after": [
+          0
+        ]
+      },
+      {
+        "name": "bf16_dflash_compiled_r1",
+        "fingerprint": "119ad442ecb72e28270d8ca3d31d793e74c5f3b8d9a25a238063b3ed61238adb",
+        "healthy": true,
+        "capacity": {
+          "kv_cache_tokens": "321,296",
+          "max_concurrency": [
+            "8,192",
+            "39.22"
+          ],
+          "available_kv_gib": "50.25",
+          "model_weights_gib": "17.3"
+        },
+        "cells": [
+          {
+            "concurrency": 16,
+            "returncode": 0,
+            "seconds": 63.6,
+            "stdout": "{\"concurrency\": 16, \"n\": 741, \"errors\": 0, \"tokens_per_s\": 6281.1}\n",
+            "stderr": "",
+            "validation": {
+              "ok": true,
+              "n": 741,
+              "invalid": 0,
+              "expected": null
+            }
+          }
+        ],
+        "gpu_mem_before": [
+          0
+        ],
+        "cleanup_ok": true,
+        "failure": null,
+        "gpu_mem_serving": [
+          71797
+        ],
+        "gpu_total_gib": null,
+        "memory": {
+          "gpu_util": 0.9,
+          "num_gpu_blocks": null
+        },
+        "server_returncode": 0,
+        "gpu_mem_after": [
+          0
+        ]
+      },
+      {
+        "name": "awq_ar_compiled_r1",
+        "fingerprint": "d59d1758d0b056f6678485afb575e7923c2d693460cc7c65053fd1f362d9a81f",
+        "healthy": true,
+        "capacity": {
+          "kv_cache_tokens": "459,168",
+          "max_concurrency": [
+            "8,192",
+            "56.05"
+          ],
+          "available_kv_gib": "63.06",
+          "model_weights_gib": "5.82"
+        },
+        "cells": [
+          {
+            "concurrency": 16,
+            "returncode": 0,
+            "seconds": 65.7,
+            "stdout": "{\"concurrency\": 16, \"n\": 361, \"errors\": 0, \"tokens_per_s\": 2987.7}\n",
+            "stderr": "",
+            "validation": {
+              "ok": true,
+              "n": 361,
+              "invalid": 0,
+              "expected": null
+            }
+          }
+        ],
+        "gpu_mem_before": [
+          0
+        ],
+        "cleanup_ok": true,
+        "failure": null,
+        "gpu_mem_serving": [
+          72153
+        ],
+        "gpu_total_gib": null,
+        "memory": {
+          "gpu_util": 0.9,
+          "num_gpu_blocks": null
+        },
+        "server_returncode": 0,
+        "gpu_mem_after": [
+          0
+        ]
+      },
+      {
+        "name": "bf16_ar_compiled_r1",
+        "fingerprint": "8c98470a8cf8ff3f66e1d1e0b4443c13a8db87c791000f9f1df2b3dbdd5442cf",
+        "healthy": true,
+        "capacity": {
+          "kv_cache_tokens": "390,720",
+          "max_concurrency": [
+            "8,192",
+            "47.70"
+          ],
+          "available_kv_gib": "53.66",
+          "model_weights_gib": "15.27"
+        },
+        "cells": [
+          {
+            "concurrency": 16,
+            "returncode": 0,
+            "seconds": 67.7,
+            "stdout": "{\"concurrency\": 16, \"n\": 281, \"errors\": 0, \"tokens_per_s\": 2216.0}\n",
+            "stderr": "",
+            "validation": {
+              "ok": true,
+              "n": 281,
+              "invalid": 0,
+              "expected": null
+            }
+          }
+        ],
+        "gpu_mem_before": [
+          0
+        ],
+        "cleanup_ok": true,
+        "failure": null,
+        "gpu_mem_serving": [
+          72125
+        ],
+        "gpu_total_gib": null,
+        "memory": {
+          "gpu_util": 0.9,
+          "num_gpu_blocks": null
+        },
+        "server_returncode": 0,
+        "gpu_mem_after": [
+          0
+        ]
+      }
+    ],
+    "server_commands": {
+      "awq_dflash_compiled_r1": {
+        "method": "dflash",
+        "k": 8,
+        "target": "qwen3-8b-awq",
+        "spec_config": {
+          "method": "dflash",
+          "model": "/data/260010071/CSCI5540_Project/work/h100/models/z-lab--Qwen3-8B-DFlash-b16",
+          "num_speculative_tokens": 8
+        },
+        "args": [
+          "/data/260010071/CSCI5540_Project/.venv/bin/python",
+          "-m",
+          "vllm.entrypoints.openai.api_server",
+          "--model",
+          "/data/260010071/CSCI5540_Project/work/h100/models/Qwen--Qwen3-8B-AWQ",
+          "--served-model-name",
+          "qwen3-8b-awq",
+          "--port",
+          "8010",
+          "--dtype",
+          "auto",
+          "--seed",
+          "0",
+          "--gpu-memory-utilization",
+          "0.9000",
+          "--max-model-len",
+          "8192",
+          "--max-num-seqs",
+          "256",
+          "--kv-cache-dtype",
+          "auto",
+          "--no-enable-prefix-caching",
+          "--speculative-config",
+          "{\"method\": \"dflash\", \"model\": \"/data/260010071/CSCI5540_Project/work/h100/models/z-lab--Qwen3-8B-DFlash-b16\", \"num_speculative_tokens\": 8}"
+        ],
+        "env": {},
+        "pid": 13010,
+        "healthy": true,
+        "startup_s": 452.23679995536804,
+        "returncode": null,
+        "capacity": {
+          "kv_cache_tokens": "381,360",
+          "max_concurrency": [
+            "8,192",
+            "46.55"
+          ],
+          "available_kv_gib": "59.65",
+          "model_weights_gib": "7.86"
+        },
+        "failure": null
+      },
+      "awq_dflash_eager_r1": {
+        "method": "dflash",
+        "k": 8,
+        "target": "qwen3-8b-awq",
+        "spec_config": {
+          "method": "dflash",
+          "model": "/data/260010071/CSCI5540_Project/work/h100/models/z-lab--Qwen3-8B-DFlash-b16",
+          "num_speculative_tokens": 8
+        },
+        "args": [
+          "/data/260010071/CSCI5540_Project/.venv/bin/python",
+          "-m",
+          "vllm.entrypoints.openai.api_server",
+          "--model",
+          "/data/260010071/CSCI5540_Project/work/h100/models/Qwen--Qwen3-8B-AWQ",
+          "--served-model-name",
+          "qwen3-8b-awq",
+          "--port",
+          "8010",
+          "--dtype",
+          "auto",
+          "--seed",
+          "0",
+          "--gpu-memory-utilization",
+          "0.9000",
+          "--max-model-len",
+          "8192",
+          "--max-num-seqs",
+          "256",
+          "--kv-cache-dtype",
+          "auto",
+          "--no-enable-prefix-caching",
+          "--speculative-config",
+          "{\"method\": \"dflash\", \"model\": \"/data/260010071/CSCI5540_Project/work/h100/models/z-lab--Qwen3-8B-DFlash-b16\", \"num_speculative_tokens\": 8}",
+          "--enforce-eager"
+        ],
+        "env": {},
+        "pid": 16267,
+        "healthy": true,
+        "startup_s": 138.13283228874207,
+        "returncode": null,
+        "capacity": {
+          "kv_cache_tokens": "394,896",
+          "max_concurrency": [
+            "8,192",
+            "48.21"
+          ],
+          "available_kv_gib": "61.76",
+          "model_weights_gib": "7.86"
+        },
+        "failure": null
+      },
+      "bf16_dflash_compiled_r1": {
+        "method": "dflash",
+        "k": 8,
+        "target": "qwen3-8b",
+        "spec_config": {
+          "method": "dflash",
+          "model": "/data/260010071/CSCI5540_Project/work/h100/models/z-lab--Qwen3-8B-DFlash-b16",
+          "num_speculative_tokens": 8
+        },
+        "args": [
+          "/data/260010071/CSCI5540_Project/.venv/bin/python",
+          "-m",
+          "vllm.entrypoints.openai.api_server",
+          "--model",
+          "/data/260010071/CSCI5540_Project/work/h100/models/Qwen--Qwen3-8B",
+          "--served-model-name",
+          "qwen3-8b",
+          "--port",
+          "8010",
+          "--dtype",
+          "auto",
+          "--seed",
+          "0",
+          "--gpu-memory-utilization",
+          "0.9000",
+          "--max-model-len",
+          "8192",
+          "--max-num-seqs",
+          "256",
+          "--kv-cache-dtype",
+          "auto",
+          "--no-enable-prefix-caching",
+          "--speculative-config",
+          "{\"method\": \"dflash\", \"model\": \"/data/260010071/CSCI5540_Project/work/h100/models/z-lab--Qwen3-8B-DFlash-b16\", \"num_speculative_tokens\": 8}"
+        ],
+        "env": {},
+        "pid": 17161,
+        "healthy": true,
+        "startup_s": 304.17505168914795,
+        "returncode": null,
+        "capacity": {
+          "kv_cache_tokens": "321,296",
+          "max_concurrency": [
+            "8,192",
+            "39.22"
+          ],
+          "available_kv_gib": "50.25",
+          "model_weights_gib": "17.3"
+        },
+        "failure": null
+      },
+      "awq_ar_compiled_r1": {
+        "method": "ar",
+        "k": 3,
+        "target": "qwen3-8b-awq",
+        "spec_config": null,
+        "args": [
+          "/data/260010071/CSCI5540_Project/.venv/bin/python",
+          "-m",
+          "vllm.entrypoints.openai.api_server",
+          "--model",
+          "/data/260010071/CSCI5540_Project/work/h100/models/Qwen--Qwen3-8B-AWQ",
+          "--served-model-name",
+          "qwen3-8b-awq",
+          "--port",
+          "8010",
+          "--dtype",
+          "auto",
+          "--seed",
+          "0",
+          "--gpu-memory-utilization",
+          "0.9000",
+          "--max-model-len",
+          "8192",
+          "--max-num-seqs",
+          "256",
+          "--kv-cache-dtype",
+          "auto",
+          "--no-enable-prefix-caching"
+        ],
+        "env": {},
+        "pid": 18310,
+        "healthy": true,
+        "startup_s": 190.12096047401428,
+        "returncode": null,
+        "capacity": {
+          "kv_cache_tokens": "459,168",
+          "max_concurrency": [
+            "8,192",
+            "56.05"
+          ],
+          "available_kv_gib": "63.06",
+          "model_weights_gib": "5.82"
+        },
+        "failure": null
+      },
+      "bf16_ar_compiled_r1": {
+        "method": "ar",
+        "k": 3,
+        "target": "qwen3-8b",
+        "spec_config": null,
+        "args": [
+          "/data/260010071/CSCI5540_Project/.venv/bin/python",
+          "-m",
+          "vllm.entrypoints.openai.api_server",
+          "--model",
+          "/data/260010071/CSCI5540_Project/work/h100/models/Qwen--Qwen3-8B",
+          "--served-model-name",
+          "qwen3-8b",
+          "--port",
+          "8010",
+          "--dtype",
+          "auto",
+          "--seed",
+          "0",
+          "--gpu-memory-utilization",
+          "0.9000",
+          "--max-model-len",
+          "8192",
+          "--max-num-seqs",
+          "256",
+          "--kv-cache-dtype",
+          "auto",
+          "--no-enable-prefix-caching"
+        ],
+        "env": {},
+        "pid": 19356,
+        "healthy": true,
+        "startup_s": 210.11473941802979,
+        "returncode": null,
+        "capacity": {
+          "kv_cache_tokens": "390,720",
+          "max_concurrency": [
+            "8,192",
+            "47.70"
+          ],
+          "available_kv_gib": "53.66",
+          "model_weights_gib": "15.27"
+        },
+        "failure": null
+      }
+    },
+    "cell_summaries": {
+      "awq_dflash_compiled_r1/conc16": {
+        "window": [
+          10.0,
+          60.0
+        ],
+        "tokens_per_s": 1861.86,
+        "n_requests_inside": 163,
+        "errors": 0,
+        "request_steps": 73097,
+        "tau_obs": 1.2735543182346745,
+        "tpot_p50": 0.010149209876543214,
+        "tokens_per_chunk": 1.0732984293193717,
+        "running_mean": 15.878787878787879,
+        "kv_usage_max": 0.024209113031803287,
+        "preemptions": 0.0,
+        "sd_mean_accept_len": 1.276922440195348,
+        "step_ms": 10.861449771391356,
+        "step_ms_from_tau": 10.890174645529811,
+        "trace_cycle": false,
+        "trace_requests": 2800,
+        "unique_request_ids": 216,
+        "trace_exhausted_workers": 0,
+        "concurrency": 16
+      },
+      "awq_dflash_eager_r1/conc16": {
+        "window": [
+          10.0,
+          60.0
+        ],
+        "tokens_per_s": 975.34,
+        "n_requests_inside": 77,
+        "errors": 0,
+        "request_steps": 38821,
+        "tau_obs": 1.25620154040339,
+        "tpot_p50": 0.019068262605042016,
+        "tokens_per_chunk": 1.0757575757575757,
+        "running_mean": 15.909090909090908,
+        "kv_usage_max": 0.022001620745542905,
+        "preemptions": 0.0,
+        "sd_mean_accept_len": 1.2597911905256596,
+        "step_ms": 20.490315691366668,
+        "step_ms_from_tau": 20.548867652864214,
+        "trace_cycle": false,
+        "trace_requests": 2800,
+        "unique_request_ids": 124,
+        "trace_exhausted_workers": 0,
+        "concurrency": 16
+      },
+      "bf16_dflash_compiled_r1/conc16": {
+        "window": [
+          10.0,
+          60.0
+        ],
+        "tokens_per_s": 6281.06,
+        "n_requests_inside": 618,
+        "errors": 0,
+        "request_steps": 80875,
+        "tau_obs": 3.8831901081916538,
+        "tpot_p50": 0.0024262299189663572,
+        "tokens_per_chunk": 3.9655934343434343,
+        "running_mean": 15.868686868686869,
+        "kv_usage_max": 0.030428286852589692,
+        "preemptions": 0.0,
+        "sd_mean_accept_len": 3.9218683385579935,
+        "step_ms": 9.810625575695127,
+        "step_ms_from_tau": 9.908343592450002,
+        "trace_cycle": false,
+        "trace_requests": 2800,
+        "unique_request_ids": 741,
+        "trace_exhausted_workers": 0,
+        "concurrency": 16
+      },
+      "awq_ar_compiled_r1/conc16": {
+        "window": [
+          10.0,
+          60.0
+        ],
+        "tokens_per_s": 2987.66,
+        "n_requests_inside": 276,
+        "errors": 0,
+        "request_steps": 149308,
+        "tau_obs": 1.0005023173574088,
+        "tpot_p50": 0.005322849382442877,
+        "tokens_per_chunk": 1.0,
+        "running_mean": 15.909090909090908,
+        "kv_usage_max": 0.021395964734989725,
+        "preemptions": 0.0,
+        "sd_mean_accept_len": null,
+        "step_ms": 5.327608336154428,
+        "step_ms_from_tau": 5.324933529615454,
+        "trace_cycle": false,
+        "trace_requests": 2800,
+        "unique_request_ids": 361,
+        "trace_exhausted_workers": 0,
+        "concurrency": 16
+      },
+      "bf16_ar_compiled_r1/conc16": {
+        "window": [
+          10.0,
+          60.0
+        ],
+        "tokens_per_s": 2215.96,
+        "n_requests_inside": 207,
+        "errors": 0,
+        "request_steps": 110798,
+        "tau_obs": 1.0,
+        "tpot_p50": 0.0071773822629969475,
+        "tokens_per_chunk": 1.0,
+        "running_mean": 15.8989898989899,
+        "kv_usage_max": 0.026536713215119412,
+        "preemptions": 0.0,
+        "sd_mean_accept_len": null,
+        "step_ms": 7.174763939326477,
+        "step_ms_from_tau": 7.174763939326477,
+        "trace_cycle": false,
+        "trace_requests": 2800,
+        "unique_request_ids": 281,
+        "trace_exhausted_workers": 0,
+        "concurrency": 16
+      }
+    }
+  },
+  {
+    "run": "review_dtype_20261116",
+    "local_directory": "/data/260010071/CSCI5540_Project/results/h100/review_dtype_20261116",
+    "plan": {
+      "purpose": "H100 controlled review retest; fresh server per cell, unique requests.",
+      "trace": "/data/260010071/CSCI5540_Project/results/h100/review_dtype_20261116/trace",
+      "trace_cycle": false,
+      "max_tokens": 1024,
+      "bench_s": 60,
+      "bench_warmup_s": 10,
+      "stop_on_baseline_failure": true,
+      "server_defaults": {
+        "gpu_util": 0.9,
+        "max_model_len": 8192,
+        "max_num_seqs": 256,
+        "dtype": "auto",
+        "kv_cache_dtype": "auto",
+        "prefix_caching": false,
+        "startup_timeout": 1800
+      },
+      "servers": [
+        {
+          "name": "awq_bf16_dflash_compiled_r1",
+          "target": "qwen3-8b-awq",
+          "method": "dflash",
+          "k": 8,
+          "dtype": "bfloat16",
+          "concurrency": [
+            16
+          ]
+        },
+        {
+          "name": "unquantized_fp16_dflash_compiled_r1",
+          "target": "qwen3-8b",
+          "method": "dflash",
+          "k": 8,
+          "dtype": "float16",
+          "concurrency": [
+            16
+          ]
+        }
+      ]
+    },
+    "identity": {
+      "plans": [
+        "tierA_qwen3-8b_full_auto",
+        "tierA_qwen3-8b-awq_full_auto"
+      ],
+      "models": "/data/260010071/CSCI5540_Project/work/h100/models",
+      "data": "/data/260010071/huggingface/hub/datasets--likaixin--InstructCoder/blobs/0b6ae99a057831f016258df3f564f826f5996302",
+      "data_sha256": "22e82c0fd4188083f287412d0f7f9f9f8f50919d04f9af9f4f3c439f6c55447b",
+      "model_files": {
+        "Qwen/Qwen3-8B": {
+          "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+          "config_sha256": "f7c4eadfbbf522470667b797a3c89be2524832d2d599797248dc304fff447c30",
+          "shards": {
+            "model-00001-of-00005.safetensors": 3996250744,
+            "model-00002-of-00005.safetensors": 3993160032,
+            "model-00003-of-00005.safetensors": 3959604768,
+            "model-00004-of-00005.safetensors": 3187841392,
+            "model-00005-of-00005.safetensors": 1244659840
+          },
+          "index_sha256": "f9fdbcb91c23971c13ec5d5f2573d2349e8f61f2f049371ec699281748fdb1bc"
+        },
+        "Qwen/Qwen3-8B-AWQ": {
+          "revision": "4da05a8edb55c6046cce958586c33b61da07bb79",
+          "config_sha256": "7457674d8044143cd4159e47deecf28fd6698a9826569094b60d7bead8f351ee",
+          "shards": {
+            "model-00001-of-00002.safetensors": 4853922024,
+            "model-00002-of-00002.safetensors": 1244659840
+          },
+          "index_sha256": "ad18bc45a440aea0a3298ddfd41d01c48eb9afbd94345f6176c4290e1b524175"
+        },
+        "z-lab/Qwen3-8B-DFlash-b16": {
+          "revision": "9b41424b7109f9c5413454f481b09a82b85333f4",
+          "config_sha256": "9834d608c9ca53d5548b415471ae9e8ebc9aab6cedfc2a7af95b6bd097373102",
+          "shards": {
+            "model.safetensors": 2097259104
+          }
+        }
+      },
+      "source_sha256": {
+        "bench/agreement.py": "61b4462e92ecda19f3bfaaf9eb4913bcba176ae6d6fa76f4289d5f5977e96974",
+        "bench/calibrate.py": "8e48f1fc4a67af492e6645abb174d1373de4edb0abea0e7620bf7e71bcaa4030",
+        "bench/client.py": "b9858ac7b9c025fc9d3202a70dddae55951d25d9ac32838b5734a1c2fec0db66",
+        "bench/compare.py": "3bc06dc20d799bb9309574bd9c986652daedefc10476b9b3f98a6658059c907f",
+        "bench/criterion.py": "fe76bf1a4982c06cf552e2a92e4c567cd18897954edfe64ed2e29831a7b1a6e1",
+        "bench/export_summaries.py": "2e55ca74c4bc607c1b6d2f7e8557374c8c0e423348d7b8595cf887d2b639b259",
+        "bench/lifecycle.py": "06235519af0704891e6d890243f1c721c45ba6d30a83655a2221a68f0a3ea3a4",
+        "bench/metrics.py": "f99883ab59d217694f375a4b4eb660d06f61dec65f72b55ef9a3b26670578a0f",
+        "bench/microbench.py": "f307854f21e4455df9249544a4302f66f99a6e1b01cc7b06a80099280f0f597a",
+        "bench/reschedule.py": "db8631bcb8268d5b5732be126f77bf1d526716498f6aa1b37aeb2bfd5256e96a",
+        "bench/run_cells.py": "def12ed90bc62cbc8844e002c2d62f6339eccaff01cddbd3b358892849d592a0",
+        "bench/server.py": "f9c2f6ab8b0a8f55d6c0aa46b706bbce47fda4731cce8c36f4ac750008046612",
+        "bench/speedup.py": "047ce28d84bae2cd2affda442f303ed5162103060b8fcf1aaadfdcbbf53b4330",
+        "bench/workload.py": "71d9dc9b2f274e6eb0521d5fb845ca73fff83a826c0d5dc8417e262d3379dd31",
+        "members/Hetailang/run_comparison_experiments.py": "139aaf9f251bc33c0a5140c122d7491fdf93a432ac60cbb307611fe63c99fd3e",
+        "members/Hetailang/run_awq_experiments.py": "c026886d1c79aa4415c0a64c8c9fedcf88717a47e7107bbc3204241499bf0dcd",
+        "members/Hetailang/run_lifecycle_smoke.py": "04c57fed41f34787df9618d526535d15d3c97a1b9c5f944ca8ca3189cc624c5a",
+        "members/Hetailang/download_assets.py": "7e0578eb514f8dbb5cc4ab683f479867580e660ce326527bd28d73cd5792d1ff",
+        "members/Hetailang/plans/h200_comparison/manifest.json": "536b87caffca2fbfec6b88fe5763cc1dd053e9358ded344b5d6025a38724b109",
+        "members/Hetailang/plans/h200_comparison/tierA_qwen3-8b_full_auto.json": "bbf0a328cb65bab3d631eb7b85ee07fb5e8866fcda2d0fda716dc3cad8064525",
+        "members/Hetailang/plans/h200_comparison/tierA_qwen3-8b-awq_full_auto.json": "b6b6b9afd4e8f6cabca0674e20ad531d342f91ef3170f8ff4e0818180f5096e8"
+      },
+      "plan": {
+        "purpose": "H100 controlled review retest; fresh server per cell, unique requests.",
+        "trace": "/data/260010071/CSCI5540_Project/results/h100/review_dtype_20261116/trace",
+        "trace_cycle": false,
+        "max_tokens": 1024,
+        "bench_s": 60,
+        "bench_warmup_s": 10,
+        "stop_on_baseline_failure": true,
+        "server_defaults": {
+          "gpu_util": 0.9,
+          "max_model_len": 8192,
+          "max_num_seqs": 256,
+          "dtype": "auto",
+          "kv_cache_dtype": "auto",
+          "prefix_caching": false,
+          "startup_timeout": 1800
+        },
+        "servers": [
+          {
+            "name": "awq_bf16_dflash_compiled_r1",
+            "target": "qwen3-8b-awq",
+            "method": "dflash",
+            "k": 8,
+            "dtype": "bfloat16",
+            "concurrency": [
+              16
+            ]
+          },
+          {
+            "name": "unquantized_fp16_dflash_compiled_r1",
+            "target": "qwen3-8b",
+            "method": "dflash",
+            "k": 8,
+            "dtype": "float16",
+            "concurrency": [
+              16
+            ]
+          }
+        ]
+      },
+      "review_runner_sha256": "dc201035a0aeb059f9912f5e905b4a4c43ad3f2c51bc58ae5f6fc75521b95204"
+    },
+    "environment": {
+      "time_utc": "2026-11-16T03:48:24.992260+00:00",
+      "python": "3.11.15 (main, Apr  7 2026, 20:48:58) [Clang 22.1.1 ]",
+      "executable": "/data/260010071/CSCI5540_Project/.venv/bin/python",
+      "torch_cuda": "13.0",
+      "idle_memory_mib": [
+        0
+      ],
+      "gpu": "NVIDIA H100 80GB HBM3, GPU-8da8abfd-5f6d-c926-6a6f-39c6a1ddd8bb, 580.95.05, 81559, 700.00, 9.0",
+      "packages": {
+        "torch": "2.13.0",
+        "vllm": "0.32.0",
+        "transformers": "5.19.0",
+        "flashinfer-python": "0.7.0.post1",
+        "arctic-inference": "0.3.0",
+        "numpy": "2.3.5",
+        "aiohttp": "3.14.5"
+      },
+      "code_commit": "9b150132486ecc464cbf0d05fc14a713f4db7cb7",
+      "worktree_status": " M bench/microbench.py\n M bench/run_cells.py\n M members/Hetailang/README.md\n M tests/test_fake_server.py\n?? members/Hetailang/analyze_review_retests.py\n?? members/Hetailang/docs/H100_REVIEW_RETESTS_20261116.md\n?? members/Hetailang/docs/PROPOSAL_AUDIT_20261116.md\n?? members/Hetailang/run_review_retests.py\n?? members/Hetailang/summaries/proposal_audit_20261116/\n?? members/Hetailang/summaries/review_retests_20261116/\n?? members/Hetailang/tests/test_review_retests.py\n?? proxy_bashrc.sh\n",
+      "reference_commit": "334ba582883240dd49591356dab7de79c233e675",
+      "code_sha256": {
+        "bench/agreement.py": "61b4462e92ecda19f3bfaaf9eb4913bcba176ae6d6fa76f4289d5f5977e96974",
+        "bench/calibrate.py": "8e48f1fc4a67af492e6645abb174d1373de4edb0abea0e7620bf7e71bcaa4030",
+        "bench/client.py": "b9858ac7b9c025fc9d3202a70dddae55951d25d9ac32838b5734a1c2fec0db66",
+        "bench/compare.py": "3bc06dc20d799bb9309574bd9c986652daedefc10476b9b3f98a6658059c907f",
+        "bench/criterion.py": "fe76bf1a4982c06cf552e2a92e4c567cd18897954edfe64ed2e29831a7b1a6e1",
+        "bench/export_summaries.py": "2e55ca74c4bc607c1b6d2f7e8557374c8c0e423348d7b8595cf887d2b639b259",
+        "bench/lifecycle.py": "06235519af0704891e6d890243f1c721c45ba6d30a83655a2221a68f0a3ea3a4",
+        "bench/metrics.py": "f99883ab59d217694f375a4b4eb660d06f61dec65f72b55ef9a3b26670578a0f",
+        "bench/microbench.py": "f307854f21e4455df9249544a4302f66f99a6e1b01cc7b06a80099280f0f597a",
+        "bench/reschedule.py": "db8631bcb8268d5b5732be126f77bf1d526716498f6aa1b37aeb2bfd5256e96a",
+        "bench/run_cells.py": "def12ed90bc62cbc8844e002c2d62f6339eccaff01cddbd3b358892849d592a0",
+        "bench/server.py": "f9c2f6ab8b0a8f55d6c0aa46b706bbce47fda4731cce8c36f4ac750008046612",
+        "bench/speedup.py": "047ce28d84bae2cd2affda442f303ed5162103060b8fcf1aaadfdcbbf53b4330",
+        "bench/workload.py": "71d9dc9b2f274e6eb0521d5fb845ca73fff83a826c0d5dc8417e262d3379dd31",
+        "members/Hetailang/run_lifecycle_smoke.py": "04c57fed41f34787df9618d526535d15d3c97a1b9c5f944ca8ca3189cc624c5a",
+        "members/Hetailang/plans/lifecycle_qwen3-8b-awq.json": "030c6b1cbfa8a12203523bbb5f1d1964fa16d418fab7f156b0bf768e0b472830"
+      },
+      "runtime_environment": {
+        "HF_HOME": "/data/260010071/huggingface",
+        "HF_HUB_OFFLINE": "1",
+        "CUDA_VISIBLE_DEVICES": "0",
+        "VLLM_CACHE_ROOT": "/data/260010071/CSCI5540_Project/work/h100/review_runtime_cache/vllm",
+        "FLASHINFER_WORKSPACE_BASE": "/data/260010071/CSCI5540_Project/work/h100/review_runtime_cache/flashinfer",
+        "CUDA_CACHE_PATH": "/data/260010071/CSCI5540_Project/work/h100/review_runtime_cache/cuda"
+      },
+      "fp16_bf16_cuda_checks": true
+    },
+    "command": [
+      "/data/260010071/CSCI5540_Project/.venv/bin/python",
+      "/data/260010071/CSCI5540_Project/results/h100/review_dtype_20261116/source/bench/run_cells.py",
+      "--plan",
+      "/data/260010071/CSCI5540_Project/results/h100/review_dtype_20261116/plan.json",
+      "--models",
+      "/data/260010071/CSCI5540_Project/work/h100/models",
+      "--out",
+      "/data/260010071/CSCI5540_Project/results/h100/review_dtype_20261116/runs",
+      "--port",
+      "8010",
+      "--strict",
+      "--fail-fast",
+      "--heartbeat",
+      "20",
+      "--resume"
+    ],
+    "trace": {
+      "dataset": "instructcoder",
+      "data": "/data/260010071/huggingface/hub/datasets--likaixin--InstructCoder/blobs/0b6ae99a057831f016258df3f564f826f5996302",
+      "data_sha256": "22e82c0fd4188083f287412d0f7f9f9f8f50919d04f9af9f4f3c439f6c55447b",
+      "tokenizer": "/data/260010071/CSCI5540_Project/work/h100/models/Qwen--Qwen3-8B-AWQ",
+      "n": 2800,
+      "seed": 5540,
+      "part": "main",
+      "min_input_tokens": 0,
+      "max_input_tokens": 4096,
+      "strata_bounds": [
+        256,
+        1024
+      ],
+      "skipped_placeholders": 0,
+      "skipped_too_long": 0,
+      "skipped_too_short": 0,
+      "input_tokens": {
+        "p10": 78.0,
+        "p50": 125.0,
+        "p90": 217.0,
+        "max": 508
+      },
+      "strata_counts": [
+        2658,
+        142,
+        0
+      ],
+      "arrival": "poisson, unit rate; replay scales t_unit by 1/rate",
+      "sampled_before_dedup": 2800,
+      "removed_duplicate_prompts": 0,
+      "requests_sha256": "310e018f00939f7b238dbf7646f49d4a24d0ff2cd23e6b2c479430735e72f345",
+      "replay": "shared sequential unique stream; exhaustion invalidates cell"
+    },
+    "model_revisions": "AngelSlim/Qwen3-32B_eagle3 74789e1a6a4b705a71d040315d911b58fb2a80ef\nAngelSlim/Qwen3-8B_eagle3 9629dfce7a4a10564dd48d3e5485c3976095653c\nQwen/Qwen3-0.6B c1899de289a04d12100db370d81485cdf75e47ca\nQwen/Qwen3-32B 9216db5781bf21249d130ec9da846c4624c16137\nQwen/Qwen3-8B b968826d9c46dd6066d109eabc6255188de91218\nQwen/Qwen3-8B-AWQ 4da05a8edb55c6046cce958586c33b61da07bb79\nlikaixin/InstructCoder 6a778a720284d6520b56bd03d5c3070930d41071\nz-lab/Qwen3-8B-DFlash-b16 9b41424b7109f9c5413454f481b09a82b85333f4\n",
+    "source_sha256": {
+      "source/bench/agreement.py": "61b4462e92ecda19f3bfaaf9eb4913bcba176ae6d6fa76f4289d5f5977e96974",
+      "source/bench/calibrate.py": "8e48f1fc4a67af492e6645abb174d1373de4edb0abea0e7620bf7e71bcaa4030",
+      "source/bench/client.py": "b9858ac7b9c025fc9d3202a70dddae55951d25d9ac32838b5734a1c2fec0db66",
+      "source/bench/compare.py": "3bc06dc20d799bb9309574bd9c986652daedefc10476b9b3f98a6658059c907f",
+      "source/bench/criterion.py": "fe76bf1a4982c06cf552e2a92e4c567cd18897954edfe64ed2e29831a7b1a6e1",
+      "source/bench/export_summaries.py": "2e55ca74c4bc607c1b6d2f7e8557374c8c0e423348d7b8595cf887d2b639b259",
+      "source/bench/lifecycle.py": "06235519af0704891e6d890243f1c721c45ba6d30a83655a2221a68f0a3ea3a4",
+      "source/bench/metrics.py": "f99883ab59d217694f375a4b4eb660d06f61dec65f72b55ef9a3b26670578a0f",
+      "source/bench/microbench.py": "f307854f21e4455df9249544a4302f66f99a6e1b01cc7b06a80099280f0f597a",
+      "source/bench/reschedule.py": "db8631bcb8268d5b5732be126f77bf1d526716498f6aa1b37aeb2bfd5256e96a",
+      "source/bench/run_cells.py": "def12ed90bc62cbc8844e002c2d62f6339eccaff01cddbd3b358892849d592a0",
+      "source/bench/server.py": "f9c2f6ab8b0a8f55d6c0aa46b706bbce47fda4731cce8c36f4ac750008046612",
+      "source/bench/speedup.py": "047ce28d84bae2cd2affda442f303ed5162103060b8fcf1aaadfdcbbf53b4330",
+      "source/bench/workload.py": "71d9dc9b2f274e6eb0521d5fb845ca73fff83a826c0d5dc8417e262d3379dd31",
+      "source/run_review_retests.py": "dc201035a0aeb059f9912f5e905b4a4c43ad3f2c51bc58ae5f6fc75521b95204"
+    },
+    "run_summary": {
+      "servers": 2,
+      "ran": 2,
+      "passed": 2,
+      "complete": true,
+      "resumed": 0,
+      "unhealthy": [],
+      "failed_cells": [],
+      "skipped_at_deadline": [],
+      "skipped": [],
+      "blocked": null
+    },
+    "run_log": [
+      {
+        "name": "awq_bf16_dflash_compiled_r1",
+        "fingerprint": "667b017e42c43cab47f9d6cb802640cc0578dc33c392b10ec0ccf160ad9970b0",
+        "healthy": true,
+        "capacity": {
+          "kv_cache_tokens": "381,360",
+          "max_concurrency": [
+            "8,192",
+            "46.55"
+          ],
+          "available_kv_gib": "59.65",
+          "model_weights_gib": "7.86"
+        },
+        "cells": [
+          {
+            "concurrency": 16,
+            "returncode": 0,
+            "seconds": 63.5,
+            "stdout": "{\"concurrency\": 16, \"n\": 646, \"errors\": 0, \"tokens_per_s\": 5393.2}\n",
+            "stderr": "",
+            "validation": {
+              "ok": true,
+              "n": 646,
+              "invalid": 0,
+              "expected": null
+            }
+          }
+        ],
+        "gpu_mem_before": [
+          0
+        ],
+        "cleanup_ok": true,
+        "failure": null,
+        "gpu_mem_serving": [
+          71831
+        ],
+        "gpu_total_gib": null,
+        "memory": {
+          "gpu_util": 0.9,
+          "num_gpu_blocks": null
+        },
+        "server_returncode": 0,
+        "gpu_mem_after": [
+          0
+        ]
+      },
+      {
+        "name": "unquantized_fp16_dflash_compiled_r1",
+        "fingerprint": "5f723307a16c275c6265355e7c78ea48d16ce6806557824efe9d72a4251fc319",
+        "healthy": true,
+        "capacity": {
+          "kv_cache_tokens": "321,296",
+          "max_concurrency": [
+            "8,192",
+            "39.22"
+          ],
+          "available_kv_gib": "50.25",
+          "model_weights_gib": "17.3"
+        },
+        "cells": [
+          {
+            "concurrency": 16,
+            "returncode": 0,
+            "seconds": 63.8,
+            "stdout": "{\"concurrency\": 16, \"n\": 268, \"errors\": 0, \"tokens_per_s\": 2112.3}\n",
+            "stderr": "",
+            "validation": {
+              "ok": true,
+              "n": 268,
+              "invalid": 0,
+              "expected": null
+            }
+          }
+        ],
+        "gpu_mem_before": [
+          0
+        ],
+        "cleanup_ok": true,
+        "failure": null,
+        "gpu_mem_serving": [
+          71797
+        ],
+        "gpu_total_gib": null,
+        "memory": {
+          "gpu_util": 0.9,
+          "num_gpu_blocks": null
+        },
+        "server_returncode": 0,
+        "gpu_mem_after": [
+          0
+        ]
+      }
+    ],
+    "server_commands": {
+      "awq_bf16_dflash_compiled_r1": {
+        "method": "dflash",
+        "k": 8,
+        "target": "qwen3-8b-awq",
+        "spec_config": {
+          "method": "dflash",
+          "model": "/data/260010071/CSCI5540_Project/work/h100/models/z-lab--Qwen3-8B-DFlash-b16",
+          "num_speculative_tokens": 8
+        },
+        "args": [
+          "/data/260010071/CSCI5540_Project/.venv/bin/python",
+          "-m",
+          "vllm.entrypoints.openai.api_server",
+          "--model",
+          "/data/260010071/CSCI5540_Project/work/h100/models/Qwen--Qwen3-8B-AWQ",
+          "--served-model-name",
+          "qwen3-8b-awq",
+          "--port",
+          "8010",
+          "--dtype",
+          "bfloat16",
+          "--seed",
+          "0",
+          "--gpu-memory-utilization",
+          "0.9000",
+          "--max-model-len",
+          "8192",
+          "--max-num-seqs",
+          "256",
+          "--kv-cache-dtype",
+          "auto",
+          "--no-enable-prefix-caching",
+          "--speculative-config",
+          "{\"method\": \"dflash\", \"model\": \"/data/260010071/CSCI5540_Project/work/h100/models/z-lab--Qwen3-8B-DFlash-b16\", \"num_speculative_tokens\": 8}"
+        ],
+        "env": {},
+        "pid": 20134,
+        "healthy": true,
+        "startup_s": 212.11539578437805,
+        "returncode": null,
+        "capacity": {
+          "kv_cache_tokens": "381,360",
+          "max_concurrency": [
+            "8,192",
+            "46.55"
+          ],
+          "available_kv_gib": "59.65",
+          "model_weights_gib": "7.86"
+        },
+        "failure": null
+      },
+      "unquantized_fp16_dflash_compiled_r1": {
+        "method": "dflash",
+        "k": 8,
+        "target": "qwen3-8b",
+        "spec_config": {
+          "method": "dflash",
+          "model": "/data/260010071/CSCI5540_Project/work/h100/models/z-lab--Qwen3-8B-DFlash-b16",
+          "num_speculative_tokens": 8
+        },
+        "args": [
+          "/data/260010071/CSCI5540_Project/.venv/bin/python",
+          "-m",
+          "vllm.entrypoints.openai.api_server",
+          "--model",
+          "/data/260010071/CSCI5540_Project/work/h100/models/Qwen--Qwen3-8B",
+          "--served-model-name",
+          "qwen3-8b",
+          "--port",
+          "8010",
+          "--dtype",
+          "float16",
+          "--seed",
+          "0",
+          "--gpu-memory-utilization",
+          "0.9000",
+          "--max-model-len",
+          "8192",
+          "--max-num-seqs",
+          "256",
+          "--kv-cache-dtype",
+          "auto",
+          "--no-enable-prefix-caching",
+          "--speculative-config",
+          "{\"method\": \"dflash\", \"model\": \"/data/260010071/CSCI5540_Project/work/h100/models/z-lab--Qwen3-8B-DFlash-b16\", \"num_speculative_tokens\": 8}"
+        ],
+        "env": {},
+        "pid": 21065,
+        "healthy": true,
+        "startup_s": 186.12167406082153,
+        "returncode": null,
+        "capacity": {
+          "kv_cache_tokens": "321,296",
+          "max_concurrency": [
+            "8,192",
+            "39.22"
+          ],
+          "available_kv_gib": "50.25",
+          "model_weights_gib": "17.3"
+        },
+        "failure": null
+      }
+    },
+    "cell_summaries": {
+      "awq_bf16_dflash_compiled_r1/conc16": {
+        "window": [
+          10.0,
+          60.0
+        ],
+        "tokens_per_s": 5393.24,
+        "n_requests_inside": 513,
+        "errors": 0,
+        "request_steps": 70222,
+        "tau_obs": 3.8401355700492723,
+        "tpot_p50": 0.002855119221411191,
+        "tokens_per_chunk": 3.891566265060241,
+        "running_mean": 15.777777777777779,
+        "kv_usage_max": 0.02714609381555766,
+        "preemptions": 0.0,
+        "sd_mean_accept_len": 3.8738302911275415,
+        "step_ms": 11.234212766496098,
+        "step_ms_from_tau": 11.33278576184901,
+        "trace_cycle": false,
+        "trace_requests": 2800,
+        "trace_assignment": "shared_sequential",
+        "unique_request_ids": 646,
+        "trace_exhausted_workers": 0,
+        "concurrency": 16
+      },
+      "unquantized_fp16_dflash_compiled_r1/conc16": {
+        "window": [
+          10.0,
+          60.0
+        ],
+        "tokens_per_s": 2112.3,
+        "n_requests_inside": 200,
+        "errors": 0,
+        "request_steps": 85068,
+        "tau_obs": 1.241536182818451,
+        "tpot_p50": 0.009032485989010991,
+        "tokens_per_chunk": 1.0318518518518518,
+        "running_mean": 15.919191919191919,
+        "kv_usage_max": 0.030278884462151434,
+        "preemptions": 0.0,
+        "sd_mean_accept_len": 1.243938585571166,
+        "step_ms": 9.35674514458546,
+        "step_ms_from_tau": 9.374850674333914,
+        "trace_cycle": false,
+        "trace_requests": 2800,
+        "trace_assignment": "shared_sequential",
+        "unique_request_ids": 268,
+        "trace_exhausted_workers": 0,
+        "concurrency": 16
+      }
+    }
+  },
+  {
+    "run": "review_suffix_20261116_v2",
+    "local_directory": "/data/260010071/CSCI5540_Project/results/h100/review_suffix_20261116_v2",
+    "plan": {
+      "purpose": "H100 controlled review retest; fresh server per cell, unique requests.",
+      "trace": "/data/260010071/CSCI5540_Project/results/h100/review_suffix_20261116_v2/trace",
+      "trace_cycle": false,
+      "max_tokens": 1024,
+      "bench_s": 60,
+      "bench_warmup_s": 10,
+      "stop_on_baseline_failure": true,
+      "server_defaults": {
+        "gpu_util": 0.9,
+        "max_model_len": 8192,
+        "max_num_seqs": 256,
+        "dtype": "auto",
+        "kv_cache_dtype": "auto",
+        "prefix_caching": false,
+        "startup_timeout": 1800
+      },
+      "servers": [
+        {
+          "method": "ar",
+          "target": "qwen3-8b",
+          "concurrency": [
+            64
+          ],
+          "name": "qwen3-8b_ar_b64_r1"
+        },
+        {
+          "method": "suffix",
+          "k": 16,
+          "spec_extra": {
+            "suffix_decoding_max_cached_requests": 10000
+          },
+          "target": "qwen3-8b",
+          "concurrency": [
+            64
+          ],
+          "name": "qwen3-8b_suffix_k16_cache_on_b64_r1"
+        },
+        {
+          "method": "suffix",
+          "k": 16,
+          "spec_extra": {
+            "suffix_decoding_max_cached_requests": 0
+          },
+          "target": "qwen3-8b",
+          "concurrency": [
+            64
+          ],
+          "name": "qwen3-8b_suffix_k16_cache_off_b64_r1"
+        },
+        {
+          "method": "ar",
+          "target": "qwen3-8b",
+          "concurrency": [
+            256
+          ],
+          "name": "qwen3-8b_ar_b256_r1"
+        },
+        {
+          "method": "suffix",
+          "k": 16,
+          "spec_extra": {
+            "suffix_decoding_max_cached_requests": 10000
+          },
+          "target": "qwen3-8b",
+          "concurrency": [
+            256
+          ],
+          "name": "qwen3-8b_suffix_k16_cache_on_b256_r1"
+        },
+        {
+          "method": "suffix",
+          "k": 16,
+          "spec_extra": {
+            "suffix_decoding_max_cached_requests": 0
+          },
+          "target": "qwen3-8b",
+          "concurrency": [
+            256
+          ],
+          "name": "qwen3-8b_suffix_k16_cache_off_b256_r1"
+        },
+        {
+          "method": "suffix",
+          "k": 16,
+          "spec_extra": {
+            "suffix_decoding_max_cached_requests": 10000
+          },
+          "target": "qwen3-8b",
+          "concurrency": [
+            64
+          ],
+          "name": "qwen3-8b_suffix_k16_cache_on_b64_r2"
+        },
+        {
+          "method": "suffix",
+          "k": 16,
+          "spec_extra": {
+            "suffix_decoding_max_cached_requests": 0
+          },
+          "target": "qwen3-8b",
+          "concurrency": [
+            64
+          ],
+          "name": "qwen3-8b_suffix_k16_cache_off_b64_r2"
+        },
+        {
+          "method": "ar",
+          "target": "qwen3-8b",
+          "concurrency": [
+            64
+          ],
+          "name": "qwen3-8b_ar_b64_r2"
+        },
+        {
+          "method": "suffix",
+          "k": 16,
+          "spec_extra": {
+            "suffix_decoding_max_cached_requests": 10000
+          },
+          "target": "qwen3-8b",
+          "concurrency": [
+            256
+          ],
+          "name": "qwen3-8b_suffix_k16_cache_on_b256_r2"
+        },
+        {
+          "method": "suffix",
+          "k": 16,
+          "spec_extra": {
+            "suffix_decoding_max_cached_requests": 0
+          },
+          "target": "qwen3-8b",
+          "concurrency": [
+            256
+          ],
+          "name": "qwen3-8b_suffix_k16_cache_off_b256_r2"
+        },
+        {
+          "method": "ar",
+          "target": "qwen3-8b",
+          "concurrency": [
+            256
+          ],
+          "name": "qwen3-8b_ar_b256_r2"
+        },
+        {
+          "method": "suffix",
+          "k": 16,
+          "spec_extra": {
+            "suffix_decoding_max_cached_requests": 0
+          },
+          "target": "qwen3-8b",
+          "concurrency": [
+            64
+          ],
+          "name": "qwen3-8b_suffix_k16_cache_off_b64_r3"
+        },
+        {
+          "method": "ar",
+          "target": "qwen3-8b",
+          "concurrency": [
+            64
+          ],
+          "name": "qwen3-8b_ar_b64_r3"
+        },
+        {
+          "method": "suffix",
+          "k": 16,
+          "spec_extra": {
+            "suffix_decoding_max_cached_requests": 10000
+          },
+          "target": "qwen3-8b",
+          "concurrency": [
+            64
+          ],
+          "name": "qwen3-8b_suffix_k16_cache_on_b64_r3"
+        },
+        {
+          "method": "suffix",
+          "k": 16,
+          "spec_extra": {
+            "suffix_decoding_max_cached_requests": 0
+          },
+          "target": "qwen3-8b",
+          "concurrency": [
+            256
+          ],
+          "name": "qwen3-8b_suffix_k16_cache_off_b256_r3"
+        },
+        {
+          "method": "ar",
+          "target": "qwen3-8b",
+          "concurrency": [
+            256
+          ],
+          "name": "qwen3-8b_ar_b256_r3"
+        },
+        {
+          "method": "suffix",
+          "k": 16,
+          "spec_extra": {
+            "suffix_decoding_max_cached_requests": 10000
+          },
+          "target": "qwen3-8b",
+          "concurrency": [
+            256
+          ],
+          "name": "qwen3-8b_suffix_k16_cache_on_b256_r3"
+        }
+      ]
+    },
+    "identity": {
+      "plans": [
+        "tierA_qwen3-8b_full_auto"
+      ],
+      "models": "/data/260010071/CSCI5540_Project/work/h100/models",
+      "data": "/data/260010071/huggingface/hub/datasets--likaixin--InstructCoder/blobs/0b6ae99a057831f016258df3f564f826f5996302",
+      "data_sha256": "22e82c0fd4188083f287412d0f7f9f9f8f50919d04f9af9f4f3c439f6c55447b",
+      "model_files": {
+        "Qwen/Qwen3-8B": {
+          "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+          "config_sha256": "f7c4eadfbbf522470667b797a3c89be2524832d2d599797248dc304fff447c30",
+          "shards": {
+            "model-00001-of-00005.safetensors": 3996250744,
+            "model-00002-of-00005.safetensors": 3993160032,
+            "model-00003-of-00005.safetensors": 3959604768,
+            "model-00004-of-00005.safetensors": 3187841392,
+            "model-00005-of-00005.safetensors": 1244659840
+          },
+          "index_sha256": "f9fdbcb91c23971c13ec5d5f2573d2349e8f61f2f049371ec699281748fdb1bc"
+        },
+        "Qwen/Qwen3-8B-AWQ": {
+          "revision": "4da05a8edb55c6046cce958586c33b61da07bb79",
+          "config_sha256": "7457674d8044143cd4159e47deecf28fd6698a9826569094b60d7bead8f351ee",
+          "shards": {
+            "model-00001-of-00002.safetensors": 4853922024,
+            "model-00002-of-00002.safetensors": 1244659840
+          },
+          "index_sha256": "ad18bc45a440aea0a3298ddfd41d01c48eb9afbd94345f6176c4290e1b524175"
+        }
+      },
+      "source_sha256": {
+        "bench/agreement.py": "61b4462e92ecda19f3bfaaf9eb4913bcba176ae6d6fa76f4289d5f5977e96974",
+        "bench/calibrate.py": "8e48f1fc4a67af492e6645abb174d1373de4edb0abea0e7620bf7e71bcaa4030",
+        "bench/client.py": "b9858ac7b9c025fc9d3202a70dddae55951d25d9ac32838b5734a1c2fec0db66",
+        "bench/compare.py": "3bc06dc20d799bb9309574bd9c986652daedefc10476b9b3f98a6658059c907f",
+        "bench/criterion.py": "fe76bf1a4982c06cf552e2a92e4c567cd18897954edfe64ed2e29831a7b1a6e1",
+        "bench/export_summaries.py": "2e55ca74c4bc607c1b6d2f7e8557374c8c0e423348d7b8595cf887d2b639b259",
+        "bench/lifecycle.py": "06235519af0704891e6d890243f1c721c45ba6d30a83655a2221a68f0a3ea3a4",
+        "bench/metrics.py": "f99883ab59d217694f375a4b4eb660d06f61dec65f72b55ef9a3b26670578a0f",
+        "bench/microbench.py": "f307854f21e4455df9249544a4302f66f99a6e1b01cc7b06a80099280f0f597a",
+        "bench/reschedule.py": "db8631bcb8268d5b5732be126f77bf1d526716498f6aa1b37aeb2bfd5256e96a",
+        "bench/run_cells.py": "def12ed90bc62cbc8844e002c2d62f6339eccaff01cddbd3b358892849d592a0",
+        "bench/server.py": "f9c2f6ab8b0a8f55d6c0aa46b706bbce47fda4731cce8c36f4ac750008046612",
+        "bench/speedup.py": "047ce28d84bae2cd2affda442f303ed5162103060b8fcf1aaadfdcbbf53b4330",
+        "bench/workload.py": "71d9dc9b2f274e6eb0521d5fb845ca73fff83a826c0d5dc8417e262d3379dd31",
+        "members/Hetailang/run_comparison_experiments.py": "139aaf9f251bc33c0a5140c122d7491fdf93a432ac60cbb307611fe63c99fd3e",
+        "members/Hetailang/run_awq_experiments.py": "c026886d1c79aa4415c0a64c8c9fedcf88717a47e7107bbc3204241499bf0dcd",
+        "members/Hetailang/run_lifecycle_smoke.py": "04c57fed41f34787df9618d526535d15d3c97a1b9c5f944ca8ca3189cc624c5a",
+        "members/Hetailang/download_assets.py": "7e0578eb514f8dbb5cc4ab683f479867580e660ce326527bd28d73cd5792d1ff",
+        "members/Hetailang/plans/h200_comparison/manifest.json": "536b87caffca2fbfec6b88fe5763cc1dd053e9358ded344b5d6025a38724b109",
+        "members/Hetailang/plans/h200_comparison/tierA_qwen3-8b_full_auto.json": "bbf0a328cb65bab3d631eb7b85ee07fb5e8866fcda2d0fda716dc3cad8064525"
+      },
+      "plan": {
+        "purpose": "H100 controlled review retest; fresh server per cell, unique requests.",
+        "trace": "/data/260010071/CSCI5540_Project/results/h100/review_suffix_20261116_v2/trace",
+        "trace_cycle": false,
+        "max_tokens": 1024,
+        "bench_s": 60,
+        "bench_warmup_s": 10,
+        "stop_on_baseline_failure": true,
+        "server_defaults": {
+          "gpu_util": 0.9,
+          "max_model_len": 8192,
+          "max_num_seqs": 256,
+          "dtype": "auto",
+          "kv_cache_dtype": "auto",
+          "prefix_caching": false,
+          "startup_timeout": 1800
+        },
+        "servers": [
+          {
+            "method": "ar",
+            "target": "qwen3-8b",
+            "concurrency": [
+              64
+            ],
+            "name": "qwen3-8b_ar_b64_r1"
+          },
+          {
+            "method": "suffix",
+            "k": 16,
+            "spec_extra": {
+              "suffix_decoding_max_cached_requests": 10000
+            },
+            "target": "qwen3-8b",
+            "concurrency": [
+              64
+            ],
+            "name": "qwen3-8b_suffix_k16_cache_on_b64_r1"
+          },
+          {
+            "method": "suffix",
+            "k": 16,
+            "spec_extra": {
+              "suffix_decoding_max_cached_requests": 0
+            },
+            "target": "qwen3-8b",
+            "concurrency": [
+              64
+            ],
+            "name": "qwen3-8b_suffix_k16_cache_off_b64_r1"
+          },
+          {
+            "method": "ar",
+            "target": "qwen3-8b",
+            "concurrency": [
+              256
+            ],
+            "name": "qwen3-8b_ar_b256_r1"
+          },
+          {
+            "method": "suffix",
+            "k": 16,
+            "spec_extra": {
+              "suffix_decoding_max_cached_requests": 10000
+            },
+            "target": "qwen3-8b",
+            "concurrency": [
+              256
+            ],
+            "name": "qwen3-8b_suffix_k16_cache_on_b256_r1"
+          },
+          {
+            "method": "suffix",
+            "k": 16,
+            "spec_extra": {
+              "suffix_decoding_max_cached_requests": 0
+            },
+            "target": "qwen3-8b",
+            "concurrency": [
+              256
+            ],
+            "name": "qwen3-8b_suffix_k16_cache_off_b256_r1"
+          },
+          {
+            "method": "suffix",
+            "k": 16,
+            "spec_extra": {
+              "suffix_decoding_max_cached_requests": 10000
+            },
+            "target": "qwen3-8b",
+            "concurrency": [
+              64
+            ],
+            "name": "qwen3-8b_suffix_k16_cache_on_b64_r2"
+          },
+          {
+            "method": "suffix",
+            "k": 16,
+            "spec_extra": {
+              "suffix_decoding_max_cached_requests": 0
+            },
+            "target": "qwen3-8b",
+            "concurrency": [
+              64
+            ],
+            "name": "qwen3-8b_suffix_k16_cache_off_b64_r2"
+          },
+          {
+            "method": "ar",
+            "target": "qwen3-8b",
+            "concurrency": [
+              64
+            ],
+            "name": "qwen3-8b_ar_b64_r2"
+          },
+          {
+            "method": "suffix",
+            "k": 16,
+            "spec_extra": {
+              "suffix_decoding_max_cached_requests": 10000
+            },
+            "target": "qwen3-8b",
+            "concurrency": [
+              256
+            ],
+            "name": "qwen3-8b_suffix_k16_cache_on_b256_r2"
+          },
+          {
+            "method": "suffix",
+            "k": 16,
+            "spec_extra": {
+              "suffix_decoding_max_cached_requests": 0
+            },
+            "target": "qwen3-8b",
+            "concurrency": [
+              256
+            ],
+            "name": "qwen3-8b_suffix_k16_cache_off_b256_r2"
+          },
+          {
+            "method": "ar",
+            "target": "qwen3-8b",
+            "concurrency": [
+              256
+            ],
+            "name": "qwen3-8b_ar_b256_r2"
+          },
+          {
+            "method": "suffix",
+            "k": 16,
+            "spec_extra": {
+              "suffix_decoding_max_cached_requests": 0
+            },
+            "target": "qwen3-8b",
+            "concurrency": [
+              64
+            ],
+            "name": "qwen3-8b_suffix_k16_cache_off_b64_r3"
+          },
+          {
+            "method": "ar",
+            "target": "qwen3-8b",
+            "concurrency": [
+              64
+            ],
+            "name": "qwen3-8b_ar_b64_r3"
+          },
+          {
+            "method": "suffix",
+            "k": 16,
+            "spec_extra": {
+              "suffix_decoding_max_cached_requests": 10000
+            },
+            "target": "qwen3-8b",
+            "concurrency": [
+              64
+            ],
+            "name": "qwen3-8b_suffix_k16_cache_on_b64_r3"
+          },
+          {
+            "method": "suffix",
+            "k": 16,
+            "spec_extra": {
+              "suffix_decoding_max_cached_requests": 0
+            },
+            "target": "qwen3-8b",
+            "concurrency": [
+              256
+            ],
+            "name": "qwen3-8b_suffix_k16_cache_off_b256_r3"
+          },
+          {
+            "method": "ar",
+            "target": "qwen3-8b",
+            "concurrency": [
+              256
+            ],
+            "name": "qwen3-8b_ar_b256_r3"
+          },
+          {
+            "method": "suffix",
+            "k": 16,
+            "spec_extra": {
+              "suffix_decoding_max_cached_requests": 10000
+            },
+            "target": "qwen3-8b",
+            "concurrency": [
+              256
+            ],
+            "name": "qwen3-8b_suffix_k16_cache_on_b256_r3"
+          }
+        ]
+      },
+      "review_runner_sha256": "dc201035a0aeb059f9912f5e905b4a4c43ad3f2c51bc58ae5f6fc75521b95204"
+    },
+    "environment": {
+      "time_utc": "2026-11-16T03:57:28.648941+00:00",
+      "python": "3.11.15 (main, Apr  7 2026, 20:48:58) [Clang 22.1.1 ]",
+      "executable": "/data/260010071/CSCI5540_Project/.venv/bin/python",
+      "torch_cuda": "13.0",
+      "idle_memory_mib": [
+        0
+      ],
+      "gpu": "NVIDIA H100 80GB HBM3, GPU-8da8abfd-5f6d-c926-6a6f-39c6a1ddd8bb, 580.95.05, 81559, 700.00, 9.0",
+      "packages": {
+        "torch": "2.13.0",
+        "vllm": "0.32.0",
+        "transformers": "5.19.0",
+        "flashinfer-python": "0.7.0.post1",
+        "arctic-inference": "0.3.0",
+        "numpy": "2.3.5",
+        "aiohttp": "3.14.5"
+      },
+      "code_commit": "9b150132486ecc464cbf0d05fc14a713f4db7cb7",
+      "worktree_status": " M bench/microbench.py\n M bench/run_cells.py\n M members/Hetailang/README.md\n M tests/test_fake_server.py\n?? members/Hetailang/analyze_review_retests.py\n?? members/Hetailang/docs/H100_REVIEW_RETESTS_20261116.md\n?? members/Hetailang/docs/PROPOSAL_AUDIT_20261116.md\n?? members/Hetailang/run_review_retests.py\n?? members/Hetailang/summaries/proposal_audit_20261116/\n?? members/Hetailang/summaries/review_retests_20261116/\n?? members/Hetailang/tests/test_review_retests.py\n?? proxy_bashrc.sh\n",
+      "reference_commit": "334ba582883240dd49591356dab7de79c233e675",
+      "code_sha256": {
+        "bench/agreement.py": "61b4462e92ecda19f3bfaaf9eb4913bcba176ae6d6fa76f4289d5f5977e96974",
+        "bench/calibrate.py": "8e48f1fc4a67af492e6645abb174d1373de4edb0abea0e7620bf7e71bcaa4030",
+        "bench/client.py": "b9858ac7b9c025fc9d3202a70dddae55951d25d9ac32838b5734a1c2fec0db66",
+        "bench/compare.py": "3bc06dc20d799bb9309574bd9c986652daedefc10476b9b3f98a6658059c907f",
+        "bench/criterion.py": "fe76bf1a4982c06cf552e2a92e4c567cd18897954edfe64ed2e29831a7b1a6e1",
+        "bench/export_summaries.py": "2e55ca74c4bc607c1b6d2f7e8557374c8c0e423348d7b8595cf887d2b639b259",
+        "bench/lifecycle.py": "06235519af0704891e6d890243f1c721c45ba6d30a83655a2221a68f0a3ea3a4",
+        "bench/metrics.py": "f99883ab59d217694f375a4b4eb660d06f61dec65f72b55ef9a3b26670578a0f",
+        "bench/microbench.py": "f307854f21e4455df9249544a4302f66f99a6e1b01cc7b06a80099280f0f597a",
+        "bench/reschedule.py": "db8631bcb8268d5b5732be126f77bf1d526716498f6aa1b37aeb2bfd5256e96a",
+        "bench/run_cells.py": "def12ed90bc62cbc8844e002c2d62f6339eccaff01cddbd3b358892849d592a0",
+        "bench/server.py": "f9c2f6ab8b0a8f55d6c0aa46b706bbce47fda4731cce8c36f4ac750008046612",
+        "bench/speedup.py": "047ce28d84bae2cd2affda442f303ed5162103060b8fcf1aaadfdcbbf53b4330",
+        "bench/workload.py": "71d9dc9b2f274e6eb0521d5fb845ca73fff83a826c0d5dc8417e262d3379dd31",
+        "members/Hetailang/run_lifecycle_smoke.py": "04c57fed41f34787df9618d526535d15d3c97a1b9c5f944ca8ca3189cc624c5a",
+        "members/Hetailang/plans/lifecycle_qwen3-8b-awq.json": "030c6b1cbfa8a12203523bbb5f1d1964fa16d418fab7f156b0bf768e0b472830"
+      },
+      "runtime_environment": {
+        "HF_HOME": "/data/260010071/huggingface",
+        "HF_HUB_OFFLINE": "1",
+        "CUDA_VISIBLE_DEVICES": "0",
+        "VLLM_CACHE_ROOT": "/data/260010071/CSCI5540_Project/work/h100/review_runtime_cache/vllm",
+        "FLASHINFER_WORKSPACE_BASE": "/data/260010071/CSCI5540_Project/work/h100/review_runtime_cache/flashinfer",
+        "CUDA_CACHE_PATH": "/data/260010071/CSCI5540_Project/work/h100/review_runtime_cache/cuda"
+      },
+      "fp16_bf16_cuda_checks": true
+    },
+    "command": [
+      "/data/260010071/CSCI5540_Project/.venv/bin/python",
+      "/data/260010071/CSCI5540_Project/results/h100/review_suffix_20261116_v2/source/bench/run_cells.py",
+      "--plan",
+      "/data/260010071/CSCI5540_Project/results/h100/review_suffix_20261116_v2/plan.json",
+      "--models",
+      "/data/260010071/CSCI5540_Project/work/h100/models",
+      "--out",
+      "/data/260010071/CSCI5540_Project/results/h100/review_suffix_20261116_v2/runs",
+      "--port",
+      "8010",
+      "--strict",
+      "--fail-fast",
+      "--heartbeat",
+      "20",
+      "--resume"
+    ],
+    "trace": {
+      "dataset": "instructcoder",
+      "data": "/data/260010071/huggingface/hub/datasets--likaixin--InstructCoder/blobs/0b6ae99a057831f016258df3f564f826f5996302",
+      "data_sha256": "22e82c0fd4188083f287412d0f7f9f9f8f50919d04f9af9f4f3c439f6c55447b",
+      "tokenizer": "/data/260010071/CSCI5540_Project/work/h100/models/Qwen--Qwen3-8B-AWQ",
+      "n": 2800,
+      "seed": 5540,
+      "part": "main",
+      "min_input_tokens": 0,
+      "max_input_tokens": 4096,
+      "strata_bounds": [
+        256,
+        1024
+      ],
+      "skipped_placeholders": 0,
+      "skipped_too_long": 0,
+      "skipped_too_short": 0,
+      "input_tokens": {
+        "p10": 78.0,
+        "p50": 125.0,
+        "p90": 217.0,
+        "max": 508
+      },
+      "strata_counts": [
+        2658,
+        142,
+        0
+      ],
+      "arrival": "poisson, unit rate; replay scales t_unit by 1/rate",
+      "sampled_before_dedup": 2800,
+      "removed_duplicate_prompts": 0,
+      "requests_sha256": "310e018f00939f7b238dbf7646f49d4a24d0ff2cd23e6b2c479430735e72f345",
+      "replay": "shared sequential unique stream; exhaustion invalidates cell"
+    },
+    "model_revisions": "AngelSlim/Qwen3-32B_eagle3 74789e1a6a4b705a71d040315d911b58fb2a80ef\nAngelSlim/Qwen3-8B_eagle3 9629dfce7a4a10564dd48d3e5485c3976095653c\nQwen/Qwen3-0.6B c1899de289a04d12100db370d81485cdf75e47ca\nQwen/Qwen3-32B 9216db5781bf21249d130ec9da846c4624c16137\nQwen/Qwen3-8B b968826d9c46dd6066d109eabc6255188de91218\nQwen/Qwen3-8B-AWQ 4da05a8edb55c6046cce958586c33b61da07bb79\nlikaixin/InstructCoder 6a778a720284d6520b56bd03d5c3070930d41071\nz-lab/Qwen3-8B-DFlash-b16 9b41424b7109f9c5413454f481b09a82b85333f4\n",
+    "source_sha256": {
+      "source/bench/agreement.py": "61b4462e92ecda19f3bfaaf9eb4913bcba176ae6d6fa76f4289d5f5977e96974",
+      "source/bench/calibrate.py": "8e48f1fc4a67af492e6645abb174d1373de4edb0abea0e7620bf7e71bcaa4030",
+      "source/bench/client.py": "b9858ac7b9c025fc9d3202a70dddae55951d25d9ac32838b5734a1c2fec0db66",
+      "source/bench/compare.py": "3bc06dc20d799bb9309574bd9c986652daedefc10476b9b3f98a6658059c907f",
+      "source/bench/criterion.py": "fe76bf1a4982c06cf552e2a92e4c567cd18897954edfe64ed2e29831a7b1a6e1",
+      "source/bench/export_summaries.py": "2e55ca74c4bc607c1b6d2f7e8557374c8c0e423348d7b8595cf887d2b639b259",
+      "source/bench/lifecycle.py": "06235519af0704891e6d890243f1c721c45ba6d30a83655a2221a68f0a3ea3a4",
+      "source/bench/metrics.py": "f99883ab59d217694f375a4b4eb660d06f61dec65f72b55ef9a3b26670578a0f",
+      "source/bench/microbench.py": "f307854f21e4455df9249544a4302f66f99a6e1b01cc7b06a80099280f0f597a",
+      "source/bench/reschedule.py": "db8631bcb8268d5b5732be126f77bf1d526716498f6aa1b37aeb2bfd5256e96a",
+      "source/bench/run_cells.py": "def12ed90bc62cbc8844e002c2d62f6339eccaff01cddbd3b358892849d592a0",
+      "source/bench/server.py": "f9c2f6ab8b0a8f55d6c0aa46b706bbce47fda4731cce8c36f4ac750008046612",
+      "source/bench/speedup.py": "047ce28d84bae2cd2affda442f303ed5162103060b8fcf1aaadfdcbbf53b4330",
+      "source/bench/workload.py": "71d9dc9b2f274e6eb0521d5fb845ca73fff83a826c0d5dc8417e262d3379dd31",
+      "source/run_review_retests.py": "dc201035a0aeb059f9912f5e905b4a4c43ad3f2c51bc58ae5f6fc75521b95204"
+    },
+    "run_summary": {
+      "servers": 18,
+      "ran": 18,
+      "passed": 18,
+      "complete": true,
+      "resumed": 0,
+      "unhealthy": [],
+      "failed_cells": [],
+      "skipped_at_deadline": [],
+      "skipped": [],
+      "blocked": null
+    },
+    "run_log": [
+      {
+        "name": "qwen3-8b_ar_b64_r1",
+        "fingerprint": "e559e76ea1cbf0a9d9cf70c77f2d1f372ad6bbf2f33a13d174a95438d642285a",
+        "healthy": true,
+        "capacity": {
+          "kv_cache_tokens": "394,400",
+          "max_concurrency": [
+            "8,192",
+            "48.14"
+          ],
+          "available_kv_gib": "54.16",
+          "model_weights_gib": "15.27"
+        },
+        "cells": [
+          {
+            "concurrency": 64,
+            "returncode": 0,
+            "seconds": 68.8,
+            "stdout": "{\"concurrency\": 64, \"n\": 969, \"errors\": 0, \"tokens_per_s\": 7519.5}\n",
+            "stderr": "",
+            "validation": {
+              "ok": true,
+              "n": 969,
+              "invalid": 0,
+              "expected": null
+            }
+          }
+        ],
+        "gpu_mem_before": [
+          0
+        ],
+        "cleanup_ok": true,
+        "failure": null,
+        "gpu_mem_serving": [
+          72625
+        ],
+        "gpu_total_gib": null,
+        "memory": {
+          "gpu_util": 0.9,
+          "num_gpu_blocks": null
+        },
+        "server_returncode": 0,
+        "gpu_mem_after": [
+          0
+        ]
+      },
+      {
+        "name": "qwen3-8b_suffix_k16_cache_on_b64_r1",
+        "fingerprint": "1229555e517e9b536a0e13fcf1b6cfa27cc3014c072663daa74de4f2738ec398",
+        "healthy": true,
+        "capacity": {
+          "kv_cache_tokens": "393,344",
+          "max_concurrency": [
+            "8,192",
+            "48.02"
+          ],
+          "available_kv_gib": "54.02",
+          "model_weights_gib": "15.27"
+        },
+        "cells": [
+          {
+            "concurrency": 64,
+            "returncode": 0,
+            "seconds": 67.5,
+            "stdout": "{\"concurrency\": 64, \"n\": 932, \"errors\": 0, \"tokens_per_s\": 7317.0}\n",
+            "stderr": "",
+            "validation": {
+              "ok": true,
+              "n": 932,
+              "invalid": 0,
+              "expected": null
+            }
+          }
+        ],
+        "gpu_mem_before": [
+          0
+        ],
+        "cleanup_ok": true,
+        "failure": null,
+        "gpu_mem_serving": [
+          73631
+        ],
+        "gpu_total_gib": null,
+        "memory": {
+          "gpu_util": 0.9,
+          "num_gpu_blocks": null
+        },
+        "server_returncode": 0,
+        "gpu_mem_after": [
+          0
+        ]
+      },
+      {
+        "name": "qwen3-8b_suffix_k16_cache_off_b64_r1",
+        "fingerprint": "dd3b9c71afd08ec2e8b5c2f1e0d579fd3b7c36d1c28f2e8f9ed241e48bb86c51",
+        "healthy": true,
+        "capacity": {
+          "kv_cache_tokens": "393,472",
+          "max_concurrency": [
+            "8,192",
+            "48.03"
+          ],
+          "available_kv_gib": "54.04",
+          "model_weights_gib": "15.27"
+        },
+        "cells": [
+          {
+            "concurrency": 64,
+            "returncode": 0,
+            "seconds": 69.2,
+            "stdout": "{\"concurrency\": 64, \"n\": 889, \"errors\": 0, \"tokens_per_s\": 6976.0}\n",
+            "stderr": "",
+            "validation": {
+              "ok": true,
+              "n": 889,
+              "invalid": 0,
+              "expected": null
+            }
+          }
+        ],
+        "gpu_mem_before": [
+          0
+        ],
+        "cleanup_ok": true,
+        "failure": null,
+        "gpu_mem_serving": [
+          73631
+        ],
+        "gpu_total_gib": null,
+        "memory": {
+          "gpu_util": 0.9,
+          "num_gpu_blocks": null
+        },
+        "server_returncode": 0,
+        "gpu_mem_after": [
+          0
+        ]
+      },
+      {
+        "name": "qwen3-8b_ar_b256_r1",
+        "fingerprint": "a18698a9f322ef181f3c179e755aada733c47289983d0e2ff0e8d20d623ab2e4",
+        "healthy": true,
+        "capacity": {
+          "kv_cache_tokens": "394,400",
+          "max_concurrency": [
+            "8,192",
+            "48.14"
+          ],
+          "available_kv_gib": "54.16",
+          "model_weights_gib": "15.27"
+        },
+        "cells": [
+          {
+            "concurrency": 256,
+            "returncode": 0,
+            "seconds": 73.7,
+            "stdout": "{\"concurrency\": 256, \"n\": 2056, \"errors\": 0, \"tokens_per_s\": 15272.9}\n",
+            "stderr": "",
+            "validation": {
+              "ok": true,
+              "n": 2056,
+              "invalid": 0,
+              "expected": null
+            }
+          }
+        ],
+        "gpu_mem_before": [
+          0
+        ],
+        "cleanup_ok": true,
+        "failure": null,
+        "gpu_mem_serving": [
+          72625
+        ],
+        "gpu_total_gib": null,
+        "memory": {
+          "gpu_util": 0.9,
+          "num_gpu_blocks": null
+        },
+        "server_returncode": 0,
+        "gpu_mem_after": [
+          0
+        ]
+      },
+      {
+        "name": "qwen3-8b_suffix_k16_cache_on_b256_r1",
+        "fingerprint": "d515a29a2a74dbaea51abadd09e392c609ce4f9075e505d7c5f00d91fcc1c981",
+        "healthy": true,
+        "capacity": {
+          "kv_cache_tokens": "393,472",
+          "max_concurrency": [
+            "8,192",
+            "48.03"
+          ],
+          "available_kv_gib": "54.04",
+          "model_weights_gib": "15.27"
+        },
+        "cells": [
+          {
+            "concurrency": 256,
+            "returncode": 0,
+            "seconds": 74.2,
+            "stdout": "{\"concurrency\": 256, \"n\": 1343, \"errors\": 0, \"tokens_per_s\": 9579.8}\n",
+            "stderr": "",
+            "validation": {
+              "ok": true,
+              "n": 1343,
+              "invalid": 0,
+              "expected": null
+            }
+          }
+        ],
+        "gpu_mem_before": [
+          0
+        ],
+        "cleanup_ok": true,
+        "failure": null,
+        "gpu_mem_serving": [
+          73631
+        ],
+        "gpu_total_gib": null,
+        "memory": {
+          "gpu_util": 0.9,
+          "num_gpu_blocks": null
+        },
+        "server_returncode": 0,
+        "gpu_mem_after": [
+          0
+        ]
+      },
+      {
+        "name": "qwen3-8b_suffix_k16_cache_off_b256_r1",
+        "fingerprint": "c29412ca67ed1ee2ea43ff1208f4b79e8086b8086d89267e1e66b0e50734a19e",
+        "healthy": true,
+        "capacity": {
+          "kv_cache_tokens": "393,472",
+          "max_concurrency": [
+            "8,192",
+            "48.03"
+          ],
+          "available_kv_gib": "54.04",
+          "model_weights_gib": "15.27"
+        },
+        "cells": [
+          {
+            "concurrency": 256,
+            "returncode": 0,
+            "seconds": 73.5,
+            "stdout": "{\"concurrency\": 256, \"n\": 1518, \"errors\": 0, \"tokens_per_s\": 10994.8}\n",
+            "stderr": "",
+            "validation": {
+              "ok": true,
+              "n": 1518,
+              "invalid": 0,
+              "expected": null
+            }
+          }
+        ],
+        "gpu_mem_before": [
+          0
+        ],
+        "cleanup_ok": true,
+        "failure": null,
+        "gpu_mem_serving": [
+          73631
+        ],
+        "gpu_total_gib": null,
+        "memory": {
+          "gpu_util": 0.9,
+          "num_gpu_blocks": null
+        },
+        "server_returncode": 0,
+        "gpu_mem_after": [
+          0
+        ]
+      },
+      {
+        "name": "qwen3-8b_suffix_k16_cache_on_b64_r2",
+        "fingerprint": "c6917a09b954e259ab286ac03831a1996940485555a84eb7e7d9ea2ca74dd24b",
+        "healthy": true,
+        "capacity": {
+          "kv_cache_tokens": "393,472",
+          "max_concurrency": [
+            "8,192",
+            "48.03"
+          ],
+          "available_kv_gib": "54.04",
+          "model_weights_gib": "15.27"
+        },
+        "cells": [
+          {
+            "concurrency": 64,
+            "returncode": 0,
+            "seconds": 67.7,
+            "stdout": "{\"concurrency\": 64, \"n\": 929, \"errors\": 0, \"tokens_per_s\": 7286.2}\n",
+            "stderr": "",
+            "validation": {
+              "ok": true,
+              "n": 929,
+              "invalid": 0,
+              "expected": null
+            }
+          }
+        ],
+        "gpu_mem_before": [
+          0
+        ],
+        "cleanup_ok": true,
+        "failure": null,
+        "gpu_mem_serving": [
+          73631
+        ],
+        "gpu_total_gib": null,
+        "memory": {
+          "gpu_util": 0.9,
+          "num_gpu_blocks": null
+        },
+        "server_returncode": 0,
+        "gpu_mem_after": [
+          0
+        ]
+      },
+      {
+        "name": "qwen3-8b_suffix_k16_cache_off_b64_r2",
+        "fingerprint": "bb97d0bec0c8f9f5ad853af0a1bf4662da3da14b1ae9ce0bcfeeb90c475fc479",
+        "healthy": true,
+        "capacity": {
+          "kv_cache_tokens": "393,472",
+          "max_concurrency": [
+            "8,192",
+            "48.03"
+          ],
+          "available_kv_gib": "54.04",
+          "model_weights_gib": "15.27"
+        },
+        "cells": [
+          {
+            "concurrency": 64,
+            "returncode": 0,
+            "seconds": 69.2,
+            "stdout": "{\"concurrency\": 64, \"n\": 891, \"errors\": 0, \"tokens_per_s\": 6981.8}\n",
+            "stderr": "",
+            "validation": {
+              "ok": true,
+              "n": 891,
+              "invalid": 0,
+              "expected": null
+            }
+          }
+        ],
+        "gpu_mem_before": [
+          0
+        ],
+        "cleanup_ok": true,
+        "failure": null,
+        "gpu_mem_serving": [
+          73631
+        ],
+        "gpu_total_gib": null,
+        "memory": {
+          "gpu_util": 0.9,
+          "num_gpu_blocks": null
+        },
+        "server_returncode": 0,
+        "gpu_mem_after": [
+          0
+        ]
+      },
+      {
+        "name": "qwen3-8b_ar_b64_r2",
+        "fingerprint": "e7567c39d618848ab98d35bcdda5fd57508e8af3e9e974aa8be41b33ecb101b7",
+        "healthy": true,
+        "capacity": {
+          "kv_cache_tokens": "394,400",
+          "max_concurrency": [
+            "8,192",
+            "48.14"
+          ],
+          "available_kv_gib": "54.16",
+          "model_weights_gib": "15.27"
+        },
+        "cells": [
+          {
+            "concurrency": 64,
+            "returncode": 0,
+            "seconds": 68.7,
+            "stdout": "{\"concurrency\": 64, \"n\": 972, \"errors\": 0, \"tokens_per_s\": 7484.9}\n",
+            "stderr": "",
+            "validation": {
+              "ok": true,
+              "n": 972,
+              "invalid": 0,
+              "expected": null
+            }
+          }
+        ],
+        "gpu_mem_before": [
+          0
+        ],
+        "cleanup_ok": true,
+        "failure": null,
+        "gpu_mem_serving": [
+          72625
+        ],
+        "gpu_total_gib": null,
+        "memory": {
+          "gpu_util": 0.9,
+          "num_gpu_blocks": null
+        },
+        "server_returncode": 0,
+        "gpu_mem_after": [
+          0
+        ]
+      },
+      {
+        "name": "qwen3-8b_suffix_k16_cache_on_b256_r2",
+        "fingerprint": "10903ee3421a590093022e69f3bc16129d116240ac909b887b99473f6d337c5b",
+        "healthy": true,
+        "capacity": {
+          "kv_cache_tokens": "393,472",
+          "max_concurrency": [
+            "8,192",
+            "48.03"
+          ],
+          "available_kv_gib": "54.04",
+          "model_weights_gib": "15.27"
+        },
+        "cells": [
+          {
+            "concurrency": 256,
+            "returncode": 0,
+            "seconds": 74.5,
+            "stdout": "{\"concurrency\": 256, \"n\": 1352, \"errors\": 0, \"tokens_per_s\": 9664.2}\n",
+            "stderr": "",
+            "validation": {
+              "ok": true,
+              "n": 1352,
+              "invalid": 0,
+              "expected": null
+            }
+          }
+        ],
+        "gpu_mem_before": [
+          0
+        ],
+        "cleanup_ok": true,
+        "failure": null,
+        "gpu_mem_serving": [
+          73631
+        ],
+        "gpu_total_gib": null,
+        "memory": {
+          "gpu_util": 0.9,
+          "num_gpu_blocks": null
+        },
+        "server_returncode": 0,
+        "gpu_mem_after": [
+          0
+        ]
+      },
+      {
+        "name": "qwen3-8b_suffix_k16_cache_off_b256_r2",
+        "fingerprint": "1c4400edba0ffe346ff335aba44376692c9598e20b127c90f11aec2bd796c6bf",
+        "healthy": true,
+        "capacity": {
+          "kv_cache_tokens": "393,472",
+          "max_concurrency": [
+            "8,192",
+            "48.03"
+          ],
+          "available_kv_gib": "54.04",
+          "model_weights_gib": "15.27"
+        },
+        "cells": [
+          {
+            "concurrency": 256,
+            "returncode": 0,
+            "seconds": 73.5,
+            "stdout": "{\"concurrency\": 256, \"n\": 1491, \"errors\": 0, \"tokens_per_s\": 10826.2}\n",
+            "stderr": "",
+            "validation": {
+              "ok": true,
+              "n": 1491,
+              "invalid": 0,
+              "expected": null
+            }
+          }
+        ],
+        "gpu_mem_before": [
+          0
+        ],
+        "cleanup_ok": true,
+        "failure": null,
+        "gpu_mem_serving": [
+          73631
+        ],
+        "gpu_total_gib": null,
+        "memory": {
+          "gpu_util": 0.9,
+          "num_gpu_blocks": null
+        },
+        "server_returncode": 0,
+        "gpu_mem_after": [
+          0
+        ]
+      },
+      {
+        "name": "qwen3-8b_ar_b256_r2",
+        "fingerprint": "dad61172d35e85a988e9513308832d09ba2c560652aa301f901dc4c0c38e1643",
+        "healthy": true,
+        "capacity": {
+          "kv_cache_tokens": "394,400",
+          "max_concurrency": [
+            "8,192",
+            "48.14"
+          ],
+          "available_kv_gib": "54.16",
+          "model_weights_gib": "15.27"
+        },
+        "cells": [
+          {
+            "concurrency": 256,
+            "returncode": 0,
+            "seconds": 73.3,
+            "stdout": "{\"concurrency\": 256, \"n\": 2054, \"errors\": 0, \"tokens_per_s\": 15259.8}\n",
+            "stderr": "",
+            "validation": {
+              "ok": true,
+              "n": 2054,
+              "invalid": 0,
+              "expected": null
+            }
+          }
+        ],
+        "gpu_mem_before": [
+          0
+        ],
+        "cleanup_ok": true,
+        "failure": null,
+        "gpu_mem_serving": [
+          72625
+        ],
+        "gpu_total_gib": null,
+        "memory": {
+          "gpu_util": 0.9,
+          "num_gpu_blocks": null
+        },
+        "server_returncode": 0,
+        "gpu_mem_after": [
+          0
+        ]
+      },
+      {
+        "name": "qwen3-8b_suffix_k16_cache_off_b64_r3",
+        "fingerprint": "e9cf19956c55cb06c07522112f36c9f483fa64ee2c656e037fc9148dc7257e3c",
+        "healthy": true,
+        "capacity": {
+          "kv_cache_tokens": "393,472",
+          "max_concurrency": [
+            "8,192",
+            "48.03"
+          ],
+          "available_kv_gib": "54.04",
+          "model_weights_gib": "15.27"
+        },
+        "cells": [
+          {
+            "concurrency": 64,
+            "returncode": 0,
+            "seconds": 69.4,
+            "stdout": "{\"concurrency\": 64, \"n\": 893, \"errors\": 0, \"tokens_per_s\": 6966.7}\n",
+            "stderr": "",
+            "validation": {
+              "ok": true,
+              "n": 893,
+              "invalid": 0,
+              "expected": null
+            }
+          }
+        ],
+        "gpu_mem_before": [
+          0
+        ],
+        "cleanup_ok": true,
+        "failure": null,
+        "gpu_mem_serving": [
+          73631
+        ],
+        "gpu_total_gib": null,
+        "memory": {
+          "gpu_util": 0.9,
+          "num_gpu_blocks": null
+        },
+        "server_returncode": 0,
+        "gpu_mem_after": [
+          0
+        ]
+      },
+      {
+        "name": "qwen3-8b_ar_b64_r3",
+        "fingerprint": "e2f1bfdb99a0e445af0ba27aa8d19cab1223283f62d833944a4a66ac57b5b2a2",
+        "healthy": true,
+        "capacity": {
+          "kv_cache_tokens": "394,400",
+          "max_concurrency": [
+            "8,192",
+            "48.14"
+          ],
+          "available_kv_gib": "54.16",
+          "model_weights_gib": "15.27"
+        },
+        "cells": [
+          {
+            "concurrency": 64,
+            "returncode": 0,
+            "seconds": 69.0,
+            "stdout": "{\"concurrency\": 64, \"n\": 966, \"errors\": 0, \"tokens_per_s\": 7486.8}\n",
+            "stderr": "",
+            "validation": {
+              "ok": true,
+              "n": 966,
+              "invalid": 0,
+              "expected": null
+            }
+          }
+        ],
+        "gpu_mem_before": [
+          0
+        ],
+        "cleanup_ok": true,
+        "failure": null,
+        "gpu_mem_serving": [
+          72625
+        ],
+        "gpu_total_gib": null,
+        "memory": {
+          "gpu_util": 0.9,
+          "num_gpu_blocks": null
+        },
+        "server_returncode": 0,
+        "gpu_mem_after": [
+          0
+        ]
+      },
+      {
+        "name": "qwen3-8b_suffix_k16_cache_on_b64_r3",
+        "fingerprint": "c7ce057aedffeaa1f7cde8e5029287aae5a2deb96e73f3acccc3b096238e5050",
+        "healthy": true,
+        "capacity": {
+          "kv_cache_tokens": "393,472",
+          "max_concurrency": [
+            "8,192",
+            "48.03"
+          ],
+          "available_kv_gib": "54.04",
+          "model_weights_gib": "15.27"
+        },
+        "cells": [
+          {
+            "concurrency": 64,
+            "returncode": 0,
+            "seconds": 68.3,
+            "stdout": "{\"concurrency\": 64, \"n\": 920, \"errors\": 0, \"tokens_per_s\": 7169.3}\n",
+            "stderr": "",
+            "validation": {
+              "ok": true,
+              "n": 920,
+              "invalid": 0,
+              "expected": null
+            }
+          }
+        ],
+        "gpu_mem_before": [
+          0
+        ],
+        "cleanup_ok": true,
+        "failure": null,
+        "gpu_mem_serving": [
+          73631
+        ],
+        "gpu_total_gib": null,
+        "memory": {
+          "gpu_util": 0.9,
+          "num_gpu_blocks": null
+        },
+        "server_returncode": 0,
+        "gpu_mem_after": [
+          0
+        ]
+      },
+      {
+        "name": "qwen3-8b_suffix_k16_cache_off_b256_r3",
+        "fingerprint": "546992bc0d4ecdd6dc30f2702b08f84dd5ae82e9364fddd40a1709df246da434",
+        "healthy": true,
+        "capacity": {
+          "kv_cache_tokens": "393,472",
+          "max_concurrency": [
+            "8,192",
+            "48.03"
+          ],
+          "available_kv_gib": "54.04",
+          "model_weights_gib": "15.27"
+        },
+        "cells": [
+          {
+            "concurrency": 256,
+            "returncode": 0,
+            "seconds": 73.7,
+            "stdout": "{\"concurrency\": 256, \"n\": 1508, \"errors\": 0, \"tokens_per_s\": 10942.0}\n",
+            "stderr": "",
+            "validation": {
+              "ok": true,
+              "n": 1508,
+              "invalid": 0,
+              "expected": null
+            }
+          }
+        ],
+        "gpu_mem_before": [
+          0
+        ],
+        "cleanup_ok": true,
+        "failure": null,
+        "gpu_mem_serving": [
+          73631
+        ],
+        "gpu_total_gib": null,
+        "memory": {
+          "gpu_util": 0.9,
+          "num_gpu_blocks": null
+        },
+        "server_returncode": 0,
+        "gpu_mem_after": [
+          0
+        ]
+      },
+      {
+        "name": "qwen3-8b_ar_b256_r3",
+        "fingerprint": "92699406579c58fdf47bb66264fc0120b0442e8f0601206d49ca9168d8539688",
+        "healthy": true,
+        "capacity": {
+          "kv_cache_tokens": "394,400",
+          "max_concurrency": [
+            "8,192",
+            "48.14"
+          ],
+          "available_kv_gib": "54.16",
+          "model_weights_gib": "15.27"
+        },
+        "cells": [
+          {
+            "concurrency": 256,
+            "returncode": 0,
+            "seconds": 73.9,
+            "stdout": "{\"concurrency\": 256, \"n\": 2053, \"errors\": 0, \"tokens_per_s\": 15264.0}\n",
+            "stderr": "",
+            "validation": {
+              "ok": true,
+              "n": 2053,
+              "invalid": 0,
+              "expected": null
+            }
+          }
+        ],
+        "gpu_mem_before": [
+          0
+        ],
+        "cleanup_ok": true,
+        "failure": null,
+        "gpu_mem_serving": [
+          72625
+        ],
+        "gpu_total_gib": null,
+        "memory": {
+          "gpu_util": 0.9,
+          "num_gpu_blocks": null
+        },
+        "server_returncode": 0,
+        "gpu_mem_after": [
+          0
+        ]
+      },
+      {
+        "name": "qwen3-8b_suffix_k16_cache_on_b256_r3",
+        "fingerprint": "9ae4b9f514da545982b39f21506a182620a07046c2f42ca869fe916f567f5a88",
+        "healthy": true,
+        "capacity": {
+          "kv_cache_tokens": "393,472",
+          "max_concurrency": [
+            "8,192",
+            "48.03"
+          ],
+          "available_kv_gib": "54.04",
+          "model_weights_gib": "15.27"
+        },
+        "cells": [
+          {
+            "concurrency": 256,
+            "returncode": 0,
+            "seconds": 74.0,
+            "stdout": "{\"concurrency\": 256, \"n\": 1322, \"errors\": 0, \"tokens_per_s\": 9474.8}\n",
+            "stderr": "",
+            "validation": {
+              "ok": true,
+              "n": 1322,
+              "invalid": 0,
+              "expected": null
+            }
+          }
+        ],
+        "gpu_mem_before": [
+          0
+        ],
+        "cleanup_ok": true,
+        "failure": null,
+        "gpu_mem_serving": [
+          73631
+        ],
+        "gpu_total_gib": null,
+        "memory": {
+          "gpu_util": 0.9,
+          "num_gpu_blocks": null
+        },
+        "server_returncode": 0,
+        "gpu_mem_after": [
+          0
+        ]
+      }
+    ],
+    "server_commands": {
+      "qwen3-8b_ar_b64_r1": {
+        "method": "ar",
+        "k": 3,
+        "target": "qwen3-8b",
+        "spec_config": null,
+        "args": [
+          "/data/260010071/CSCI5540_Project/.venv/bin/python",
+          "-m",
+          "vllm.entrypoints.openai.api_server",
+          "--model",
+          "/data/260010071/CSCI5540_Project/work/h100/models/Qwen--Qwen3-8B",
+          "--served-model-name",
+          "qwen3-8b",
+          "--port",
+          "8010",
+          "--dtype",
+          "auto",
+          "--seed",
+          "0",
+          "--gpu-memory-utilization",
+          "0.9000",
+          "--max-model-len",
+          "8192",
+          "--max-num-seqs",
+          "256",
+          "--kv-cache-dtype",
+          "auto",
+          "--no-enable-prefix-caching"
+        ],
+        "env": {},
+        "pid": 21850,
+        "healthy": true,
+        "startup_s": 198.11486196517944,
+        "returncode": null,
+        "capacity": {
+          "kv_cache_tokens": "394,400",
+          "max_concurrency": [
+            "8,192",
+            "48.14"
+          ],
+          "available_kv_gib": "54.16",
+          "model_weights_gib": "15.27"
+        },
+        "failure": null
+      },
+      "qwen3-8b_suffix_k16_cache_on_b64_r1": {
+        "method": "suffix",
+        "k": 16,
+        "target": "qwen3-8b",
+        "spec_config": {
+          "method": "suffix",
+          "num_speculative_tokens": 16,
+          "suffix_decoding_max_cached_requests": 10000
+        },
+        "args": [
+          "/data/260010071/CSCI5540_Project/.venv/bin/python",
+          "-m",
+          "vllm.entrypoints.openai.api_server",
+          "--model",
+          "/data/260010071/CSCI5540_Project/work/h100/models/Qwen--Qwen3-8B",
+          "--served-model-name",
+          "qwen3-8b",
+          "--port",
+          "8010",
+          "--dtype",
+          "auto",
+          "--seed",
+          "0",
+          "--gpu-memory-utilization",
+          "0.9000",
+          "--max-model-len",
+          "8192",
+          "--max-num-seqs",
+          "256",
+          "--kv-cache-dtype",
+          "auto",
+          "--no-enable-prefix-caching",
+          "--speculative-config",
+          "{\"method\": \"suffix\", \"num_speculative_tokens\": 16, \"suffix_decoding_max_cached_requests\": 10000}"
+        ],
+        "env": {},
+        "pid": 22454,
+        "healthy": true,
+        "startup_s": 250.14424014091492,
+        "returncode": null,
+        "capacity": {
+          "kv_cache_tokens": "393,344",
+          "max_concurrency": [
+            "8,192",
+            "48.02"
+          ],
+          "available_kv_gib": "54.02",
+          "model_weights_gib": "15.27"
+        },
+        "failure": null
+      },
+      "qwen3-8b_suffix_k16_cache_off_b64_r1": {
+        "method": "suffix",
+        "k": 16,
+        "target": "qwen3-8b",
+        "spec_config": {
+          "method": "suffix",
+          "num_speculative_tokens": 16,
+          "suffix_decoding_max_cached_requests": 0
+        },
+        "args": [
+          "/data/260010071/CSCI5540_Project/.venv/bin/python",
+          "-m",
+          "vllm.entrypoints.openai.api_server",
+          "--model",
+          "/data/260010071/CSCI5540_Project/work/h100/models/Qwen--Qwen3-8B",
+          "--served-model-name",
+          "qwen3-8b",
+          "--port",
+          "8010",
+          "--dtype",
+          "auto",
+          "--seed",
+          "0",
+          "--gpu-memory-utilization",
+          "0.9000",
+          "--max-model-len",
+          "8192",
+          "--max-num-seqs",
+          "256",
+          "--kv-cache-dtype",
+          "auto",
+          "--no-enable-prefix-caching",
+          "--speculative-config",
+          "{\"method\": \"suffix\", \"num_speculative_tokens\": 16, \"suffix_decoding_max_cached_requests\": 0}"
+        ],
+        "env": {},
+        "pid": 23352,
+        "healthy": true,
+        "startup_s": 186.1178855895996,
+        "returncode": null,
+        "capacity": {
+          "kv_cache_tokens": "393,472",
+          "max_concurrency": [
+            "8,192",
+            "48.03"
+          ],
+          "available_kv_gib": "54.04",
+          "model_weights_gib": "15.27"
+        },
+        "failure": null
+      },
+      "qwen3-8b_ar_b256_r1": {
+        "method": "ar",
+        "k": 3,
+        "target": "qwen3-8b",
+        "spec_config": null,
+        "args": [
+          "/data/260010071/CSCI5540_Project/.venv/bin/python",
+          "-m",
+          "vllm.entrypoints.openai.api_server",
+          "--model",
+          "/data/260010071/CSCI5540_Project/work/h100/models/Qwen--Qwen3-8B",
+          "--served-model-name",
+          "qwen3-8b",
+          "--port",
+          "8010",
+          "--dtype",
+          "auto",
+          "--seed",
+          "0",
+          "--gpu-memory-utilization",
+          "0.9000",
+          "--max-model-len",
+          "8192",
+          "--max-num-seqs",
+          "256",
+          "--kv-cache-dtype",
+          "auto",
+          "--no-enable-prefix-caching"
+        ],
+        "env": {},
+        "pid": 23985,
+        "healthy": true,
+        "startup_s": 198.14322757720947,
+        "returncode": null,
+        "capacity": {
+          "kv_cache_tokens": "394,400",
+          "max_concurrency": [
+            "8,192",
+            "48.14"
+          ],
+          "available_kv_gib": "54.16",
+          "model_weights_gib": "15.27"
+        },
+        "failure": null
+      },
+      "qwen3-8b_suffix_k16_cache_on_b256_r1": {
+        "method": "suffix",
+        "k": 16,
+        "target": "qwen3-8b",
+        "spec_config": {
+          "method": "suffix",
+          "num_speculative_tokens": 16,
+          "suffix_decoding_max_cached_requests": 10000
+        },
+        "args": [
+          "/data/260010071/CSCI5540_Project/.venv/bin/python",
+          "-m",
+          "vllm.entrypoints.openai.api_server",
+          "--model",
+          "/data/260010071/CSCI5540_Project/work/h100/models/Qwen--Qwen3-8B",
+          "--served-model-name",
+          "qwen3-8b",
+          "--port",
+          "8010",
+          "--dtype",
+          "auto",
+          "--seed",
+          "0",
+          "--gpu-memory-utilization",
+          "0.9000",
+          "--max-model-len",
+          "8192",
+          "--max-num-seqs",
+          "256",
+          "--kv-cache-dtype",
+          "auto",
+          "--no-enable-prefix-caching",
+          "--speculative-config",
+          "{\"method\": \"suffix\", \"num_speculative_tokens\": 16, \"suffix_decoding_max_cached_requests\": 10000}"
+        ],
+        "env": {},
+        "pid": 24558,
+        "healthy": true,
+        "startup_s": 182.1088206768036,
+        "returncode": null,
+        "capacity": {
+          "kv_cache_tokens": "393,472",
+          "max_concurrency": [
+            "8,192",
+            "48.03"
+          ],
+          "available_kv_gib": "54.04",
+          "model_weights_gib": "15.27"
+        },
+        "failure": null
+      },
+      "qwen3-8b_suffix_k16_cache_off_b256_r1": {
+        "method": "suffix",
+        "k": 16,
+        "target": "qwen3-8b",
+        "spec_config": {
+          "method": "suffix",
+          "num_speculative_tokens": 16,
+          "suffix_decoding_max_cached_requests": 0
+        },
+        "args": [
+          "/data/260010071/CSCI5540_Project/.venv/bin/python",
+          "-m",
+          "vllm.entrypoints.openai.api_server",
+          "--model",
+          "/data/260010071/CSCI5540_Project/work/h100/models/Qwen--Qwen3-8B",
+          "--served-model-name",
+          "qwen3-8b",
+          "--port",
+          "8010",
+          "--dtype",
+          "auto",
+          "--seed",
+          "0",
+          "--gpu-memory-utilization",
+          "0.9000",
+          "--max-model-len",
+          "8192",
+          "--max-num-seqs",
+          "256",
+          "--kv-cache-dtype",
+          "auto",
+          "--no-enable-prefix-caching",
+          "--speculative-config",
+          "{\"method\": \"suffix\", \"num_speculative_tokens\": 16, \"suffix_decoding_max_cached_requests\": 0}"
+        ],
+        "env": {},
+        "pid": 25191,
+        "healthy": true,
+        "startup_s": 174.08617734909058,
+        "returncode": null,
+        "capacity": {
+          "kv_cache_tokens": "393,472",
+          "max_concurrency": [
+            "8,192",
+            "48.03"
+          ],
+          "available_kv_gib": "54.04",
+          "model_weights_gib": "15.27"
+        },
+        "failure": null
+      },
+      "qwen3-8b_suffix_k16_cache_on_b64_r2": {
+        "method": "suffix",
+        "k": 16,
+        "target": "qwen3-8b",
+        "spec_config": {
+          "method": "suffix",
+          "num_speculative_tokens": 16,
+          "suffix_decoding_max_cached_requests": 10000
+        },
+        "args": [
+          "/data/260010071/CSCI5540_Project/.venv/bin/python",
+          "-m",
+          "vllm.entrypoints.openai.api_server",
+          "--model",
+          "/data/260010071/CSCI5540_Project/work/h100/models/Qwen--Qwen3-8B",
+          "--served-model-name",
+          "qwen3-8b",
+          "--port",
+          "8010",
+          "--dtype",
+          "auto",
+          "--seed",
+          "0",
+          "--gpu-memory-utilization",
+          "0.9000",
+          "--max-model-len",
+          "8192",
+          "--max-num-seqs",
+          "256",
+          "--kv-cache-dtype",
+          "auto",
+          "--no-enable-prefix-caching",
+          "--speculative-config",
+          "{\"method\": \"suffix\", \"num_speculative_tokens\": 16, \"suffix_decoding_max_cached_requests\": 10000}"
+        ],
+        "env": {},
+        "pid": 25899,
+        "healthy": true,
+        "startup_s": 186.11508417129517,
+        "returncode": null,
+        "capacity": {
+          "kv_cache_tokens": "393,472",
+          "max_concurrency": [
+            "8,192",
+            "48.03"
+          ],
+          "available_kv_gib": "54.04",
+          "model_weights_gib": "15.27"
+        },
+        "failure": null
+      },
+      "qwen3-8b_suffix_k16_cache_off_b64_r2": {
+        "method": "suffix",
+        "k": 16,
+        "target": "qwen3-8b",
+        "spec_config": {
+          "method": "suffix",
+          "num_speculative_tokens": 16,
+          "suffix_decoding_max_cached_requests": 0
+        },
+        "args": [
+          "/data/260010071/CSCI5540_Project/.venv/bin/python",
+          "-m",
+          "vllm.entrypoints.openai.api_server",
+          "--model",
+          "/data/260010071/CSCI5540_Project/work/h100/models/Qwen--Qwen3-8B",
+          "--served-model-name",
+          "qwen3-8b",
+          "--port",
+          "8010",
+          "--dtype",
+          "auto",
+          "--seed",
+          "0",
+          "--gpu-memory-utilization",
+          "0.9000",
+          "--max-model-len",
+          "8192",
+          "--max-num-seqs",
+          "256",
+          "--kv-cache-dtype",
+          "auto",
+          "--no-enable-prefix-caching",
+          "--speculative-config",
+          "{\"method\": \"suffix\", \"num_speculative_tokens\": 16, \"suffix_decoding_max_cached_requests\": 0}"
+        ],
+        "env": {},
+        "pid": 26583,
+        "healthy": true,
+        "startup_s": 186.10923981666565,
+        "returncode": null,
+        "capacity": {
+          "kv_cache_tokens": "393,472",
+          "max_concurrency": [
+            "8,192",
+            "48.03"
+          ],
+          "available_kv_gib": "54.04",
+          "model_weights_gib": "15.27"
+        },
+        "failure": null
+      },
+      "qwen3-8b_ar_b64_r2": {
+        "method": "ar",
+        "k": 3,
+        "target": "qwen3-8b",
+        "spec_config": null,
+        "args": [
+          "/data/260010071/CSCI5540_Project/.venv/bin/python",
+          "-m",
+          "vllm.entrypoints.openai.api_server",
+          "--model",
+          "/data/260010071/CSCI5540_Project/work/h100/models/Qwen--Qwen3-8B",
+          "--served-model-name",
+          "qwen3-8b",
+          "--port",
+          "8010",
+          "--dtype",
+          "auto",
+          "--seed",
+          "0",
+          "--gpu-memory-utilization",
+          "0.9000",
+          "--max-model-len",
+          "8192",
+          "--max-num-seqs",
+          "256",
+          "--kv-cache-dtype",
+          "auto",
+          "--no-enable-prefix-caching"
+        ],
+        "env": {},
+        "pid": 27164,
+        "healthy": true,
+        "startup_s": 194.10960245132446,
+        "returncode": null,
+        "capacity": {
+          "kv_cache_tokens": "394,400",
+          "max_concurrency": [
+            "8,192",
+            "48.14"
+          ],
+          "available_kv_gib": "54.16",
+          "model_weights_gib": "15.27"
+        },
+        "failure": null
+      },
+      "qwen3-8b_suffix_k16_cache_on_b256_r2": {
+        "method": "suffix",
+        "k": 16,
+        "target": "qwen3-8b",
+        "spec_config": {
+          "method": "suffix",
+          "num_speculative_tokens": 16,
+          "suffix_decoding_max_cached_requests": 10000
+        },
+        "args": [
+          "/data/260010071/CSCI5540_Project/.venv/bin/python",
+          "-m",
+          "vllm.entrypoints.openai.api_server",
+          "--model",
+          "/data/260010071/CSCI5540_Project/work/h100/models/Qwen--Qwen3-8B",
+          "--served-model-name",
+          "qwen3-8b",
+          "--port",
+          "8010",
+          "--dtype",
+          "auto",
+          "--seed",
+          "0",
+          "--gpu-memory-utilization",
+          "0.9000",
+          "--max-model-len",
+          "8192",
+          "--max-num-seqs",
+          "256",
+          "--kv-cache-dtype",
+          "auto",
+          "--no-enable-prefix-caching",
+          "--speculative-config",
+          "{\"method\": \"suffix\", \"num_speculative_tokens\": 16, \"suffix_decoding_max_cached_requests\": 10000}"
+        ],
+        "env": {},
+        "pid": 27734,
+        "healthy": true,
+        "startup_s": 184.319744348526,
+        "returncode": null,
+        "capacity": {
+          "kv_cache_tokens": "393,472",
+          "max_concurrency": [
+            "8,192",
+            "48.03"
+          ],
+          "available_kv_gib": "54.04",
+          "model_weights_gib": "15.27"
+        },
+        "failure": null
+      },
+      "qwen3-8b_suffix_k16_cache_off_b256_r2": {
+        "method": "suffix",
+        "k": 16,
+        "target": "qwen3-8b",
+        "spec_config": {
+          "method": "suffix",
+          "num_speculative_tokens": 16,
+          "suffix_decoding_max_cached_requests": 0
+        },
+        "args": [
+          "/data/260010071/CSCI5540_Project/.venv/bin/python",
+          "-m",
+          "vllm.entrypoints.openai.api_server",
+          "--model",
+          "/data/260010071/CSCI5540_Project/work/h100/models/Qwen--Qwen3-8B",
+          "--served-model-name",
+          "qwen3-8b",
+          "--port",
+          "8010",
+          "--dtype",
+          "auto",
+          "--seed",
+          "0",
+          "--gpu-memory-utilization",
+          "0.9000",
+          "--max-model-len",
+          "8192",
+          "--max-num-seqs",
+          "256",
+          "--kv-cache-dtype",
+          "auto",
+          "--no-enable-prefix-caching",
+          "--speculative-config",
+          "{\"method\": \"suffix\", \"num_speculative_tokens\": 16, \"suffix_decoding_max_cached_requests\": 0}"
+        ],
+        "env": {},
+        "pid": 28309,
+        "healthy": true,
+        "startup_s": 180.10527849197388,
+        "returncode": null,
+        "capacity": {
+          "kv_cache_tokens": "393,472",
+          "max_concurrency": [
+            "8,192",
+            "48.03"
+          ],
+          "available_kv_gib": "54.04",
+          "model_weights_gib": "15.27"
+        },
+        "failure": null
+      },
+      "qwen3-8b_ar_b256_r2": {
+        "method": "ar",
+        "k": 3,
+        "target": "qwen3-8b",
+        "spec_config": null,
+        "args": [
+          "/data/260010071/CSCI5540_Project/.venv/bin/python",
+          "-m",
+          "vllm.entrypoints.openai.api_server",
+          "--model",
+          "/data/260010071/CSCI5540_Project/work/h100/models/Qwen--Qwen3-8B",
+          "--served-model-name",
+          "qwen3-8b",
+          "--port",
+          "8010",
+          "--dtype",
+          "auto",
+          "--seed",
+          "0",
+          "--gpu-memory-utilization",
+          "0.9000",
+          "--max-model-len",
+          "8192",
+          "--max-num-seqs",
+          "256",
+          "--kv-cache-dtype",
+          "auto",
+          "--no-enable-prefix-caching"
+        ],
+        "env": {},
+        "pid": 28901,
+        "healthy": true,
+        "startup_s": 194.10671019554138,
+        "returncode": null,
+        "capacity": {
+          "kv_cache_tokens": "394,400",
+          "max_concurrency": [
+            "8,192",
+            "48.14"
+          ],
+          "available_kv_gib": "54.16",
+          "model_weights_gib": "15.27"
+        },
+        "failure": null
+      },
+      "qwen3-8b_suffix_k16_cache_off_b64_r3": {
+        "method": "suffix",
+        "k": 16,
+        "target": "qwen3-8b",
+        "spec_config": {
+          "method": "suffix",
+          "num_speculative_tokens": 16,
+          "suffix_decoding_max_cached_requests": 0
+        },
+        "args": [
+          "/data/260010071/CSCI5540_Project/.venv/bin/python",
+          "-m",
+          "vllm.entrypoints.openai.api_server",
+          "--model",
+          "/data/260010071/CSCI5540_Project/work/h100/models/Qwen--Qwen3-8B",
+          "--served-model-name",
+          "qwen3-8b",
+          "--port",
+          "8010",
+          "--dtype",
+          "auto",
+          "--seed",
+          "0",
+          "--gpu-memory-utilization",
+          "0.9000",
+          "--max-model-len",
+          "8192",
+          "--max-num-seqs",
+          "256",
+          "--kv-cache-dtype",
+          "auto",
+          "--no-enable-prefix-caching",
+          "--speculative-config",
+          "{\"method\": \"suffix\", \"num_speculative_tokens\": 16, \"suffix_decoding_max_cached_requests\": 0}"
+        ],
+        "env": {},
+        "pid": 29646,
+        "healthy": true,
+        "startup_s": 186.22378206253052,
+        "returncode": null,
+        "capacity": {
+          "kv_cache_tokens": "393,472",
+          "max_concurrency": [
+            "8,192",
+            "48.03"
+          ],
+          "available_kv_gib": "54.04",
+          "model_weights_gib": "15.27"
+        },
+        "failure": null
+      },
+      "qwen3-8b_ar_b64_r3": {
+        "method": "ar",
+        "k": 3,
+        "target": "qwen3-8b",
+        "spec_config": null,
+        "args": [
+          "/data/260010071/CSCI5540_Project/.venv/bin/python",
+          "-m",
+          "vllm.entrypoints.openai.api_server",
+          "--model",
+          "/data/260010071/CSCI5540_Project/work/h100/models/Qwen--Qwen3-8B",
+          "--served-model-name",
+          "qwen3-8b",
+          "--port",
+          "8010",
+          "--dtype",
+          "auto",
+          "--seed",
+          "0",
+          "--gpu-memory-utilization",
+          "0.9000",
+          "--max-model-len",
+          "8192",
+          "--max-num-seqs",
+          "256",
+          "--kv-cache-dtype",
+          "auto",
+          "--no-enable-prefix-caching"
+        ],
+        "env": {},
+        "pid": 30337,
+        "healthy": true,
+        "startup_s": 188.11232495307922,
+        "returncode": null,
+        "capacity": {
+          "kv_cache_tokens": "394,400",
+          "max_concurrency": [
+            "8,192",
+            "48.14"
+          ],
+          "available_kv_gib": "54.16",
+          "model_weights_gib": "15.27"
+        },
+        "failure": null
+      },
+      "qwen3-8b_suffix_k16_cache_on_b64_r3": {
+        "method": "suffix",
+        "k": 16,
+        "target": "qwen3-8b",
+        "spec_config": {
+          "method": "suffix",
+          "num_speculative_tokens": 16,
+          "suffix_decoding_max_cached_requests": 10000
+        },
+        "args": [
+          "/data/260010071/CSCI5540_Project/.venv/bin/python",
+          "-m",
+          "vllm.entrypoints.openai.api_server",
+          "--model",
+          "/data/260010071/CSCI5540_Project/work/h100/models/Qwen--Qwen3-8B",
+          "--served-model-name",
+          "qwen3-8b",
+          "--port",
+          "8010",
+          "--dtype",
+          "auto",
+          "--seed",
+          "0",
+          "--gpu-memory-utilization",
+          "0.9000",
+          "--max-model-len",
+          "8192",
+          "--max-num-seqs",
+          "256",
+          "--kv-cache-dtype",
+          "auto",
+          "--no-enable-prefix-caching",
+          "--speculative-config",
+          "{\"method\": \"suffix\", \"num_speculative_tokens\": 16, \"suffix_decoding_max_cached_requests\": 10000}"
+        ],
+        "env": {},
+        "pid": 30979,
+        "healthy": true,
+        "startup_s": 188.13350987434387,
+        "returncode": null,
+        "capacity": {
+          "kv_cache_tokens": "393,472",
+          "max_concurrency": [
+            "8,192",
+            "48.03"
+          ],
+          "available_kv_gib": "54.04",
+          "model_weights_gib": "15.27"
+        },
+        "failure": null
+      },
+      "qwen3-8b_suffix_k16_cache_off_b256_r3": {
+        "method": "suffix",
+        "k": 16,
+        "target": "qwen3-8b",
+        "spec_config": {
+          "method": "suffix",
+          "num_speculative_tokens": 16,
+          "suffix_decoding_max_cached_requests": 0
+        },
+        "args": [
+          "/data/260010071/CSCI5540_Project/.venv/bin/python",
+          "-m",
+          "vllm.entrypoints.openai.api_server",
+          "--model",
+          "/data/260010071/CSCI5540_Project/work/h100/models/Qwen--Qwen3-8B",
+          "--served-model-name",
+          "qwen3-8b",
+          "--port",
+          "8010",
+          "--dtype",
+          "auto",
+          "--seed",
+          "0",
+          "--gpu-memory-utilization",
+          "0.9000",
+          "--max-model-len",
+          "8192",
+          "--max-num-seqs",
+          "256",
+          "--kv-cache-dtype",
+          "auto",
+          "--no-enable-prefix-caching",
+          "--speculative-config",
+          "{\"method\": \"suffix\", \"num_speculative_tokens\": 16, \"suffix_decoding_max_cached_requests\": 0}"
+        ],
+        "env": {},
+        "pid": 31571,
+        "healthy": true,
+        "startup_s": 200.11600971221924,
+        "returncode": null,
+        "capacity": {
+          "kv_cache_tokens": "393,472",
+          "max_concurrency": [
+            "8,192",
+            "48.03"
+          ],
+          "available_kv_gib": "54.04",
+          "model_weights_gib": "15.27"
+        },
+        "failure": null
+      },
+      "qwen3-8b_ar_b256_r3": {
+        "method": "ar",
+        "k": 3,
+        "target": "qwen3-8b",
+        "spec_config": null,
+        "args": [
+          "/data/260010071/CSCI5540_Project/.venv/bin/python",
+          "-m",
+          "vllm.entrypoints.openai.api_server",
+          "--model",
+          "/data/260010071/CSCI5540_Project/work/h100/models/Qwen--Qwen3-8B",
+          "--served-model-name",
+          "qwen3-8b",
+          "--port",
+          "8010",
+          "--dtype",
+          "auto",
+          "--seed",
+          "0",
+          "--gpu-memory-utilization",
+          "0.9000",
+          "--max-model-len",
+          "8192",
+          "--max-num-seqs",
+          "256",
+          "--kv-cache-dtype",
+          "auto",
+          "--no-enable-prefix-caching"
+        ],
+        "env": {},
+        "pid": 32149,
+        "healthy": true,
+        "startup_s": 210.121680021286,
+        "returncode": null,
+        "capacity": {
+          "kv_cache_tokens": "394,400",
+          "max_concurrency": [
+            "8,192",
+            "48.14"
+          ],
+          "available_kv_gib": "54.16",
+          "model_weights_gib": "15.27"
+        },
+        "failure": null
+      },
+      "qwen3-8b_suffix_k16_cache_on_b256_r3": {
+        "method": "suffix",
+        "k": 16,
+        "target": "qwen3-8b",
+        "spec_config": {
+          "method": "suffix",
+          "num_speculative_tokens": 16,
+          "suffix_decoding_max_cached_requests": 10000
+        },
+        "args": [
+          "/data/260010071/CSCI5540_Project/.venv/bin/python",
+          "-m",
+          "vllm.entrypoints.openai.api_server",
+          "--model",
+          "/data/260010071/CSCI5540_Project/work/h100/models/Qwen--Qwen3-8B",
+          "--served-model-name",
+          "qwen3-8b",
+          "--port",
+          "8010",
+          "--dtype",
+          "auto",
+          "--seed",
+          "0",
+          "--gpu-memory-utilization",
+          "0.9000",
+          "--max-model-len",
+          "8192",
+          "--max-num-seqs",
+          "256",
+          "--kv-cache-dtype",
+          "auto",
+          "--no-enable-prefix-caching",
+          "--speculative-config",
+          "{\"method\": \"suffix\", \"num_speculative_tokens\": 16, \"suffix_decoding_max_cached_requests\": 10000}"
+        ],
+        "env": {},
+        "pid": 33584,
+        "healthy": true,
+        "startup_s": 186.10803842544556,
+        "returncode": null,
+        "capacity": {
+          "kv_cache_tokens": "393,472",
+          "max_concurrency": [
+            "8,192",
+            "48.03"
+          ],
+          "available_kv_gib": "54.04",
+          "model_weights_gib": "15.27"
+        },
+        "failure": null
+      }
+    },
+    "cell_summaries": {
+      "qwen3-8b_ar_b64_r1/conc64": {
+        "window": [
+          10.0,
+          60.0
+        ],
+        "tokens_per_s": 7519.54,
+        "n_requests_inside": 714,
+        "errors": 0,
+        "request_steps": 375977,
+        "tau_obs": 1.0,
+        "tpot_p50": 0.008461862909867317,
+        "tokens_per_chunk": 1.0,
+        "running_mean": 63.78787878787879,
+        "kv_usage_max": 0.08763032983082475,
+        "preemptions": 0.0,
+        "sd_mean_accept_len": null,
+        "step_ms": 8.482949593709028,
+        "step_ms_from_tau": 8.482949593709028,
+        "trace_cycle": false,
+        "trace_requests": 2800,
+        "trace_assignment": "shared_sequential",
+        "unique_request_ids": 969,
+        "trace_exhausted_workers": 0,
+        "concurrency": 64
+      },
+      "qwen3-8b_suffix_k16_cache_on_b64_r1/conc64": {
+        "window": [
+          10.0,
+          60.0
+        ],
+        "tokens_per_s": 7316.98,
+        "n_requests_inside": 685,
+        "errors": 0,
+        "request_steps": 205699,
+        "tau_obs": 1.7785647961341573,
+        "tpot_p50": 0.008685700000000001,
+        "tokens_per_chunk": 1.7789473684210526,
+        "running_mean": 63.57142857142857,
+        "kv_usage_max": 0.08579099377618682,
+        "preemptions": 0.0,
+        "sd_mean_accept_len": 1.821601860050851,
+        "step_ms": 15.452537098242717,
+        "step_ms_from_tau": 15.82645196950164,
+        "trace_cycle": false,
+        "trace_requests": 2800,
+        "trace_assignment": "shared_sequential",
+        "unique_request_ids": 932,
+        "trace_exhausted_workers": 0,
+        "concurrency": 64
+      },
+      "qwen3-8b_suffix_k16_cache_off_b64_r1/conc64": {
+        "window": [
+          10.0,
+          60.0
+        ],
+        "tokens_per_s": 6975.98,
+        "n_requests_inside": 648,
+        "errors": 0,
+        "request_steps": 237401,
+        "tau_obs": 1.4692398094363546,
+        "tpot_p50": 0.009310068734204537,
+        "tokens_per_chunk": 1.4397696737044146,
+        "running_mean": 63.734693877551024,
+        "kv_usage_max": 0.08454312553373189,
+        "preemptions": 0.0,
+        "sd_mean_accept_len": 1.7835857595951676,
+        "step_ms": 13.423425739055654,
+        "step_ms_from_tau": 16.295386797576445,
+        "trace_cycle": false,
+        "trace_requests": 2800,
+        "trace_assignment": "shared_sequential",
+        "unique_request_ids": 889,
+        "trace_exhausted_workers": 0,
+        "concurrency": 64
+      },
+      "qwen3-8b_ar_b256_r1/conc256": {
+        "window": [
+          10.0,
+          60.0
+        ],
+        "tokens_per_s": 15272.86,
+        "n_requests_inside": 1337,
+        "errors": 0,
+        "request_steps": 763546,
+        "tau_obs": 1.0001270388424535,
+        "tpot_p50": 0.01644125114155251,
+        "tokens_per_chunk": 1.0,
+        "running_mean": 252.22826086956522,
+        "kv_usage_max": 0.31315672035376685,
+        "preemptions": 0.0,
+        "sd_mean_accept_len": null,
+        "step_ms": 16.516900152025237,
+        "step_ms_from_tau": 16.514802130679204,
+        "trace_cycle": false,
+        "trace_requests": 2800,
+        "trace_assignment": "shared_sequential",
+        "unique_request_ids": 2056,
+        "trace_exhausted_workers": 0,
+        "concurrency": 256
+      },
+      "qwen3-8b_suffix_k16_cache_on_b256_r1/conc256": {
+        "window": [
+          10.0,
+          60.0
+        ],
+        "tokens_per_s": 9579.76,
+        "n_requests_inside": 735,
+        "errors": 0,
+        "request_steps": 266780,
+        "tau_obs": 1.7954419371766999,
+        "tpot_p50": 0.026216664,
+        "tokens_per_chunk": 1.8287671232876712,
+        "running_mean": 254.26530612244898,
+        "kv_usage_max": 0.31568460005693144,
+        "preemptions": 0.0,
+        "sd_mean_accept_len": 1.8317898549578477,
+        "step_ms": 47.654491738970115,
+        "step_ms_from_tau": 48.61923557822467,
+        "trace_cycle": false,
+        "trace_requests": 2800,
+        "trace_assignment": "shared_sequential",
+        "unique_request_ids": 1343,
+        "trace_exhausted_workers": 0,
+        "concurrency": 256
+      },
+      "qwen3-8b_suffix_k16_cache_off_b256_r1/conc256": {
+        "window": [
+          10.0,
+          60.0
+        ],
+        "tokens_per_s": 10994.78,
+        "n_requests_inside": 882,
+        "errors": 0,
+        "request_steps": 375919,
+        "tau_obs": 1.4623868439743668,
+        "tpot_p50": 0.023315473001747973,
+        "tokens_per_chunk": 1.4503206896974603,
+        "running_mean": 254.28571428571428,
+        "kv_usage_max": 0.3114960758000894,
+        "preemptions": 0.0,
+        "sd_mean_accept_len": 1.774505352221588,
+        "step_ms": 33.82187576122972,
+        "step_ms_from_tau": 41.04050840430545,
+        "trace_cycle": false,
+        "trace_requests": 2800,
+        "trace_assignment": "shared_sequential",
+        "unique_request_ids": 1518,
+        "trace_exhausted_workers": 0,
+        "concurrency": 256
+      },
+      "qwen3-8b_suffix_k16_cache_on_b64_r2/conc64": {
+        "window": [
+          10.0,
+          60.0
+        ],
+        "tokens_per_s": 7286.16,
+        "n_requests_inside": 685,
+        "errors": 0,
+        "request_steps": 204755,
+        "tau_obs": 1.7792386022319358,
+        "tpot_p50": 0.008723593167701878,
+        "tokens_per_chunk": 1.7777777777777777,
+        "running_mean": 63.46938775510204,
+        "kv_usage_max": 0.08657638973608228,
+        "preemptions": 0.0,
+        "sd_mean_accept_len": 1.8213676724406829,
+        "step_ms": 15.498861506459438,
+        "step_ms_from_tau": 15.865845801731691,
+        "trace_cycle": false,
+        "trace_requests": 2800,
+        "trace_assignment": "shared_sequential",
+        "unique_request_ids": 929,
+        "trace_exhausted_workers": 0,
+        "concurrency": 64
+      },
+      "qwen3-8b_suffix_k16_cache_off_b64_r2/conc64": {
+        "window": [
+          10.0,
+          60.0
+        ],
+        "tokens_per_s": 6981.8,
+        "n_requests_inside": 649,
+        "errors": 0,
+        "request_steps": 237752,
+        "tau_obs": 1.4682946936303376,
+        "tpot_p50": 0.009226284420289853,
+        "tokens_per_chunk": 1.4478260869565218,
+        "running_mean": 63.54081632653061,
+        "kv_usage_max": 0.08511243951038994,
+        "preemptions": 0.0,
+        "sd_mean_accept_len": 1.781573388524975,
+        "step_ms": 13.36283529192827,
+        "step_ms_from_tau": 16.21396021835346,
+        "trace_cycle": false,
+        "trace_requests": 2800,
+        "trace_assignment": "shared_sequential",
+        "unique_request_ids": 891,
+        "trace_exhausted_workers": 0,
+        "concurrency": 64
+      },
+      "qwen3-8b_ar_b64_r2/conc64": {
+        "window": [
+          10.0,
+          60.0
+        ],
+        "tokens_per_s": 7484.9,
+        "n_requests_inside": 715,
+        "errors": 0,
+        "request_steps": 374245,
+        "tau_obs": 1.0,
+        "tpot_p50": 0.0085090402144772,
+        "tokens_per_chunk": 1.0,
+        "running_mean": 63.704081632653065,
+        "kv_usage_max": 0.08523672359933465,
+        "preemptions": 0.0,
+        "sd_mean_accept_len": null,
+        "step_ms": 8.511013057309125,
+        "step_ms_from_tau": 8.511013057309125,
+        "trace_cycle": false,
+        "trace_requests": 2800,
+        "trace_assignment": "shared_sequential",
+        "unique_request_ids": 972,
+        "trace_exhausted_workers": 0,
+        "concurrency": 64
+      },
+      "qwen3-8b_suffix_k16_cache_on_b256_r2/conc256": {
+        "window": [
+          10.0,
+          60.0
+        ],
+        "tokens_per_s": 9664.22,
+        "n_requests_inside": 737,
+        "errors": 0,
+        "request_steps": 268830,
+        "tau_obs": 1.7974593609344196,
+        "tpot_p50": 0.02603511125,
+        "tokens_per_chunk": 1.830258302583026,
+        "running_mean": 253.87755102040816,
+        "kv_usage_max": 0.31369200113862794,
+        "preemptions": 0.0,
+        "sd_mean_accept_len": 1.8341944997477126,
+        "step_ms": 47.21897686649707,
+        "step_ms_from_tau": 48.184003229546924,
+        "trace_cycle": false,
+        "trace_requests": 2800,
+        "trace_assignment": "shared_sequential",
+        "unique_request_ids": 1352,
+        "trace_exhausted_workers": 0,
+        "concurrency": 256
+      },
+      "qwen3-8b_suffix_k16_cache_off_b256_r2/conc256": {
+        "window": [
+          10.0,
+          60.0
+        ],
+        "tokens_per_s": 10826.18,
+        "n_requests_inside": 860,
+        "errors": 0,
+        "request_steps": 370330,
+        "tau_obs": 1.461693624605082,
+        "tpot_p50": 0.023685308827118983,
+        "tokens_per_chunk": 1.4522774327122154,
+        "running_mean": 254.28865979381445,
+        "kv_usage_max": 0.3121873856288886,
+        "preemptions": 0.0,
+        "sd_mean_accept_len": 1.7739607655678329,
+        "step_ms": 34.33271133770076,
+        "step_ms_from_tau": 41.66733839665083,
+        "trace_cycle": false,
+        "trace_requests": 2800,
+        "trace_assignment": "shared_sequential",
+        "unique_request_ids": 1491,
+        "trace_exhausted_workers": 0,
+        "concurrency": 256
+      },
+      "qwen3-8b_ar_b256_r2/conc256": {
+        "window": [
+          10.0,
+          60.0
+        ],
+        "tokens_per_s": 15259.78,
+        "n_requests_inside": 1334,
+        "errors": 0,
+        "request_steps": 762907,
+        "tau_obs": 1.000107483612026,
+        "tpot_p50": 0.01648823588416396,
+        "tokens_per_chunk": 1.0,
+        "running_mean": 251.75555555555556,
+        "kv_usage_max": 0.3096677349993915,
+        "preemptions": 0.0,
+        "sd_mean_accept_len": null,
+        "step_ms": 16.49975393826217,
+        "step_ms_from_tau": 16.497980675708007,
+        "trace_cycle": false,
+        "trace_requests": 2800,
+        "trace_assignment": "shared_sequential",
+        "unique_request_ids": 2054,
+        "trace_exhausted_workers": 0,
+        "concurrency": 256
+      },
+      "qwen3-8b_suffix_k16_cache_off_b64_r3/conc64": {
+        "window": [
+          10.0,
+          60.0
+        ],
+        "tokens_per_s": 6966.66,
+        "n_requests_inside": 652,
+        "errors": 0,
+        "request_steps": 238435,
+        "tau_obs": 1.460913875899092,
+        "tpot_p50": 0.009261440899142718,
+        "tokens_per_chunk": 1.440537658547536,
+        "running_mean": 63.56122448979592,
+        "kv_usage_max": 0.08328250172827456,
+        "preemptions": 0.0,
+        "sd_mean_accept_len": 1.77160699949557,
+        "step_ms": 13.328836892611386,
+        "step_ms_from_tau": 16.163485831464676,
+        "trace_cycle": false,
+        "trace_requests": 2800,
+        "trace_assignment": "shared_sequential",
+        "unique_request_ids": 893,
+        "trace_exhausted_workers": 0,
+        "concurrency": 64
+      },
+      "qwen3-8b_ar_b64_r3/conc64": {
+        "window": [
+          10.0,
+          60.0
+        ],
+        "tokens_per_s": 7486.82,
+        "n_requests_inside": 710,
+        "errors": 0,
+        "request_steps": 374149,
+        "tau_obs": 1.0005131645413994,
+        "tpot_p50": 0.008503477489827233,
+        "tokens_per_chunk": 1.0,
+        "running_mean": 63.75757575757576,
+        "kv_usage_max": 0.08673779869365894,
+        "preemptions": 0.0,
+        "sd_mean_accept_len": null,
+        "step_ms": 8.520345605303737,
+        "step_ms_from_tau": 8.51597550863728,
+        "trace_cycle": false,
+        "trace_requests": 2800,
+        "trace_assignment": "shared_sequential",
+        "unique_request_ids": 966,
+        "trace_exhausted_workers": 0,
+        "concurrency": 64
+      },
+      "qwen3-8b_suffix_k16_cache_on_b64_r3/conc64": {
+        "window": [
+          10.0,
+          60.0
+        ],
+        "tokens_per_s": 7169.3,
+        "n_requests_inside": 673,
+        "errors": 0,
+        "request_steps": 201558,
+        "tau_obs": 1.7784707131446036,
+        "tpot_p50": 0.008818727272727271,
+        "tokens_per_chunk": 1.7763819095477387,
+        "running_mean": 63.57142857142857,
+        "kv_usage_max": 0.08596641047537712,
+        "preemptions": 0.0,
+        "sd_mean_accept_len": 1.8206252674849284,
+        "step_ms": 15.77000877450376,
+        "step_ms_from_tau": 16.143800531049916,
+        "trace_cycle": false,
+        "trace_requests": 2800,
+        "trace_assignment": "shared_sequential",
+        "unique_request_ids": 920,
+        "trace_exhausted_workers": 0,
+        "concurrency": 64
+      },
+      "qwen3-8b_suffix_k16_cache_off_b256_r3/conc256": {
+        "window": [
+          10.0,
+          60.0
+        ],
+        "tokens_per_s": 10942.04,
+        "n_requests_inside": 876,
+        "errors": 0,
+        "request_steps": 374203,
+        "tau_obs": 1.4620460017690933,
+        "tpot_p50": 0.023384880955735772,
+        "tokens_per_chunk": 1.4521305137195233,
+        "running_mean": 254.36082474226805,
+        "kv_usage_max": 0.3112520840958074,
+        "preemptions": 0.0,
+        "sd_mean_accept_len": 1.773706592039234,
+        "step_ms": 33.98701035831728,
+        "step_ms_from_tau": 41.23193404537884,
+        "trace_cycle": false,
+        "trace_requests": 2800,
+        "trace_assignment": "shared_sequential",
+        "unique_request_ids": 1508,
+        "trace_exhausted_workers": 0,
+        "concurrency": 256
+      },
+      "qwen3-8b_ar_b256_r3/conc256": {
+        "window": [
+          10.0,
+          60.0
+        ],
+        "tokens_per_s": 15264.04,
+        "n_requests_inside": 1337,
+        "errors": 0,
+        "request_steps": 763183,
+        "tau_obs": 1.0000248957327404,
+        "tpot_p50": 0.01654611551925321,
+        "tokens_per_chunk": 1.0,
+        "running_mean": 253.0842105263158,
+        "kv_usage_max": 0.31644285772242287,
+        "preemptions": 0.0,
+        "sd_mean_accept_len": null,
+        "step_ms": 16.580833858086187,
+        "step_ms_from_tau": 16.580421076354344,
+        "trace_cycle": false,
+        "trace_requests": 2800,
+        "trace_assignment": "shared_sequential",
+        "unique_request_ids": 2053,
+        "trace_exhausted_workers": 0,
+        "concurrency": 256
+      },
+      "qwen3-8b_suffix_k16_cache_on_b256_r3/conc256": {
+        "window": [
+          10.0,
+          60.0
+        ],
+        "tokens_per_s": 9474.78,
+        "n_requests_inside": 722,
+        "errors": 0,
+        "request_steps": 264239,
+        "tau_obs": 1.792842843032255,
+        "tpot_p50": 0.02645217266533919,
+        "tokens_per_chunk": 1.828966894977169,
+        "running_mean": 253.96938775510205,
+        "kv_usage_max": 0.31186206335651256,
+        "preemptions": 0.0,
+        "sd_mean_accept_len": 1.8311248774187376,
+        "step_ms": 48.05675690475328,
+        "step_ms_from_tau": 49.0828983914321,
+        "trace_cycle": false,
+        "trace_requests": 2800,
+        "trace_assignment": "shared_sequential",
+        "unique_request_ids": 1322,
+        "trace_exhausted_workers": 0,
+        "concurrency": 256
+      }
+    }
+  },
+  {
+    "run": "review_dtype_matched_controls_20261116",
+    "local_directory": "/data/260010071/CSCI5540_Project/results/h100/review_dtype_matched_controls_20261116",
+    "plan": {
+      "purpose": "Matched shared-sequential controls for the 2x2 quantization/dtype diagnosis.",
+      "trace": "/data/260010071/CSCI5540_Project/results/h100/review_dtype_matched_controls_20261116/trace",
+      "trace_cycle": false,
+      "max_tokens": 1024,
+      "bench_s": 60,
+      "bench_warmup_s": 10,
+      "stop_on_baseline_failure": true,
+      "server_defaults": {
+        "gpu_util": 0.9,
+        "max_model_len": 8192,
+        "max_num_seqs": 256,
+        "dtype": "auto",
+        "kv_cache_dtype": "auto",
+        "prefix_caching": false,
+        "startup_timeout": 1800
+      },
+      "servers": [
+        {
+          "name": "awq_fp16_shared_dflash_compiled_r1",
+          "target": "qwen3-8b-awq",
+          "dtype": "float16",
+          "method": "dflash",
+          "k": 8,
+          "concurrency": [
+            16
+          ]
+        },
+        {
+          "name": "unquantized_bf16_shared_dflash_compiled_r1",
+          "target": "qwen3-8b",
+          "dtype": "bfloat16",
+          "method": "dflash",
+          "k": 8,
+          "concurrency": [
+            16
+          ]
+        }
+      ]
+    },
+    "identity": {
+      "plans": [
+        "tierA_qwen3-8b_full_auto",
+        "tierA_qwen3-8b-awq_full_auto"
+      ],
+      "models": "/data/260010071/CSCI5540_Project/work/h100/models",
+      "data": "/data/260010071/CSCI5540_Project/work/h100/data/instructcoder/valid.json",
+      "data_sha256": "22e82c0fd4188083f287412d0f7f9f9f8f50919d04f9af9f4f3c439f6c55447b",
+      "model_files": {
+        "Qwen/Qwen3-8B": {
+          "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+          "config_sha256": "f7c4eadfbbf522470667b797a3c89be2524832d2d599797248dc304fff447c30",
+          "shards": {
+            "model-00001-of-00005.safetensors": 3996250744,
+            "model-00002-of-00005.safetensors": 3993160032,
+            "model-00003-of-00005.safetensors": 3959604768,
+            "model-00004-of-00005.safetensors": 3187841392,
+            "model-00005-of-00005.safetensors": 1244659840
+          },
+          "index_sha256": "f9fdbcb91c23971c13ec5d5f2573d2349e8f61f2f049371ec699281748fdb1bc"
+        },
+        "Qwen/Qwen3-8B-AWQ": {
+          "revision": "4da05a8edb55c6046cce958586c33b61da07bb79",
+          "config_sha256": "7457674d8044143cd4159e47deecf28fd6698a9826569094b60d7bead8f351ee",
+          "shards": {
+            "model-00001-of-00002.safetensors": 4853922024,
+            "model-00002-of-00002.safetensors": 1244659840
+          },
+          "index_sha256": "ad18bc45a440aea0a3298ddfd41d01c48eb9afbd94345f6176c4290e1b524175"
+        },
+        "z-lab/Qwen3-8B-DFlash-b16": {
+          "revision": "9b41424b7109f9c5413454f481b09a82b85333f4",
+          "config_sha256": "9834d608c9ca53d5548b415471ae9e8ebc9aab6cedfc2a7af95b6bd097373102",
+          "shards": {
+            "model.safetensors": 2097259104
+          }
+        }
+      },
+      "source_sha256": {
+        "bench/agreement.py": "61b4462e92ecda19f3bfaaf9eb4913bcba176ae6d6fa76f4289d5f5977e96974",
+        "bench/calibrate.py": "8e48f1fc4a67af492e6645abb174d1373de4edb0abea0e7620bf7e71bcaa4030",
+        "bench/client.py": "b9858ac7b9c025fc9d3202a70dddae55951d25d9ac32838b5734a1c2fec0db66",
+        "bench/compare.py": "3bc06dc20d799bb9309574bd9c986652daedefc10476b9b3f98a6658059c907f",
+        "bench/criterion.py": "fe76bf1a4982c06cf552e2a92e4c567cd18897954edfe64ed2e29831a7b1a6e1",
+        "bench/export_summaries.py": "2e55ca74c4bc607c1b6d2f7e8557374c8c0e423348d7b8595cf887d2b639b259",
+        "bench/lifecycle.py": "06235519af0704891e6d890243f1c721c45ba6d30a83655a2221a68f0a3ea3a4",
+        "bench/metrics.py": "f99883ab59d217694f375a4b4eb660d06f61dec65f72b55ef9a3b26670578a0f",
+        "bench/microbench.py": "f307854f21e4455df9249544a4302f66f99a6e1b01cc7b06a80099280f0f597a",
+        "bench/reschedule.py": "db8631bcb8268d5b5732be126f77bf1d526716498f6aa1b37aeb2bfd5256e96a",
+        "bench/run_cells.py": "def12ed90bc62cbc8844e002c2d62f6339eccaff01cddbd3b358892849d592a0",
+        "bench/server.py": "f9c2f6ab8b0a8f55d6c0aa46b706bbce47fda4731cce8c36f4ac750008046612",
+        "bench/speedup.py": "047ce28d84bae2cd2affda442f303ed5162103060b8fcf1aaadfdcbbf53b4330",
+        "bench/workload.py": "71d9dc9b2f274e6eb0521d5fb845ca73fff83a826c0d5dc8417e262d3379dd31",
+        "members/Hetailang/run_comparison_experiments.py": "139aaf9f251bc33c0a5140c122d7491fdf93a432ac60cbb307611fe63c99fd3e",
+        "members/Hetailang/run_awq_experiments.py": "c026886d1c79aa4415c0a64c8c9fedcf88717a47e7107bbc3204241499bf0dcd",
+        "members/Hetailang/run_lifecycle_smoke.py": "04c57fed41f34787df9618d526535d15d3c97a1b9c5f944ca8ca3189cc624c5a",
+        "members/Hetailang/download_assets.py": "7e0578eb514f8dbb5cc4ab683f479867580e660ce326527bd28d73cd5792d1ff",
+        "members/Hetailang/plans/h200_comparison/manifest.json": "536b87caffca2fbfec6b88fe5763cc1dd053e9358ded344b5d6025a38724b109",
+        "members/Hetailang/plans/h200_comparison/tierA_qwen3-8b_full_auto.json": "bbf0a328cb65bab3d631eb7b85ee07fb5e8866fcda2d0fda716dc3cad8064525",
+        "members/Hetailang/plans/h200_comparison/tierA_qwen3-8b-awq_full_auto.json": "b6b6b9afd4e8f6cabca0674e20ad531d342f91ef3170f8ff4e0818180f5096e8"
+      },
+      "plan": {
+        "purpose": "Matched shared-sequential controls for the 2x2 quantization/dtype diagnosis.",
+        "trace": "/data/260010071/CSCI5540_Project/results/h100/review_dtype_matched_controls_20261116/trace",
+        "trace_cycle": false,
+        "max_tokens": 1024,
+        "bench_s": 60,
+        "bench_warmup_s": 10,
+        "stop_on_baseline_failure": true,
+        "server_defaults": {
+          "gpu_util": 0.9,
+          "max_model_len": 8192,
+          "max_num_seqs": 256,
+          "dtype": "auto",
+          "kv_cache_dtype": "auto",
+          "prefix_caching": false,
+          "startup_timeout": 1800
+        },
+        "servers": [
+          {
+            "name": "awq_fp16_shared_dflash_compiled_r1",
+            "target": "qwen3-8b-awq",
+            "dtype": "float16",
+            "method": "dflash",
+            "k": 8,
+            "concurrency": [
+              16
+            ]
+          },
+          {
+            "name": "unquantized_bf16_shared_dflash_compiled_r1",
+            "target": "qwen3-8b",
+            "dtype": "bfloat16",
+            "method": "dflash",
+            "k": 8,
+            "concurrency": [
+              16
+            ]
+          }
+        ]
+      },
+      "driver_sha256": "43f87f31563b62ca0b8e12e915cc8cc8affea72656ed1c6f46c6158836d56a4e"
+    },
+    "environment": {
+      "time_utc": "2026-11-16T05:17:31.960852+00:00",
+      "python": "3.11.15 (main, Apr  7 2026, 20:48:58) [Clang 22.1.1 ]",
+      "executable": "/data/260010071/CSCI5540_Project/.venv/bin/python",
+      "torch_cuda": "13.0",
+      "idle_memory_mib": [
+        0
+      ],
+      "gpu": "NVIDIA H100 80GB HBM3, GPU-8da8abfd-5f6d-c926-6a6f-39c6a1ddd8bb, 580.95.05, 81559, 700.00, 9.0",
+      "packages": {
+        "torch": "2.13.0",
+        "vllm": "0.32.0",
+        "transformers": "5.19.0",
+        "flashinfer-python": "0.7.0.post1",
+        "arctic-inference": "0.3.0",
+        "numpy": "2.3.5",
+        "aiohttp": "3.14.5"
+      },
+      "code_commit": "9b150132486ecc464cbf0d05fc14a713f4db7cb7",
+      "worktree_status": " M bench/microbench.py\n M bench/run_cells.py\n M members/Hetailang/README.md\n M members/Hetailang/slides/README.md\n M tests/test_fake_server.py\n?? members/Hetailang/analyze_review_retests.py\n?? members/Hetailang/docs/H100_REVIEW_RETESTS_20261116.md\n?? members/Hetailang/docs/PROPOSAL_AUDIT_20261116.md\n?? members/Hetailang/provenance/review_retests_20261116/\n?? members/Hetailang/run_review_retests.py\n?? members/Hetailang/summaries/proposal_audit_20261116/\n?? members/Hetailang/summaries/review_retests_20261116/\n?? members/Hetailang/tests/test_review_retests.py\n?? proxy_bashrc.sh\n",
+      "reference_commit": "334ba582883240dd49591356dab7de79c233e675",
+      "code_sha256": {
+        "bench/agreement.py": "61b4462e92ecda19f3bfaaf9eb4913bcba176ae6d6fa76f4289d5f5977e96974",
+        "bench/calibrate.py": "8e48f1fc4a67af492e6645abb174d1373de4edb0abea0e7620bf7e71bcaa4030",
+        "bench/client.py": "b9858ac7b9c025fc9d3202a70dddae55951d25d9ac32838b5734a1c2fec0db66",
+        "bench/compare.py": "3bc06dc20d799bb9309574bd9c986652daedefc10476b9b3f98a6658059c907f",
+        "bench/criterion.py": "fe76bf1a4982c06cf552e2a92e4c567cd18897954edfe64ed2e29831a7b1a6e1",
+        "bench/export_summaries.py": "2e55ca74c4bc607c1b6d2f7e8557374c8c0e423348d7b8595cf887d2b639b259",
+        "bench/lifecycle.py": "06235519af0704891e6d890243f1c721c45ba6d30a83655a2221a68f0a3ea3a4",
+        "bench/metrics.py": "f99883ab59d217694f375a4b4eb660d06f61dec65f72b55ef9a3b26670578a0f",
+        "bench/microbench.py": "f307854f21e4455df9249544a4302f66f99a6e1b01cc7b06a80099280f0f597a",
+        "bench/reschedule.py": "db8631bcb8268d5b5732be126f77bf1d526716498f6aa1b37aeb2bfd5256e96a",
+        "bench/run_cells.py": "def12ed90bc62cbc8844e002c2d62f6339eccaff01cddbd3b358892849d592a0",
+        "bench/server.py": "f9c2f6ab8b0a8f55d6c0aa46b706bbce47fda4731cce8c36f4ac750008046612",
+        "bench/speedup.py": "047ce28d84bae2cd2affda442f303ed5162103060b8fcf1aaadfdcbbf53b4330",
+        "bench/workload.py": "71d9dc9b2f274e6eb0521d5fb845ca73fff83a826c0d5dc8417e262d3379dd31",
+        "members/Hetailang/run_lifecycle_smoke.py": "04c57fed41f34787df9618d526535d15d3c97a1b9c5f944ca8ca3189cc624c5a",
+        "members/Hetailang/plans/lifecycle_qwen3-8b-awq.json": "030c6b1cbfa8a12203523bbb5f1d1964fa16d418fab7f156b0bf768e0b472830"
+      },
+      "runtime_environment": {
+        "HF_HOME": "/data/260010071/huggingface",
+        "HF_HUB_OFFLINE": "1",
+        "CUDA_VISIBLE_DEVICES": "0",
+        "VLLM_CACHE_ROOT": "/data/260010071/CSCI5540_Project/work/h100/review_runtime_cache/vllm",
+        "FLASHINFER_WORKSPACE_BASE": "/data/260010071/CSCI5540_Project/work/h100/review_runtime_cache/flashinfer",
+        "CUDA_CACHE_PATH": "/data/260010071/CSCI5540_Project/work/h100/review_runtime_cache/cuda"
+      },
+      "fp16_bf16_cuda_checks": true
+    },
+    "command": [
+      "/data/260010071/CSCI5540_Project/.venv/bin/python",
+      "/data/260010071/CSCI5540_Project/results/h100/review_dtype_matched_controls_20261116/source/bench/run_cells.py",
+      "--plan",
+      "/data/260010071/CSCI5540_Project/results/h100/review_dtype_matched_controls_20261116/plan.json",
+      "--models",
+      "/data/260010071/CSCI5540_Project/work/h100/models",
+      "--out",
+      "/data/260010071/CSCI5540_Project/results/h100/review_dtype_matched_controls_20261116/runs",
+      "--port",
+      "8010",
+      "--strict",
+      "--fail-fast",
+      "--heartbeat",
+      "20"
+    ],
+    "trace": {
+      "dataset": "instructcoder",
+      "data": "/data/260010071/huggingface/hub/datasets--likaixin--InstructCoder/blobs/0b6ae99a057831f016258df3f564f826f5996302",
+      "data_sha256": "22e82c0fd4188083f287412d0f7f9f9f8f50919d04f9af9f4f3c439f6c55447b",
+      "tokenizer": "/data/260010071/CSCI5540_Project/work/h100/models/Qwen--Qwen3-8B-AWQ",
+      "n": 2800,
+      "seed": 5540,
+      "part": "main",
+      "min_input_tokens": 0,
+      "max_input_tokens": 4096,
+      "strata_bounds": [
+        256,
+        1024
+      ],
+      "skipped_placeholders": 0,
+      "skipped_too_long": 0,
+      "skipped_too_short": 0,
+      "input_tokens": {
+        "p10": 78.0,
+        "p50": 125.0,
+        "p90": 217.0,
+        "max": 508
+      },
+      "strata_counts": [
+        2658,
+        142,
+        0
+      ],
+      "arrival": "poisson, unit rate; replay scales t_unit by 1/rate",
+      "sampled_before_dedup": 2800,
+      "removed_duplicate_prompts": 0,
+      "requests_sha256": "310e018f00939f7b238dbf7646f49d4a24d0ff2cd23e6b2c479430735e72f345",
+      "replay": "shared sequential unique stream; exhaustion invalidates cell"
+    },
+    "model_revisions": "AngelSlim/Qwen3-32B_eagle3 74789e1a6a4b705a71d040315d911b58fb2a80ef\nAngelSlim/Qwen3-8B_eagle3 9629dfce7a4a10564dd48d3e5485c3976095653c\nQwen/Qwen3-0.6B c1899de289a04d12100db370d81485cdf75e47ca\nQwen/Qwen3-32B 9216db5781bf21249d130ec9da846c4624c16137\nQwen/Qwen3-8B b968826d9c46dd6066d109eabc6255188de91218\nQwen/Qwen3-8B-AWQ 4da05a8edb55c6046cce958586c33b61da07bb79\nlikaixin/InstructCoder 6a778a720284d6520b56bd03d5c3070930d41071\nz-lab/Qwen3-8B-DFlash-b16 9b41424b7109f9c5413454f481b09a82b85333f4\n",
+    "source_sha256": {
+      "source/driver.py": "43f87f31563b62ca0b8e12e915cc8cc8affea72656ed1c6f46c6158836d56a4e",
+      "source/bench/agreement.py": "61b4462e92ecda19f3bfaaf9eb4913bcba176ae6d6fa76f4289d5f5977e96974",
+      "source/bench/calibrate.py": "8e48f1fc4a67af492e6645abb174d1373de4edb0abea0e7620bf7e71bcaa4030",
+      "source/bench/client.py": "b9858ac7b9c025fc9d3202a70dddae55951d25d9ac32838b5734a1c2fec0db66",
+      "source/bench/compare.py": "3bc06dc20d799bb9309574bd9c986652daedefc10476b9b3f98a6658059c907f",
+      "source/bench/criterion.py": "fe76bf1a4982c06cf552e2a92e4c567cd18897954edfe64ed2e29831a7b1a6e1",
+      "source/bench/export_summaries.py": "2e55ca74c4bc607c1b6d2f7e8557374c8c0e423348d7b8595cf887d2b639b259",
+      "source/bench/lifecycle.py": "06235519af0704891e6d890243f1c721c45ba6d30a83655a2221a68f0a3ea3a4",
+      "source/bench/metrics.py": "f99883ab59d217694f375a4b4eb660d06f61dec65f72b55ef9a3b26670578a0f",
+      "source/bench/microbench.py": "f307854f21e4455df9249544a4302f66f99a6e1b01cc7b06a80099280f0f597a",
+      "source/bench/reschedule.py": "db8631bcb8268d5b5732be126f77bf1d526716498f6aa1b37aeb2bfd5256e96a",
+      "source/bench/run_cells.py": "def12ed90bc62cbc8844e002c2d62f6339eccaff01cddbd3b358892849d592a0",
+      "source/bench/server.py": "f9c2f6ab8b0a8f55d6c0aa46b706bbce47fda4731cce8c36f4ac750008046612",
+      "source/bench/speedup.py": "047ce28d84bae2cd2affda442f303ed5162103060b8fcf1aaadfdcbbf53b4330",
+      "source/bench/workload.py": "71d9dc9b2f274e6eb0521d5fb845ca73fff83a826c0d5dc8417e262d3379dd31"
+    },
+    "run_summary": {
+      "servers": 2,
+      "ran": 2,
+      "passed": 2,
+      "complete": true,
+      "resumed": 0,
+      "unhealthy": [],
+      "failed_cells": [],
+      "skipped_at_deadline": [],
+      "skipped": [],
+      "blocked": null
+    },
+    "run_log": [
+      {
+        "name": "awq_fp16_shared_dflash_compiled_r1",
+        "fingerprint": "714c8dcc10acf54c255a81921dfc22c5622d63f507cbd1213ac451095bb86ce9",
+        "healthy": true,
+        "capacity": {
+          "kv_cache_tokens": "385,072",
+          "max_concurrency": [
+            "8,192",
+            "47.01"
+          ],
+          "available_kv_gib": "60.23",
+          "model_weights_gib": "7.86"
+        },
+        "cells": [
+          {
+            "concurrency": 16,
+            "returncode": 0,
+            "seconds": 65.2,
+            "stdout": "{\"concurrency\": 16, \"n\": 232, \"errors\": 0, \"tokens_per_s\": 1872.5}\n",
+            "stderr": "",
+            "validation": {
+              "ok": true,
+              "n": 232,
+              "invalid": 0,
+              "expected": null
+            }
+          }
+        ],
+        "gpu_mem_before": [
+          0
+        ],
+        "cleanup_ok": true,
+        "failure": null,
+        "gpu_mem_serving": [
+          72425
+        ],
+        "gpu_total_gib": null,
+        "memory": {
+          "gpu_util": 0.9,
+          "num_gpu_blocks": null
+        },
+        "server_returncode": 0,
+        "gpu_mem_after": [
+          0
+        ]
+      },
+      {
+        "name": "unquantized_bf16_shared_dflash_compiled_r1",
+        "fingerprint": "fbb099e57d7cd11970be800985b5ae3f1877d14b7c33b4e6f20e7f8a921e251b",
+        "healthy": true,
+        "capacity": {
+          "kv_cache_tokens": "325,056",
+          "max_concurrency": [
+            "8,192",
+            "39.68"
+          ],
+          "available_kv_gib": "50.84",
+          "model_weights_gib": "17.3"
+        },
+        "cells": [
+          {
+            "concurrency": 16,
+            "returncode": 0,
+            "seconds": 63.6,
+            "stdout": "{\"concurrency\": 16, \"n\": 770, \"errors\": 0, \"tokens_per_s\": 6292.9}\n",
+            "stderr": "",
+            "validation": {
+              "ok": true,
+              "n": 770,
+              "invalid": 0,
+              "expected": null
+            }
+          }
+        ],
+        "gpu_mem_before": [
+          0
+        ],
+        "cleanup_ok": true,
+        "failure": null,
+        "gpu_mem_serving": [
+          72381
+        ],
+        "gpu_total_gib": null,
+        "memory": {
+          "gpu_util": 0.9,
+          "num_gpu_blocks": null
+        },
+        "server_returncode": 0,
+        "gpu_mem_after": [
+          0
+        ]
+      }
+    ],
+    "server_commands": {
+      "awq_fp16_shared_dflash_compiled_r1": {
+        "method": "dflash",
+        "k": 8,
+        "target": "qwen3-8b-awq",
+        "spec_config": {
+          "method": "dflash",
+          "model": "/data/260010071/CSCI5540_Project/work/h100/models/z-lab--Qwen3-8B-DFlash-b16",
+          "num_speculative_tokens": 8
+        },
+        "args": [
+          "/data/260010071/CSCI5540_Project/.venv/bin/python",
+          "-m",
+          "vllm.entrypoints.openai.api_server",
+          "--model",
+          "/data/260010071/CSCI5540_Project/work/h100/models/Qwen--Qwen3-8B-AWQ",
+          "--served-model-name",
+          "qwen3-8b-awq",
+          "--port",
+          "8010",
+          "--dtype",
+          "float16",
+          "--seed",
+          "0",
+          "--gpu-memory-utilization",
+          "0.9000",
+          "--max-model-len",
+          "8192",
+          "--max-num-seqs",
+          "256",
+          "--kv-cache-dtype",
+          "auto",
+          "--no-enable-prefix-caching",
+          "--speculative-config",
+          "{\"method\": \"dflash\", \"model\": \"/data/260010071/CSCI5540_Project/work/h100/models/z-lab--Qwen3-8B-DFlash-b16\", \"num_speculative_tokens\": 8}"
+        ],
+        "env": {},
+        "pid": 34565,
+        "healthy": true,
+        "startup_s": 184.13666367530823,
+        "returncode": null,
+        "capacity": {
+          "kv_cache_tokens": "385,072",
+          "max_concurrency": [
+            "8,192",
+            "47.01"
+          ],
+          "available_kv_gib": "60.23",
+          "model_weights_gib": "7.86"
+        },
+        "failure": null
+      },
+      "unquantized_bf16_shared_dflash_compiled_r1": {
+        "method": "dflash",
+        "k": 8,
+        "target": "qwen3-8b",
+        "spec_config": {
+          "method": "dflash",
+          "model": "/data/260010071/CSCI5540_Project/work/h100/models/z-lab--Qwen3-8B-DFlash-b16",
+          "num_speculative_tokens": 8
+        },
+        "args": [
+          "/data/260010071/CSCI5540_Project/.venv/bin/python",
+          "-m",
+          "vllm.entrypoints.openai.api_server",
+          "--model",
+          "/data/260010071/CSCI5540_Project/work/h100/models/Qwen--Qwen3-8B",
+          "--served-model-name",
+          "qwen3-8b",
+          "--port",
+          "8010",
+          "--dtype",
+          "bfloat16",
+          "--seed",
+          "0",
+          "--gpu-memory-utilization",
+          "0.9000",
+          "--max-model-len",
+          "8192",
+          "--max-num-seqs",
+          "256",
+          "--kv-cache-dtype",
+          "auto",
+          "--no-enable-prefix-caching",
+          "--speculative-config",
+          "{\"method\": \"dflash\", \"model\": \"/data/260010071/CSCI5540_Project/work/h100/models/z-lab--Qwen3-8B-DFlash-b16\", \"num_speculative_tokens\": 8}"
+        ],
+        "env": {},
+        "pid": 35476,
+        "healthy": true,
+        "startup_s": 206.13392615318298,
+        "returncode": null,
+        "capacity": {
+          "kv_cache_tokens": "325,056",
+          "max_concurrency": [
+            "8,192",
+            "39.68"
+          ],
+          "available_kv_gib": "50.84",
+          "model_weights_gib": "17.3"
+        },
+        "failure": null
+      }
+    },
+    "cell_summaries": {
+      "awq_fp16_shared_dflash_compiled_r1/conc16": {
+        "window": [
+          10.0,
+          60.0
+        ],
+        "tokens_per_s": 1872.54,
+        "n_requests_inside": 167,
+        "errors": 0,
+        "request_steps": 72957,
+        "tau_obs": 1.283317570623792,
+        "tpot_p50": 0.010225939560439564,
+        "tokens_per_chunk": 1.0778947368421052,
+        "running_mean": 15.95959595959596,
+        "kv_usage_max": 0.023560209424083767,
+        "preemptions": 0.0,
+        "sd_mean_accept_len": 1.2865671641791045,
+        "step_ms": 10.937672848113245,
+        "step_ms_from_tau": 10.9653690255918,
+        "trace_cycle": false,
+        "trace_requests": 2800,
+        "trace_assignment": "shared_sequential",
+        "unique_request_ids": 232,
+        "trace_exhausted_workers": 0,
+        "concurrency": 16
+      },
+      "unquantized_bf16_shared_dflash_compiled_r1/conc16": {
+        "window": [
+          10.0,
+          60.0
+        ],
+        "tokens_per_s": 6292.86,
+        "n_requests_inside": 622,
+        "errors": 0,
+        "request_steps": 81159,
+        "tau_obs": 3.8768713266550843,
+        "tpot_p50": 0.0024203163573883165,
+        "tokens_per_chunk": 3.9671350129198966,
+        "running_mean": 15.797979797979798,
+        "kv_usage_max": 0.0337189269013044,
+        "preemptions": 0.0,
+        "sd_mean_accept_len": 3.9159890583430133,
+        "step_ms": 9.732734384344186,
+        "step_ms_from_tau": 9.830937925333291,
+        "trace_cycle": false,
+        "trace_requests": 2800,
+        "trace_assignment": "shared_sequential",
+        "unique_request_ids": 770,
+        "trace_exhausted_workers": 0,
+        "concurrency": 16
+      }
+    }
+  }
+]

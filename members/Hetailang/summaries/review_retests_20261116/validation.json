@@ -1,0 +1,78 @@
+{
+  "generated_at_utc": "2026-11-16T05:26:35.025830+00:00",
+  "runs": [
+    "/data/260010071/CSCI5540_Project/results/h100/review_diagnostic_20261116_v2",
+    "/data/260010071/CSCI5540_Project/results/h100/review_dtype_20261116",
+    "/data/260010071/CSCI5540_Project/results/h100/review_suffix_20261116_v2",
+    "/data/260010071/CSCI5540_Project/results/h100/review_dtype_matched_controls_20261116"
+  ],
+  "planned_cells": 27,
+  "all_phases_complete": true,
+  "cells": 27,
+  "valid": 27,
+  "requests": 26697,
+  "errors": 0,
+  "duplicate_ids": 0,
+  "exhausted_cells": 0,
+  "phases": [
+    {
+      "run": "review_diagnostic_20261116_v2",
+      "servers": 5,
+      "ran": 5,
+      "passed": 5,
+      "complete": true,
+      "resumed": 0,
+      "unhealthy": [],
+      "failed_cells": [],
+      "skipped_at_deadline": [],
+      "skipped": [],
+      "blocked": null
+    },
+    {
+      "run": "review_dtype_20261116",
+      "servers": 2,
+      "ran": 2,
+      "passed": 2,
+      "complete": true,
+      "resumed": 0,
+      "unhealthy": [],
+      "failed_cells": [],
+      "skipped_at_deadline": [],
+      "skipped": [],
+      "blocked": null
+    },
+    {
+      "run": "review_suffix_20261116_v2",
+      "servers": 18,
+      "ran": 18,
+      "passed": 18,
+      "complete": true,
+      "resumed": 0,
+      "unhealthy": [],
+      "failed_cells": [],
+      "skipped_at_deadline": [],
+      "skipped": [],
+      "blocked": null
+    },
+    {
+      "run": "review_dtype_matched_controls_20261116",
+      "servers": 2,
+      "ran": 2,
+      "passed": 2,
+      "complete": true,
+      "resumed": 0,
+      "unhealthy": [],
+      "failed_cells": [],
+      "skipped_at_deadline": [],
+      "skipped": [],
+      "blocked": null
+    }
+  ],
+  "caveats": [
+    "Agreement measures identical text, not task accuracy.",
+    "Different request scheduling across methods can alter floating-point greedy outputs.",
+    "Default vLLM uses V1 for Suffix and V2 for AR/DFlash; AR ratios include this implementation difference.",
+    "Eager diagnostics have no compiled-AR speedup comparison.",
+    "Only named targets, k, batches and memory settings are covered."
+  ]
+}

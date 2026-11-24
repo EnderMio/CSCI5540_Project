@@ -1,0 +1,5 @@
+run,server,target,dtype,B,k,repeat,shared_prompts,shared_ids_sha256,output_tokens,positive_stream_chunks,tokens_per_positive_chunk,median_output_tokens,output_cap_hits
+review_dtype_20261116,awq_bf16_dflash_compiled_r1,qwen3-8b-awq,bfloat16,16,8,1,232,fb12abb06203ad5d8ee3decd2bf559794f08d299334bd0b16662b5601a7dd8bb,115880,30137,3.845107343133026,451.0,13
+review_dtype_20261116,unquantized_fp16_dflash_compiled_r1,qwen3-8b,float16,16,8,1,232,fb12abb06203ad5d8ee3decd2bf559794f08d299334bd0b16662b5601a7dd8bb,113732,91942,1.2369972373887885,435.0,13
+review_dtype_matched_controls_20261116,awq_fp16_shared_dflash_compiled_r1,qwen3-8b-awq,float16,16,8,1,232,fb12abb06203ad5d8ee3decd2bf559794f08d299334bd0b16662b5601a7dd8bb,117166,90920,1.2886713594368675,461.0,17
+review_dtype_matched_controls_20261116,unquantized_bf16_shared_dflash_compiled_r1,qwen3-8b,bfloat16,16,8,1,232,fb12abb06203ad5d8ee3decd2bf559794f08d299334bd0b16662b5601a7dd8bb,116041,29821,3.891251131752792,461.0,14

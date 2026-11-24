@@ -1,0 +1,45 @@
+name: csci5540-5060
+services:
+  bench:
+    build:
+      context: ../..
+      dockerfile: docker/5060/Dockerfile
+      args:
+        PIP_INDEX_URL: ${PIP_INDEX_URL:-https://pypi.org/simple/}
+        http_proxy: ${BUILD_HTTP_PROXY:-}
+        https_proxy: ${BUILD_HTTPS_PROXY:-}
+        no_proxy: ${BUILD_NO_PROXY:-localhost,127.0.0.1}
+    image: csci5540-5060:vllm032-torch213-cu130
+    init: true
+    stop_grace_period: 3m
+    gpus: all
+    ipc: host
+    shm_size: 8gb
+    working_dir: /workspace
+    environment:
+      HF_HOME: /cache/huggingface
+      VLLM_CACHE_ROOT: /cache/vllm
+      TRITON_CACHE_DIR: /cache/triton
+      TORCHINDUCTOR_CACHE_DIR: /cache/inductor
+      XDG_CACHE_HOME: /cache/xdg
+      CUDA_CACHE_PATH: /cache/cuda
+      FLASHINFER_WORKSPACE_BASE: /cache/flashinfer
+      HTTP_PROXY: ${RUNTIME_HTTP_PROXY:-}
+      HTTPS_PROXY: ${RUNTIME_HTTPS_PROXY:-}
+      http_proxy: ${RUNTIME_HTTP_PROXY:-}
+      https_proxy: ${RUNTIME_HTTPS_PROXY:-}
+      NO_PROXY: ${RUNTIME_NO_PROXY:-localhost,127.0.0.1}
+      no_proxy: ${RUNTIME_NO_PROXY:-localhost,127.0.0.1}
+      VLLM_NO_USAGE_STATS: "1"
+      DO_NOT_TRACK: "1"
+      TOKENIZERS_PARALLELISM: "false"
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+    volumes:
+      - ../..:/workspace
+      - ${MODEL_DIR:?Set MODEL_DIR in docker/5060/.env}:/models:ro
+      - ${DATA_DIR:?Set DATA_DIR in docker/5060/.env}:/data:ro
+      - runtime-cache:/cache
+    command: ["python", "scripts/preflight_rtx5060.py", "--runtime"]
+volumes:
+  runtime-cache:

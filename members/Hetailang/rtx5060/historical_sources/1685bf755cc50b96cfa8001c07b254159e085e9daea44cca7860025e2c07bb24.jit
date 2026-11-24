@@ -1,0 +1,15 @@
+# Add only missing compilation tools to the already measured runtime.
+# The launcher records and verifies the local base image ID around the build.
+ARG BASE_IMAGE=csci5540-5060:vllm032-torch213-cu130
+FROM ${BASE_IMAGE}
+ARG http_proxy
+ARG https_proxy
+ARG no_proxy
+RUN apt-get -o Acquire::Retries=3 update \
+    && apt-get install -y --no-install-recommends --no-upgrade \
+      cuda-nvcc-13-0=13.0.48-1 cuda-cudart-dev-13-0=13.0.48-1 cuda-cccl-13-0=13.0.50-1 \
+    && /usr/local/cuda/bin/nvcc --version \
+    && dpkg-query -W > /opt/experiment/jit-system-packages.txt \
+    && python -m pip freeze > /opt/experiment/jit-python-packages.txt \
+    && rm -rf /var/lib/apt/lists/*
+ENV MAX_JOBS=2

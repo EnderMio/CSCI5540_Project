@@ -27,8 +27,15 @@ The H100 study covers Qwen3-8B-AWQ, Qwen3-8B BF16 and Qwen3-32B BF16: 425 valid 
 | [`members/Hetailang/`](members/Hetailang/README.md) | H100 scripts, pinned H200 comparison plans, results, figures, environment records and reproduction instructions |
 | `docs/proposal.tex`, `docs/B300_PLAN.md`, `plans/b300/` | The current proposal; mihara-bot's B300 plan and its plans (Qwen3-8B / 32B, more SD methods and KV options) |
 | `tests/` | GPU-free tests of the pipeline (`python -m unittest discover -s tests -t tests`; see `tests/README.md`) |
+
 | `bench/` | The pipeline: workload sampling, vLLM server launch, replay client, metrics, comparison, microbenchmark |
 | `scripts/node_job.sh` | What runs on the GPU node |
+
+**RTX 5060 results (18 Nov 2026):** [Hetailang's report and data](members/Hetailang/rtx5060/README.md).
+443 measurement/calibration cells and 32,553 requests completed without request errors. Includes three-repeat
+offline/online sweeps, isolated Suffix cache controls, and explicit neural-method memory exclusions.
+FP8 doubles KV capacity but changes output agreement; quality and runtime-image limitations are documented.
+[Windows/WSL2 setup](docs/RTX5060_SETUP.md) and [reproduction commands](docker/5060/README.md).
 
 ## Results so far (EnderMio: Qwen3-4B on one RTX 3090)
 

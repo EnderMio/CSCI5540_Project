@@ -40,7 +40,8 @@ jobs = os.environ.get('HFD_JOBS', '5')
 
 def listing(repo, rev, dataset=False):
     kind = 'datasets/' if dataset else 'models/'
-    cmd = ['curl', '-fsSL', '--retry', '3', '-m', '60',
+    cmd = ['curl', '-fsSL', '--retry', '3', '--retry-all-errors', '--retry-delay', '2',
+           '--connect-timeout', '15', '-m', '60',
            f'{endpoint}/api/{kind}{repo}/revision/{rev}?blobs=true']
     for header in auth:
         cmd += ['-H', header]

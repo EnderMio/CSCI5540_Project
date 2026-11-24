@@ -1,0 +1,84 @@
+{
+  "checked_at": "2026-11-17T01:46:35.792980+00:00",
+  "passed": true,
+  "checks": [
+    {
+      "path": "/models/Qwen--Qwen3-8B-AWQ/model-00001-of-00002.safetensors",
+      "expected_sha256": "6e112429856bc65e3837a9f38d6f6b71ffdda832cb46299a12f4fa8f6352516e",
+      "bytes": 4853922024,
+      "sha256": "6e112429856bc65e3837a9f38d6f6b71ffdda832cb46299a12f4fa8f6352516e",
+      "passed": true
+    },
+    {
+      "path": "/models/Qwen--Qwen3-8B-AWQ/model-00002-of-00002.safetensors",
+      "expected_sha256": "20c2d6366ab85c90786ccdd829cd2b9e7d30ef3b2ebbb998280e7e4014b542ff",
+      "bytes": 1244659840,
+      "sha256": "20c2d6366ab85c90786ccdd829cd2b9e7d30ef3b2ebbb998280e7e4014b542ff",
+      "passed": true
+    },
+    {
+      "path": "/models/Qwen--Qwen3-0.6B/model.safetensors",
+      "expected_sha256": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
+      "bytes": 1503300328,
+      "sha256": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
+      "passed": true
+    },
+    {
+      "path": "/models/AngelSlim--Qwen3-8B_eagle3/pytorch_model.bin",
+      "expected_sha256": "048b9c4ada5fc26a7fe35086446f6013bb91ab9336c49ea38e519cffed43fe74",
+      "bytes": 799493246,
+      "sha256": "048b9c4ada5fc26a7fe35086446f6013bb91ab9336c49ea38e519cffed43fe74",
+      "passed": true
+    },
+    {
+      "path": "/models/z-lab--Qwen3-8B-DFlash-b16/model.safetensors",
+      "expected_sha256": "c702878094f38ad5843e6ac40b327720b3147ffbf669a5d9ca1974865ca6c080",
+      "bytes": 2097259104,
+      "sha256": "c702878094f38ad5843e6ac40b327720b3147ffbf669a5d9ca1974865ca6c080",
+      "passed": true
+    },
+    {
+      "path": "/data/instructcoder/valid.json",
+      "expected_sha256": "22e82c0fd4188083f287412d0f7f9f9f8f50919d04f9af9f4f3c439f6c55447b",
+      "bytes": 7299209,
+      "sha256": "22e82c0fd4188083f287412d0f7f9f9f8f50919d04f9af9f4f3c439f6c55447b",
+      "passed": true
+    },
+    {
+      "path": "/models/Qwen--Qwen3-8B-AWQ/tokenizer.json",
+      "expected_sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "bytes": 11422654,
+      "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "passed": true
+    },
+    {
+      "path": "/models/Qwen--Qwen3-8B-AWQ/tokenizer_config.json",
+      "expected_sha256": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+      "bytes": 9732,
+      "sha256": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+      "passed": true
+    },
+    {
+      "path": "/models/Qwen--Qwen3-0.6B/tokenizer.json",
+      "expected_sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "bytes": 11422654,
+      "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "passed": true
+    },
+    {
+      "path": "/models/Qwen--Qwen3-0.6B/tokenizer_config.json",
+      "expected_sha256": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+      "bytes": 9732,
+      "sha256": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+      "passed": true
+    }
+  ],
+  "revisions": {
+    "Qwen/Qwen3-8B-AWQ": "4da05a8edb55c6046cce958586c33b61da07bb79",
+    "Qwen/Qwen3-0.6B": "c1899de289a04d12100db370d81485cdf75e47ca",
+    "AngelSlim/Qwen3-8B_eagle3": "9629dfce7a4a10564dd48d3e5485c3976095653c",
+    "z-lab/Qwen3-8B-DFlash-b16": "9b41424b7109f9c5413454f481b09a82b85333f4",
+    "likaixin/InstructCoder": "6a778a720284d6520b56bd03d5c3070930d41071"
+  },
+  "errors": []
+}

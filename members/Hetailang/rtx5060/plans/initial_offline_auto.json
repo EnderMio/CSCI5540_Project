@@ -1,0 +1,2399 @@
+{
+  "server_defaults": {
+    "target": "qwen3-8b-awq",
+    "gpu_util": 0.86,
+    "max_model_len": 4096,
+    "max_num_seqs": 8,
+    "dtype": "auto",
+    "kv_cache_dtype": "auto",
+    "prefix_caching": false,
+    "extra_args": [
+      "--max-num-batched-tokens",
+      "512",
+      "--enforce-eager"
+    ]
+  },
+  "sampling": {
+    "temperature": 0.0
+  },
+  "max_tokens": 1024,
+  "purpose": "One fresh server per B/config/repeat; B is offered concurrency, not actual engine batch size (max_num_seqs=8).",
+  "trace": "traces/rtx5060/main_r1",
+  "trace_cycle": false,
+  "bench_s": 60,
+  "bench_warmup_s": 10,
+  "servers": [
+    {
+      "name": "ar_auto_b1_r1_warmup",
+      "method": "ar",
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r1"
+    },
+    {
+      "name": "ar_auto_b1_r1",
+      "method": "ar",
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r1",
+      "concurrency": [
+        1
+      ]
+    },
+    {
+      "name": "ngram_gpu_k2_auto_b1_r1_warmup",
+      "method": "ngram_gpu",
+      "k": 2,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r1"
+    },
+    {
+      "name": "ngram_gpu_k2_auto_b1_r1",
+      "method": "ngram_gpu",
+      "k": 2,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r1",
+      "concurrency": [
+        1
+      ]
+    },
+    {
+      "name": "ngram_gpu_k4_auto_b1_r1_warmup",
+      "method": "ngram_gpu",
+      "k": 4,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r1"
+    },
+    {
+      "name": "ngram_gpu_k4_auto_b1_r1",
+      "method": "ngram_gpu",
+      "k": 4,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r1",
+      "concurrency": [
+        1
+      ]
+    },
+    {
+      "name": "ngram_gpu_k8_auto_b1_r1_warmup",
+      "method": "ngram_gpu",
+      "k": 8,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r1"
+    },
+    {
+      "name": "ngram_gpu_k8_auto_b1_r1",
+      "method": "ngram_gpu",
+      "k": 8,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r1",
+      "concurrency": [
+        1
+      ]
+    },
+    {
+      "name": "suffix_k8_cache_off_auto_b1_r1_warmup",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 0
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r1"
+    },
+    {
+      "name": "suffix_k8_cache_off_auto_b1_r1",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 0
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r1",
+      "concurrency": [
+        1
+      ]
+    },
+    {
+      "name": "suffix_k8_cache_on_auto_b1_r1_warmup",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 10000
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r1"
+    },
+    {
+      "name": "suffix_k8_cache_on_auto_b1_r1",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 10000
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r1",
+      "concurrency": [
+        1
+      ]
+    },
+    {
+      "name": "suffix_k16_cache_off_auto_b1_r1_warmup",
+      "method": "suffix",
+      "k": 16,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 0
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r1"
+    },
+    {
+      "name": "suffix_k16_cache_off_auto_b1_r1",
+      "method": "suffix",
+      "k": 16,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 0
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r1",
+      "concurrency": [
+        1
+      ]
+    },
+    {
+      "name": "suffix_k16_cache_on_auto_b1_r1_warmup",
+      "method": "suffix",
+      "k": 16,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 10000
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r1"
+    },
+    {
+      "name": "suffix_k16_cache_on_auto_b1_r1",
+      "method": "suffix",
+      "k": 16,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 10000
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r1",
+      "concurrency": [
+        1
+      ]
+    },
+    {
+      "name": "ar_auto_b4_r1_warmup",
+      "method": "ar",
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r1"
+    },
+    {
+      "name": "ar_auto_b4_r1",
+      "method": "ar",
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r1",
+      "concurrency": [
+        4
+      ]
+    },
+    {
+      "name": "ngram_gpu_k2_auto_b4_r1_warmup",
+      "method": "ngram_gpu",
+      "k": 2,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r1"
+    },
+    {
+      "name": "ngram_gpu_k2_auto_b4_r1",
+      "method": "ngram_gpu",
+      "k": 2,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r1",
+      "concurrency": [
+        4
+      ]
+    },
+    {
+      "name": "ngram_gpu_k4_auto_b4_r1_warmup",
+      "method": "ngram_gpu",
+      "k": 4,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r1"
+    },
+    {
+      "name": "ngram_gpu_k4_auto_b4_r1",
+      "method": "ngram_gpu",
+      "k": 4,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r1",
+      "concurrency": [
+        4
+      ]
+    },
+    {
+      "name": "ngram_gpu_k8_auto_b4_r1_warmup",
+      "method": "ngram_gpu",
+      "k": 8,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r1"
+    },
+    {
+      "name": "ngram_gpu_k8_auto_b4_r1",
+      "method": "ngram_gpu",
+      "k": 8,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r1",
+      "concurrency": [
+        4
+      ]
+    },
+    {
+      "name": "suffix_k8_cache_off_auto_b4_r1_warmup",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 0
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r1"
+    },
+    {
+      "name": "suffix_k8_cache_off_auto_b4_r1",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 0
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r1",
+      "concurrency": [
+        4
+      ]
+    },
+    {
+      "name": "suffix_k8_cache_on_auto_b4_r1_warmup",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 10000
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r1"
+    },
+    {
+      "name": "suffix_k8_cache_on_auto_b4_r1",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 10000
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r1",
+      "concurrency": [
+        4
+      ]
+    },
+    {
+      "name": "suffix_k16_cache_off_auto_b4_r1_warmup",
+      "method": "suffix",
+      "k": 16,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 0
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r1"
+    },
+    {
+      "name": "suffix_k16_cache_off_auto_b4_r1",
+      "method": "suffix",
+      "k": 16,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 0
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r1",
+      "concurrency": [
+        4
+      ]
+    },
+    {
+      "name": "suffix_k16_cache_on_auto_b4_r1_warmup",
+      "method": "suffix",
+      "k": 16,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 10000
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r1"
+    },
+    {
+      "name": "suffix_k16_cache_on_auto_b4_r1",
+      "method": "suffix",
+      "k": 16,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 10000
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r1",
+      "concurrency": [
+        4
+      ]
+    },
+    {
+      "name": "ar_auto_b16_r1_warmup",
+      "method": "ar",
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r1"
+    },
+    {
+      "name": "ar_auto_b16_r1",
+      "method": "ar",
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r1",
+      "concurrency": [
+        16
+      ]
+    },
+    {
+      "name": "ngram_gpu_k2_auto_b16_r1_warmup",
+      "method": "ngram_gpu",
+      "k": 2,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r1"
+    },
+    {
+      "name": "ngram_gpu_k2_auto_b16_r1",
+      "method": "ngram_gpu",
+      "k": 2,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r1",
+      "concurrency": [
+        16
+      ]
+    },
+    {
+      "name": "ngram_gpu_k4_auto_b16_r1_warmup",
+      "method": "ngram_gpu",
+      "k": 4,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r1"
+    },
+    {
+      "name": "ngram_gpu_k4_auto_b16_r1",
+      "method": "ngram_gpu",
+      "k": 4,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r1",
+      "concurrency": [
+        16
+      ]
+    },
+    {
+      "name": "ngram_gpu_k8_auto_b16_r1_warmup",
+      "method": "ngram_gpu",
+      "k": 8,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r1"
+    },
+    {
+      "name": "ngram_gpu_k8_auto_b16_r1",
+      "method": "ngram_gpu",
+      "k": 8,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r1",
+      "concurrency": [
+        16
+      ]
+    },
+    {
+      "name": "suffix_k8_cache_off_auto_b16_r1_warmup",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 0
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r1"
+    },
+    {
+      "name": "suffix_k8_cache_off_auto_b16_r1",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 0
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r1",
+      "concurrency": [
+        16
+      ]
+    },
+    {
+      "name": "suffix_k8_cache_on_auto_b16_r1_warmup",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 10000
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r1"
+    },
+    {
+      "name": "suffix_k8_cache_on_auto_b16_r1",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 10000
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r1",
+      "concurrency": [
+        16
+      ]
+    },
+    {
+      "name": "suffix_k16_cache_off_auto_b16_r1_warmup",
+      "method": "suffix",
+      "k": 16,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 0
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r1"
+    },
+    {
+      "name": "suffix_k16_cache_off_auto_b16_r1",
+      "method": "suffix",
+      "k": 16,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 0
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r1",
+      "concurrency": [
+        16
+      ]
+    },
+    {
+      "name": "suffix_k16_cache_on_auto_b16_r1_warmup",
+      "method": "suffix",
+      "k": 16,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 10000
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r1"
+    },
+    {
+      "name": "suffix_k16_cache_on_auto_b16_r1",
+      "method": "suffix",
+      "k": 16,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 10000
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r1",
+      "concurrency": [
+        16
+      ]
+    },
+    {
+      "name": "ar_auto_b64_r1_warmup",
+      "method": "ar",
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r1"
+    },
+    {
+      "name": "ar_auto_b64_r1",
+      "method": "ar",
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r1",
+      "concurrency": [
+        64
+      ]
+    },
+    {
+      "name": "ngram_gpu_k2_auto_b64_r1_warmup",
+      "method": "ngram_gpu",
+      "k": 2,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r1"
+    },
+    {
+      "name": "ngram_gpu_k2_auto_b64_r1",
+      "method": "ngram_gpu",
+      "k": 2,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r1",
+      "concurrency": [
+        64
+      ]
+    },
+    {
+      "name": "ngram_gpu_k4_auto_b64_r1_warmup",
+      "method": "ngram_gpu",
+      "k": 4,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r1"
+    },
+    {
+      "name": "ngram_gpu_k4_auto_b64_r1",
+      "method": "ngram_gpu",
+      "k": 4,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r1",
+      "concurrency": [
+        64
+      ]
+    },
+    {
+      "name": "ngram_gpu_k8_auto_b64_r1_warmup",
+      "method": "ngram_gpu",
+      "k": 8,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r1"
+    },
+    {
+      "name": "ngram_gpu_k8_auto_b64_r1",
+      "method": "ngram_gpu",
+      "k": 8,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r1",
+      "concurrency": [
+        64
+      ]
+    },
+    {
+      "name": "suffix_k8_cache_off_auto_b64_r1_warmup",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 0
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r1"
+    },
+    {
+      "name": "suffix_k8_cache_off_auto_b64_r1",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 0
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r1",
+      "concurrency": [
+        64
+      ]
+    },
+    {
+      "name": "suffix_k8_cache_on_auto_b64_r1_warmup",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 10000
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r1"
+    },
+    {
+      "name": "suffix_k8_cache_on_auto_b64_r1",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 10000
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r1",
+      "concurrency": [
+        64
+      ]
+    },
+    {
+      "name": "suffix_k16_cache_off_auto_b64_r1_warmup",
+      "method": "suffix",
+      "k": 16,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 0
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r1"
+    },
+    {
+      "name": "suffix_k16_cache_off_auto_b64_r1",
+      "method": "suffix",
+      "k": 16,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 0
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r1",
+      "concurrency": [
+        64
+      ]
+    },
+    {
+      "name": "suffix_k16_cache_on_auto_b64_r1_warmup",
+      "method": "suffix",
+      "k": 16,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 10000
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r1"
+    },
+    {
+      "name": "suffix_k16_cache_on_auto_b64_r1",
+      "method": "suffix",
+      "k": 16,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 10000
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r1",
+      "concurrency": [
+        64
+      ]
+    },
+    {
+      "name": "ar_auto_b256_r1_warmup",
+      "method": "ar",
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r1"
+    },
+    {
+      "name": "ar_auto_b256_r1",
+      "method": "ar",
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r1",
+      "concurrency": [
+        256
+      ]
+    },
+    {
+      "name": "ngram_gpu_k2_auto_b256_r1_warmup",
+      "method": "ngram_gpu",
+      "k": 2,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r1"
+    },
+    {
+      "name": "ngram_gpu_k2_auto_b256_r1",
+      "method": "ngram_gpu",
+      "k": 2,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r1",
+      "concurrency": [
+        256
+      ]
+    },
+    {
+      "name": "ngram_gpu_k4_auto_b256_r1_warmup",
+      "method": "ngram_gpu",
+      "k": 4,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r1"
+    },
+    {
+      "name": "ngram_gpu_k4_auto_b256_r1",
+      "method": "ngram_gpu",
+      "k": 4,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r1",
+      "concurrency": [
+        256
+      ]
+    },
+    {
+      "name": "ngram_gpu_k8_auto_b256_r1_warmup",
+      "method": "ngram_gpu",
+      "k": 8,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r1"
+    },
+    {
+      "name": "ngram_gpu_k8_auto_b256_r1",
+      "method": "ngram_gpu",
+      "k": 8,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r1",
+      "concurrency": [
+        256
+      ]
+    },
+    {
+      "name": "suffix_k8_cache_off_auto_b256_r1_warmup",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 0
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r1"
+    },
+    {
+      "name": "suffix_k8_cache_off_auto_b256_r1",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 0
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r1",
+      "concurrency": [
+        256
+      ]
+    },
+    {
+      "name": "suffix_k8_cache_on_auto_b256_r1_warmup",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 10000
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r1"
+    },
+    {
+      "name": "suffix_k8_cache_on_auto_b256_r1",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 10000
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r1",
+      "concurrency": [
+        256
+      ]
+    },
+    {
+      "name": "suffix_k16_cache_off_auto_b256_r1_warmup",
+      "method": "suffix",
+      "k": 16,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 0
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r1"
+    },
+    {
+      "name": "suffix_k16_cache_off_auto_b256_r1",
+      "method": "suffix",
+      "k": 16,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 0
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r1",
+      "concurrency": [
+        256
+      ]
+    },
+    {
+      "name": "suffix_k16_cache_on_auto_b256_r1_warmup",
+      "method": "suffix",
+      "k": 16,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 10000
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r1"
+    },
+    {
+      "name": "suffix_k16_cache_on_auto_b256_r1",
+      "method": "suffix",
+      "k": 16,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 10000
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r1",
+      "concurrency": [
+        256
+      ]
+    },
+    {
+      "name": "ar_auto_b1_r2_warmup",
+      "method": "ar",
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r2"
+    },
+    {
+      "name": "ar_auto_b1_r2",
+      "method": "ar",
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r2",
+      "concurrency": [
+        1
+      ]
+    },
+    {
+      "name": "ngram_gpu_k2_auto_b1_r2_warmup",
+      "method": "ngram_gpu",
+      "k": 2,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r2"
+    },
+    {
+      "name": "ngram_gpu_k2_auto_b1_r2",
+      "method": "ngram_gpu",
+      "k": 2,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r2",
+      "concurrency": [
+        1
+      ]
+    },
+    {
+      "name": "ngram_gpu_k4_auto_b1_r2_warmup",
+      "method": "ngram_gpu",
+      "k": 4,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r2"
+    },
+    {
+      "name": "ngram_gpu_k4_auto_b1_r2",
+      "method": "ngram_gpu",
+      "k": 4,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r2",
+      "concurrency": [
+        1
+      ]
+    },
+    {
+      "name": "ngram_gpu_k8_auto_b1_r2_warmup",
+      "method": "ngram_gpu",
+      "k": 8,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r2"
+    },
+    {
+      "name": "ngram_gpu_k8_auto_b1_r2",
+      "method": "ngram_gpu",
+      "k": 8,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r2",
+      "concurrency": [
+        1
+      ]
+    },
+    {
+      "name": "suffix_k8_cache_off_auto_b1_r2_warmup",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 0
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r2"
+    },
+    {
+      "name": "suffix_k8_cache_off_auto_b1_r2",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 0
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r2",
+      "concurrency": [
+        1
+      ]
+    },
+    {
+      "name": "suffix_k8_cache_on_auto_b1_r2_warmup",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 10000
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r2"
+    },
+    {
+      "name": "suffix_k8_cache_on_auto_b1_r2",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 10000
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r2",
+      "concurrency": [
+        1
+      ]
+    },
+    {
+      "name": "suffix_k16_cache_off_auto_b1_r2_warmup",
+      "method": "suffix",
+      "k": 16,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 0
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r2"
+    },
+    {
+      "name": "suffix_k16_cache_off_auto_b1_r2",
+      "method": "suffix",
+      "k": 16,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 0
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r2",
+      "concurrency": [
+        1
+      ]
+    },
+    {
+      "name": "suffix_k16_cache_on_auto_b1_r2_warmup",
+      "method": "suffix",
+      "k": 16,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 10000
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r2"
+    },
+    {
+      "name": "suffix_k16_cache_on_auto_b1_r2",
+      "method": "suffix",
+      "k": 16,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 10000
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r2",
+      "concurrency": [
+        1
+      ]
+    },
+    {
+      "name": "ar_auto_b4_r2_warmup",
+      "method": "ar",
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r2"
+    },
+    {
+      "name": "ar_auto_b4_r2",
+      "method": "ar",
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r2",
+      "concurrency": [
+        4
+      ]
+    },
+    {
+      "name": "ngram_gpu_k2_auto_b4_r2_warmup",
+      "method": "ngram_gpu",
+      "k": 2,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r2"
+    },
+    {
+      "name": "ngram_gpu_k2_auto_b4_r2",
+      "method": "ngram_gpu",
+      "k": 2,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r2",
+      "concurrency": [
+        4
+      ]
+    },
+    {
+      "name": "ngram_gpu_k4_auto_b4_r2_warmup",
+      "method": "ngram_gpu",
+      "k": 4,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r2"
+    },
+    {
+      "name": "ngram_gpu_k4_auto_b4_r2",
+      "method": "ngram_gpu",
+      "k": 4,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r2",
+      "concurrency": [
+        4
+      ]
+    },
+    {
+      "name": "ngram_gpu_k8_auto_b4_r2_warmup",
+      "method": "ngram_gpu",
+      "k": 8,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r2"
+    },
+    {
+      "name": "ngram_gpu_k8_auto_b4_r2",
+      "method": "ngram_gpu",
+      "k": 8,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r2",
+      "concurrency": [
+        4
+      ]
+    },
+    {
+      "name": "suffix_k8_cache_off_auto_b4_r2_warmup",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 0
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r2"
+    },
+    {
+      "name": "suffix_k8_cache_off_auto_b4_r2",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 0
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r2",
+      "concurrency": [
+        4
+      ]
+    },
+    {
+      "name": "suffix_k8_cache_on_auto_b4_r2_warmup",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 10000
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r2"
+    },
+    {
+      "name": "suffix_k8_cache_on_auto_b4_r2",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 10000
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r2",
+      "concurrency": [
+        4
+      ]
+    },
+    {
+      "name": "suffix_k16_cache_off_auto_b4_r2_warmup",
+      "method": "suffix",
+      "k": 16,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 0
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r2"
+    },
+    {
+      "name": "suffix_k16_cache_off_auto_b4_r2",
+      "method": "suffix",
+      "k": 16,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 0
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r2",
+      "concurrency": [
+        4
+      ]
+    },
+    {
+      "name": "suffix_k16_cache_on_auto_b4_r2_warmup",
+      "method": "suffix",
+      "k": 16,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 10000
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r2"
+    },
+    {
+      "name": "suffix_k16_cache_on_auto_b4_r2",
+      "method": "suffix",
+      "k": 16,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 10000
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r2",
+      "concurrency": [
+        4
+      ]
+    },
+    {
+      "name": "ar_auto_b16_r2_warmup",
+      "method": "ar",
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r2"
+    },
+    {
+      "name": "ar_auto_b16_r2",
+      "method": "ar",
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r2",
+      "concurrency": [
+        16
+      ]
+    },
+    {
+      "name": "ngram_gpu_k2_auto_b16_r2_warmup",
+      "method": "ngram_gpu",
+      "k": 2,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r2"
+    },
+    {
+      "name": "ngram_gpu_k2_auto_b16_r2",
+      "method": "ngram_gpu",
+      "k": 2,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r2",
+      "concurrency": [
+        16
+      ]
+    },
+    {
+      "name": "ngram_gpu_k4_auto_b16_r2_warmup",
+      "method": "ngram_gpu",
+      "k": 4,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r2"
+    },
+    {
+      "name": "ngram_gpu_k4_auto_b16_r2",
+      "method": "ngram_gpu",
+      "k": 4,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r2",
+      "concurrency": [
+        16
+      ]
+    },
+    {
+      "name": "ngram_gpu_k8_auto_b16_r2_warmup",
+      "method": "ngram_gpu",
+      "k": 8,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r2"
+    },
+    {
+      "name": "ngram_gpu_k8_auto_b16_r2",
+      "method": "ngram_gpu",
+      "k": 8,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r2",
+      "concurrency": [
+        16
+      ]
+    },
+    {
+      "name": "suffix_k8_cache_off_auto_b16_r2_warmup",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 0
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r2"
+    },
+    {
+      "name": "suffix_k8_cache_off_auto_b16_r2",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 0
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r2",
+      "concurrency": [
+        16
+      ]
+    },
+    {
+      "name": "suffix_k8_cache_on_auto_b16_r2_warmup",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 10000
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r2"
+    },
+    {
+      "name": "suffix_k8_cache_on_auto_b16_r2",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 10000
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r2",
+      "concurrency": [
+        16
+      ]
+    },
+    {
+      "name": "suffix_k16_cache_off_auto_b16_r2_warmup",
+      "method": "suffix",
+      "k": 16,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 0
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r2"
+    },
+    {
+      "name": "suffix_k16_cache_off_auto_b16_r2",
+      "method": "suffix",
+      "k": 16,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 0
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r2",
+      "concurrency": [
+        16
+      ]
+    },
+    {
+      "name": "suffix_k16_cache_on_auto_b16_r2_warmup",
+      "method": "suffix",
+      "k": 16,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 10000
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r2"
+    },
+    {
+      "name": "suffix_k16_cache_on_auto_b16_r2",
+      "method": "suffix",
+      "k": 16,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 10000
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r2",
+      "concurrency": [
+        16
+      ]
+    },
+    {
+      "name": "ar_auto_b64_r2_warmup",
+      "method": "ar",
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r2"
+    },
+    {
+      "name": "ar_auto_b64_r2",
+      "method": "ar",
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r2",
+      "concurrency": [
+        64
+      ]
+    },
+    {
+      "name": "ngram_gpu_k2_auto_b64_r2_warmup",
+      "method": "ngram_gpu",
+      "k": 2,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r2"
+    },
+    {
+      "name": "ngram_gpu_k2_auto_b64_r2",
+      "method": "ngram_gpu",
+      "k": 2,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r2",
+      "concurrency": [
+        64
+      ]
+    },
+    {
+      "name": "ngram_gpu_k4_auto_b64_r2_warmup",
+      "method": "ngram_gpu",
+      "k": 4,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r2"
+    },
+    {
+      "name": "ngram_gpu_k4_auto_b64_r2",
+      "method": "ngram_gpu",
+      "k": 4,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r2",
+      "concurrency": [
+        64
+      ]
+    },
+    {
+      "name": "ngram_gpu_k8_auto_b64_r2_warmup",
+      "method": "ngram_gpu",
+      "k": 8,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r2"
+    },
+    {
+      "name": "ngram_gpu_k8_auto_b64_r2",
+      "method": "ngram_gpu",
+      "k": 8,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r2",
+      "concurrency": [
+        64
+      ]
+    },
+    {
+      "name": "suffix_k8_cache_off_auto_b64_r2_warmup",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 0
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r2"
+    },
+    {
+      "name": "suffix_k8_cache_off_auto_b64_r2",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 0
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r2",
+      "concurrency": [
+        64
+      ]
+    },
+    {
+      "name": "suffix_k8_cache_on_auto_b64_r2_warmup",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 10000
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r2"
+    },
+    {
+      "name": "suffix_k8_cache_on_auto_b64_r2",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 10000
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r2",
+      "concurrency": [
+        64
+      ]
+    },
+    {
+      "name": "suffix_k16_cache_off_auto_b64_r2_warmup",
+      "method": "suffix",
+      "k": 16,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 0
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r2"
+    },
+    {
+      "name": "suffix_k16_cache_off_auto_b64_r2",
+      "method": "suffix",
+      "k": 16,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 0
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r2",
+      "concurrency": [
+        64
+      ]
+    },
+    {
+      "name": "suffix_k16_cache_on_auto_b64_r2_warmup",
+      "method": "suffix",
+      "k": 16,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 10000
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r2"
+    },
+    {
+      "name": "suffix_k16_cache_on_auto_b64_r2",
+      "method": "suffix",
+      "k": 16,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 10000
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r2",
+      "concurrency": [
+        64
+      ]
+    },
+    {
+      "name": "ar_auto_b256_r2_warmup",
+      "method": "ar",
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r2"
+    },
+    {
+      "name": "ar_auto_b256_r2",
+      "method": "ar",
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r2",
+      "concurrency": [
+        256
+      ]
+    },
+    {
+      "name": "ngram_gpu_k2_auto_b256_r2_warmup",
+      "method": "ngram_gpu",
+      "k": 2,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r2"
+    },
+    {
+      "name": "ngram_gpu_k2_auto_b256_r2",
+      "method": "ngram_gpu",
+      "k": 2,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r2",
+      "concurrency": [
+        256
+      ]
+    },
+    {
+      "name": "ngram_gpu_k4_auto_b256_r2_warmup",
+      "method": "ngram_gpu",
+      "k": 4,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r2"
+    },
+    {
+      "name": "ngram_gpu_k4_auto_b256_r2",
+      "method": "ngram_gpu",
+      "k": 4,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r2",
+      "concurrency": [
+        256
+      ]
+    },
+    {
+      "name": "ngram_gpu_k8_auto_b256_r2_warmup",
+      "method": "ngram_gpu",
+      "k": 8,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r2"
+    },
+    {
+      "name": "ngram_gpu_k8_auto_b256_r2",
+      "method": "ngram_gpu",
+      "k": 8,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r2",
+      "concurrency": [
+        256
+      ]
+    },
+    {
+      "name": "suffix_k8_cache_off_auto_b256_r2_warmup",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 0
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r2"
+    },
+    {
+      "name": "suffix_k8_cache_off_auto_b256_r2",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 0
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r2",
+      "concurrency": [
+        256
+      ]
+    },
+    {
+      "name": "suffix_k8_cache_on_auto_b256_r2_warmup",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 10000
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r2"
+    },
+    {
+      "name": "suffix_k8_cache_on_auto_b256_r2",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 10000
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r2",
+      "concurrency": [
+        256
+      ]
+    },
+    {
+      "name": "suffix_k16_cache_off_auto_b256_r2_warmup",
+      "method": "suffix",
+      "k": 16,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 0
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r2"
+    },
+    {
+      "name": "suffix_k16_cache_off_auto_b256_r2",
+      "method": "suffix",
+      "k": 16,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 0
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r2",
+      "concurrency": [
+        256
+      ]
+    },
+    {
+      "name": "suffix_k16_cache_on_auto_b256_r2_warmup",
+      "method": "suffix",
+      "k": 16,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 10000
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r2"
+    },
+    {
+      "name": "suffix_k16_cache_on_auto_b256_r2",
+      "method": "suffix",
+      "k": 16,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 10000
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r2",
+      "concurrency": [
+        256
+      ]
+    },
+    {
+      "name": "ar_auto_b1_r3_warmup",
+      "method": "ar",
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r3"
+    },
+    {
+      "name": "ar_auto_b1_r3",
+      "method": "ar",
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r3",
+      "concurrency": [
+        1
+      ]
+    },
+    {
+      "name": "ngram_gpu_k2_auto_b1_r3_warmup",
+      "method": "ngram_gpu",
+      "k": 2,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r3"
+    },
+    {
+      "name": "ngram_gpu_k2_auto_b1_r3",
+      "method": "ngram_gpu",
+      "k": 2,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r3",
+      "concurrency": [
+        1
+      ]
+    },
+    {
+      "name": "ngram_gpu_k4_auto_b1_r3_warmup",
+      "method": "ngram_gpu",
+      "k": 4,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r3"
+    },
+    {
+      "name": "ngram_gpu_k4_auto_b1_r3",
+      "method": "ngram_gpu",
+      "k": 4,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r3",
+      "concurrency": [
+        1
+      ]
+    },
+    {
+      "name": "ngram_gpu_k8_auto_b1_r3_warmup",
+      "method": "ngram_gpu",
+      "k": 8,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r3"
+    },
+    {
+      "name": "ngram_gpu_k8_auto_b1_r3",
+      "method": "ngram_gpu",
+      "k": 8,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r3",
+      "concurrency": [
+        1
+      ]
+    },
+    {
+      "name": "suffix_k8_cache_off_auto_b1_r3_warmup",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 0
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r3"
+    },
+    {
+      "name": "suffix_k8_cache_off_auto_b1_r3",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 0
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r3",
+      "concurrency": [
+        1
+      ]
+    },
+    {
+      "name": "suffix_k8_cache_on_auto_b1_r3_warmup",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 10000
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r3"
+    },
+    {
+      "name": "suffix_k8_cache_on_auto_b1_r3",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 10000
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r3",
+      "concurrency": [
+        1
+      ]
+    },
+    {
+      "name": "suffix_k16_cache_off_auto_b1_r3_warmup",
+      "method": "suffix",
+      "k": 16,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 0
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r3"
+    },
+    {
+      "name": "suffix_k16_cache_off_auto_b1_r3",
+      "method": "suffix",
+      "k": 16,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 0
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r3",
+      "concurrency": [
+        1
+      ]
+    },
+    {
+      "name": "suffix_k16_cache_on_auto_b1_r3_warmup",
+      "method": "suffix",
+      "k": 16,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 10000
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r3"
+    },
+    {
+      "name": "suffix_k16_cache_on_auto_b1_r3",
+      "method": "suffix",
+      "k": 16,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 10000
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r3",
+      "concurrency": [
+        1
+      ]
+    },
+    {
+      "name": "ar_auto_b4_r3_warmup",
+      "method": "ar",
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r3"
+    },
+    {
+      "name": "ar_auto_b4_r3",
+      "method": "ar",
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r3",
+      "concurrency": [
+        4
+      ]
+    },
+    {
+      "name": "ngram_gpu_k2_auto_b4_r3_warmup",
+      "method": "ngram_gpu",
+      "k": 2,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r3"
+    },
+    {
+      "name": "ngram_gpu_k2_auto_b4_r3",
+      "method": "ngram_gpu",
+      "k": 2,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r3",
+      "concurrency": [
+        4
+      ]
+    },
+    {
+      "name": "ngram_gpu_k4_auto_b4_r3_warmup",
+      "method": "ngram_gpu",
+      "k": 4,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r3"
+    },
+    {
+      "name": "ngram_gpu_k4_auto_b4_r3",
+      "method": "ngram_gpu",
+      "k": 4,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r3",
+      "concurrency": [
+        4
+      ]
+    },
+    {
+      "name": "ngram_gpu_k8_auto_b4_r3_warmup",
+      "method": "ngram_gpu",
+      "k": 8,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r3"
+    },
+    {
+      "name": "ngram_gpu_k8_auto_b4_r3",
+      "method": "ngram_gpu",
+      "k": 8,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r3",
+      "concurrency": [
+        4
+      ]
+    },
+    {
+      "name": "suffix_k8_cache_off_auto_b4_r3_warmup",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 0
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r3"
+    },
+    {
+      "name": "suffix_k8_cache_off_auto_b4_r3",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 0
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r3",
+      "concurrency": [
+        4
+      ]
+    },
+    {
+      "name": "suffix_k8_cache_on_auto_b4_r3_warmup",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 10000
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r3"
+    },
+    {
+      "name": "suffix_k8_cache_on_auto_b4_r3",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 10000
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r3",
+      "concurrency": [
+        4
+      ]
+    },
+    {
+      "name": "suffix_k16_cache_off_auto_b4_r3_warmup",
+      "method": "suffix",
+      "k": 16,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 0
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r3"
+    },
+    {
+      "name": "suffix_k16_cache_off_auto_b4_r3",
+      "method": "suffix",
+      "k": 16,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 0
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r3",
+      "concurrency": [
+        4
+      ]
+    },
+    {
+      "name": "suffix_k16_cache_on_auto_b4_r3_warmup",
+      "method": "suffix",
+      "k": 16,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 10000
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r3"
+    },
+    {
+      "name": "suffix_k16_cache_on_auto_b4_r3",
+      "method": "suffix",
+      "k": 16,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 10000
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r3",
+      "concurrency": [
+        4
+      ]
+    },
+    {
+      "name": "ar_auto_b16_r3_warmup",
+      "method": "ar",
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r3"
+    },
+    {
+      "name": "ar_auto_b16_r3",
+      "method": "ar",
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r3",
+      "concurrency": [
+        16
+      ]
+    },
+    {
+      "name": "ngram_gpu_k2_auto_b16_r3_warmup",
+      "method": "ngram_gpu",
+      "k": 2,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r3"
+    },
+    {
+      "name": "ngram_gpu_k2_auto_b16_r3",
+      "method": "ngram_gpu",
+      "k": 2,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r3",
+      "concurrency": [
+        16
+      ]
+    },
+    {
+      "name": "ngram_gpu_k4_auto_b16_r3_warmup",
+      "method": "ngram_gpu",
+      "k": 4,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r3"
+    },
+    {
+      "name": "ngram_gpu_k4_auto_b16_r3",
+      "method": "ngram_gpu",
+      "k": 4,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r3",
+      "concurrency": [
+        16
+      ]
+    },
+    {
+      "name": "ngram_gpu_k8_auto_b16_r3_warmup",
+      "method": "ngram_gpu",
+      "k": 8,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r3"
+    },
+    {
+      "name": "ngram_gpu_k8_auto_b16_r3",
+      "method": "ngram_gpu",
+      "k": 8,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r3",
+      "concurrency": [
+        16
+      ]
+    },
+    {
+      "name": "suffix_k8_cache_off_auto_b16_r3_warmup",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 0
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r3"
+    },
+    {
+      "name": "suffix_k8_cache_off_auto_b16_r3",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 0
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r3",
+      "concurrency": [
+        16
+      ]
+    },
+    {
+      "name": "suffix_k8_cache_on_auto_b16_r3_warmup",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 10000
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r3"
+    },
+    {
+      "name": "suffix_k8_cache_on_auto_b16_r3",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 10000
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r3",
+      "concurrency": [
+        16
+      ]
+    },
+    {
+      "name": "suffix_k16_cache_off_auto_b16_r3_warmup",
+      "method": "suffix",
+      "k": 16,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 0
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r3"
+    },
+    {
+      "name": "suffix_k16_cache_off_auto_b16_r3",
+      "method": "suffix",
+      "k": 16,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 0
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r3",
+      "concurrency": [
+        16
+      ]
+    },
+    {
+      "name": "suffix_k16_cache_on_auto_b16_r3_warmup",
+      "method": "suffix",
+      "k": 16,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 10000
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r3"
+    },
+    {
+      "name": "suffix_k16_cache_on_auto_b16_r3",
+      "method": "suffix",
+      "k": 16,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 10000
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r3",
+      "concurrency": [
+        16
+      ]
+    },
+    {
+      "name": "ar_auto_b64_r3_warmup",
+      "method": "ar",
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r3"
+    },
+    {
+      "name": "ar_auto_b64_r3",
+      "method": "ar",
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r3",
+      "concurrency": [
+        64
+      ]
+    },
+    {
+      "name": "ngram_gpu_k2_auto_b64_r3_warmup",
+      "method": "ngram_gpu",
+      "k": 2,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r3"
+    },
+    {
+      "name": "ngram_gpu_k2_auto_b64_r3",
+      "method": "ngram_gpu",
+      "k": 2,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r3",
+      "concurrency": [
+        64
+      ]
+    },
+    {
+      "name": "ngram_gpu_k4_auto_b64_r3_warmup",
+      "method": "ngram_gpu",
+      "k": 4,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r3"
+    },
+    {
+      "name": "ngram_gpu_k4_auto_b64_r3",
+      "method": "ngram_gpu",
+      "k": 4,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r3",
+      "concurrency": [
+        64
+      ]
+    },
+    {
+      "name": "ngram_gpu_k8_auto_b64_r3_warmup",
+      "method": "ngram_gpu",
+      "k": 8,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r3"
+    },
+    {
+      "name": "ngram_gpu_k8_auto_b64_r3",
+      "method": "ngram_gpu",
+      "k": 8,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r3",
+      "concurrency": [
+        64
+      ]
+    },
+    {
+      "name": "suffix_k8_cache_off_auto_b64_r3_warmup",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 0
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r3"
+    },
+    {
+      "name": "suffix_k8_cache_off_auto_b64_r3",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 0
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r3",
+      "concurrency": [
+        64
+      ]
+    },
+    {
+      "name": "suffix_k8_cache_on_auto_b64_r3_warmup",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 10000
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r3"
+    },
+    {
+      "name": "suffix_k8_cache_on_auto_b64_r3",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 10000
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r3",
+      "concurrency": [
+        64
+      ]
+    },
+    {
+      "name": "suffix_k16_cache_off_auto_b64_r3_warmup",
+      "method": "suffix",
+      "k": 16,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 0
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r3"
+    },
+    {
+      "name": "suffix_k16_cache_off_auto_b64_r3",
+      "method": "suffix",
+      "k": 16,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 0
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r3",
+      "concurrency": [
+        64
+      ]
+    },
+    {
+      "name": "suffix_k16_cache_on_auto_b64_r3_warmup",
+      "method": "suffix",
+      "k": 16,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 10000
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r3"
+    },
+    {
+      "name": "suffix_k16_cache_on_auto_b64_r3",
+      "method": "suffix",
+      "k": 16,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 10000
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r3",
+      "concurrency": [
+        64
+      ]
+    },
+    {
+      "name": "ar_auto_b256_r3_warmup",
+      "method": "ar",
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r3"
+    },
+    {
+      "name": "ar_auto_b256_r3",
+      "method": "ar",
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r3",
+      "concurrency": [
+        256
+      ]
+    },
+    {
+      "name": "ngram_gpu_k2_auto_b256_r3_warmup",
+      "method": "ngram_gpu",
+      "k": 2,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r3"
+    },
+    {
+      "name": "ngram_gpu_k2_auto_b256_r3",
+      "method": "ngram_gpu",
+      "k": 2,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r3",
+      "concurrency": [
+        256
+      ]
+    },
+    {
+      "name": "ngram_gpu_k4_auto_b256_r3_warmup",
+      "method": "ngram_gpu",
+      "k": 4,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r3"
+    },
+    {
+      "name": "ngram_gpu_k4_auto_b256_r3",
+      "method": "ngram_gpu",
+      "k": 4,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r3",
+      "concurrency": [
+        256
+      ]
+    },
+    {
+      "name": "ngram_gpu_k8_auto_b256_r3_warmup",
+      "method": "ngram_gpu",
+      "k": 8,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r3"
+    },
+    {
+      "name": "ngram_gpu_k8_auto_b256_r3",
+      "method": "ngram_gpu",
+      "k": 8,
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r3",
+      "concurrency": [
+        256
+      ]
+    },
+    {
+      "name": "suffix_k8_cache_off_auto_b256_r3_warmup",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 0
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r3"
+    },
+    {
+      "name": "suffix_k8_cache_off_auto_b256_r3",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 0
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r3",
+      "concurrency": [
+        256
+      ]
+    },
+    {
+      "name": "suffix_k8_cache_on_auto_b256_r3_warmup",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 10000
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r3"
+    },
+    {
+      "name": "suffix_k8_cache_on_auto_b256_r3",
+      "method": "suffix",
+      "k": 8,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 10000
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r3",
+      "concurrency": [
+        256
+      ]
+    },
+    {
+      "name": "suffix_k16_cache_off_auto_b256_r3_warmup",
+      "method": "suffix",
+      "k": 16,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 0
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r3"
+    },
+    {
+      "name": "suffix_k16_cache_off_auto_b256_r3",
+      "method": "suffix",
+      "k": 16,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 0
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r3",
+      "concurrency": [
+        256
+      ]
+    },
+    {
+      "name": "suffix_k16_cache_on_auto_b256_r3_warmup",
+      "method": "suffix",
+      "k": 16,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 10000
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r3"
+    },
+    {
+      "name": "suffix_k16_cache_on_auto_b256_r3",
+      "method": "suffix",
+      "k": 16,
+      "spec_extra": {
+        "suffix_decoding_max_cached_requests": 10000
+      },
+      "kv_cache_dtype": "auto",
+      "trace": "traces/rtx5060/main_r3",
+      "concurrency": [
+        256
+      ]
+    }
+  ],
+  "stop_on_baseline_failure": true,
+  "selection_record": "/workspace/results/rtx5060/campaign_20261116/selection.json"
+}

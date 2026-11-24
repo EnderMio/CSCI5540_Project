@@ -1,0 +1,1097 @@
+{
+  "schema_version": 1,
+  "campaign_date": "2026-11-16/18",
+  "issues": [],
+  "audit": {
+    "initial_offline_auto": {
+      "measured_cells": 120,
+      "requests": 11112,
+      "errors": 0,
+      "empty_output": 0,
+      "finish_stop": 10737,
+      "completion_tokens": 5363314,
+      "finish_length": 375,
+      "warmup_servers": 120,
+      "summary": {
+        "servers": 240,
+        "ran": 240,
+        "passed": 240,
+        "complete": true,
+        "resumed": 0,
+        "unhealthy": [],
+        "failed_cells": [],
+        "skipped_at_deadline": [],
+        "skipped": [],
+        "blocked": null
+      },
+      "kv_tokens": {
+        "ar": [
+          7472
+        ],
+        "ngram_gpu": [
+          7472
+        ],
+        "suffix": [
+          7152
+        ]
+      }
+    },
+    "initial_offline_fp8_ar": {
+      "measured_cells": 15,
+      "requests": 1353,
+      "errors": 0,
+      "empty_output": 0,
+      "finish_stop": 1303,
+      "completion_tokens": 663567,
+      "finish_length": 50,
+      "warmup_servers": 15,
+      "summary": {
+        "servers": 30,
+        "ran": 30,
+        "passed": 30,
+        "complete": true,
+        "resumed": 0,
+        "unhealthy": [],
+        "failed_cells": [],
+        "skipped_at_deadline": [],
+        "skipped": [],
+        "blocked": null
+      },
+      "kv_tokens": {
+        "ar": [
+          14944
+        ]
+      }
+    },
+    "initial_calibration": {
+      "measured_cells": 20,
+      "requests": 672,
+      "errors": 0,
+      "empty_output": 0,
+      "finish_stop": 624,
+      "completion_tokens": 363865,
+      "finish_length": 48,
+      "warmup_servers": 0,
+      "summary": {
+        "servers": 20,
+        "ran": 20,
+        "passed": 20,
+        "complete": true,
+        "resumed": 0,
+        "unhealthy": [],
+        "failed_cells": [],
+        "skipped_at_deadline": [],
+        "skipped": [],
+        "blocked": null
+      },
+      "kv_tokens": {
+        "ar": [
+          7472
+        ],
+        "ngram_gpu": [
+          7472
+        ],
+        "suffix": [
+          7152
+        ]
+      }
+    },
+    "online_auto": {
+      "measured_cells": 72,
+      "requests": 3744,
+      "errors": 0,
+      "empty_output": 0,
+      "finish_stop": 3671,
+      "completion_tokens": 1787944,
+      "finish_length": 73,
+      "warmup_servers": 0,
+      "summary": {
+        "servers": 72,
+        "ran": 72,
+        "passed": 72,
+        "complete": true,
+        "resumed": 0,
+        "unhealthy": [],
+        "failed_cells": [],
+        "skipped_at_deadline": [],
+        "skipped": [],
+        "blocked": null
+      },
+      "kv_tokens": {
+        "ar": [
+          7472
+        ],
+        "ngram_gpu": [
+          7472
+        ],
+        "suffix": [
+          7152
+        ]
+      }
+    },
+    "repaired_offline_fp8": {
+      "measured_cells": 120,
+      "requests": 11112,
+      "errors": 0,
+      "empty_output": 0,
+      "finish_stop": 10675,
+      "completion_tokens": 5441175,
+      "finish_length": 437,
+      "warmup_servers": 120,
+      "summary": {
+        "servers": 240,
+        "ran": 240,
+        "passed": 240,
+        "complete": true,
+        "resumed": 0,
+        "unhealthy": [],
+        "failed_cells": [],
+        "skipped_at_deadline": [],
+        "skipped": [],
+        "blocked": null
+      },
+      "kv_tokens": {
+        "ar": [
+          14944
+        ],
+        "ngram_gpu": [
+          14944
+        ],
+        "suffix": [
+          14304
+        ]
+      }
+    },
+    "repaired_calibration_fp8": {
+      "measured_cells": 24,
+      "requests": 816,
+      "errors": 0,
+      "empty_output": 0,
+      "finish_stop": 746,
+      "completion_tokens": 449630,
+      "finish_length": 70,
+      "warmup_servers": 0,
+      "summary": {
+        "servers": 24,
+        "ran": 24,
+        "passed": 24,
+        "complete": true,
+        "resumed": 0,
+        "unhealthy": [],
+        "failed_cells": [],
+        "skipped_at_deadline": [],
+        "skipped": [],
+        "blocked": null
+      },
+      "kv_tokens": {
+        "ar": [
+          14944
+        ],
+        "ngram_gpu": [
+          14944
+        ],
+        "suffix": [
+          14304
+        ]
+      }
+    },
+    "online_fp8": {
+      "measured_cells": 72,
+      "requests": 3744,
+      "errors": 0,
+      "empty_output": 0,
+      "finish_stop": 3626,
+      "completion_tokens": 1828894,
+      "finish_length": 118,
+      "warmup_servers": 0,
+      "summary": {
+        "servers": 72,
+        "ran": 72,
+        "passed": 72,
+        "complete": true,
+        "resumed": 0,
+        "unhealthy": [],
+        "failed_cells": [],
+        "skipped_at_deadline": [],
+        "skipped": [],
+        "blocked": null
+      },
+      "kv_tokens": {
+        "ar": [
+          14944
+        ],
+        "ngram_gpu": [
+          14944
+        ],
+        "suffix": [
+          14304
+        ]
+      }
+    }
+  },
+  "online": [
+    {
+      "phase": "auto",
+      "method": "ar",
+      "rate": 0.05,
+      "repeats": 3,
+      "goodput_rps": 0.051220779895375226,
+      "slo_attainment": 1.0,
+      "ttft_p95_s": 0.31199078781675005,
+      "tpot_p50_ms": 31.107714272779113,
+      "unstable_runs": 0,
+      "goodput_range": [
+        0.0337166063779063,
+        0.07957970049198737
+      ],
+      "preemptions": 0
+    },
+    {
+      "phase": "auto",
+      "method": "ngram_gpu_k2",
+      "rate": 0.05,
+      "repeats": 3,
+      "goodput_rps": 0.051220779895375226,
+      "slo_attainment": 1.0,
+      "ttft_p95_s": 0.31707103841289996,
+      "tpot_p50_ms": 22.501414168249173,
+      "unstable_runs": 0,
+      "goodput_range": [
+        0.0337166063779063,
+        0.07957970049198737
+      ],
+      "preemptions": 0
+    },
+    {
+      "phase": "auto",
+      "method": "suffix_k8_cache_off",
+      "rate": 0.05,
+      "repeats": 3,
+      "goodput_rps": 0.051220779895375226,
+      "slo_attainment": 1.0,
+      "ttft_p95_s": 0.30432731966932386,
+      "tpot_p50_ms": 23.00797574955416,
+      "unstable_runs": 0,
+      "goodput_range": [
+        0.0337166063779063,
+        0.07957970049198737
+      ],
+      "preemptions": 0
+    },
+    {
+      "phase": "auto",
+      "method": "suffix_k8_cache_on",
+      "rate": 0.05,
+      "repeats": 3,
+      "goodput_rps": 0.051220779895375226,
+      "slo_attainment": 1.0,
+      "ttft_p95_s": 0.3025190245699719,
+      "tpot_p50_ms": 21.04459740935283,
+      "unstable_runs": 0,
+      "goodput_range": [
+        0.0337166063779063,
+        0.07957970049198737
+      ],
+      "preemptions": 0
+    },
+    {
+      "phase": "auto",
+      "method": "ar",
+      "rate": 0.2,
+      "repeats": 3,
+      "goodput_rps": 0.18089343325445698,
+      "slo_attainment": 0.9333333333333333,
+      "ttft_p95_s": 0.5588788870634982,
+      "tpot_p50_ms": 30.402493315093643,
+      "unstable_runs": 0,
+      "goodput_range": [
+        0.12172655841790744,
+        0.2607149595386818
+      ],
+      "preemptions": 0
+    },
+    {
+      "phase": "auto",
+      "method": "ngram_gpu_k2",
+      "rate": 0.2,
+      "repeats": 3,
+      "goodput_rps": 0.19827443055703575,
+      "slo_attainment": 0.9866666666666667,
+      "ttft_p95_s": 0.22996673973894416,
+      "tpot_p50_ms": 23.108743307948902,
+      "unstable_runs": 0,
+      "goodput_range": [
+        0.12172655841790744,
+        0.31285795144641815
+      ],
+      "preemptions": 0
+    },
+    {
+      "phase": "auto",
+      "method": "suffix_k8_cache_off",
+      "rate": 0.2,
+      "repeats": 3,
+      "goodput_rps": 0.20261967988268048,
+      "slo_attainment": 1.0,
+      "ttft_p95_s": 0.18963798449670735,
+      "tpot_p50_ms": 24.430988111935523,
+      "unstable_runs": 0,
+      "goodput_range": [
+        0.12172655841790744,
+        0.3258936994233523
+      ],
+      "preemptions": 0
+    },
+    {
+      "phase": "auto",
+      "method": "suffix_k8_cache_on",
+      "rate": 0.2,
+      "repeats": 3,
+      "goodput_rps": 0.20261967988268048,
+      "slo_attainment": 1.0,
+      "ttft_p95_s": 0.20909425629522374,
+      "tpot_p50_ms": 21.65281400558431,
+      "unstable_runs": 0,
+      "goodput_range": [
+        0.12172655841790744,
+        0.3258936994233523
+      ],
+      "preemptions": 0
+    },
+    {
+      "phase": "auto",
+      "method": "ar",
+      "rate": 0.3,
+      "repeats": 3,
+      "goodput_rps": 0.2119246627118841,
+      "slo_attainment": 0.8024691358024691,
+      "ttft_p95_s": 3.720587381467253,
+      "tpot_p50_ms": 32.19955469083085,
+      "unstable_runs": 0,
+      "goodput_range": [
+        0.1800294114920393,
+        0.23240049217665285
+      ],
+      "preemptions": 0
+    },
+    {
+      "phase": "auto",
+      "method": "ngram_gpu_k2",
+      "rate": 0.3,
+      "repeats": 3,
+      "goodput_rps": 0.233746409559404,
+      "slo_attainment": 0.8518518518518519,
+      "ttft_p95_s": 1.799485454499578,
+      "tpot_p50_ms": 23.131036837807283,
+      "unstable_runs": 0,
+      "goodput_range": [
+        0.22334408446696014,
+        0.24549465203459905
+      ],
+      "preemptions": 0
+    },
+    {
+      "phase": "auto",
+      "method": "suffix_k8_cache_off",
+      "rate": 0.3,
+      "repeats": 3,
+      "goodput_rps": 0.24465728298316397,
+      "slo_attainment": 0.8765432098765432,
+      "ttft_p95_s": 1.3688933295457004,
+      "tpot_p50_ms": 24.79029836472572,
+      "unstable_runs": 0,
+      "goodput_range": [
+        0.22334408446696014,
+        0.2782272723058789
+      ],
+      "preemptions": 0
+    },
+    {
+      "phase": "auto",
+      "method": "suffix_k8_cache_on",
+      "rate": 0.3,
+      "repeats": 3,
+      "goodput_rps": 0.233746409559404,
+      "slo_attainment": 0.8518518518518519,
+      "ttft_p95_s": 1.4273779328951237,
+      "tpot_p50_ms": 21.75617643010761,
+      "unstable_runs": 0,
+      "goodput_range": [
+        0.22334408446696014,
+        0.24549465203459905
+      ],
+      "preemptions": 0
+    },
+    {
+      "phase": "auto",
+      "method": "ar",
+      "rate": 0.4,
+      "repeats": 3,
+      "goodput_rps": 0.2362663904267993,
+      "slo_attainment": 0.649074074074074,
+      "ttft_p95_s": 7.072150876141809,
+      "tpot_p50_ms": 31.082400317062078,
+      "unstable_runs": 0,
+      "goodput_range": [
+        0.07118453509159929,
+        0.33614563336794107
+      ],
+      "preemptions": 0
+    },
+    {
+      "phase": "auto",
+      "method": "ngram_gpu_k2",
+      "rate": 0.4,
+      "repeats": 3,
+      "goodput_rps": 0.33186534213419183,
+      "slo_attainment": 0.8222222222222222,
+      "ttft_p95_s": 3.8190585956479755,
+      "tpot_p50_ms": 23.78390240093434,
+      "unstable_runs": 0,
+      "goodput_range": [
+        0.3177646245949579,
+        0.3416857684396766
+      ],
+      "preemptions": 0
+    },
+    {
+      "phase": "auto",
+      "method": "suffix_k8_cache_off",
+      "rate": 0.4,
+      "repeats": 3,
+      "goodput_rps": 0.2864386841168822,
+      "slo_attainment": 0.7398148148148148,
+      "ttft_p95_s": 4.646121566689608,
+      "tpot_p50_ms": 23.865390260479998,
+      "unstable_runs": 0,
+      "goodput_range": [
+        0.21355360527479786,
+        0.33614563336794107
+      ],
+      "preemptions": 0
+    },
+    {
+      "phase": "auto",
+      "method": "suffix_k8_cache_on",
+      "rate": 0.4,
+      "repeats": 3,
+      "goodput_rps": 0.33526751734846877,
+      "slo_attainment": 0.8361111111111111,
+      "ttft_p95_s": 3.7748279248035135,
+      "tpot_p50_ms": 21.995046146815536,
+      "unstable_runs": 0,
+      "goodput_range": [
+        0.3274488614213567,
+        0.34220805725610853
+      ],
+      "preemptions": 0
+    },
+    {
+      "phase": "auto",
+      "method": "ar",
+      "rate": 0.6,
+      "repeats": 3,
+      "goodput_rps": 0.07960332064314352,
+      "slo_attainment": 0.14699074074074073,
+      "ttft_p95_s": 33.45397680475724,
+      "tpot_p50_ms": 34.74534036035508,
+      "unstable_runs": 2,
+      "goodput_range": [
+        0.0,
+        0.12267728381272358
+      ],
+      "preemptions": 0
+    },
+    {
+      "phase": "auto",
+      "method": "ngram_gpu_k2",
+      "rate": 0.6,
+      "repeats": 3,
+      "goodput_rps": 0.253842105066099,
+      "slo_attainment": 0.47354497354497355,
+      "ttft_p95_s": 8.171333641559345,
+      "tpot_p50_ms": 24.669128892336968,
+      "unstable_runs": 0,
+      "goodput_range": [
+        0.0,
+        0.48112109505492884
+      ],
+      "preemptions": 0
+    },
+    {
+      "phase": "auto",
+      "method": "suffix_k8_cache_off",
+      "rate": 0.6,
+      "repeats": 3,
+      "goodput_rps": 0.228021587513088,
+      "slo_attainment": 0.4264219576719577,
+      "ttft_p95_s": 11.19603046453331,
+      "tpot_p50_ms": 25.93400374816492,
+      "unstable_runs": 1,
+      "goodput_range": [
+        0.0,
+        0.4562355211727773
+      ],
+      "preemptions": 0
+    },
+    {
+      "phase": "auto",
+      "method": "suffix_k8_cache_on",
+      "rate": 0.6,
+      "repeats": 3,
+      "goodput_rps": 0.2543095769015288,
+      "slo_attainment": 0.4732969576719577,
+      "ttft_p95_s": 7.539388951151255,
+      "tpot_p50_ms": 22.98661894975188,
+      "unstable_runs": 0,
+      "goodput_range": [
+        0.0,
+        0.4562355211727773
+      ],
+      "preemptions": 0
+    },
+    {
+      "phase": "auto",
+      "method": "ar",
+      "rate": 0.8,
+      "repeats": 3,
+      "goodput_rps": 0.05037399675734024,
+      "slo_attainment": 0.06896551724137931,
+      "ttft_p95_s": 59.45084593041408,
+      "tpot_p50_ms": 32.162117748409315,
+      "unstable_runs": 3,
+      "goodput_range": [
+        0.0,
+        0.10635880812191663
+      ],
+      "preemptions": 0
+    },
+    {
+      "phase": "auto",
+      "method": "ngram_gpu_k2",
+      "rate": 0.8,
+      "repeats": 3,
+      "goodput_rps": 0.08565737298024644,
+      "slo_attainment": 0.12260536398467434,
+      "ttft_p95_s": 26.905611515366516,
+      "tpot_p50_ms": 25.034987025296406,
+      "unstable_runs": 2,
+      "goodput_range": [
+        0.0,
+        0.14175007680866297
+      ],
+      "preemptions": 0
+    },
+    {
+      "phase": "auto",
+      "method": "suffix_k8_cache_off",
+      "rate": 0.8,
+      "repeats": 3,
+      "goodput_rps": 0.0662301932419143,
+      "slo_attainment": 0.09195402298850575,
+      "ttft_p95_s": 29.654642661230646,
+      "tpot_p50_ms": 25.82486359226368,
+      "unstable_runs": 2,
+      "goodput_range": [
+        0.0,
+        0.12408527614223606
+      ],
+      "preemptions": 0
+    },
+    {
+      "phase": "auto",
+      "method": "suffix_k8_cache_on",
+      "rate": 0.8,
+      "repeats": 3,
+      "goodput_rps": 0.12094074920315263,
+      "slo_attainment": 0.17624521072796934,
+      "ttft_p95_s": 25.32880297653687,
+      "tpot_p50_ms": 24.30979957026697,
+      "unstable_runs": 2,
+      "goodput_range": [
+        0.0,
+        0.23873697146722184
+      ],
+      "preemptions": 0
+    },
+    {
+      "phase": "fp8",
+      "method": "ar",
+      "rate": 0.05,
+      "repeats": 3,
+      "goodput_rps": 0.051220779895375226,
+      "slo_attainment": 1.0,
+      "ttft_p95_s": 0.3082181426663093,
+      "tpot_p50_ms": 29.215139736530894,
+      "unstable_runs": 0,
+      "goodput_range": [
+        0.0337166063779063,
+        0.07957970049198737
+      ],
+      "preemptions": 0
+    },
+    {
+      "phase": "fp8",
+      "method": "ngram_gpu_k2",
+      "rate": 0.05,
+      "repeats": 3,
+      "goodput_rps": 0.051220779895375226,
+      "slo_attainment": 1.0,
+      "ttft_p95_s": 0.29696904634069526,
+      "tpot_p50_ms": 23.807719909562493,
+      "unstable_runs": 0,
+      "goodput_range": [
+        0.0337166063779063,
+        0.07957970049198737
+      ],
+      "preemptions": 0
+    },
+    {
+      "phase": "fp8",
+      "method": "suffix_k8_cache_off",
+      "rate": 0.05,
+      "repeats": 3,
+      "goodput_rps": 0.051220779895375226,
+      "slo_attainment": 1.0,
+      "ttft_p95_s": 0.32742736013930657,
+      "tpot_p50_ms": 24.133718914621586,
+      "unstable_runs": 0,
+      "goodput_range": [
+        0.0337166063779063,
+        0.07957970049198737
+      ],
+      "preemptions": 0
+    },
+    {
+      "phase": "fp8",
+      "method": "suffix_k8_cache_on",
+      "rate": 0.05,
+      "repeats": 3,
+      "goodput_rps": 0.051220779895375226,
+      "slo_attainment": 1.0,
+      "ttft_p95_s": 0.2995159722504629,
+      "tpot_p50_ms": 21.923736699596056,
+      "unstable_runs": 0,
+      "goodput_range": [
+        0.0337166063779063,
+        0.07957970049198737
+      ],
+      "preemptions": 0
+    },
+    {
+      "phase": "fp8",
+      "method": "ar",
+      "rate": 0.2,
+      "repeats": 3,
+      "goodput_rps": 0.19392918123139108,
+      "slo_attainment": 0.9733333333333334,
+      "ttft_p95_s": 0.29499460006713774,
+      "tpot_p50_ms": 29.75758456395352,
+      "unstable_runs": 0,
+      "goodput_range": [
+        0.12172655841790744,
+        0.29982220346948407
+      ],
+      "preemptions": 0
+    },
+    {
+      "phase": "fp8",
+      "method": "ngram_gpu_k2",
+      "rate": 0.2,
+      "repeats": 3,
+      "goodput_rps": 0.20261967988268048,
+      "slo_attainment": 1.0,
+      "ttft_p95_s": 0.19990442030758815,
+      "tpot_p50_ms": 23.592511714729163,
+      "unstable_runs": 0,
+      "goodput_range": [
+        0.12172655841790744,
+        0.3258936994233523
+      ],
+      "preemptions": 0
+    },
+    {
+      "phase": "fp8",
+      "method": "suffix_k8_cache_off",
+      "rate": 0.2,
+      "repeats": 3,
+      "goodput_rps": 0.19827443055703575,
+      "slo_attainment": 0.9866666666666667,
+      "ttft_p95_s": 0.2997237372013035,
+      "tpot_p50_ms": 25.674981350104872,
+      "unstable_runs": 0,
+      "goodput_range": [
+        0.12172655841790744,
+        0.31285795144641815
+      ],
+      "preemptions": 0
+    },
+    {
+      "phase": "fp8",
+      "method": "suffix_k8_cache_on",
+      "rate": 0.2,
+      "repeats": 3,
+      "goodput_rps": 0.19827443055703575,
+      "slo_attainment": 0.9866666666666667,
+      "ttft_p95_s": 0.20950507197174464,
+      "tpot_p50_ms": 22.737364078452398,
+      "unstable_runs": 0,
+      "goodput_range": [
+        0.12172655841790744,
+        0.31285795144641815
+      ],
+      "preemptions": 0
+    },
+    {
+      "phase": "fp8",
+      "method": "ar",
+      "rate": 0.3,
+      "repeats": 3,
+      "goodput_rps": 0.2119246627118841,
+      "slo_attainment": 0.8024691358024691,
+      "ttft_p95_s": 2.891415375546376,
+      "tpot_p50_ms": 29.9119589112255,
+      "unstable_runs": 0,
+      "goodput_range": [
+        0.1800294114920393,
+        0.23240049217665285
+      ],
+      "preemptions": 0
+    },
+    {
+      "phase": "fp8",
+      "method": "ngram_gpu_k2",
+      "rate": 0.3,
+      "repeats": 3,
+      "goodput_rps": 0.22829097284752403,
+      "slo_attainment": 0.8395061728395061,
+      "ttft_p95_s": 1.2247534030523715,
+      "tpot_p50_ms": 23.345421855387357,
+      "unstable_runs": 0,
+      "goodput_range": [
+        0.22334408446696014,
+        0.23240049217665285
+      ],
+      "preemptions": 0
+    },
+    {
+      "phase": "fp8",
+      "method": "suffix_k8_cache_off",
+      "rate": 0.3,
+      "repeats": 3,
+      "goodput_rps": 0.21738009942376407,
+      "slo_attainment": 0.8148148148148148,
+      "ttft_p95_s": 1.5802120138965465,
+      "tpot_p50_ms": 26.015994553080795,
+      "unstable_runs": 0,
+      "goodput_range": [
+        0.19639572162767924,
+        0.23240049217665285
+      ],
+      "preemptions": 0
+    },
+    {
+      "phase": "fp8",
+      "method": "suffix_k8_cache_on",
+      "rate": 0.3,
+      "repeats": 3,
+      "goodput_rps": 0.2119246627118841,
+      "slo_attainment": 0.8024691358024691,
+      "ttft_p95_s": 2.41307135723524,
+      "tpot_p50_ms": 23.157077073645354,
+      "unstable_runs": 0,
+      "goodput_range": [
+        0.1800294114920393,
+        0.23240049217665285
+      ],
+      "preemptions": 0
+    },
+    {
+      "phase": "fp8",
+      "method": "ar",
+      "rate": 0.4,
+      "repeats": 3,
+      "goodput_rps": 0.2505032974451192,
+      "slo_attainment": 0.674074074074074,
+      "ttft_p95_s": 6.820307087691467,
+      "tpot_p50_ms": 28.946477181018313,
+      "unstable_runs": 0,
+      "goodput_range": [
+        0.11389525614655886,
+        0.33614563336794107
+      ],
+      "preemptions": 0
+    },
+    {
+      "phase": "fp8",
+      "method": "ngram_gpu_k2",
+      "rate": 0.4,
+      "repeats": 3,
+      "goodput_rps": 0.3278059447133454,
+      "slo_attainment": 0.8203703703703704,
+      "ttft_p95_s": 3.7783067843874925,
+      "tpot_p50_ms": 24.098638282420865,
+      "unstable_runs": 0,
+      "goodput_range": [
+        0.31321195440303684,
+        0.33614563336794107
+      ],
+      "preemptions": 0
+    },
+    {
+      "phase": "fp8",
+      "method": "suffix_k8_cache_off",
+      "rate": 0.4,
+      "repeats": 3,
+      "goodput_rps": 0.2959299554624288,
+      "slo_attainment": 0.7564814814814815,
+      "ttft_p95_s": 4.8246909502439586,
+      "tpot_p50_ms": 25.332904602018054,
+      "unstable_runs": 0,
+      "goodput_range": [
+        0.24202741931143756,
+        0.33614563336794107
+      ],
+      "preemptions": 0
+    },
+    {
+      "phase": "fp8",
+      "method": "suffix_k8_cache_on",
+      "rate": 0.4,
+      "repeats": 3,
+      "goodput_rps": 0.317628435115872,
+      "slo_attainment": 0.7972222222222223,
+      "ttft_p95_s": 4.010061668789747,
+      "tpot_p50_ms": 23.93105500518887,
+      "unstable_runs": 0,
+      "goodput_range": [
+        0.29897504738471703,
+        0.33614563336794107
+      ],
+      "preemptions": 0
+    },
+    {
+      "phase": "fp8",
+      "method": "ar",
+      "rate": 0.6,
+      "repeats": 3,
+      "goodput_rps": 0.13844877942721326,
+      "slo_attainment": 0.25768849206349204,
+      "ttft_p95_s": 23.46785222711704,
+      "tpot_p50_ms": 30.905042264606482,
+      "unstable_runs": 2,
+      "goodput_range": [
+        0.0,
+        0.2488557388215149
+      ],
+      "preemptions": 0
+    },
+    {
+      "phase": "fp8",
+      "method": "ngram_gpu_k2",
+      "rate": 0.6,
+      "repeats": 3,
+      "goodput_rps": 0.24262602606222175,
+      "slo_attainment": 0.45246362433862436,
+      "ttft_p95_s": 9.048657331763357,
+      "tpot_p50_ms": 24.14354016010493,
+      "unstable_runs": 0,
+      "goodput_range": [
+        0.0,
+        0.4562355211727773
+      ],
+      "preemptions": 0
+    },
+    {
+      "phase": "fp8",
+      "method": "suffix_k8_cache_off",
+      "rate": 0.6,
+      "repeats": 3,
+      "goodput_rps": 0.21988222016418077,
+      "slo_attainment": 0.4104662698412698,
+      "ttft_p95_s": 11.369459691416415,
+      "tpot_p50_ms": 25.754390925595697,
+      "unstable_runs": 1,
+      "goodput_range": [
+        0.0,
+        0.4230547559965754
+      ],
+      "preemptions": 0
+    },
+    {
+      "phase": "fp8",
+      "method": "suffix_k8_cache_on",
+      "rate": 0.6,
+      "repeats": 3,
+      "goodput_rps": 0.23140994705834453,
+      "slo_attainment": 0.4313822751322751,
+      "ttft_p95_s": 9.092610472145607,
+      "tpot_p50_ms": 24.42220179189535,
+      "unstable_runs": 0,
+      "goodput_range": [
+        0.0,
+        0.43134994729062587
+      ],
+      "preemptions": 0
+    },
+    {
+      "phase": "fp8",
+      "method": "ar",
+      "rate": 0.8,
+      "repeats": 3,
+      "goodput_rps": 0.05037399675734024,
+      "slo_attainment": 0.06896551724137931,
+      "ttft_p95_s": 47.3394463573674,
+      "tpot_p50_ms": 28.95922909838503,
+      "unstable_runs": 3,
+      "goodput_range": [
+        0.0,
+        0.10635880812191663
+      ],
+      "preemptions": 0
+    },
+    {
+      "phase": "fp8",
+      "method": "ngram_gpu_k2",
+      "rate": 0.8,
+      "repeats": 3,
+      "goodput_rps": 0.11938904151824177,
+      "slo_attainment": 0.17241379310344826,
+      "ttft_p95_s": 24.589888598945915,
+      "tpot_p50_ms": 23.647440368942295,
+      "unstable_runs": 2,
+      "goodput_range": [
+        0.0,
+        0.21635538039216978
+      ],
+      "preemptions": 0
+    },
+    {
+      "phase": "fp8",
+      "method": "suffix_k8_cache_off",
+      "rate": 0.8,
+      "repeats": 3,
+      "goodput_rps": 0.0528608402101238,
+      "slo_attainment": 0.07279693486590039,
+      "ttft_p95_s": 29.425438502383315,
+      "tpot_p50_ms": 25.819658981231086,
+      "unstable_runs": 2,
+      "goodput_range": [
+        0.0,
+        0.10635880812191663
+      ],
+      "preemptions": 0
+    },
+    {
+      "phase": "fp8",
+      "method": "suffix_k8_cache_on",
+      "rate": 0.8,
+      "repeats": 3,
+      "goodput_rps": 0.09001448796877538,
+      "slo_attainment": 0.12643678160919541,
+      "ttft_p95_s": 26.043148825144122,
+      "tpot_p50_ms": 24.342106891060663,
+      "unstable_runs": 2,
+      "goodput_range": [
+        0.0,
+        0.15067497817271522
+      ],
+      "preemptions": 0
+    }
+  ],
+  "agreement": [
+    {
+      "phase": "auto",
+      "method": "ngram_gpu_k2",
+      "comparisons": 936,
+      "exact_match": 0.7339743589743589,
+      "note": "Pooled matched output comparisons; prompts can recur across rates."
+    },
+    {
+      "phase": "auto",
+      "method": "suffix_k8_cache_off",
+      "comparisons": 936,
+      "exact_match": 0.7532051282051282,
+      "note": "Pooled matched output comparisons; prompts can recur across rates."
+    },
+    {
+      "phase": "auto",
+      "method": "suffix_k8_cache_on",
+      "comparisons": 936,
+      "exact_match": 0.7510683760683761,
+      "note": "Pooled matched output comparisons; prompts can recur across rates."
+    },
+    {
+      "phase": "auto",
+      "method": "AR_load_control",
+      "comparisons": 450,
+      "exact_match": 0.7355555555555555,
+      "note": "Pooled matched output comparisons; prompts can recur across rates."
+    },
+    {
+      "phase": "fp8",
+      "method": "ngram_gpu_k2",
+      "comparisons": 936,
+      "exact_match": 0.2094017094017094,
+      "note": "Pooled matched output comparisons; prompts can recur across rates."
+    },
+    {
+      "phase": "fp8",
+      "method": "suffix_k8_cache_off",
+      "comparisons": 936,
+      "exact_match": 0.2264957264957265,
+      "note": "Pooled matched output comparisons; prompts can recur across rates."
+    },
+    {
+      "phase": "fp8",
+      "method": "suffix_k8_cache_on",
+      "comparisons": 936,
+      "exact_match": 0.21047008547008547,
+      "note": "Pooled matched output comparisons; prompts can recur across rates."
+    },
+    {
+      "phase": "fp8",
+      "method": "AR_load_control",
+      "comparisons": 450,
+      "exact_match": 0.23555555555555555,
+      "note": "Pooled matched output comparisons; prompts can recur across rates."
+    }
+  ],
+  "cross_kv_agreement": {
+    "ar": {
+      "comparisons": 936,
+      "exact_match": 0.010683760683760684
+    },
+    "ngram_gpu_k2": {
+      "comparisons": 936,
+      "exact_match": 0.017094017094017096
+    },
+    "suffix_k8_cache_off": {
+      "comparisons": 936,
+      "exact_match": 0.013888888888888888
+    },
+    "suffix_k8_cache_on": {
+      "comparisons": 936,
+      "exact_match": 0.014957264957264958
+    }
+  },
+  "provenance": {
+    "auto": {
+      "image_id": "sha256:952b331a1415e8724cf2c010ae5f425d0092350b09925373f1c6da110713211e",
+      "provenance_sha256": "c5b946981fcf7c6e12fa6271f0eb41e7b850ef5766cbefc694963534c0377d67"
+    },
+    "fp8": {
+      "image_id": "sha256:9c5c02c199668d3f9f222c429c2138f47b68d6266f6bc572d23643d8a33d40ff",
+      "provenance_sha256": "8d0590893deb2d1c278772c408411a98c27e5d061fc45657d8822b0a35c60f85"
+    }
+  },
+  "primary_slo": [
+    0.6246824061881284,
+    0.047750319553072684
+  ],
+  "notes": [
+    "All metrics grouped as arithmetic means of three repeats; per-run p95 averaged, not pooled.",
+    "Repaired FP8 image also changes CUDA system dependencies; this is not a perfectly isolated KV-only ablation.",
+    "Agreement is not task accuracy. InstructCoder has no correctness scoring here."
+  ]
+}

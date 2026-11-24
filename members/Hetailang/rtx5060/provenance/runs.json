@@ -1,0 +1,703 @@
+{
+  "initial": {
+    "source_directory": "results/rtx5060/campaign_20261116",
+    "recorded_at": "2026-11-16T14:50:19.870898+00:00",
+    "base_commit": "a779a450dbb95a951f5d09bb47ad016101b37ae0",
+    "dirty_worktree": true,
+    "image_id": "sha256:952b331a1415e8724cf2c010ae5f425d0092350b09925373f1c6da110713211e",
+    "source_files": {
+      "bench/agreement.py": {
+        "sha256": "61b4462e92ecda19f3bfaaf9eb4913bcba176ae6d6fa76f4289d5f5977e96974",
+        "published_path": "bench/agreement.py"
+      },
+      "bench/build_cross_hardware_regimes.py": {
+        "sha256": "e300d71174167993286ad25069eafaefa7e02ae9a8bcf88c4d90285e83698c41",
+        "published_path": "bench/build_cross_hardware_regimes.py"
+      },
+      "bench/build_cross_hardware_tables.py": {
+        "sha256": "4ac432b1495998cc2ee480aacb7847336811957a286b54f620b3894e2a5cd0e8",
+        "published_path": "bench/build_cross_hardware_tables.py"
+      },
+      "bench/build_openloop_cross_hardware.py": {
+        "sha256": "8a9a7f8cad45217147f5fb6877c565d5d0cf9e7df646a3c3925008ff10fb92a0",
+        "published_path": "bench/build_openloop_cross_hardware.py"
+      },
+      "bench/calibrate.py": {
+        "sha256": "8e48f1fc4a67af492e6645abb174d1373de4edb0abea0e7620bf7e71bcaa4030",
+        "published_path": "bench/calibrate.py"
+      },
+      "bench/check_plan_results.py": {
+        "sha256": "0ed7ff0b5049ac963fff7d0a5716dc40274184cf279a3cea207d6687f7cdd399",
+        "published_path": "bench/check_plan_results.py"
+      },
+      "bench/client.py": {
+        "sha256": "b9858ac7b9c025fc9d3202a70dddae55951d25d9ac32838b5734a1c2fec0db66",
+        "published_path": "bench/client.py"
+      },
+      "bench/collect_cross_hardware_sources.py": {
+        "sha256": "09f34e63bc9c1fdd21956db16e16256252a56d5211838a82bad592af4f67286b",
+        "published_path": "bench/collect_cross_hardware_sources.py"
+      },
+      "bench/compare.py": {
+        "sha256": "3bc06dc20d799bb9309574bd9c986652daedefc10476b9b3f98a6658059c907f",
+        "published_path": "bench/compare.py"
+      },
+      "bench/criterion.py": {
+        "sha256": "fe76bf1a4982c06cf552e2a92e4c567cd18897954edfe64ed2e29831a7b1a6e1",
+        "published_path": "bench/criterion.py"
+      },
+      "bench/export_summaries.py": {
+        "sha256": "92e54fae6f174d3630f6fce1737f786e7dd00b67790b7c37b9f4053373bf24b4",
+        "published_path": "bench/export_summaries.py"
+      },
+      "bench/finalize_4060_results.py": {
+        "sha256": "fc709ef3e8ff26c61c596826f709b6d38571b607ca54fe3c6df1bc5bfa303495",
+        "published_path": "bench/finalize_4060_results.py"
+      },
+      "bench/lifecycle.py": {
+        "sha256": "06235519af0704891e6d890243f1c721c45ba6d30a83655a2221a68f0a3ea3a4",
+        "published_path": "bench/lifecycle.py"
+      },
+      "bench/merge_4060_replicates.py": {
+        "sha256": "9f130caf4e59c78750e950fa3cdd570cf5686b7ad1459dcf33c4f80dc3d8e551",
+        "published_path": "bench/merge_4060_replicates.py"
+      },
+      "bench/metrics.py": {
+        "sha256": "f99883ab59d217694f375a4b4eb660d06f61dec65f72b55ef9a3b26670578a0f",
+        "published_path": "bench/metrics.py"
+      },
+      "bench/microbench.py": {
+        "sha256": "d2199818027f1355bb6ca729fd89f9125bf90c2840907d32b4d44dd4e33b65f7",
+        "published_path": "bench/microbench.py"
+      },
+      "bench/pad_trace.py": {
+        "sha256": "f9584e15b23542a7784b91ef2a8bd94a73cc056d5fc5b1337121595a5846f317",
+        "published_path": "bench/pad_trace.py"
+      },
+      "bench/plot_4060.py": {
+        "sha256": "fdb83acb479c44941118fad83e8fafb5ad40dbd6aefcacf6be33e5fe24487a4c",
+        "published_path": "bench/plot_4060.py"
+      },
+      "bench/reschedule.py": {
+        "sha256": "db8631bcb8268d5b5732be126f77bf1d526716498f6aa1b37aeb2bfd5256e96a",
+        "published_path": "bench/reschedule.py"
+      },
+      "bench/run_cells.py": {
+        "sha256": "ba54add8d936189899d8a5c567b92a805aa5480110ca9a7ec7fbf41afd8278f6",
+        "published_path": "bench/run_cells.py"
+      },
+      "bench/score.py": {
+        "sha256": "5b7a4b3acc88f00809038bc69e715f5c7fe50b59956af126bc5cd36a618d6c8d",
+        "published_path": "bench/score.py"
+      },
+      "bench/server.py": {
+        "sha256": "f9c2f6ab8b0a8f55d6c0aa46b706bbce47fda4731cce8c36f4ac750008046612",
+        "published_path": "bench/server.py"
+      },
+      "bench/speedup.py": {
+        "sha256": "047ce28d84bae2cd2affda442f303ed5162103060b8fcf1aaadfdcbbf53b4330",
+        "published_path": "bench/speedup.py"
+      },
+      "bench/steptime.py": {
+        "sha256": "9b81a46b1ce33c273c23d8dd8ac70ddcb2d66e5a49b3620b441c9d42e15f80b8",
+        "published_path": "bench/steptime.py"
+      },
+      "bench/workload.py": {
+        "sha256": "71d9dc9b2f274e6eb0521d5fb845ca73fff83a826c0d5dc8417e262d3379dd31",
+        "published_path": "bench/workload.py"
+      },
+      "bench/write_4060_draft.py": {
+        "sha256": "40722ac63f83568ff6e3df7d07d9a631358af36a7f92e933e01c4605c0c355d8",
+        "published_path": "bench/write_4060_draft.py"
+      },
+      "docker/5060/.env.example": {
+        "sha256": "7665a0768b46e315d770aef17c0830b47e641dee3dc2429881018b1ce395d1b2",
+        "published_path": "docker/5060/.env.example"
+      },
+      "docker/5060/Dockerfile": {
+        "sha256": "a5bacedf67db88cfa2b1635a39125471706c36559ae3a88b1ead6397790a53d5",
+        "published_path": "docker/5060/Dockerfile"
+      },
+      "docker/5060/README.md": {
+        "sha256": "045022aba084e9ec521cc7baa3a10e3fd070458fe7adbf3965b6958a4cb7ba97",
+        "published_path": "members/Hetailang/rtx5060/historical_sources/045022aba084e9ec521cc7baa3a10e3fd070458fe7adbf3965b6958a4cb7ba97.md"
+      },
+      "docker/5060/compose.yaml": {
+        "sha256": "0d16ba84267d3f22f4711fafe44b1ceaff54d127caef13edc635d99d6474c02a",
+        "published_path": "docker/5060/compose.yaml"
+      },
+      "plans/rtx5060/calibration.json": {
+        "sha256": "166e4608db2bdc133be610575f59c091d07c605c2ed03acd98f5559f9e220d33",
+        "published_path": "plans/rtx5060/calibration.json"
+      },
+      "plans/rtx5060/input_manifest.json": {
+        "sha256": "b8ac43788c514d1b38ea6ec89cbd1f03112eea6c2b3da25f6063339ab0e41e76",
+        "published_path": "plans/rtx5060/input_manifest.json"
+      },
+      "plans/rtx5060/offline_auto.json": {
+        "sha256": "2d4ad15a2ada12b82d0709e2b24be4c26da787b682cc371aa79c7cdd90c349ad",
+        "published_path": "plans/rtx5060/offline_auto.json"
+      },
+      "plans/rtx5060/offline_fp8.json": {
+        "sha256": "d8e3f1aaa9d0f2ddaecee4bd3fae1e9662ae19a4341d631acefd8d8fa427e977",
+        "published_path": "plans/rtx5060/offline_fp8.json"
+      },
+      "plans/rtx5060/online.json": {
+        "sha256": "97f068233fd4037724ce79f66f8c371d216e1a9c21926acbe4208d9a7e50599d",
+        "published_path": "plans/rtx5060/online.json"
+      },
+      "plans/rtx5060/smoke.json": {
+        "sha256": "4e8026aacc1d7bdcb5eaf92f99522c896b81e8c69f92ab85a52f01e5cd8e6d1a",
+        "published_path": "plans/rtx5060/smoke.json"
+      },
+      "scripts/generate_cross_hardware_figures.py": {
+        "sha256": "ff1b9b08ecd8f2dfbdfa4d2acaa013be3c42516d5c4b45040bfda11b8575132a",
+        "published_path": "scripts/generate_cross_hardware_figures.py"
+      },
+      "scripts/make_4090d_plans.py": {
+        "sha256": "c24c187b2470fa7d657f2eb147abeede8fd0da903bd85e4076483acf760251df",
+        "published_path": "scripts/make_4090d_plans.py"
+      },
+      "scripts/make_b300_plans.py": {
+        "sha256": "509750665dd173d87fdd1e1c26744eb93bb5c00e9846b95b3d8652ae57d42402",
+        "published_path": "scripts/make_b300_plans.py"
+      },
+      "scripts/make_h200_plans.py": {
+        "sha256": "0927ff6beb6f542d429aa055ad187b361f71a9bebe51f3190cc61c8b076b2eb5",
+        "published_path": "scripts/make_h200_plans.py"
+      },
+      "scripts/make_rtx5060_plans.py": {
+        "sha256": "3d0ac273c18c929a6274a117d624960c695989c7bc53188033f1e07b6a5f1b3e",
+        "published_path": "scripts/make_rtx5060_plans.py"
+      },
+      "scripts/node_job.sh": {
+        "sha256": "0c10b7d74115ad93b01f2f6f11011beb9bf8c932b5acf3355e4a2d24cee4962e",
+        "published_path": "scripts/node_job.sh"
+      },
+      "scripts/preflight_rtx5060.py": {
+        "sha256": "4c1848b6bbe99777248b9f20346c6c2032f6ac6f24806d3dd8fd63edf56ead0b",
+        "published_path": "scripts/preflight_rtx5060.py"
+      },
+      "scripts/render_cross_hardware_pdf.py": {
+        "sha256": "69921d79ba9381923490ede88058dea03197780085f6985dbeb620a85ca6e06f",
+        "published_path": "scripts/render_cross_hardware_pdf.py"
+      },
+      "scripts/report_rtx4060.sh": {
+        "sha256": "256920bafc7911da0dfcd99fa514664c3f565f63b41a4f093398a1ca21b8bf2e",
+        "published_path": "scripts/report_rtx4060.sh"
+      },
+      "scripts/retest_h200.py": {
+        "sha256": "5522ee61909c6018943786e9931bc77a29a00bf3aff66f79c9d346021b139613",
+        "published_path": "scripts/retest_h200.py"
+      },
+      "scripts/retest_h200.sh": {
+        "sha256": "688b655f75912e1fec7af0559c8457fce4d50adc647c92ef275d783af14bee5d",
+        "published_path": "scripts/retest_h200.sh"
+      },
+      "scripts/run_4090d.sh": {
+        "sha256": "85a411cec74c055e14ba95e4fbd5962fb516b685eccd78e31bd59533a8236fc8",
+        "published_path": "scripts/run_4090d.sh"
+      },
+      "scripts/run_h200.sh": {
+        "sha256": "5592778fce764b0b41b4b46489bf8f930ea77e0f239df2a638d1ef999fa324e2",
+        "published_path": "scripts/run_h200.sh"
+      },
+      "scripts/run_rtx5060.py": {
+        "sha256": "b8dcd68158186d30bae0f28ac27bc37131a705289976d0c4504181f98b52ae70",
+        "published_path": "scripts/run_rtx5060.py"
+      },
+      "scripts/run_rtx5060_campaign.py": {
+        "sha256": "7408ff6d6d553d6bc77f307ea7601daa4f55d8d7e41ab22f2b377bfad3bad1bc",
+        "published_path": "scripts/run_rtx5060_campaign.py"
+      },
+      "scripts/stage_rtx4060_inputs.sh": {
+        "sha256": "1091fee14a4c6a80832cd38e9ccf26eb29ce738b4806e9b5b1290136322423c5",
+        "published_path": "scripts/stage_rtx4060_inputs.sh"
+      },
+      "scripts/verify_rtx5060_inputs.py": {
+        "sha256": "88cf28c907b38a1a0bfeedb328f1f9b044893ae6fb5ced600c5bc760a345dba7",
+        "published_path": "scripts/verify_rtx5060_inputs.py"
+      }
+    },
+    "status": "awaiting_calibration_review",
+    "finished_at": "2026-11-17T01:06:39.585859+00:00"
+  },
+  "auto": {
+    "source_directory": "results/rtx5060/continuation_20261117/auto",
+    "recorded_at": "2026-11-17T01:46:24.499683+00:00",
+    "base_commit": "a779a450dbb95a951f5d09bb47ad016101b37ae0",
+    "dirty_worktree": true,
+    "image_id": "sha256:952b331a1415e8724cf2c010ae5f425d0092350b09925373f1c6da110713211e",
+    "source_files": {
+      "bench/agreement.py": {
+        "sha256": "61b4462e92ecda19f3bfaaf9eb4913bcba176ae6d6fa76f4289d5f5977e96974",
+        "published_path": "bench/agreement.py"
+      },
+      "bench/build_cross_hardware_regimes.py": {
+        "sha256": "e300d71174167993286ad25069eafaefa7e02ae9a8bcf88c4d90285e83698c41",
+        "published_path": "bench/build_cross_hardware_regimes.py"
+      },
+      "bench/build_cross_hardware_tables.py": {
+        "sha256": "4ac432b1495998cc2ee480aacb7847336811957a286b54f620b3894e2a5cd0e8",
+        "published_path": "bench/build_cross_hardware_tables.py"
+      },
+      "bench/build_openloop_cross_hardware.py": {
+        "sha256": "8a9a7f8cad45217147f5fb6877c565d5d0cf9e7df646a3c3925008ff10fb92a0",
+        "published_path": "bench/build_openloop_cross_hardware.py"
+      },
+      "bench/calibrate.py": {
+        "sha256": "8e48f1fc4a67af492e6645abb174d1373de4edb0abea0e7620bf7e71bcaa4030",
+        "published_path": "bench/calibrate.py"
+      },
+      "bench/check_plan_results.py": {
+        "sha256": "0ed7ff0b5049ac963fff7d0a5716dc40274184cf279a3cea207d6687f7cdd399",
+        "published_path": "bench/check_plan_results.py"
+      },
+      "bench/client.py": {
+        "sha256": "b9858ac7b9c025fc9d3202a70dddae55951d25d9ac32838b5734a1c2fec0db66",
+        "published_path": "bench/client.py"
+      },
+      "bench/collect_cross_hardware_sources.py": {
+        "sha256": "09f34e63bc9c1fdd21956db16e16256252a56d5211838a82bad592af4f67286b",
+        "published_path": "bench/collect_cross_hardware_sources.py"
+      },
+      "bench/compare.py": {
+        "sha256": "3bc06dc20d799bb9309574bd9c986652daedefc10476b9b3f98a6658059c907f",
+        "published_path": "bench/compare.py"
+      },
+      "bench/criterion.py": {
+        "sha256": "fe76bf1a4982c06cf552e2a92e4c567cd18897954edfe64ed2e29831a7b1a6e1",
+        "published_path": "bench/criterion.py"
+      },
+      "bench/export_summaries.py": {
+        "sha256": "92e54fae6f174d3630f6fce1737f786e7dd00b67790b7c37b9f4053373bf24b4",
+        "published_path": "bench/export_summaries.py"
+      },
+      "bench/finalize_4060_results.py": {
+        "sha256": "fc709ef3e8ff26c61c596826f709b6d38571b607ca54fe3c6df1bc5bfa303495",
+        "published_path": "bench/finalize_4060_results.py"
+      },
+      "bench/lifecycle.py": {
+        "sha256": "06235519af0704891e6d890243f1c721c45ba6d30a83655a2221a68f0a3ea3a4",
+        "published_path": "bench/lifecycle.py"
+      },
+      "bench/merge_4060_replicates.py": {
+        "sha256": "9f130caf4e59c78750e950fa3cdd570cf5686b7ad1459dcf33c4f80dc3d8e551",
+        "published_path": "bench/merge_4060_replicates.py"
+      },
+      "bench/metrics.py": {
+        "sha256": "f99883ab59d217694f375a4b4eb660d06f61dec65f72b55ef9a3b26670578a0f",
+        "published_path": "bench/metrics.py"
+      },
+      "bench/microbench.py": {
+        "sha256": "d2199818027f1355bb6ca729fd89f9125bf90c2840907d32b4d44dd4e33b65f7",
+        "published_path": "bench/microbench.py"
+      },
+      "bench/pad_trace.py": {
+        "sha256": "f9584e15b23542a7784b91ef2a8bd94a73cc056d5fc5b1337121595a5846f317",
+        "published_path": "bench/pad_trace.py"
+      },
+      "bench/plot_4060.py": {
+        "sha256": "fdb83acb479c44941118fad83e8fafb5ad40dbd6aefcacf6be33e5fe24487a4c",
+        "published_path": "bench/plot_4060.py"
+      },
+      "bench/reschedule.py": {
+        "sha256": "db8631bcb8268d5b5732be126f77bf1d526716498f6aa1b37aeb2bfd5256e96a",
+        "published_path": "bench/reschedule.py"
+      },
+      "bench/run_cells.py": {
+        "sha256": "ba54add8d936189899d8a5c567b92a805aa5480110ca9a7ec7fbf41afd8278f6",
+        "published_path": "bench/run_cells.py"
+      },
+      "bench/score.py": {
+        "sha256": "5b7a4b3acc88f00809038bc69e715f5c7fe50b59956af126bc5cd36a618d6c8d",
+        "published_path": "bench/score.py"
+      },
+      "bench/server.py": {
+        "sha256": "f9c2f6ab8b0a8f55d6c0aa46b706bbce47fda4731cce8c36f4ac750008046612",
+        "published_path": "bench/server.py"
+      },
+      "bench/speedup.py": {
+        "sha256": "047ce28d84bae2cd2affda442f303ed5162103060b8fcf1aaadfdcbbf53b4330",
+        "published_path": "bench/speedup.py"
+      },
+      "bench/steptime.py": {
+        "sha256": "9b81a46b1ce33c273c23d8dd8ac70ddcb2d66e5a49b3620b441c9d42e15f80b8",
+        "published_path": "bench/steptime.py"
+      },
+      "bench/workload.py": {
+        "sha256": "71d9dc9b2f274e6eb0521d5fb845ca73fff83a826c0d5dc8417e262d3379dd31",
+        "published_path": "bench/workload.py"
+      },
+      "bench/write_4060_draft.py": {
+        "sha256": "40722ac63f83568ff6e3df7d07d9a631358af36a7f92e933e01c4605c0c355d8",
+        "published_path": "bench/write_4060_draft.py"
+      },
+      "docker/5060/.env.example": {
+        "sha256": "7665a0768b46e315d770aef17c0830b47e641dee3dc2429881018b1ce395d1b2",
+        "published_path": "docker/5060/.env.example"
+      },
+      "docker/5060/Dockerfile": {
+        "sha256": "a5bacedf67db88cfa2b1635a39125471706c36559ae3a88b1ead6397790a53d5",
+        "published_path": "docker/5060/Dockerfile"
+      },
+      "docker/5060/Dockerfile.jit": {
+        "sha256": "1685bf755cc50b96cfa8001c07b254159e085e9daea44cca7860025e2c07bb24",
+        "published_path": "members/Hetailang/rtx5060/historical_sources/1685bf755cc50b96cfa8001c07b254159e085e9daea44cca7860025e2c07bb24.jit"
+      },
+      "docker/5060/README.md": {
+        "sha256": "77278cbd3d99e339f07534edc3c43298d42eb4a4fb875e72e6a72e686d401a95",
+        "published_path": "members/Hetailang/rtx5060/historical_sources/77278cbd3d99e339f07534edc3c43298d42eb4a4fb875e72e6a72e686d401a95.md"
+      },
+      "docker/5060/compose.jit.yaml": {
+        "sha256": "2275b40724f8573a166da2b02a367c9da4bf486090842566b3d09e7c1aba0a8d",
+        "published_path": "docker/5060/compose.jit.yaml"
+      },
+      "docker/5060/compose.yaml": {
+        "sha256": "0d16ba84267d3f22f4711fafe44b1ceaff54d127caef13edc635d99d6474c02a",
+        "published_path": "docker/5060/compose.yaml"
+      },
+      "plans/rtx5060/calibration.json": {
+        "sha256": "166e4608db2bdc133be610575f59c091d07c605c2ed03acd98f5559f9e220d33",
+        "published_path": "plans/rtx5060/calibration.json"
+      },
+      "plans/rtx5060/input_manifest.json": {
+        "sha256": "b8ac43788c514d1b38ea6ec89cbd1f03112eea6c2b3da25f6063339ab0e41e76",
+        "published_path": "plans/rtx5060/input_manifest.json"
+      },
+      "plans/rtx5060/offline_auto.json": {
+        "sha256": "2d4ad15a2ada12b82d0709e2b24be4c26da787b682cc371aa79c7cdd90c349ad",
+        "published_path": "plans/rtx5060/offline_auto.json"
+      },
+      "plans/rtx5060/offline_fp8.json": {
+        "sha256": "d8e3f1aaa9d0f2ddaecee4bd3fae1e9662ae19a4341d631acefd8d8fa427e977",
+        "published_path": "plans/rtx5060/offline_fp8.json"
+      },
+      "plans/rtx5060/online.json": {
+        "sha256": "97f068233fd4037724ce79f66f8c371d216e1a9c21926acbe4208d9a7e50599d",
+        "published_path": "plans/rtx5060/online.json"
+      },
+      "plans/rtx5060/smoke.json": {
+        "sha256": "4e8026aacc1d7bdcb5eaf92f99522c896b81e8c69f92ab85a52f01e5cd8e6d1a",
+        "published_path": "plans/rtx5060/smoke.json"
+      },
+      "scripts/continue_rtx5060.py": {
+        "sha256": "a56cac089b3dac6682e63af57d08ede23baae3d5e330977ba161b0c836e3a989",
+        "published_path": "scripts/continue_rtx5060.py"
+      },
+      "scripts/generate_cross_hardware_figures.py": {
+        "sha256": "ff1b9b08ecd8f2dfbdfa4d2acaa013be3c42516d5c4b45040bfda11b8575132a",
+        "published_path": "scripts/generate_cross_hardware_figures.py"
+      },
+      "scripts/make_4090d_plans.py": {
+        "sha256": "c24c187b2470fa7d657f2eb147abeede8fd0da903bd85e4076483acf760251df",
+        "published_path": "scripts/make_4090d_plans.py"
+      },
+      "scripts/make_b300_plans.py": {
+        "sha256": "509750665dd173d87fdd1e1c26744eb93bb5c00e9846b95b3d8652ae57d42402",
+        "published_path": "scripts/make_b300_plans.py"
+      },
+      "scripts/make_h200_plans.py": {
+        "sha256": "0927ff6beb6f542d429aa055ad187b361f71a9bebe51f3190cc61c8b076b2eb5",
+        "published_path": "scripts/make_h200_plans.py"
+      },
+      "scripts/make_rtx5060_plans.py": {
+        "sha256": "3d0ac273c18c929a6274a117d624960c695989c7bc53188033f1e07b6a5f1b3e",
+        "published_path": "scripts/make_rtx5060_plans.py"
+      },
+      "scripts/node_job.sh": {
+        "sha256": "0c10b7d74115ad93b01f2f6f11011beb9bf8c932b5acf3355e4a2d24cee4962e",
+        "published_path": "scripts/node_job.sh"
+      },
+      "scripts/preflight_rtx5060.py": {
+        "sha256": "4c1848b6bbe99777248b9f20346c6c2032f6ac6f24806d3dd8fd63edf56ead0b",
+        "published_path": "scripts/preflight_rtx5060.py"
+      },
+      "scripts/render_cross_hardware_pdf.py": {
+        "sha256": "69921d79ba9381923490ede88058dea03197780085f6985dbeb620a85ca6e06f",
+        "published_path": "scripts/render_cross_hardware_pdf.py"
+      },
+      "scripts/report_rtx4060.sh": {
+        "sha256": "256920bafc7911da0dfcd99fa514664c3f565f63b41a4f093398a1ca21b8bf2e",
+        "published_path": "scripts/report_rtx4060.sh"
+      },
+      "scripts/retest_h200.py": {
+        "sha256": "5522ee61909c6018943786e9931bc77a29a00bf3aff66f79c9d346021b139613",
+        "published_path": "scripts/retest_h200.py"
+      },
+      "scripts/retest_h200.sh": {
+        "sha256": "688b655f75912e1fec7af0559c8457fce4d50adc647c92ef275d783af14bee5d",
+        "published_path": "scripts/retest_h200.sh"
+      },
+      "scripts/run_4090d.sh": {
+        "sha256": "85a411cec74c055e14ba95e4fbd5962fb516b685eccd78e31bd59533a8236fc8",
+        "published_path": "scripts/run_4090d.sh"
+      },
+      "scripts/run_h200.sh": {
+        "sha256": "5592778fce764b0b41b4b46489bf8f930ea77e0f239df2a638d1ef999fa324e2",
+        "published_path": "scripts/run_h200.sh"
+      },
+      "scripts/run_rtx5060.py": {
+        "sha256": "b8dcd68158186d30bae0f28ac27bc37131a705289976d0c4504181f98b52ae70",
+        "published_path": "scripts/run_rtx5060.py"
+      },
+      "scripts/run_rtx5060_campaign.py": {
+        "sha256": "7408ff6d6d553d6bc77f307ea7601daa4f55d8d7e41ab22f2b377bfad3bad1bc",
+        "published_path": "scripts/run_rtx5060_campaign.py"
+      },
+      "scripts/stage_rtx4060_inputs.sh": {
+        "sha256": "1091fee14a4c6a80832cd38e9ccf26eb29ce738b4806e9b5b1290136322423c5",
+        "published_path": "scripts/stage_rtx4060_inputs.sh"
+      },
+      "scripts/summarize_rtx5060_online.py": {
+        "sha256": "e785411f3390f86e030374092e73e12bc3a5b78a5eabd7f828a5f0975f730241",
+        "published_path": "scripts/summarize_rtx5060_online.py"
+      },
+      "scripts/verify_rtx5060_inputs.py": {
+        "sha256": "88cf28c907b38a1a0bfeedb328f1f9b044893ae6fb5ced600c5bc760a345dba7",
+        "published_path": "scripts/verify_rtx5060_inputs.py"
+      }
+    },
+    "status": "complete",
+    "finished_at": "2026-11-17T06:40:48.385939+00:00"
+  },
+  "fp8": {
+    "source_directory": "results/rtx5060/continuation_20261117/fp8",
+    "recorded_at": "2026-11-17T06:40:51.939503+00:00",
+    "base_commit": "a779a450dbb95a951f5d09bb47ad016101b37ae0",
+    "dirty_worktree": true,
+    "image_id": "sha256:9c5c02c199668d3f9f222c429c2138f47b68d6266f6bc572d23643d8a33d40ff",
+    "source_files": {
+      "bench/agreement.py": {
+        "sha256": "61b4462e92ecda19f3bfaaf9eb4913bcba176ae6d6fa76f4289d5f5977e96974",
+        "published_path": "bench/agreement.py"
+      },
+      "bench/build_cross_hardware_regimes.py": {
+        "sha256": "e300d71174167993286ad25069eafaefa7e02ae9a8bcf88c4d90285e83698c41",
+        "published_path": "bench/build_cross_hardware_regimes.py"
+      },
+      "bench/build_cross_hardware_tables.py": {
+        "sha256": "4ac432b1495998cc2ee480aacb7847336811957a286b54f620b3894e2a5cd0e8",
+        "published_path": "bench/build_cross_hardware_tables.py"
+      },
+      "bench/build_openloop_cross_hardware.py": {
+        "sha256": "8a9a7f8cad45217147f5fb6877c565d5d0cf9e7df646a3c3925008ff10fb92a0",
+        "published_path": "bench/build_openloop_cross_hardware.py"
+      },
+      "bench/calibrate.py": {
+        "sha256": "8e48f1fc4a67af492e6645abb174d1373de4edb0abea0e7620bf7e71bcaa4030",
+        "published_path": "bench/calibrate.py"
+      },
+      "bench/check_plan_results.py": {
+        "sha256": "0ed7ff0b5049ac963fff7d0a5716dc40274184cf279a3cea207d6687f7cdd399",
+        "published_path": "bench/check_plan_results.py"
+      },
+      "bench/client.py": {
+        "sha256": "b9858ac7b9c025fc9d3202a70dddae55951d25d9ac32838b5734a1c2fec0db66",
+        "published_path": "bench/client.py"
+      },
+      "bench/collect_cross_hardware_sources.py": {
+        "sha256": "09f34e63bc9c1fdd21956db16e16256252a56d5211838a82bad592af4f67286b",
+        "published_path": "bench/collect_cross_hardware_sources.py"
+      },
+      "bench/compare.py": {
+        "sha256": "3bc06dc20d799bb9309574bd9c986652daedefc10476b9b3f98a6658059c907f",
+        "published_path": "bench/compare.py"
+      },
+      "bench/criterion.py": {
+        "sha256": "fe76bf1a4982c06cf552e2a92e4c567cd18897954edfe64ed2e29831a7b1a6e1",
+        "published_path": "bench/criterion.py"
+      },
+      "bench/export_summaries.py": {
+        "sha256": "92e54fae6f174d3630f6fce1737f786e7dd00b67790b7c37b9f4053373bf24b4",
+        "published_path": "bench/export_summaries.py"
+      },
+      "bench/finalize_4060_results.py": {
+        "sha256": "fc709ef3e8ff26c61c596826f709b6d38571b607ca54fe3c6df1bc5bfa303495",
+        "published_path": "bench/finalize_4060_results.py"
+      },
+      "bench/lifecycle.py": {
+        "sha256": "06235519af0704891e6d890243f1c721c45ba6d30a83655a2221a68f0a3ea3a4",
+        "published_path": "bench/lifecycle.py"
+      },
+      "bench/merge_4060_replicates.py": {
+        "sha256": "9f130caf4e59c78750e950fa3cdd570cf5686b7ad1459dcf33c4f80dc3d8e551",
+        "published_path": "bench/merge_4060_replicates.py"
+      },
+      "bench/metrics.py": {
+        "sha256": "f99883ab59d217694f375a4b4eb660d06f61dec65f72b55ef9a3b26670578a0f",
+        "published_path": "bench/metrics.py"
+      },
+      "bench/microbench.py": {
+        "sha256": "d2199818027f1355bb6ca729fd89f9125bf90c2840907d32b4d44dd4e33b65f7",
+        "published_path": "bench/microbench.py"
+      },
+      "bench/pad_trace.py": {
+        "sha256": "f9584e15b23542a7784b91ef2a8bd94a73cc056d5fc5b1337121595a5846f317",
+        "published_path": "bench/pad_trace.py"
+      },
+      "bench/plot_4060.py": {
+        "sha256": "fdb83acb479c44941118fad83e8fafb5ad40dbd6aefcacf6be33e5fe24487a4c",
+        "published_path": "bench/plot_4060.py"
+      },
+      "bench/reschedule.py": {
+        "sha256": "db8631bcb8268d5b5732be126f77bf1d526716498f6aa1b37aeb2bfd5256e96a",
+        "published_path": "bench/reschedule.py"
+      },
+      "bench/run_cells.py": {
+        "sha256": "ba54add8d936189899d8a5c567b92a805aa5480110ca9a7ec7fbf41afd8278f6",
+        "published_path": "bench/run_cells.py"
+      },
+      "bench/score.py": {
+        "sha256": "5b7a4b3acc88f00809038bc69e715f5c7fe50b59956af126bc5cd36a618d6c8d",
+        "published_path": "bench/score.py"
+      },
+      "bench/server.py": {
+        "sha256": "f9c2f6ab8b0a8f55d6c0aa46b706bbce47fda4731cce8c36f4ac750008046612",
+        "published_path": "bench/server.py"
+      },
+      "bench/speedup.py": {
+        "sha256": "047ce28d84bae2cd2affda442f303ed5162103060b8fcf1aaadfdcbbf53b4330",
+        "published_path": "bench/speedup.py"
+      },
+      "bench/steptime.py": {
+        "sha256": "9b81a46b1ce33c273c23d8dd8ac70ddcb2d66e5a49b3620b441c9d42e15f80b8",
+        "published_path": "bench/steptime.py"
+      },
+      "bench/workload.py": {
+        "sha256": "71d9dc9b2f274e6eb0521d5fb845ca73fff83a826c0d5dc8417e262d3379dd31",
+        "published_path": "bench/workload.py"
+      },
+      "bench/write_4060_draft.py": {
+        "sha256": "40722ac63f83568ff6e3df7d07d9a631358af36a7f92e933e01c4605c0c355d8",
+        "published_path": "bench/write_4060_draft.py"
+      },
+      "docker/5060/.env.example": {
+        "sha256": "7665a0768b46e315d770aef17c0830b47e641dee3dc2429881018b1ce395d1b2",
+        "published_path": "docker/5060/.env.example"
+      },
+      "docker/5060/Dockerfile": {
+        "sha256": "a5bacedf67db88cfa2b1635a39125471706c36559ae3a88b1ead6397790a53d5",
+        "published_path": "docker/5060/Dockerfile"
+      },
+      "docker/5060/Dockerfile.jit": {
+        "sha256": "1685bf755cc50b96cfa8001c07b254159e085e9daea44cca7860025e2c07bb24",
+        "published_path": "members/Hetailang/rtx5060/historical_sources/1685bf755cc50b96cfa8001c07b254159e085e9daea44cca7860025e2c07bb24.jit"
+      },
+      "docker/5060/README.md": {
+        "sha256": "77278cbd3d99e339f07534edc3c43298d42eb4a4fb875e72e6a72e686d401a95",
+        "published_path": "members/Hetailang/rtx5060/historical_sources/77278cbd3d99e339f07534edc3c43298d42eb4a4fb875e72e6a72e686d401a95.md"
+      },
+      "docker/5060/compose.jit.yaml": {
+        "sha256": "2275b40724f8573a166da2b02a367c9da4bf486090842566b3d09e7c1aba0a8d",
+        "published_path": "docker/5060/compose.jit.yaml"
+      },
+      "docker/5060/compose.yaml": {
+        "sha256": "0d16ba84267d3f22f4711fafe44b1ceaff54d127caef13edc635d99d6474c02a",
+        "published_path": "docker/5060/compose.yaml"
+      },
+      "plans/rtx5060/calibration.json": {
+        "sha256": "166e4608db2bdc133be610575f59c091d07c605c2ed03acd98f5559f9e220d33",
+        "published_path": "plans/rtx5060/calibration.json"
+      },
+      "plans/rtx5060/input_manifest.json": {
+        "sha256": "b8ac43788c514d1b38ea6ec89cbd1f03112eea6c2b3da25f6063339ab0e41e76",
+        "published_path": "plans/rtx5060/input_manifest.json"
+      },
+      "plans/rtx5060/offline_auto.json": {
+        "sha256": "2d4ad15a2ada12b82d0709e2b24be4c26da787b682cc371aa79c7cdd90c349ad",
+        "published_path": "plans/rtx5060/offline_auto.json"
+      },
+      "plans/rtx5060/offline_fp8.json": {
+        "sha256": "d8e3f1aaa9d0f2ddaecee4bd3fae1e9662ae19a4341d631acefd8d8fa427e977",
+        "published_path": "plans/rtx5060/offline_fp8.json"
+      },
+      "plans/rtx5060/online.json": {
+        "sha256": "97f068233fd4037724ce79f66f8c371d216e1a9c21926acbe4208d9a7e50599d",
+        "published_path": "plans/rtx5060/online.json"
+      },
+      "plans/rtx5060/smoke.json": {
+        "sha256": "4e8026aacc1d7bdcb5eaf92f99522c896b81e8c69f92ab85a52f01e5cd8e6d1a",
+        "published_path": "plans/rtx5060/smoke.json"
+      },
+      "scripts/continue_rtx5060.py": {
+        "sha256": "a56cac089b3dac6682e63af57d08ede23baae3d5e330977ba161b0c836e3a989",
+        "published_path": "scripts/continue_rtx5060.py"
+      },
+      "scripts/generate_cross_hardware_figures.py": {
+        "sha256": "ff1b9b08ecd8f2dfbdfa4d2acaa013be3c42516d5c4b45040bfda11b8575132a",
+        "published_path": "scripts/generate_cross_hardware_figures.py"
+      },
+      "scripts/make_4090d_plans.py": {
+        "sha256": "c24c187b2470fa7d657f2eb147abeede8fd0da903bd85e4076483acf760251df",
+        "published_path": "scripts/make_4090d_plans.py"
+      },
+      "scripts/make_b300_plans.py": {
+        "sha256": "509750665dd173d87fdd1e1c26744eb93bb5c00e9846b95b3d8652ae57d42402",
+        "published_path": "scripts/make_b300_plans.py"
+      },
+      "scripts/make_h200_plans.py": {
+        "sha256": "0927ff6beb6f542d429aa055ad187b361f71a9bebe51f3190cc61c8b076b2eb5",
+        "published_path": "scripts/make_h200_plans.py"
+      },
+      "scripts/make_rtx5060_plans.py": {
+        "sha256": "3d0ac273c18c929a6274a117d624960c695989c7bc53188033f1e07b6a5f1b3e",
+        "published_path": "scripts/make_rtx5060_plans.py"
+      },
+      "scripts/node_job.sh": {
+        "sha256": "0c10b7d74115ad93b01f2f6f11011beb9bf8c932b5acf3355e4a2d24cee4962e",
+        "published_path": "scripts/node_job.sh"
+      },
+      "scripts/preflight_rtx5060.py": {
+        "sha256": "4c1848b6bbe99777248b9f20346c6c2032f6ac6f24806d3dd8fd63edf56ead0b",
+        "published_path": "scripts/preflight_rtx5060.py"
+      },
+      "scripts/render_cross_hardware_pdf.py": {
+        "sha256": "69921d79ba9381923490ede88058dea03197780085f6985dbeb620a85ca6e06f",
+        "published_path": "scripts/render_cross_hardware_pdf.py"
+      },
+      "scripts/report_rtx4060.sh": {
+        "sha256": "256920bafc7911da0dfcd99fa514664c3f565f63b41a4f093398a1ca21b8bf2e",
+        "published_path": "scripts/report_rtx4060.sh"
+      },
+      "scripts/retest_h200.py": {
+        "sha256": "5522ee61909c6018943786e9931bc77a29a00bf3aff66f79c9d346021b139613",
+        "published_path": "scripts/retest_h200.py"
+      },
+      "scripts/retest_h200.sh": {
+        "sha256": "688b655f75912e1fec7af0559c8457fce4d50adc647c92ef275d783af14bee5d",
+        "published_path": "scripts/retest_h200.sh"
+      },
+      "scripts/run_4090d.sh": {
+        "sha256": "85a411cec74c055e14ba95e4fbd5962fb516b685eccd78e31bd59533a8236fc8",
+        "published_path": "scripts/run_4090d.sh"
+      },
+      "scripts/run_h200.sh": {
+        "sha256": "5592778fce764b0b41b4b46489bf8f930ea77e0f239df2a638d1ef999fa324e2",
+        "published_path": "scripts/run_h200.sh"
+      },
+      "scripts/run_rtx5060.py": {
+        "sha256": "b8dcd68158186d30bae0f28ac27bc37131a705289976d0c4504181f98b52ae70",
+        "published_path": "scripts/run_rtx5060.py"
+      },
+      "scripts/run_rtx5060_campaign.py": {
+        "sha256": "7408ff6d6d553d6bc77f307ea7601daa4f55d8d7e41ab22f2b377bfad3bad1bc",
+        "published_path": "scripts/run_rtx5060_campaign.py"
+      },
+      "scripts/stage_rtx4060_inputs.sh": {
+        "sha256": "1091fee14a4c6a80832cd38e9ccf26eb29ce738b4806e9b5b1290136322423c5",
+        "published_path": "scripts/stage_rtx4060_inputs.sh"
+      },
+      "scripts/summarize_rtx5060_online.py": {
+        "sha256": "e785411f3390f86e030374092e73e12bc3a5b78a5eabd7f828a5f0975f730241",
+        "published_path": "scripts/summarize_rtx5060_online.py"
+      },
+      "scripts/verify_rtx5060_inputs.py": {
+        "sha256": "88cf28c907b38a1a0bfeedb328f1f9b044893ae6fb5ced600c5bc760a345dba7",
+        "published_path": "scripts/verify_rtx5060_inputs.py"
+      }
+    },
+    "status": "complete",
+    "finished_at": "2026-11-17T20:39:37.786545+00:00"
+  }
+}

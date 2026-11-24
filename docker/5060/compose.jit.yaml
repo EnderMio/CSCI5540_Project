@@ -1,0 +1,5 @@
+services:
+  bench:
+    image: csci5540-5060:vllm032-torch213-cu130-jit
+    environment:
+      MAX_JOBS: "2"

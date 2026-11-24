@@ -1,0 +1,50 @@
+{
+  "eligible": [
+    [
+      "ar",
+      "fp8",
+      "{}"
+    ],
+    [
+      "ngram_gpu",
+      "fp8",
+      "{}"
+    ],
+    [
+      "suffix",
+      "fp8",
+      "{\"suffix_decoding_max_cached_requests\": 0}"
+    ],
+    [
+      "suffix",
+      "fp8",
+      "{\"suffix_decoding_max_cached_requests\": 10000}"
+    ]
+  ],
+  "excluded": [
+    {
+      "name": "draft_k2_fp8",
+      "reason": "smoke failed or incomplete; see original run_log.json and server.log",
+      "failure": {
+        "kind": "kv_budget_exhausted",
+        "detail": "(EngineCore pid=1273) ERROR 11-17 06:45:35 [core.py:1510] ValueError: No available memory for the cache blocks. Try increasing `gpu_memory_utilization` when initializing the engine (this flag also controls CPU memory reservation on the CPU backend, despite its name). See https://docs.vllm.ai/en/latest/configuration/conserving_memory/ for more details."
+      }
+    },
+    {
+      "name": "eagle3_k2_fp8",
+      "reason": "smoke failed or incomplete; see original run_log.json and server.log",
+      "failure": {
+        "kind": "startup_failed",
+        "detail": "(EngineCore pid=1533) ERROR 11-17 06:46:10 [core.py:1510] ValueError: To serve at least one request with the model's max seq len (4096), (0.29 GiB KV cache is needed, which is larger than the available KV cache memory (0.23 GiB). Based on the available memory, the estimated maximum model length is 3264. Try increasing `gpu_memory_utilization` (which also controls CPU memory on the CPU backend) or decreasing `max_model_len` when initializing the engine. See https://docs.vllm.ai/en/latest/configuration/conserving_memory/ for more details."
+      }
+    },
+    {
+      "name": "dflash_k8_fp8",
+      "reason": "smoke failed or incomplete; see original run_log.json and server.log",
+      "failure": {
+        "kind": "kv_budget_exhausted",
+        "detail": "(EngineCore pid=1796) ERROR 11-17 06:46:50 [core.py:1510] ValueError: No available memory for the cache blocks. Try increasing `gpu_memory_utilization` when initializing the engine (this flag also controls CPU memory reservation on the CPU backend, despite its name). See https://docs.vllm.ai/en/latest/configuration/conserving_memory/ for more details."
+      }
+    }
+  ]
+}

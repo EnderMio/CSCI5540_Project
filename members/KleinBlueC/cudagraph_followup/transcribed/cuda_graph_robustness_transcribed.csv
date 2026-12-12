@@ -1,0 +1,5 @@
+mode,configuration,AR_tokens_per_s,EAGLE3_tokens_per_s,profile_note
+CUDA Graph,B2,90.2,120.4,Greedy IDs stable by mode; 5 repeats
+Eager,B2,71.3,97.1,Greedy IDs stable by mode; 5 repeats
+CUDA Graph,B8,268.9,111.4,B8K8 EAGLE3
+Eager,B8,222.7,115.3,B8K8 EAGLE3

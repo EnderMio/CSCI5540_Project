@@ -39,6 +39,10 @@ at commit `1b5eeba5346285710a9769976ad5297399d1f732` (9 Dec 2026). Its `.gitigno
 `experiments/hierarchical_profile/results/` outside `L0_end_to_end/` need `git add -f`. The earlier 4060 serving
 study (branch `feat/cqh-4060`) stays where it was merged: `docs/RTX4060_*.md`, `reports/rtx4060/`, `plans/rtx4060/`.
 
+[`cudagraph_followup/`](KleinBlueC/cudagraph_followup/PROVENANCE.md): the CUDA-graph follow-up cohort and the
+per-position acceptance transcribed from the 4060 presentation, copied on 13 Dec 2026 from the 4060 paper's Overleaf
+data package (`SD_Paper.zip`, `data/source/`).
+
 ## s2316829
 
 RTX 2080 Ti runs and report, uploaded through the GitHub web page. Moved here from the top level on 13 Dec 2026 with

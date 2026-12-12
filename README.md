@@ -21,7 +21,7 @@ EAGLE-3 and DFlash. Testbeds: one H200, one RTX 3090 and one RTX 4060.
 | `plans/`, `members/*/plans/` | JSON plans; each fully specifies one job (servers, methods, k, memory settings, rates or concurrencies) |
 | [`reports/h200/`](reports/h200/) | H200 results used in the report: per-plan `cells.json`, `speedup.md`, `steptime.md`, `calibration.json` |
 | [`members/EnderMio/`](members/EnderMio/) | RTX 3090 (Qwen3-4B) runs: one report per run (`docs/`), plans, per-cell summary CSVs (`summaries/`), the outputs for the agreement check (`agreement/`) |
-| [`members/KleinBlueC/rtx4060_profiling/`](members/KleinBlueC/rtx4060_profiling/) | RTX 4060 hierarchical profiling (L0 end to end to L4 Nsight Compute), imported from its own repository at `1b5eeba` |
+| [`members/KleinBlueC/rtx4060_profiling/`](members/KleinBlueC/rtx4060_profiling/), [`members/KleinBlueC/cudagraph_followup/`](members/KleinBlueC/cudagraph_followup/PROVENANCE.md) | RTX 4060 hierarchical profiling (L0 end to end to L4 Nsight Compute), imported from its own repository at `1b5eeba`; the CUDA-graph follow-up, from the 4060 paper's data package |
 | `docs/DATA.md` | Datasets and tokenizer (pinned revisions, SHA256) and the command that rebuilds each `traces/` directory |
 | `tests/` | GPU-free tests of the pipeline: `python -m unittest discover -s tests -t tests` |
 | `members/<account>/`, `docs/`, `reports/rtx4060/`, `reports/cross_hardware/` | Other experiments that are not in the final report (below) |

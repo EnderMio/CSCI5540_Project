@@ -1,0 +1,9 @@
+case_id,B,method,K,mode,target_layers_included,cv_pct,min_layer_kernel_ms,max_layer_kernel_ms,target_role_kernel_time_coverage,note
+instructcoder_b2_pair1_ar_k0_warm3,2,ar,0,graph_nodes,35,1.2008876621841797,19.465453,20.320242,0.9715537454451028,Graph-node CV excludes partially attributed layer 35
+instructcoder_b2_pair1_ar_k0_warm3,2,ar,0,no_graph_nvtx,36,9.928500253540541,34.656093,57.967729,1.0,All 36 layer NVTX ranges
+instructcoder_b2_pair1_eagle3_k2_warm3,2,eagle3,2,graph_nodes,35,1.5554718714449414,10.526266,11.181376,0.9722767399697435,Graph-node CV excludes partially attributed layer 35
+instructcoder_b2_pair1_eagle3_k2_warm3,2,eagle3,2,no_graph_nvtx,36,11.903170544493381,16.894703,30.528053,1.0,All 36 layer NVTX ranges
+instructcoder_b8_ar_k0_warm3,8,ar,0,graph_nodes,35,1.1464995060438374,20.311387,21.336226,0.971657631150812,Graph-node CV excludes partially attributed layer 35
+instructcoder_b8_ar_k0_warm3,8,ar,0,no_graph_nvtx,36,9.16366050936338,34.33587,55.657367,1.0,All 36 layer NVTX ranges
+instructcoder_b8_eagle3_k8_warm3,8,eagle3,8,graph_nodes,35,1.1164888245460247,27.609704,28.920677,0.9719316930985012,Graph-node CV excludes partially attributed layer 35
+instructcoder_b8_eagle3_k8_warm3,8,eagle3,8,no_graph_nvtx,36,7.3031054749331705,29.306534,43.234156,1.0,All 36 layer NVTX ranges

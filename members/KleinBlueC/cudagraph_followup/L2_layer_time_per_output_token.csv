@@ -1,0 +1,5 @@
+case_id,B,method,K,output_tokens,graph_target_draft_layer_kernel_ms,no_graph_target_draft_layer_kernel_ms,graph_layer_kernel_ms_per_output_token,no_graph_layer_kernel_ms_per_output_token,graph_node_mapping_coverage,target_layer_mapping_coverage,draft_layer_mapping_coverage
+instructcoder_b2_pair1_ar_k0_warm3,2,ar,0,96,696.568566,1338.154401,7.2559225625,13.93910834375,1.0,0.9715537454451028,
+instructcoder_b2_pair1_eagle3_k2_warm3,2,eagle3,2,96,427.271576,757.623345,4.450745583333333,7.89190984375,1.0,0.9722767399697435,0.34961468577791877
+instructcoder_b8_ar_k0_warm3,8,ar,0,384,725.685547,1330.180172,1.8898061119791667,3.4640108645833334,1.0,0.971657631150812,
+instructcoder_b8_eagle3_k8_warm3,8,eagle3,8,384,1355.583557,1479.420598,3.530165513020833,3.8526578072916666,1.0,0.9719316930985012,0.3686481698589661

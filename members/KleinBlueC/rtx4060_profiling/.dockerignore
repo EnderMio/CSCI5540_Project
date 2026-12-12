@@ -1,0 +1,16 @@
+# Keep build context focused on runnable code; mount models, traces, and results at runtime.
+.git
+backups/
+output/
+models/
+reproduced-results/
+experiments/experiments/
+**/.git/**
+**/__pycache__/**
+**/*.pyc
+**/results/**
+experiments/hierarchical_profile/inputs/prompt_traces/**
+**/*.jsonl
+**/*.nsys-rep
+**/*.sqlite
+**/*.ncu-rep
